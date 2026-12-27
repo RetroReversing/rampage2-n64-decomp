@@ -28412,15 +28412,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a6b62086d7f201950f07b266c46003a53b3a5bf3d85eca9081c0de1a9fc7d1cb"
  },
  {
-  "function": "func_80047B90",
-  "text": "Best: 2590 (revision 8c5f3a98afe61a1e2f6b, nested if(v1<0xF1) form; also 5511b46d53005d324eab). Fixes that helped: func_80047E0C first arg is arg0; a2=&D_8008BC2C as one local for all calls. Tried since: if(v1>=0xF1){block_3 code}else{...} form (65246f233ec9cf8685de): still 2590, diff only at the sltiu/bnez branch orientation (target bnez to less-than block, candidate beqz). try_local_repairs found nothing applicable. Unresolved: why gcc places the 0x94 block out of line and the target's branch sense at the 0xF1 test.\ngoto block_3 vs nested if(v1<0xF1) vs if(v1>=0xF1) else-arm forms; try_local_repairs families structured_backedge, guard_forward_jump, branch_orientation\nall 2590; only the 0xF1 branch orientation differs",
-  "by": "claude-haiku-126",
-  "created_at": 1797918220.502527,
-  "score_before": 3570,
-  "score_after": 2590,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:41a698d3285188506bd689375cd68545f14a0a46337e39db206d606caffedd0e"
- },
- {
   "function": "func_8004E1E4",
   "text": "Best score 90 (98.5%). Remaining diff is register allocation only: target keeps the best-distance var in $s0 (lui $s0,0x1fff) and the loop counter in $s1 (move $s1,$zero), with stack slots sw $s0,0x10 / sw $s1,0x14. Mine is swapped. Tried: renaming the two variables (no effect, gcc ignores names), reversing declaration order (no effect), try_local_repairs families address_temporary / assignment_at_use / do_while_goto_loop (no gain; do_while_goto_loop 741). The machine-draft structure, including the goto block_8 / block_11 layout, is correct.\nswap variable names and reverse declaration order to flip the $s0/$s1 allocation\nscore stayed 90; identical instruction diff",
   "by": "claude-haiku-126",
@@ -39287,5 +39278,14 @@
   "score_before": 2886,
   "score_after": 2791,
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:53e5ee2cf0f7e5d96a973c84fa6911010fa9a0f386cb4ea8b935e2689626ed79"
+ },
+ {
+  "function": "func_80047B90",
+  "text": "Best: 2590 (revision 8c5f3a98afe61a1e2f6b, nested if(v1<0xF1) form; also 5511b46d53005d324eab). Fixes that helped: func_80047E0C first arg is arg0; a2=&D_8008BC2C as one local for all calls. Tried since: if(v1>=0xF1){block_3 code}else{...} form (65246f233ec9cf8685de): still 2590, diff only at the sltiu/bnez branch orientation (target bnez to less-than block, candidate beqz). try_local_repairs found nothing applicable. Unresolved: why gcc places the 0x94 block out of line and the target's branch sense at the 0xF1 test.\ngoto block_3 vs nested if(v1<0xF1) vs if(v1>=0xF1) else-arm forms; try_local_repairs families structured_backedge, guard_forward_jump, branch_orientation\nall 2590; only the 0xF1 branch orientation differs",
+  "by": "claude-haiku-126",
+  "created_at": 1797918220.502527,
+  "score_before": 3570,
+  "score_after": 2590,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:41a698d3285188506bd689375cd68545f14a0a46337e39db206d606caffedd0e"
  }
 ]
