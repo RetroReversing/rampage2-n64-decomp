@@ -1,0 +1,40 @@
+#include "common.h"
+
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+M2C_UNK func_8003696C(M2C_UNK *);                   /* extern */
+extern M2C_UNK D_8016A648;
+extern u16 D_8018CF8A;
+
+void func_80036910(void) {
+    M2C_UNK *var_s0;
+    s32 temp_v0;
+    s32 var_s1;
+
+    if (D_8018CF8A != 0) {
+        var_s0 = &D_8016A648;
+        var_s1 = 5;
+        do {
+            do { do { func_8003696C(var_s0); } while (0);
+            temp_v0 = var_s1 - 1;
+            var_s1 = temp_v0; } while (0);
+            var_s0 += 16;
+        } while (temp_v0 & 0xFFFF);
+    }
+}

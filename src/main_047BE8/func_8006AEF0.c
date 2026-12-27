@@ -1,0 +1,9 @@
+#include "common_local_source_1202590845480.h"
+
+/* identical to func_800621B0 in Extreme G 2 (local match library) (matched), with its names changed by decompdecomp */
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+extern s32 D_80090E78;
+
+s32 func_8006AEF0(void) {
+    return D_80090E78;
+}

@@ -1,0 +1,39 @@
+#include "common_local_source_1202590844170.h"
+
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+void clearSlotSnapshot(s32); /* matched callee */
+extern s16 D_800DDFB4;
+extern M2C_UNK D_8016A538;
+
+void func_80033050(void) {
+    M2C_UNK *var_s0;
+    s16 temp_v0;
+    s16 var_s1;
+
+    var_s1 = 4;
+    var_s0 = &D_8016A538;
+    do {
+        clearSlotSnapshot((s32) var_s0);
+        temp_v0 = var_s1 - 1;
+        var_s1 = temp_v0;
+        var_s0 += 9;
+    } while (temp_v0 & 0xFFFF);
+    D_800DDFB4 = var_s1;
+}

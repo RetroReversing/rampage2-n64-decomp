@@ -1,0 +1,8 @@
+#include "common_local_source_1202590845148.h"
+
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+s32 func_8005DCD8();
+
+void func_8005DF20(s32 arg0) {
+    func_8005DCD8(arg0, 0, 0, 0);
+}

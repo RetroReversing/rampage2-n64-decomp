@@ -1,0 +1,103 @@
+name: Rampage2 (North America)
+sha1: 36d1b741f6ea896b05ab7ceeac8b78684cbdac6b
+options:
+  disassemble_all: true
+  auto_decompile_empty_functions: false
+  basename: rampage2
+  target_path: baserom.z64
+  elf_path: build/rampage2.elf
+  base_path: .
+  platform: n64
+  compiler: KMC
+  ld_script_path: rampage2.ld
+  ld_dependencies: true
+  find_file_boundaries: true
+  header_encoding: ASCII
+  o_as_suffix: true
+  use_legacy_include_asm: false
+  mips_abi_float_regs: o32
+  symbol_addrs_path:
+  - symbol_addrs.txt
+  reloc_addrs_path:
+  - reloc_addrs.txt
+  extensions_path: tools/splat_ext
+  rodata_string_guesser_level: 2
+  data_string_guesser_level: 2
+  create_bss_pads: false
+segments:
+- name: header
+  type: header
+  start: 0
+- name: ipl3
+  type: bin
+  start: 64
+- name: entry
+  type: code
+  start: 4096
+  vram: 2147484672
+  subsegments:
+  - - 4096
+    - hasm
+- name: main
+  type: code
+  start: 4176
+  vram: 2147484752
+  follows_vram: entry
+  bss_size: 837936
+  subsegments:
+  - - 4176
+    - c
+    - main
+  - - 13744
+    - c
+    - main_0035B0
+  - - 13776
+    - c
+    - main_0035D0
+  - - 130672
+    - c
+    - main_01FE70
+  - - 130704
+    - c
+    - main_01FE90
+  - - 151776
+    - c
+    - main_0250E0
+  - - 151808
+    - c
+    - main_025100
+  - - 151876
+    - c
+    - main_025144
+  - - 151908
+    - c
+    - main_025164
+  - - 152060
+    - c
+    - main_0251FC
+  - - 152092
+    - c
+    - main_02521C
+  - - 152388
+    - c
+    - main_025344
+  - - 152420
+    - c
+    - main_025364
+  - - 293804
+    - c
+    - main_047BAC
+  - - 293864
+    - c
+    - main_047BE8
+  - - 520512
+    - rodata
+    - main_data_7F140
+  - - 521072
+    - data
+  - type: bss
+    vram: 2148280032
+- type: bin
+  start: 799456
+  follows_vram: main
+- - 12582912
