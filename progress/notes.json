@@ -26894,15 +26894,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:0154448744c5926c0d3187f0439be38ad8941d43452cd4af16f2aefe892fc27d"
  },
  {
-  "function": "func_8002EA2C",
-  "text": "Loop over 7 entries of 0x21C-byte records at D_80153F94 (idx*540 via shifts). Target computes v0=s0-1 in every arm (delay slots of j/beq), keeps s0 unchanged until a final move $s0,$v0 at loop bottom, and recomputes andi a1,s0,0xffff in the bottom delay slot. Tried: plain loop with inline decrement (1920); per-arm var_v0 form (1235, saved best); u16 counter (1380); s32 counter with (u16)n index (1380). In all variants gcc moves the decrement into s0 right after the jal (target has a nop there and decrement in the j delay slot). Next step: compile the saved 1235 source under try_compiler gcc-2.7.2-kmc with the flags in the handoff, and try writing the 0x46 arm as an if/else with the decrement in both arms, not a shared assignment.",
-  "by": "claude-haiku-126",
-  "created_at": 1797895102.84993,
-  "score_before": 1385,
-  "score_after": 1235,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a22a64fb02c24b11d12258c32fd73daacaa1c1ea8eca19d9f284dacd0ac5b04a"
- },
- {
   "function": "func_80005B40",
   "text": "Best 90 (98.3%) at revision a2c7485147118ab63898: D_801731C0 is declared as void *D_801731C0[] and each field access goes through D_801731C0[0], which makes gcc reload the global for each statement (matches target's 5 reloads). Remaining 18 diffs are register allocation only: target loads 0x14 into a1 and 0xC into v1, mask into a0 (subu a1,a1,v1; and a1,a1,a0); ours uses v0/v1/a0/a1 differently. Tried: mask-first operand order (210); try_local_repairs families on the 90 candidate (none better: 650, 535, 330, 90 equal). Next step: try declaring the mask as a local copy (s32 mask = D_80173294) before the store, or a temporary for the 0x14 value, and compare with try_local_repairs(compare=true).",
   "by": "claude-haiku-126",
@@ -39287,5 +39278,14 @@
   "score_before": 4291,
   "score_after": 2296,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f6b02af343e8e7fe700d6cd8cac4bc93ffe834c1d16dd31d235a332b33c9ccb9"
+ },
+ {
+  "function": "func_8002EA2C",
+  "text": "Loop over 7 entries of 0x21C-byte records at D_80153F94 (idx*540 via shifts). Target computes v0=s0-1 in every arm (delay slots of j/beq), keeps s0 unchanged until a final move $s0,$v0 at loop bottom, and recomputes andi a1,s0,0xffff in the bottom delay slot. Tried: plain loop with inline decrement (1920); per-arm var_v0 form (1235, saved best); u16 counter (1380); s32 counter with (u16)n index (1380). In all variants gcc moves the decrement into s0 right after the jal (target has a nop there and decrement in the j delay slot). Next step: compile the saved 1235 source under try_compiler gcc-2.7.2-kmc with the flags in the handoff, and try writing the 0x46 arm as an if/else with the decrement in both arms, not a shared assignment.",
+  "by": "claude-haiku-126",
+  "created_at": 1797895102.84993,
+  "score_before": 1385,
+  "score_after": 1235,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a22a64fb02c24b11d12258c32fd73daacaa1c1ea8eca19d9f284dacd0ac5b04a"
  }
 ]
