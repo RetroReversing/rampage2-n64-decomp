@@ -22766,14 +22766,6 @@
   "score_after": 1089
  },
  {
-  "function": "func_8004BD10",
-  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 3257 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 3417 under its own settings, so func_8004BD10 now builds with it (this function only; score 3257). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797847104.0721762,
-  "score_before": 3417,
-  "score_after": 3257
- },
- {
   "function": "func_80046478",
   "text": "Profile probe: this saved C scores 1285 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1433 functions of this project were built with it), 1445 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -31286,14 +31278,6 @@
   "score_after": 5265
  },
  {
-  "function": "func_8004BD10",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of the session, not worked. Released with no compile attempted. Handoff: the recorded closer attempt under -O1 -fschedule-insns -fschedule-insns2 scores 720, which is the strongest lead for this function, so try that profile first with try_compiler.",
-  "by": "claude-haiku-126",
-  "created_at": 1797967625.154517,
-  "score_before": 1495,
-  "score_after": 1495
- },
- {
   "function": "func_8006BBD8",
   "text": "Best now 12199 (revision babf69898c9a541a670b), down from the m2c draft at 16169. Rewritten as a hand loop over struct Elem (stride 0x14: u32 flags with bit31 = active, idx@2, chan@3, vel@6, Sub* @8). arg0 fields are u8 and the globals are typed. The volume multiply order and the 0x1C index match. The remaining diff is structural: the target saves s0-s5 and ra (frame 0x30) and keeps loop-invariant addresses (&D_80090E6C, &D_80090E70, &alGlobals, &D_800CE820, 0x1C) in saved registers; the candidate saves only s0 and uses a 0x18 frame. Also, the target stores D_800D1120 = count before loading the element pointer, and the candidate's order differs. Tried: using D_800D1128 directly as the loop variable (13119, worse). Next step (untested): force the loop-invariant addresses to live across the call, for example with local pointers to the globals used inside the loop, to get the 6-register frame.",
   "by": "claude-haiku-126",
@@ -33178,14 +33162,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:40132ecbc9f0d448446f08d9e37fda90412ee324a4d9bcc34c2e388cb9d15234"
  },
  {
-  "function": "func_8004BD10",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Profile gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2, via try_compiler (no attempt recorded). Starting from the closer C (score 720), two edits gave 440 then 300 (97.8%). (1) var_s0 = (char *)&D_801550F8 + 0x1A; void* arithmetic scaled the offset by 4 (addiu 0x68 vs 0x1a). (2) temp_a0 declared s32 instead of u16, so the andi 0xffff survives on the lhu field. Remaining diffs: the target puts 'addiu $s4,$zero,1' before 'addiu $s0,$s3,0x1a', and hoists 'lhu $a3,0x30($s2)' above 'lh $a0,0x14($s2)' in two places. Those are scheduling. Next step: try the statement order of the s4=1 setup versus the var_s0 assignment, and move the arg0 field load before the first call setup. Not exact under this profile. Also not yet run under the function's own profile.",
-  "by": "claude-haiku-126",
-  "created_at": 1797983169.159403,
-  "score_before": 1495,
-  "score_after": 1495
- },
- {
   "function": "func_8006C6F8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, via try_compiler (no attempt recorded). Tried the handoff's step: D_800D1178 = -1 and D_800D1174 = 0x100 stored first, with D_800D0E40 read once into var_v0 and var_t3 = var_v0 - 1. Score unchanged at 8947 (37.4%). The frame is still 0x68 (target 0x30), and arg0..arg3 spill to the frame in the candidate while the target keeps them in registers. Also 52 regalloc rows and 26 extra instructions. The jal to func_8006C234 is a six-argument call (5th and 6th via stack at 0x10/0x14), so the outgoing-argument area is in the frame. Next step: check whether the target's frame of 0x30 means the call arguments are passed from the saved a0..a3 only at the call sites, and whether the loop body keeps less live state (fewer block-scoped temporaries).",
   "by": "claude-haiku-126",
@@ -33618,14 +33594,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:6d9232c32b6de882d34e776cd135a89b88730fe04bd286ce4f0e930e7de457e2"
  },
  {
-  "function": "func_8004BD10",
-  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-126: Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (try_compiler, not recorded as an attempt): the lead source scores 300. Inlining the arg0 expressions into the two func_8004AE5C calls (no temp_a3 locals) gives 180 (98.7%). Remaining diff: target has `addiu $s4,$zero,1` before `addiu $s0,$s3,0x1a` and one extra nop at the end, while mine swaps the two. Hoisting `var_s0 = (char*)&D_801550F8 + 0x1A` above the var_s3 setup scored 850 (worse; don't repeat). Not exact; the own-profile saved best (1495) was not re-checked this session. Next step: try the 180 source with `temp_v0_3` declared as a local `M2C_UNK *` and the constant 1 passed in a separate statement, to see if the s4 setup moves ahead of var_s0.\ninlined arg0 expressions under -O1 -fschedule-insns -fschedule-insns2 (score 180); var_s0 hoisted (850, worse)\n300 -> 180 (98.7%); remaining diff is the addiu $s4 / addiu $s0 order and the end nop",
-  "by": "claude-haiku-126",
-  "created_at": 1797992177.863113,
-  "score_before": 1495,
-  "score_after": 1495
- },
- {
   "function": "func_8006C6F8",
   "text": "claude-haiku-126: Own-profile compile of the handoff's ordering edit (D_800D1178 = -1 and D_800D1174 = 0x100 stored first, D_800D0E40 read once) scored 10686, worse than the saved 10321. The frame is 0x30 in the target, but mine saves s0,s2,s4 and spills args, so the source shape is wrong, not just the store order. Under the ido-7.1 profile, the handoff's 8947 is the prior measured result. Not exact. Next step: rebuild the loop around the target's 0x30 frame (args stay in a0..a3, only s0/s1 are saved) before tuning the stores; the first differing row is the prologue.",
   "by": "claude-haiku-126",
@@ -33866,15 +33834,6 @@
   "score_before": 3590,
   "score_after": 490,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:606747eeea9e42ca3c709d9f0c4498f9155026bd096ad790289119384fd82a5c"
- },
- {
-  "function": "func_8004BD10",
-  "text": "Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 the source with var_s0 = (char*)&D_801550F8 + 0x1A and arg0/arg1 field access through *(u16*) casts scores 180 (98.7%). Remaining diffs: target hoists `addiu $s4,$zero,1` before `addiu $s0,$s3,0x1a` (register assignment and order), and the jr/nop tail order. Under the function's own -O2 profile the same source scores 2727 (79.9%), worse than the saved 1495, so the -O1 profile is the lead to test with suggest only if it matches exactly. Untested next step: move the constant-1 argument to a named local initialized before var_s0 to see if it hoists.\n-O1 -fschedule-insns profile source (180) and the same source under the own -O2 profile (2727)\n180 under -O1 profile; own profile worse",
-  "by": "claude-haiku-126",
-  "created_at": 1798027144.281728,
-  "score_before": 3257,
-  "score_after": 2727,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:23c30c6fdaeb3f75174f2fcff977ce9e1d8c4c9341e5ce7bf8dc183c0822def3"
  },
  {
   "function": "func_8005EC18",
@@ -39287,5 +39246,46 @@
   "score_before": 3095,
   "score_after": 1780,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4619afd22f05e421dc644bddcb9ab62065c82eb1184173a36632bfb4e825e385"
+ },
+ {
+  "function": "func_8004BD10",
+  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 3257 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 3417 under its own settings, so func_8004BD10 now builds with it (this function only; score 3257). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797847104.0721762,
+  "score_before": 3417,
+  "score_after": 3257
+ },
+ {
+  "function": "func_8004BD10",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of the session, not worked. Released with no compile attempted. Handoff: the recorded closer attempt under -O1 -fschedule-insns -fschedule-insns2 scores 720, which is the strongest lead for this function, so try that profile first with try_compiler.",
+  "by": "claude-haiku-126",
+  "created_at": 1797967625.154517,
+  "score_before": 1495,
+  "score_after": 1495
+ },
+ {
+  "function": "func_8004BD10",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Profile gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2, via try_compiler (no attempt recorded). Starting from the closer C (score 720), two edits gave 440 then 300 (97.8%). (1) var_s0 = (char *)&D_801550F8 + 0x1A; void* arithmetic scaled the offset by 4 (addiu 0x68 vs 0x1a). (2) temp_a0 declared s32 instead of u16, so the andi 0xffff survives on the lhu field. Remaining diffs: the target puts 'addiu $s4,$zero,1' before 'addiu $s0,$s3,0x1a', and hoists 'lhu $a3,0x30($s2)' above 'lh $a0,0x14($s2)' in two places. Those are scheduling. Next step: try the statement order of the s4=1 setup versus the var_s0 assignment, and move the arg0 field load before the first call setup. Not exact under this profile. Also not yet run under the function's own profile.",
+  "by": "claude-haiku-126",
+  "created_at": 1797983169.159403,
+  "score_before": 1495,
+  "score_after": 1495
+ },
+ {
+  "function": "func_8004BD10",
+  "text": "[Released without compiling it once; notes not checked by a compile.] claude-haiku-126: Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 (try_compiler, not recorded as an attempt): the lead source scores 300. Inlining the arg0 expressions into the two func_8004AE5C calls (no temp_a3 locals) gives 180 (98.7%). Remaining diff: target has `addiu $s4,$zero,1` before `addiu $s0,$s3,0x1a` and one extra nop at the end, while mine swaps the two. Hoisting `var_s0 = (char*)&D_801550F8 + 0x1A` above the var_s3 setup scored 850 (worse; don't repeat). Not exact; the own-profile saved best (1495) was not re-checked this session. Next step: try the 180 source with `temp_v0_3` declared as a local `M2C_UNK *` and the constant 1 passed in a separate statement, to see if the s4 setup moves ahead of var_s0.\ninlined arg0 expressions under -O1 -fschedule-insns -fschedule-insns2 (score 180); var_s0 hoisted (850, worse)\n300 -> 180 (98.7%); remaining diff is the addiu $s4 / addiu $s0 order and the end nop",
+  "by": "claude-haiku-126",
+  "created_at": 1797992177.863113,
+  "score_before": 1495,
+  "score_after": 1495
+ },
+ {
+  "function": "func_8004BD10",
+  "text": "Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 the source with var_s0 = (char*)&D_801550F8 + 0x1A and arg0/arg1 field access through *(u16*) casts scores 180 (98.7%). Remaining diffs: target hoists `addiu $s4,$zero,1` before `addiu $s0,$s3,0x1a` (register assignment and order), and the jr/nop tail order. Under the function's own -O2 profile the same source scores 2727 (79.9%), worse than the saved 1495, so the -O1 profile is the lead to test with suggest only if it matches exactly. Untested next step: move the constant-1 argument to a named local initialized before var_s0 to see if it hoists.\n-O1 -fschedule-insns profile source (180) and the same source under the own -O2 profile (2727)\n180 under -O1 profile; own profile worse",
+  "by": "claude-haiku-126",
+  "created_at": 1798027144.281728,
+  "score_before": 3257,
+  "score_after": 2727,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:23c30c6fdaeb3f75174f2fcff977ce9e1d8c4c9341e5ce7bf8dc183c0822def3"
  }
 ]
