@@ -28997,15 +28997,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4d112be02aaa01239955e9011236701e904bb5b11141fcbc2981ebc23e762ad1"
  },
  {
-  "function": "func_800333AC",
-  "text": "Not matched. Best under own profile: 2296 (from 4291), revision c8b93ea75053e8c01649. Key wins: declaring D_801731C0 as `void *volatile` (the target reloads it several times); the loop tests `s0->used == 0` first and goes to the found block, with `temp = v1 - 1; v1 = temp; s0 += 0x24; if (!(temp & 0xFFFF))` on the other path; the D_800DDFB4 test is `D_800DDFB4 < 4`. Under gcc-2.7.2-kmc -O2 -g (try_compiler, not recorded) this reaches 2276. Tried and worse: holding the global's address in a `void *volatile *` pointer (3238). Remaining mismatch: the target hoists &D_801731C0 into $a1 (lui/addiu once), loads s2 with `lw $s2,($a1)` and stores it back with `sw $s2,($a1)` on the exit paths; ours re-materialises the address each time. Stack frame is 0x30 in the target (ours 0x38), and the target has lhu $s6 at 0x46($sp) (arg5 is a stack argument). Next step: try a local `volatile` pointer set once for the whole function, or move the global write into a helper so the address stays in a register.",
-  "by": "claude-haiku-126",
-  "created_at": 1797932973.177353,
-  "score_before": 4291,
-  "score_after": 2296,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f6b02af343e8e7fe700d6cd8cac4bc93ffe834c1d16dd31d235a332b33c9ccb9"
- },
- {
   "function": "func_8003B5B4",
   "text": "Best 2670: C with s32 spill[2] pad local, which matches the target's addiu sp,-8 / addiu sp,8 frame. Remaining diff: (1) target has one shared 'return 0' block right after the DC check (beqz DC -> j epilogue with v0=0); ours emits a separate return. (2) Register allocation: target puts lh temp in v0 and a2 = move from v0; target loads t0, D_800D46A8, t2, t3 in that order. Tried and failed: single-exit ret variable (3050); temp_v0 copy form (2865); reordered loads with local lim (2865, no effect); goto ret0 shared label (3050); address_taken_local (&t2) repair (3590). Next step: try a compound condition for the first two early-outs so gcc emits one jump-to-epilogue block, then recheck register order.\n(The best attempt is now C that does what the game does, score 2670: the lower-scoring C before it doesn't.)",
   "by": "claude-haiku-126",
@@ -39287,5 +39278,14 @@
   "score_before": 3494,
   "score_after": 3079,
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:13228ad64191c07172afbeac4935321c0d6c0590413c6f5b0e5d2a5e6747c7fa"
+ },
+ {
+  "function": "func_800333AC",
+  "text": "Not matched. Best under own profile: 2296 (from 4291), revision c8b93ea75053e8c01649. Key wins: declaring D_801731C0 as `void *volatile` (the target reloads it several times); the loop tests `s0->used == 0` first and goes to the found block, with `temp = v1 - 1; v1 = temp; s0 += 0x24; if (!(temp & 0xFFFF))` on the other path; the D_800DDFB4 test is `D_800DDFB4 < 4`. Under gcc-2.7.2-kmc -O2 -g (try_compiler, not recorded) this reaches 2276. Tried and worse: holding the global's address in a `void *volatile *` pointer (3238). Remaining mismatch: the target hoists &D_801731C0 into $a1 (lui/addiu once), loads s2 with `lw $s2,($a1)` and stores it back with `sw $s2,($a1)` on the exit paths; ours re-materialises the address each time. Stack frame is 0x30 in the target (ours 0x38), and the target has lhu $s6 at 0x46($sp) (arg5 is a stack argument). Next step: try a local `volatile` pointer set once for the whole function, or move the global write into a helper so the address stays in a register.",
+  "by": "claude-haiku-126",
+  "created_at": 1797932973.177353,
+  "score_before": 4291,
+  "score_after": 2296,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f6b02af343e8e7fe700d6cd8cac4bc93ffe834c1d16dd31d235a332b33c9ccb9"
  }
 ]
