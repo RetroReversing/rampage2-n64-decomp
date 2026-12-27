@@ -22381,14 +22381,6 @@
   "score_after": 4035
  },
  {
-  "function": "func_8004B854",
-  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 3494 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 3654 under its own settings, so func_8004B854 now builds with it (this function only; score 3494). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797846931.0014138,
-  "score_before": 3654,
-  "score_after": 3494
- },
- {
   "function": "func_8000E0A0",
   "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 2558 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 2578 under its own settings, so func_8000E0A0 now builds with it (this function only; score 2558). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -30651,15 +30643,6 @@
   "score_before": 120,
   "score_after": 120,
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:3d4244ef8eef94f467f46bbec985d0f1b0eebb84f3627b56eee6a4a11e59e398"
- },
- {
-  "function": "func_8004B854",
-  "text": "Saved best stays 1822 (m2c-derived, own profile). This session's rewrite 0875b02f (plain s8 pointer arithmetic, 'goto block_15' kept, var_s0 as void*) measures 3079 (74.9%). Target frame is 0x38 with $ra at 0x34 and s0..s6 saved at 0x20..0x30; ours is 0x40. The target keeps the loop counter in $s5 with arg0 in $s3 (move $s3,$a0) and the global D_801550F8 base in $s2; ours uses $s6/$s3/$s4 for the same values, so the register assignment and the stack slot order are both off. Next step: make the loop counter a separate local declared before var_s5 and try var_s2 as the first pointer local to see whether the frame shrinks to 0x38 before touching the body.\nplain s8 pointer arithmetic with var_s0 as void*\n3079, worse than saved 1822",
-  "by": "claude-haiku-126",
-  "created_at": 1797962508.361762,
-  "score_before": 3494,
-  "score_after": 3079,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:13228ad64191c07172afbeac4935321c0d6c0590413c6f5b0e5d2a5e6747c7fa"
  },
  {
   "function": "func_80064204",
@@ -39287,5 +39270,22 @@
   "score_before": 4287,
   "score_after": 2920,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:55da294f6d306c5eff6838ba780ad16471e70898cbdb12d286166252b8977c6f"
+ },
+ {
+  "function": "func_8004B854",
+  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 3494 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 3654 under its own settings, so func_8004B854 now builds with it (this function only; score 3494). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797846931.0014138,
+  "score_before": 3654,
+  "score_after": 3494
+ },
+ {
+  "function": "func_8004B854",
+  "text": "Saved best stays 1822 (m2c-derived, own profile). This session's rewrite 0875b02f (plain s8 pointer arithmetic, 'goto block_15' kept, var_s0 as void*) measures 3079 (74.9%). Target frame is 0x38 with $ra at 0x34 and s0..s6 saved at 0x20..0x30; ours is 0x40. The target keeps the loop counter in $s5 with arg0 in $s3 (move $s3,$a0) and the global D_801550F8 base in $s2; ours uses $s6/$s3/$s4 for the same values, so the register assignment and the stack slot order are both off. Next step: make the loop counter a separate local declared before var_s5 and try var_s2 as the first pointer local to see whether the frame shrinks to 0x38 before touching the body.\nplain s8 pointer arithmetic with var_s0 as void*\n3079, worse than saved 1822",
+  "by": "claude-haiku-126",
+  "created_at": 1797962508.361762,
+  "score_before": 3494,
+  "score_after": 3079,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:13228ad64191c07172afbeac4935321c0d6c0590413c6f5b0e5d2a5e6747c7fa"
  }
 ]
