@@ -20,14 +20,14 @@ void func_80051B40(s32 arg0) {
     s32 r;
 
     scale = *func_8003DBCC(&D_8008442C);
-    if (*(D_80173058 + arg0) != 0) {
-        *(D_80173058 + arg0) = *(D_80173058 + arg0) - 1;
+    if (D_80173058[arg0] != 0) {
+        D_80173058[arg0]--;
         return;
     }
-    if (((void *)D_801553E0[arg0]) == NULL) {
+    if (D_801553E0[arg0] == 0) {
         n = func_800306EC();
         if ((func_800012DC() & 0xFF) < 0x80) {
-            { void *__fence_n; do { __fence_n = n; } while (0); FLD(__fence_n, s32, 0) = 0x4F00097A; }
+            FLD(n, s32, 0) = 0x4F00097A;
         } else {
             FLD(n, s32, 0) = 0x4F00401A;
         }
@@ -46,6 +46,7 @@ void func_80051B40(s32 arg0) {
         D_801553E0[arg0] = (s32)obj;
         return;
     }
+    obj = (void *)D_801553E0[arg0];
     if (FLD(obj, s16, 0x18) >= 0xD8) {
         FLD(obj, s16, 0x18) = 0xDD;
         if ((u32)FLD(obj, u32, 0x44) < 6) {
