@@ -28705,15 +28705,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f96dbb925805f9969acd25288745a691127908e78e5fe91c28fd31a9f3cc36e1"
  },
  {
-  "function": "func_80012904",
-  "text": "Best is 1600 (77.4%, from 3927 saved). Wins: `void **pp = &D_801731C0` and all global reads/writes via *pp; the clamp applied to the argument variable `var_s1` (u16 >= 0x1F then 0x1E) and indexed with (var_s1 & 0xFFFF)*8 into D_800850CC/D_800850C8; the rec-pointer stores of 0x1005/0x720/0x4F0000D6/&D_800981E0; arg1 stored as s16 at arg2+8. Still differs: register assignment of args (target: arg2->$s0, arg0->$s1, arg1->$s4 and copies early), the 0x4F0000D6 constant kept in $a0 for both the store and the call (sharing it via a local did not change the score), and the `beql $v0,zero` null test on the returned pointer followed by the store to D_801731C0 via a re-loaded global. Tried and no better: key local for the constant (1600), idx local separate (2970/4086), m2c form with var_s1 (1600).\nNext step: try writing the null check as `if (!(*pp)) ...` with the call result in a temporary (`void *res = func_80023E44(key); *pp = res; if (res == 0)`), and try swapping the arg copies so arg1 is declared first, to see whether gcc 2.7.2 moves arg0 into $s1 before arg1 into $s4.",
-  "by": "claude-haiku-126",
-  "created_at": 1797923713.381891,
-  "score_before": 3927,
-  "score_after": 1600,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:041d88cf314973def6a7164f1817d56daaa9e529f075a9c7e2f085aa3b08ba09"
- },
- {
   "function": "func_8002DF64",
   "text": "Best is 470 (93.3%, from 490 saved). Win: check D_80159210 first with early `func_8002E080(arg0)` return, and only then load `g = D_801731C0` (target loads the global after the early return). Control flow matches the m2c draft (block_11/block_12 gotos, the |temp_v0 - D_800D46A8| range check, and the 0x2FFFFF time test). Still differs only in registers: the target loads D_801203A0 into $v1 and g->0x18 into $a0 (the subtract is subu $a0,$a0,$v1), and loads 0x2F/0xFFFF into $v0. My compile puts those in $a0/$v0/$v1 swapped. Tried: g loaded before the early return (890); moving it after (470).\nNext step: try writing the time test with the g->0x18 value in a local declared before D_801203A0 (`s32 t = *(s32*)(g+0x18); if (t - D_801203A0 <= 0x2FFFFF)`) to see whether that swaps $a0/$v1 into the target's order.",
   "by": "claude-haiku-126",
@@ -35302,15 +35293,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d63e3aea5e945c51dee70272eed4f874fbf6e2f7a5a12a0d201d152317500bab"
  },
  {
-  "function": "func_80012904",
-  "text": "Profile probe: the attempt kept under another profile scores 1235 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1538 functions of this project were built with it), the saved C scores 1600 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109088.964714,
-  "score_before": 1600,
-  "score_after": 1235,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:041d88cf314973def6a7164f1817d56daaa9e529f075a9c7e2f085aa3b08ba09"
- },
- {
   "function": "func_80040DD0",
   "text": "Profile probe: the attempt kept under another profile scores 1525 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), the saved C scores 2045 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -37723,15 +37705,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:bb5c901533bb13a58db1a0e3c3571c58f2a844856818f17ece7732fc9f2be7bf"
  },
  {
-  "function": "func_80012904",
-  "text": "Profile probe: the attempt kept under another profile scores 1235 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1539 functions of this project were built with it), the saved C scores 1600 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798192776.868164,
-  "score_before": 1600,
-  "score_after": 1235,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:041d88cf314973def6a7164f1817d56daaa9e529f075a9c7e2f085aa3b08ba09"
- },
- {
   "function": "func_80041F70",
   "text": "Profile probe: the attempt kept under another profile scores 1702 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1539 functions of this project were built with it), the saved C scores 2442 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39287,5 +39260,32 @@
   "score_before": 1435,
   "score_after": 555,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b9dcde6a1ca97588382648d14ed88ba2ba7f3ac508cde4e7906d71f725b56fc3"
+ },
+ {
+  "function": "func_80012904",
+  "text": "Best is 1600 (77.4%, from 3927 saved). Wins: `void **pp = &D_801731C0` and all global reads/writes via *pp; the clamp applied to the argument variable `var_s1` (u16 >= 0x1F then 0x1E) and indexed with (var_s1 & 0xFFFF)*8 into D_800850CC/D_800850C8; the rec-pointer stores of 0x1005/0x720/0x4F0000D6/&D_800981E0; arg1 stored as s16 at arg2+8. Still differs: register assignment of args (target: arg2->$s0, arg0->$s1, arg1->$s4 and copies early), the 0x4F0000D6 constant kept in $a0 for both the store and the call (sharing it via a local did not change the score), and the `beql $v0,zero` null test on the returned pointer followed by the store to D_801731C0 via a re-loaded global. Tried and no better: key local for the constant (1600), idx local separate (2970/4086), m2c form with var_s1 (1600).\nNext step: try writing the null check as `if (!(*pp)) ...` with the call result in a temporary (`void *res = func_80023E44(key); *pp = res; if (res == 0)`), and try swapping the arg copies so arg1 is declared first, to see whether gcc 2.7.2 moves arg0 into $s1 before arg1 into $s4.",
+  "by": "claude-haiku-126",
+  "created_at": 1797923713.381891,
+  "score_before": 3927,
+  "score_after": 1600,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:041d88cf314973def6a7164f1817d56daaa9e529f075a9c7e2f085aa3b08ba09"
+ },
+ {
+  "function": "func_80012904",
+  "text": "Profile probe: the attempt kept under another profile scores 1235 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1538 functions of this project were built with it), the saved C scores 1600 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109088.964714,
+  "score_before": 1600,
+  "score_after": 1235,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:041d88cf314973def6a7164f1817d56daaa9e529f075a9c7e2f085aa3b08ba09"
+ },
+ {
+  "function": "func_80012904",
+  "text": "Profile probe: the attempt kept under another profile scores 1235 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1539 functions of this project were built with it), the saved C scores 1600 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798192776.868164,
+  "score_before": 1600,
+  "score_after": 1235,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:041d88cf314973def6a7164f1817d56daaa9e529f075a9c7e2f085aa3b08ba09"
  }
 ]
