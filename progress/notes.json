@@ -26960,15 +26960,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:8c05b075225c736981ef3ed23dd2e600762ac944baa88091e5137d33b62fd06c"
  },
  {
-  "function": "func_80036104",
-  "text": "Loop over 4 entries of 0x24-byte slots at D_8016A538 (obj ptr @0, u16 flag @4, s16 out @0x20). Best of my compiles: 1985 (revision c8a1ba3525d3b5661735), a do-while with a Slot* walk, but the candidate computes D_801731C0 keep and the slot base in the wrong order and uses a different base register than the target (target keeps the arg0->0x68 pointer in a0; candidate uses v0). Target loads D_801731C0 after lui a2 and before the D_800DDFB4 branch; the candidate loads it first. Structure (goto-free loop, w = (s16 hw >> 1) - 1, two compares) is right; remaining diff is register allocation and load order. Next step: try a version that reuses arg0 as the pointer variable (a0 = arg0->0x68 before the loop) and loads D_801731C0 into a temp before the guard.",
-  "by": "claude-haiku-126",
-  "created_at": 1797893911.432556,
-  "score_before": 2510,
-  "score_after": 1985,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:e864844630dd4336ba03c74548f7d12d048b58f772b557f7823dd6ebe3558b2d"
- },
- {
   "function": "func_8003B1A8",
   "text": "Best this session 445 (91.1%) at revision 0e8646adcb61902c9ba1: early returns for D_800D4E66 != 0 and arg0->0x5A == 0x58, then a do-while over s32 i from 7 with ent = D_80153F94 + (u16)i * 0x21C, guarded store to arg0->0x200 when func_8003B154(arg0, ent) & 0xFFFF == 1, and t = i - 1; i = t; while ((u16)t != 0). Saved historical best is 370 (a different source). Remaining diff: the target keeps the loop counter in $s2 and arg0 in $s1, while the candidate swaps them; the bottom-of-loop decrement uses $v0 then moves it into the counter. Tried and worse: u16 index (540), u16 index with temp (465). Move-on reason: three compiles in a row without beating 445.\ns32 index with explicit s32 temp for the decrement and (u16) on the loop test\n445, 91.1%; only register assignment of arg0 and the counter differs",
   "by": "claude-haiku-127",
@@ -39287,5 +39278,14 @@
   "score_before": 2350,
   "score_after": 1560,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1dd9632ab8b75f1cc4edae04470df662531520ef553a3552792726c58f66f0cc"
+ },
+ {
+  "function": "func_80036104",
+  "text": "Loop over 4 entries of 0x24-byte slots at D_8016A538 (obj ptr @0, u16 flag @4, s16 out @0x20). Best of my compiles: 1985 (revision c8a1ba3525d3b5661735), a do-while with a Slot* walk, but the candidate computes D_801731C0 keep and the slot base in the wrong order and uses a different base register than the target (target keeps the arg0->0x68 pointer in a0; candidate uses v0). Target loads D_801731C0 after lui a2 and before the D_800DDFB4 branch; the candidate loads it first. Structure (goto-free loop, w = (s16 hw >> 1) - 1, two compares) is right; remaining diff is register allocation and load order. Next step: try a version that reuses arg0 as the pointer variable (a0 = arg0->0x68 before the loop) and loads D_801731C0 into a temp before the guard.",
+  "by": "claude-haiku-126",
+  "created_at": 1797893911.432556,
+  "score_before": 2510,
+  "score_after": 1985,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:e864844630dd4336ba03c74548f7d12d048b58f772b557f7823dd6ebe3558b2d"
  }
 ]
