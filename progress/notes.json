@@ -30306,15 +30306,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c41bb45219fe259694aef3ec22d7d2da1503b1656b688578a5140d4b8b8647d8"
  },
  {
-  "function": "func_8005D5A0",
-  "text": "Best 1125 (88%), revision c0029b60bf99165c6d66: structure is `while(1) { if (s0==0) {findMemCardFile; switch: 0\u2192s0=1, 2\u21927, 3/4\u21924, 5\u2192DA28+0, default 1} else if (s0==1) {func_8005C358; switch: 0\u2192(D9F0(arg0)==arg0[14] ? -(arg0[15]!=0x70)&6 : 6), 2\u21927, 3/4\u21924, 5\u2192DA28+0, 6\u21926, default 1} }`, plus the D_8008F934/D8DC entry check. Two switches must stay separate: merging them made it 4330. Remaining diffs: (1) branch layout at loop head: target is `beqz s0 \u2192 findMem block; addiu v0,1; beq s0,v0 \u2192 C358 block; j loop; nop` (spin for other s0), ours is `bnez s0 \u2192 else`; (2) the jump tables jtbl_800C1E20/1E38 don't match the ROM (ROM entries are 4 instructions later: our code is 4 insns shorter, consistent with the missing spin block); (3) s1/s0 register swap (arg0 in $s1, counter in $s0; s2 holds the company code). Tried without gain: merged single switch (4330), `if (s0!=1) continue;` inside else (1125, same). Next step: try an explicit `goto` loop form that emits the spin `j` after the s0==1 test, or compiler_experiments with -fno-delayed-branch to see if the jump-table layout changes.",
-  "by": "claude-haiku-126",
-  "created_at": 1797955014.7897542,
-  "score_before": 4198,
-  "score_after": 1125,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1a46a943d37132ef623a6472bb6b42e9e1042ea9ac31578b7073f28ec4ad5e0a"
- },
- {
   "function": "func_8006961C",
   "text": "Best now 7705 (18.8%), revision 7d8a312ed2e3f53a17eb: clean C with u8* arg0, byte-level field access (arg0[0] |= 0x10, temp[5] -= 1, etc.), D_80090E10 read as pointer and 0x18/0xA/4/5 offsets, do-loop as for(;;) with break on match, D_800D0D80 = -1 on loop exhaustion (asm stores v1 after the delay-slot decrement). Control flow matches the asm structure (flag tests on bits 0x10000000 and 0x20000000; match path jumps to the shared tail). The diff is mostly scheduling/register order: the target loads arg0[2] before the D_80090E10 lui, computes x*24 as (x<<2)-x then <<3, and reloads D_80090E10 for the tail stores. Next step: reorder the first statement so arg0[2] is read before the pool pointer load, and try expressing the index as (x*4 - x) * 8.",
   "by": "claude-haiku-126",
@@ -35845,15 +35836,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:442317b20511320596ff6c89bd2e84c51710cc98a760ad8d5409e027ebc837d8"
  },
  {
-  "function": "func_8005D5A0",
-  "text": "Profile probe: this saved C scores 965 under sn-n64-272-0001 -G0 -mips3 -mgp32 -mfp32 -O2 (it releases its frame before `jr ra; nop`, a slot KMC GCC 2.7.2 fills and SN GCC 2.7.2 leaves empty), 1125 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109141.890303,
-  "score_before": 1125,
-  "score_after": 965,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1a46a943d37132ef623a6472bb6b42e9e1042ea9ac31578b7073f28ec4ad5e0a"
- },
- {
   "function": "func_8003DC34",
   "text": "Profile probe: the attempt kept under another profile scores 2740 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), the saved C scores 4505 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39287,5 +39269,23 @@
   "score_before": 1900,
   "score_after": 1540,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:6bc04375e9733a9b8fdd43e157c61e046dd1c9c69a6dada8fa383902cafeb6ce"
+ },
+ {
+  "function": "func_8005D5A0",
+  "text": "Best 1125 (88%), revision c0029b60bf99165c6d66: structure is `while(1) { if (s0==0) {findMemCardFile; switch: 0\u2192s0=1, 2\u21927, 3/4\u21924, 5\u2192DA28+0, default 1} else if (s0==1) {func_8005C358; switch: 0\u2192(D9F0(arg0)==arg0[14] ? -(arg0[15]!=0x70)&6 : 6), 2\u21927, 3/4\u21924, 5\u2192DA28+0, 6\u21926, default 1} }`, plus the D_8008F934/D8DC entry check. Two switches must stay separate: merging them made it 4330. Remaining diffs: (1) branch layout at loop head: target is `beqz s0 \u2192 findMem block; addiu v0,1; beq s0,v0 \u2192 C358 block; j loop; nop` (spin for other s0), ours is `bnez s0 \u2192 else`; (2) the jump tables jtbl_800C1E20/1E38 don't match the ROM (ROM entries are 4 instructions later: our code is 4 insns shorter, consistent with the missing spin block); (3) s1/s0 register swap (arg0 in $s1, counter in $s0; s2 holds the company code). Tried without gain: merged single switch (4330), `if (s0!=1) continue;` inside else (1125, same). Next step: try an explicit `goto` loop form that emits the spin `j` after the s0==1 test, or compiler_experiments with -fno-delayed-branch to see if the jump-table layout changes.",
+  "by": "claude-haiku-126",
+  "created_at": 1797955014.7897542,
+  "score_before": 4198,
+  "score_after": 1125,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1a46a943d37132ef623a6472bb6b42e9e1042ea9ac31578b7073f28ec4ad5e0a"
+ },
+ {
+  "function": "func_8005D5A0",
+  "text": "Profile probe: this saved C scores 965 under sn-n64-272-0001 -G0 -mips3 -mgp32 -mfp32 -O2 (it releases its frame before `jr ra; nop`, a slot KMC GCC 2.7.2 fills and SN GCC 2.7.2 leaves empty), 1125 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109141.890303,
+  "score_before": 1125,
+  "score_after": 965,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1a46a943d37132ef623a6472bb6b42e9e1042ea9ac31578b7073f28ec4ad5e0a"
  }
 ]

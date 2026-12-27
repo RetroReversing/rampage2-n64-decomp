@@ -1,38 +1,41 @@
-u32 findMemCardFile(void *, s32, u32, u8 *, u8 *, s32 *);
+s32 findMemCardFile(void *, s32, u32, u8 *, u8 *, s32 *);
 s32 func_8005D9F0(s32 *);
-u32 func_8005C358(void *, s32 *, s32 *);
+s32 func_8005C358(void *, s32 *, s32 *);
 s32 func_8005D8DC(void);
 void func_8005DA28(s32 *);
 extern s32 D_80000300;
 extern u8 D_8008F920;
 extern u8 D_8008F930;
 extern s32 D_8008F934;
-extern u8 D_801540E0[];
+extern u8 D_801540E0;
 
 s32 func_8005D5A0(s32 *arg0) {
-    s32 s0;
-    u32 s2;
-    s32 sp18;
-    u32 v;
+    s32 state;
+    u32 gameCode;
+    s32 fileNo;
+    s32 ret;
 
-    s0 = 0;
-    s2 = 0x4E325045;
+    state = 0;
+    gameCode = 0x4E325045;
     if (D_80000300 == 0) {
-        s2 = 0x4E325050;
+        gameCode = 0x4E325050;
     }
     if (D_8008F934 == 0) {
-        v = func_8005D8DC();
-        if (v != 0) {
-            return v;
+        ret = func_8005D8DC();
+        if (ret != 0) {
+            return ret;
         }
     }
     while (1) {
-        if (s0 == 0) {
-            v = findMemCardFile(D_801540E0, 0x3544, s2, &D_8008F920, &D_8008F930, &sp18);
-            switch (v) {
+        switch (state) {
+        case 0:
+            ret = findMemCardFile(&D_801540E0, 0x3544, gameCode, &D_8008F920, &D_8008F930, &fileNo);
+            switch (ret) {
             case 0:
-                s0 = 1;
+                state = 1;
                 break;
+            case 1:
+                return 1;
             case 2:
                 return 7;
             case 3:
@@ -44,14 +47,17 @@ s32 func_8005D5A0(s32 *arg0) {
             default:
                 return 1;
             }
-        } else if (s0 == 1) {
-            v = func_8005C358(D_801540E0, &sp18, arg0);
-            switch (v) {
+            break;
+        case 1:
+            ret = func_8005C358(&D_801540E0, &fileNo, arg0);
+            switch (ret) {
             case 0:
-                if (func_8005D9F0(arg0) == arg0[14]) {
-                    return -(arg0[15] != 0x70) & 6;
+                if (func_8005D9F0(arg0) == arg0[14] && arg0[15] == 0x70) {
+                    return 0;
                 }
                 return 6;
+            case 1:
+                return 1;
             case 2:
                 return 7;
             case 3:
@@ -65,6 +71,7 @@ s32 func_8005D5A0(s32 *arg0) {
             default:
                 return 1;
             }
+            break;
         }
     }
 }
