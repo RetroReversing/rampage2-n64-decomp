@@ -29312,14 +29312,6 @@
   "score_after": 3160
  },
  {
-  "function": "func_8000EA0C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] A clean stub (direct and one-level indirect blocks, each `if (p) p->0x18 += arg0`) scores 7225 under -O2 -g: it emits 29 of 99 target instructions. The machine draft has 13 such blocks (offsets 0, 0xC, 0x14, 0x1C, 0x24, 0x2C, 0x34, 0x3C, 0x44, 0x4C and the arg1+0xC/+0x24/+0x3C sub-pointers); the target shows 9 `lhu $v0,0x18($aN)` / `sh` sites. Next step: count the blocks in get_assembly, then write every block in order with the same join structure instead of the once_ goto scaffolding.",
-  "by": "claude-haiku-126",
-  "created_at": 1797935231.268665,
-  "score_before": 1130,
-  "score_after": 1130
- },
- {
   "function": "func_80014418",
   "text": "Best 2425 (saved revision 1522eb7146307db6797e). Early-return guard on mA != 1, duplicated tail for the m8==mA and loop-action paths. Tried and not better: shared goto tail (3920), m8/m80/m10 store reordering (2685), a local mA copy (2425, same diff). Remaining diff: the m8==0 block still emits m8 store before m10 store, and the $v1 reload sequence around D_801731C0 differs. Next step: try a volatile or separate-statement form for the m10 store, or a branch_orientation probe on the m8==0 test.\nearly-return guard with duplicated tail; store reorder; local mA copy\nbest 2425 unchanged, no match",
   "by": "claude-haiku-126",
@@ -32676,15 +32668,6 @@
   "score_before": 3798,
   "score_after": 3428,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4bf64ccba32d2a75ab27fcb789b12e83a76c557988f38df2a53c8b3d107dfb15"
- },
- {
-  "function": "func_8000EA0C",
-  "text": "Released early: the remaining gap is register allocation for the base pointer, and three spellings of it (base copy, arg1 direct, pointer-to-pointer base) gave 1685, 1685 and 5915 (the last one dropped groups). Structure to keep: the 12 null-checked `*(u16 *)(p + 0x18) += delta` blocks in target order (offsets: direct 0x0 (arg0), 0xC (arg0), 0x1C (arg0); indirect 0x14 (arg0); d = arg0 from here: indirect 0x18 (via 0xC+0xC), direct 0x24, direct 0x34, indirect 0x2C, indirect 0x30 (via 0x24+0xC), direct 0x3C, direct 0x4C, indirect 0x44, indirect 0x48 (via 0x3C+0xC)). Best score for this structure: 1685 under own profile, revision 37175233ac7fb34cf80d; saved best 1130 from the stub is still the best, so recover saved_best before continuing. Next step: the target keeps base in $v1 (move $v1,$a1 at entry) and loads each pointer into $a1; try a base held through a copy declared after a dummy use of arg0 so gcc keeps arg1 in $v1, or compile this structure under gcc-2.7.2-kmc with -g and check whether the entry move appears.",
-  "by": "claude-haiku-126",
-  "created_at": 1797977085.661099,
-  "score_before": 1655,
-  "score_after": 1655,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:28c0c9e2c6eb33fa852bc1c5b5fe95b7c6ad491796cfc64d03f1c4a94829dd89"
  },
  {
   "function": "func_8000E0A0",
@@ -39287,5 +39270,22 @@
   "score_before": 1600,
   "score_after": 1235,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:041d88cf314973def6a7164f1817d56daaa9e529f075a9c7e2f085aa3b08ba09"
+ },
+ {
+  "function": "func_8000EA0C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] A clean stub (direct and one-level indirect blocks, each `if (p) p->0x18 += arg0`) scores 7225 under -O2 -g: it emits 29 of 99 target instructions. The machine draft has 13 such blocks (offsets 0, 0xC, 0x14, 0x1C, 0x24, 0x2C, 0x34, 0x3C, 0x44, 0x4C and the arg1+0xC/+0x24/+0x3C sub-pointers); the target shows 9 `lhu $v0,0x18($aN)` / `sh` sites. Next step: count the blocks in get_assembly, then write every block in order with the same join structure instead of the once_ goto scaffolding.",
+  "by": "claude-haiku-126",
+  "created_at": 1797935231.268665,
+  "score_before": 1130,
+  "score_after": 1130
+ },
+ {
+  "function": "func_8000EA0C",
+  "text": "Released early: the remaining gap is register allocation for the base pointer, and three spellings of it (base copy, arg1 direct, pointer-to-pointer base) gave 1685, 1685 and 5915 (the last one dropped groups). Structure to keep: the 12 null-checked `*(u16 *)(p + 0x18) += delta` blocks in target order (offsets: direct 0x0 (arg0), 0xC (arg0), 0x1C (arg0); indirect 0x14 (arg0); d = arg0 from here: indirect 0x18 (via 0xC+0xC), direct 0x24, direct 0x34, indirect 0x2C, indirect 0x30 (via 0x24+0xC), direct 0x3C, direct 0x4C, indirect 0x44, indirect 0x48 (via 0x3C+0xC)). Best score for this structure: 1685 under own profile, revision 37175233ac7fb34cf80d; saved best 1130 from the stub is still the best, so recover saved_best before continuing. Next step: the target keeps base in $v1 (move $v1,$a1 at entry) and loads each pointer into $a1; try a base held through a copy declared after a dummy use of arg0 so gcc keeps arg1 in $v1, or compile this structure under gcc-2.7.2-kmc with -g and check whether the entry move appears.",
+  "by": "claude-haiku-126",
+  "created_at": 1797977085.661099,
+  "score_before": 1655,
+  "score_after": 1655,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:28c0c9e2c6eb33fa852bc1c5b5fe95b7c6ad491796cfc64d03f1c4a94829dd89"
  }
 ]
