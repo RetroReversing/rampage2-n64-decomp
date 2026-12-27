@@ -9538,15 +9538,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:97679493df08a988977b1cba22e0a5cfdee96164d68a80e9e40c00b7d6d9c9a9"
  },
  {
-  "function": "func_8004E394",
-  "text": "Profile probe: this saved C scores 1285 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 1485 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797712819.7377841,
-  "score_before": 1485,
-  "score_after": 1285,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:05fba38cd1489ddb277a20168e40dc94cf0ac2961a1856c9ccce08b8175c6743"
- },
- {
   "function": "func_8004BB8C",
   "text": "Profile probe: this saved C scores 905 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 1065 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -16027,15 +16018,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:679e3ae96938b645eac93627bea75edadaea9cc96693439dce7f9365d39a5396"
  },
  {
-  "function": "func_8004E394",
-  "text": "Profile probe: this saved C scores 1285 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 1485 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797781934.6467588,
-  "score_before": 1485,
-  "score_after": 1285,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:05fba38cd1489ddb277a20168e40dc94cf0ac2961a1856c9ccce08b8175c6743"
- },
- {
   "function": "func_80038580",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1555 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), the saved C scores 2770 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -22119,14 +22101,6 @@
   "created_at": 1797846837.108444,
   "score_before": 910,
   "score_after": 450
- },
- {
-  "function": "func_8004E394",
-  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 1285 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 1485 under its own settings, so func_8004E394 now builds with it (this function only; score 1285). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797846837.720213,
-  "score_before": 1485,
-  "score_after": 1285
  },
  {
   "function": "func_80037F20",
@@ -30375,15 +30349,6 @@
   "score_before": 9085,
   "score_after": 7705,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:679e3ae96938b645eac93627bea75edadaea9cc96693439dce7f9365d39a5396"
- },
- {
-  "function": "func_8004E394",
-  "text": "Not matched. Saved best is still 1135 (revision 4729cd169b1de85cf811). Tried two C rewrites: (1) flat boolean chain of the four reset conditions, score 4495; (2) nested-if version (revision 72fa43007bf9cc17a117), score 1755 (81.7%). Nested version has the right branch layout (beql/bltzl shapes) but the timer pointer lands in s1 and arg0 in s0, the reverse of the target (target: s0=arg0, s1=timer value). Also the abs-diff uses a0/t0 instead of a1, and b=s1<t is recomputed as a call argument. try_local_repairs on 4729cd169b1de85cf811: no gain. Next step: in the nested version, keep arg0 live first (e.g. read the timer via a second pointer declared after arg0 is saved), then recompile and check whether the s0/s1 swap goes away before touching the abs-diff temporaries.",
-  "by": "claude-haiku-126",
-  "created_at": 1797955658.46989,
-  "score_before": 1285,
-  "score_after": 1285,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:05fba38cd1489ddb277a20168e40dc94cf0ac2961a1856c9ccce08b8175c6743"
  },
  {
   "function": "func_80052028",
@@ -39287,5 +39252,40 @@
   "score_before": 3522,
   "score_after": 1497,
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c104f168ba2f7c5e3921c515fe52e35f7ed0c2b4ec9dffca28d4c10ef4befb68"
+ },
+ {
+  "function": "func_8004E394",
+  "text": "Profile probe: this saved C scores 1285 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 1485 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797712819.7377841,
+  "score_before": 1485,
+  "score_after": 1285,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:05fba38cd1489ddb277a20168e40dc94cf0ac2961a1856c9ccce08b8175c6743"
+ },
+ {
+  "function": "func_8004E394",
+  "text": "Profile probe: this saved C scores 1285 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 1485 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797781934.6467588,
+  "score_before": 1485,
+  "score_after": 1285,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:05fba38cd1489ddb277a20168e40dc94cf0ac2961a1856c9ccce08b8175c6743"
+ },
+ {
+  "function": "func_8004E394",
+  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 1285 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 1485 under its own settings, so func_8004E394 now builds with it (this function only; score 1285). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797846837.720213,
+  "score_before": 1485,
+  "score_after": 1285
+ },
+ {
+  "function": "func_8004E394",
+  "text": "Not matched. Saved best is still 1135 (revision 4729cd169b1de85cf811). Tried two C rewrites: (1) flat boolean chain of the four reset conditions, score 4495; (2) nested-if version (revision 72fa43007bf9cc17a117), score 1755 (81.7%). Nested version has the right branch layout (beql/bltzl shapes) but the timer pointer lands in s1 and arg0 in s0, the reverse of the target (target: s0=arg0, s1=timer value). Also the abs-diff uses a0/t0 instead of a1, and b=s1<t is recomputed as a call argument. try_local_repairs on 4729cd169b1de85cf811: no gain. Next step: in the nested version, keep arg0 live first (e.g. read the timer via a second pointer declared after arg0 is saved), then recompile and check whether the s0/s1 swap goes away before touching the abs-diff temporaries.",
+  "by": "claude-haiku-126",
+  "created_at": 1797955658.46989,
+  "score_before": 1285,
+  "score_after": 1285,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:05fba38cd1489ddb277a20168e40dc94cf0ac2961a1856c9ccce08b8175c6743"
  }
 ]
