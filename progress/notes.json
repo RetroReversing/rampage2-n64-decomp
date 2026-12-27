@@ -25001,15 +25001,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:9ba6f05e041280fed8c0619cc1e2304b64787559bc85ddf1db37c07b10e4420a"
  },
  {
-  "function": "func_80029D6C",
-  "text": "Profile probe: this saved C scores 1191 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1465 functions of this project were built with it), 1351 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797868893.6949701,
-  "score_before": 1351,
-  "score_after": 1191,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4038e489fcae6c9832a4ade9504bacecf70a93621634984e76bd7fa1a91c0206"
- },
- {
   "function": "func_8005E198",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 6914 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1465 functions of this project were built with it), 7944 under its own settings (the saved C: 5984); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -29509,14 +29500,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5fab69e8fa23b6b2052a384366fe64f63f31c7c80d63b872abef1edddb1a6ae9"
  },
  {
-  "function": "func_80029D6C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] func_80029D6C: saved best 1191 (-O2 -g profile, draft C). A flattened while-loop rewrite scored 3695 under -O2 -g, worse. Target keeps the record base in $s3 (&D_801550F8 stepped by 0x58 per record) and the loop counter in $s5 from D_8015923C; mine swaps those registers. Next step: keep the saved goto/loop_0 structure and only fix which variable holds the 0x58 record pointer versus the counter.",
-  "by": "claude-haiku-126",
-  "created_at": 1797937857.638313,
-  "score_before": 1351,
-  "score_after": 1351
- },
- {
   "function": "func_80018B08",
   "text": "No exact match. Saved draft (rev 361ce092, score 815) remains best. Target facts: `addiu $a2,$zero,7` sits in the delay slot of the top beqz, so a2=7 is set on both paths. The loop counts a2 from 7 down, exiting when (u16)(a2-1)==0. The body loads D_801731C0 fresh each time. func_80029BA0 is called with ONE argument (no a1 set), so declare it void(void*). The condition (a!=0xB)|(a!=0x12) || a!=0x13 is always true; the draft's expression is equivalent. Tried: (1) clean rewrite with a single loop counter scored 2424; (2) same with a cached local for D_801731C0 scored 2424; (3) saved draft with a2=7 hoisted and the one-arg call scored 1995. Remaining diff: target frame is 0x28 with s0 saved first and a0 holding D_801731C0 at entry. Candidates use a1 or v1 as the base, and the frame is 0x18. Next step: find which local (16 bytes) makes the frame 0x28, or try forcing a0 to hold D_801731C0 at entry with an explicit first-branch local.",
   "by": "claude-haiku-126",
@@ -32653,14 +32636,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7febb27b75eedb672b60640b14fbbec275afa54a350f688753ff63ae0debb963"
  },
  {
-  "function": "func_80029D6C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session effort budget reached. Saved best 1191 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1351 under own profile). Next agent: start with the try_compiler check on the saved C under -g, then fix the record-stepping registers ($s3 = &D_801550F8 by 0x58, loop counter $s5 from D_8015923C).",
-  "by": "claude-haiku-126",
-  "created_at": 1797977507.68509,
-  "score_before": 1351,
-  "score_after": 1351
- },
- {
   "function": "func_80036F80",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session effort budget reached. Handoff: under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g the saved C with `extern void *volatile D_801731C0;` scored 1840 (volatile vs non-volatile was the main difference). Next step: confirm with try_compiler on that C, then keep the s32 m14/m18 views of D_801731C0.",
   "by": "claude-haiku-126",
@@ -32946,14 +32921,6 @@
   "created_at": 1797979729.832206,
   "score_before": 3200,
   "score_after": 3200
- },
- {
-  "function": "func_80029D6C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g: best 1165 (saved draft 1191). Change from the m2c draft: hoist the s16 limit into a variable after the `var_s4 += D_80173294` branch and compare against it (var_s6 = (s16)var_s4). Flat do-while rewrites over byte pointers scored 3333-4038 (worse). Remaining diffs: (1) target computes the s16 limit as sll/sra of the u16 after the addu, gcc emits a move; (2) target keeps the owner (0x90 field) in $s2 and record base in $s3, mine swaps them; (3) target has addiu $s0,$s3,0x50 for slot, mine places it at $s2+0x140; (4) target saves $ra at 0x3c, mine at 0x38. Next step: swap owner/record declaration order without changing the body, then try the sign-extension form of the limit.",
-  "by": "claude-haiku-126",
-  "created_at": 1797979919.140286,
-  "score_before": 1351,
-  "score_after": 1351
  },
  {
   "function": "func_80036F80",
@@ -33558,15 +33525,6 @@
   "created_at": 1797987596.803948,
   "score_before": 22093,
   "score_after": 22093
- },
- {
-  "function": "func_80029D6C",
-  "text": "Tried: count/e pointer form (4490), s0=base+0x50 with s6 hoisted (4858), goto-next insert form (4263 then 4258). All worse than saved 1351. Frame mismatch throughout: target is addiu sp,-0x40 with ra+s0..s6; mine spills s7 (frame 0x48). Record pointer should be re-read from base each time (lw 0(s3)), not kept in a local. Decoded control: s4 = lhu obj+0x14 (+D_80173294 when D_800D46A8 < lh obj+0x14); s6=(s16)s4 inside count!=0; loop over 0x58-byte records from &D_801550F8 for count D_8015923C; skip if lhu(e+6)==0 or rec->0x6C&0x80; s1 bump when |s1-D|>=0xC8 inside s1<D; obj+0x22 & 0x10 selects insert test. Insert writes s2+0x24, calls func_8003C34C(0x28,s2) and func_80060F30(s2,4), writes e+8,e+0x54,e+0x4E,e+0x50,e+0x44 and obj+0x98=e. Compiles ran 5+ minutes each at the end.",
-  "by": "claude-haiku-126",
-  "created_at": 1797989092.4837608,
-  "score_before": 2073,
-  "score_after": 2073,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4038e489fcae6c9832a4ade9504bacecf70a93621634984e76bd7fa1a91c0206"
  },
  {
   "function": "func_80036F80",
@@ -36232,15 +36190,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5fab69e8fa23b6b2052a384366fe64f63f31c7c80d63b872abef1edddb1a6ae9"
  },
  {
-  "function": "func_80029D6C",
-  "text": "Profile probe: the attempt kept under another profile scores 1165 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1538 functions of this project were built with it), the saved C scores 1351 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109173.941673,
-  "score_before": 1351,
-  "score_after": 1165,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4038e489fcae6c9832a4ade9504bacecf70a93621634984e76bd7fa1a91c0206"
- },
- {
   "function": "func_8005D71C",
   "text": "Profile probe: the attempt kept under another profile scores 400 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), the saved C scores 670 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -37780,15 +37729,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fb3c134d94e8bba7c5474c44e2e1ed457ea90380d33af964829958e8e38f5606"
  },
  {
-  "function": "func_80029D6C",
-  "text": "Profile probe: the attempt kept under another profile scores 1165 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1539 functions of this project were built with it), the saved C scores 1351 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798192831.03137,
-  "score_before": 1351,
-  "score_after": 1165,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4038e489fcae6c9832a4ade9504bacecf70a93621634984e76bd7fa1a91c0206"
- },
- {
   "function": "func_8005E198",
   "text": "Profile probe: the attempt kept under another profile scores 4217 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1539 functions of this project were built with it), the saved C scores 5432 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39287,5 +39227,65 @@
   "score_before": 1125,
   "score_after": 965,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1a46a943d37132ef623a6472bb6b42e9e1042ea9ac31578b7073f28ec4ad5e0a"
+ },
+ {
+  "function": "func_80029D6C",
+  "text": "Profile probe: this saved C scores 1191 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1465 functions of this project were built with it), 1351 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797868893.6949701,
+  "score_before": 1351,
+  "score_after": 1191,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4038e489fcae6c9832a4ade9504bacecf70a93621634984e76bd7fa1a91c0206"
+ },
+ {
+  "function": "func_80029D6C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] func_80029D6C: saved best 1191 (-O2 -g profile, draft C). A flattened while-loop rewrite scored 3695 under -O2 -g, worse. Target keeps the record base in $s3 (&D_801550F8 stepped by 0x58 per record) and the loop counter in $s5 from D_8015923C; mine swaps those registers. Next step: keep the saved goto/loop_0 structure and only fix which variable holds the 0x58 record pointer versus the counter.",
+  "by": "claude-haiku-126",
+  "created_at": 1797937857.638313,
+  "score_before": 1351,
+  "score_after": 1351
+ },
+ {
+  "function": "func_80029D6C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session effort budget reached. Saved best 1191 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1351 under own profile). Next agent: start with the try_compiler check on the saved C under -g, then fix the record-stepping registers ($s3 = &D_801550F8 by 0x58, loop counter $s5 from D_8015923C).",
+  "by": "claude-haiku-126",
+  "created_at": 1797977507.68509,
+  "score_before": 1351,
+  "score_after": 1351
+ },
+ {
+  "function": "func_80029D6C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g: best 1165 (saved draft 1191). Change from the m2c draft: hoist the s16 limit into a variable after the `var_s4 += D_80173294` branch and compare against it (var_s6 = (s16)var_s4). Flat do-while rewrites over byte pointers scored 3333-4038 (worse). Remaining diffs: (1) target computes the s16 limit as sll/sra of the u16 after the addu, gcc emits a move; (2) target keeps the owner (0x90 field) in $s2 and record base in $s3, mine swaps them; (3) target has addiu $s0,$s3,0x50 for slot, mine places it at $s2+0x140; (4) target saves $ra at 0x3c, mine at 0x38. Next step: swap owner/record declaration order without changing the body, then try the sign-extension form of the limit.",
+  "by": "claude-haiku-126",
+  "created_at": 1797979919.140286,
+  "score_before": 1351,
+  "score_after": 1351
+ },
+ {
+  "function": "func_80029D6C",
+  "text": "Tried: count/e pointer form (4490), s0=base+0x50 with s6 hoisted (4858), goto-next insert form (4263 then 4258). All worse than saved 1351. Frame mismatch throughout: target is addiu sp,-0x40 with ra+s0..s6; mine spills s7 (frame 0x48). Record pointer should be re-read from base each time (lw 0(s3)), not kept in a local. Decoded control: s4 = lhu obj+0x14 (+D_80173294 when D_800D46A8 < lh obj+0x14); s6=(s16)s4 inside count!=0; loop over 0x58-byte records from &D_801550F8 for count D_8015923C; skip if lhu(e+6)==0 or rec->0x6C&0x80; s1 bump when |s1-D|>=0xC8 inside s1<D; obj+0x22 & 0x10 selects insert test. Insert writes s2+0x24, calls func_8003C34C(0x28,s2) and func_80060F30(s2,4), writes e+8,e+0x54,e+0x4E,e+0x50,e+0x44 and obj+0x98=e. Compiles ran 5+ minutes each at the end.",
+  "by": "claude-haiku-126",
+  "created_at": 1797989092.4837608,
+  "score_before": 2073,
+  "score_after": 2073,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4038e489fcae6c9832a4ade9504bacecf70a93621634984e76bd7fa1a91c0206"
+ },
+ {
+  "function": "func_80029D6C",
+  "text": "Profile probe: the attempt kept under another profile scores 1165 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1538 functions of this project were built with it), the saved C scores 1351 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109173.941673,
+  "score_before": 1351,
+  "score_after": 1165,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4038e489fcae6c9832a4ade9504bacecf70a93621634984e76bd7fa1a91c0206"
+ },
+ {
+  "function": "func_80029D6C",
+  "text": "Profile probe: the attempt kept under another profile scores 1165 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1539 functions of this project were built with it), the saved C scores 1351 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798192831.03137,
+  "score_before": 1351,
+  "score_after": 1165,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4038e489fcae6c9832a4ade9504bacecf70a93621634984e76bd7fa1a91c0206"
  }
 ]
