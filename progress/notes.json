@@ -24522,15 +24522,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d63e3aea5e945c51dee70272eed4f874fbf6e2f7a5a12a0d201d152317500bab"
  },
  {
-  "function": "func_80042810",
-  "text": "Profile probe: this saved C scores 1405 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1465 functions of this project were built with it), 1565 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797868833.296472,
-  "score_before": 1565,
-  "score_after": 1405,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ea94ef1c5ee7ed26cc01c85afdf0614a98f13d5e438cc740445bfeb4713af947"
- },
- {
   "function": "func_80066680",
   "text": "Profile probe: this saved C scores 720 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (143 functions of this project were built with it), 4173 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -29876,15 +29867,6 @@
   "created_at": 1797940484.804991,
   "score_before": 5936,
   "score_after": 5936
- },
- {
-  "function": "func_80042810",
-  "text": "gcc-2.7.2-kmc profile (the target uses gcc-style .L labels, addu $s2,$zero,$zero, j). Saved best 1565 is the m2c-shaped C under this profile; my rewrite reached 2220 (revision ee1b1923637a47b420ad). Remaining diffs: target loads D_801731C0 once into $a0 and keeps it for the first block (lhu 0x18($a0), lw $s3,0x90($a0), lhu 0x30($a0)) and reloads D_801731C0 later into $s4 and $v0; ours reloads into $v0 and copies to $s3. Branch shape: target's first test is `bne a1,v0` on a1 with v0 = 1 and the 2-case test is a separate `bne` with the `addiu s1,v1,0x21` delay slot; ours folds the else into `s1 = v1+0x21` before the test. Next step (untested): write `a = D_801731C0; s3 = a->0x90; s4 = D_801731C0;` exactly in that order, and make the s1 = v1+0x21 assignment happen in the else arm only, so the delay slot matches; then try_local_repairs families scratch_role_reuse / parameter_carriers.",
-  "by": "claude-haiku-126",
-  "created_at": 1797940819.143416,
-  "score_before": 1900,
-  "score_after": 1900,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ea94ef1c5ee7ed26cc01c85afdf0614a98f13d5e438cc740445bfeb4713af947"
  },
  {
   "function": "func_80066680",
@@ -35390,15 +35372,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f96dbb925805f9969acd25288745a691127908e78e5fe91c28fd31a9f3cc36e1"
  },
  {
-  "function": "func_80042810",
-  "text": "Profile probe: this saved C scores 1405 under sn-n64-272-0001 -G0 -mips3 -mgp32 -mfp32 -O2 (it releases its frame before `jr ra; nop`, a slot KMC GCC 2.7.2 fills and SN GCC 2.7.2 leaves empty), 1565 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109089.2470431,
-  "score_before": 1565,
-  "score_after": 1405,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ea94ef1c5ee7ed26cc01c85afdf0614a98f13d5e438cc740445bfeb4713af947"
- },
- {
   "function": "func_80042C84",
   "text": "Profile probe: the attempt kept under another profile scores 2036 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1538 functions of this project were built with it), the saved C scores 2371 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39287,5 +39260,32 @@
   "score_before": 1480,
   "score_after": 1270,
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:094bedca10ba6583d5bed85c6b5e9ce230163ba95e4bed35aa11f5eda41092d1"
+ },
+ {
+  "function": "func_80042810",
+  "text": "Profile probe: this saved C scores 1405 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1465 functions of this project were built with it), 1565 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797868833.296472,
+  "score_before": 1565,
+  "score_after": 1405,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ea94ef1c5ee7ed26cc01c85afdf0614a98f13d5e438cc740445bfeb4713af947"
+ },
+ {
+  "function": "func_80042810",
+  "text": "gcc-2.7.2-kmc profile (the target uses gcc-style .L labels, addu $s2,$zero,$zero, j). Saved best 1565 is the m2c-shaped C under this profile; my rewrite reached 2220 (revision ee1b1923637a47b420ad). Remaining diffs: target loads D_801731C0 once into $a0 and keeps it for the first block (lhu 0x18($a0), lw $s3,0x90($a0), lhu 0x30($a0)) and reloads D_801731C0 later into $s4 and $v0; ours reloads into $v0 and copies to $s3. Branch shape: target's first test is `bne a1,v0` on a1 with v0 = 1 and the 2-case test is a separate `bne` with the `addiu s1,v1,0x21` delay slot; ours folds the else into `s1 = v1+0x21` before the test. Next step (untested): write `a = D_801731C0; s3 = a->0x90; s4 = D_801731C0;` exactly in that order, and make the s1 = v1+0x21 assignment happen in the else arm only, so the delay slot matches; then try_local_repairs families scratch_role_reuse / parameter_carriers.",
+  "by": "claude-haiku-126",
+  "created_at": 1797940819.143416,
+  "score_before": 1900,
+  "score_after": 1900,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ea94ef1c5ee7ed26cc01c85afdf0614a98f13d5e438cc740445bfeb4713af947"
+ },
+ {
+  "function": "func_80042810",
+  "text": "Profile probe: this saved C scores 1405 under sn-n64-272-0001 -G0 -mips3 -mgp32 -mfp32 -O2 (it releases its frame before `jr ra; nop`, a slot KMC GCC 2.7.2 fills and SN GCC 2.7.2 leaves empty), 1565 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109089.2470431,
+  "score_before": 1565,
+  "score_after": 1405,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ea94ef1c5ee7ed26cc01c85afdf0614a98f13d5e438cc740445bfeb4713af947"
  }
 ]
