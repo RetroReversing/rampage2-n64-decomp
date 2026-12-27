@@ -10105,15 +10105,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:579628f3a8f8d1cff931b4e261491dca1c3d749986a1b45463142ac4159d55ad"
  },
  {
-  "function": "func_800180A8",
-  "text": "Profile probe: this saved C scores 8820 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 9910 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797712865.829598,
-  "score_before": 9910,
-  "score_after": 8820,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1dd9632ab8b75f1cc4edae04470df662531520ef553a3552792726c58f66f0cc"
- },
- {
   "function": "func_80056E38",
   "text": "Profile probe: this saved C scores 1362 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 1522 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -16394,15 +16385,6 @@
   "score_before": 2876,
   "score_after": 1005,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:86c602230a782a15fe22c0e686f7ec3b28d3b94b94c335f23bfbe23e6246b374"
- },
- {
-  "function": "func_800180A8",
-  "text": "Profile probe: this saved C scores 8820 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), 9910 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797781965.768081,
-  "score_before": 9910,
-  "score_after": 8820,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1dd9632ab8b75f1cc4edae04470df662531520ef553a3552792726c58f66f0cc"
  },
  {
   "function": "func_80064204",
@@ -25221,15 +25203,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fac6791d8da94dcbc969b5aa219abacae0c91f3eafb75cc1f77af8b3fd85d00f"
  },
  {
-  "function": "func_800180A8",
-  "text": "Profile probe: this saved C scores 8820 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 9910 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797868903.8188648,
-  "score_before": 9910,
-  "score_after": 8820,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1dd9632ab8b75f1cc4edae04470df662531520ef553a3552792726c58f66f0cc"
- },
- {
   "function": "func_800646FC",
   "text": "Profile probe: this saved C scores 3872 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (143 functions of this project were built with it), 10178 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -29849,15 +29822,6 @@
   "score_before": 5638,
   "score_after": 5040,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fac6791d8da94dcbc969b5aa219abacae0c91f3eafb75cc1f77af8b3fd85d00f"
- },
- {
-  "function": "func_800180A8",
-  "text": "Best 2350 (revision fd141f0df26f8a44064d). Structure now matches the target's block layout: v1==4 jumps to a shared tail calling func_8001861C, the c5 path falls into that tail, the 0x33/0x64 arms are split by the slti 0x34 branch, and the generic section has the func_80018354/182F8/183C8/828C tails placed before the update block. Remaining diff is in the update block (after D_801731C0 at ~rows 77-88): the target reloads D_801731C0 after each store and uses v1 as the base, while the candidate keeps one reload in a1 and uses a different temporary. Tried: making D_801731C0 volatile gives 2995 (worse; reloads everywhere). Local repairs (return_arm_into_prior_arm, truth_test_zero_compare_drop, goto_label_call_copy) on the 2350 base: no gain (best 2470). Next step: write the update block so the global is re-read after the first store (e.g. separate statements per field, or a reload through a fresh expression) without volatile, and check register choice v1 for the base.",
-  "by": "claude-haiku-126",
-  "created_at": 1797939560.3213398,
-  "score_before": 5680,
-  "score_after": 2350,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1dd9632ab8b75f1cc4edae04470df662531520ef553a3552792726c58f66f0cc"
  },
  {
   "function": "func_8003696C",
@@ -36773,15 +36737,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2b561524c715664984eb4aeed38e7ebec22bba5f84fa36e4aca139341a1cb53a"
  },
  {
-  "function": "func_800180A8",
-  "text": "Profile probe: the attempt kept under another profile scores 1560 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), the saved C scores 2350 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109184.654509,
-  "score_before": 2350,
-  "score_after": 1560,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1dd9632ab8b75f1cc4edae04470df662531520ef553a3552792726c58f66f0cc"
- },
- {
   "function": "func_8006520C",
   "text": "Profile probe: the attempt kept under another profile scores 2090 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (9 of its 12 nearest matched neighbours were built with it), the saved C scores 7493 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39287,5 +39242,50 @@
   "score_before": 900,
   "score_after": 355,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:dca843fa127c6fe3cd2444195f5f2b238ce63dfeba536b718ca7677e046c7cd9"
+ },
+ {
+  "function": "func_800180A8",
+  "text": "Profile probe: this saved C scores 8820 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 9910 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797712865.829598,
+  "score_before": 9910,
+  "score_after": 8820,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1dd9632ab8b75f1cc4edae04470df662531520ef553a3552792726c58f66f0cc"
+ },
+ {
+  "function": "func_800180A8",
+  "text": "Profile probe: this saved C scores 8820 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), 9910 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797781965.768081,
+  "score_before": 9910,
+  "score_after": 8820,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1dd9632ab8b75f1cc4edae04470df662531520ef553a3552792726c58f66f0cc"
+ },
+ {
+  "function": "func_800180A8",
+  "text": "Profile probe: this saved C scores 8820 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 9910 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797868903.8188648,
+  "score_before": 9910,
+  "score_after": 8820,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1dd9632ab8b75f1cc4edae04470df662531520ef553a3552792726c58f66f0cc"
+ },
+ {
+  "function": "func_800180A8",
+  "text": "Best 2350 (revision fd141f0df26f8a44064d). Structure now matches the target's block layout: v1==4 jumps to a shared tail calling func_8001861C, the c5 path falls into that tail, the 0x33/0x64 arms are split by the slti 0x34 branch, and the generic section has the func_80018354/182F8/183C8/828C tails placed before the update block. Remaining diff is in the update block (after D_801731C0 at ~rows 77-88): the target reloads D_801731C0 after each store and uses v1 as the base, while the candidate keeps one reload in a1 and uses a different temporary. Tried: making D_801731C0 volatile gives 2995 (worse; reloads everywhere). Local repairs (return_arm_into_prior_arm, truth_test_zero_compare_drop, goto_label_call_copy) on the 2350 base: no gain (best 2470). Next step: write the update block so the global is re-read after the first store (e.g. separate statements per field, or a reload through a fresh expression) without volatile, and check register choice v1 for the base.",
+  "by": "claude-haiku-126",
+  "created_at": 1797939560.3213398,
+  "score_before": 5680,
+  "score_after": 2350,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1dd9632ab8b75f1cc4edae04470df662531520ef553a3552792726c58f66f0cc"
+ },
+ {
+  "function": "func_800180A8",
+  "text": "Profile probe: the attempt kept under another profile scores 1560 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), the saved C scores 2350 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109184.654509,
+  "score_before": 2350,
+  "score_after": 1560,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1dd9632ab8b75f1cc4edae04470df662531520ef553a3552792726c58f66f0cc"
  }
 ]
