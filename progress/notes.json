@@ -23074,14 +23074,6 @@
   "score_after": 6325
  },
  {
-  "function": "func_80058724",
-  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 6653 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 6858 under its own settings, so func_80058724 now builds with it (this function only; score 6653). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797847193.570187,
-  "score_before": 6858,
-  "score_after": 6653
- },
- {
   "function": "func_8004DF48",
   "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 3243 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 3303 under its own settings, so func_8004DF48 now builds with it (this function only; score 3243). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -30824,15 +30816,6 @@
   "created_at": 1797961373.4632719,
   "score_before": 10441,
   "score_after": 10441
- },
- {
-  "function": "func_80058724",
-  "text": "Best at 2255 (80.2%), revision ab5fcdc1863977e39e73. Gains: plain C with the frame now 0x60 (s6 = D_800D571C and s7 = s6+0x83 kept as locals, so the compiler saves s0..s7); thr/cnt separate; count loop on u8 (sltu != 0); nested `if (s3 < v) if (v < thr)`; `while ((s32) v1 < (s32) end)`. Tried and worse: `off = s4*2` shared index for the three stores (2575). Remaining diffs are register choice in the search loop (target uses a2 for the offset, a1 for the pointer) and the store block order (target computes sll s1,s4,1 early and loads D_80155526 via s0). Next step: swap the declaration order of the search-loop pointer and offset (p vs off) to move the offset into a2, then re-check the store block order.\nshared off = s4*2 index for the three store stores\n2575 (worse than 2255)",
-  "by": "claude-haiku-126",
-  "created_at": 1797961448.251022,
-  "score_before": 6653,
-  "score_after": 2255,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:44baffb41b550380d2d3d93a360845baf7da2a365498a2fbb9d8e9cb5a46eda3"
  },
  {
   "function": "func_80064CF8",
@@ -39287,5 +39270,22 @@
   "score_before": 1095,
   "score_after": 935,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4086da6557d5fc0ce8f8a946cca1a1fd5fd57c56a2b18d5b6fdfb6491b5951d0"
+ },
+ {
+  "function": "func_80058724",
+  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 6653 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 6858 under its own settings, so func_80058724 now builds with it (this function only; score 6653). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797847193.570187,
+  "score_before": 6858,
+  "score_after": 6653
+ },
+ {
+  "function": "func_80058724",
+  "text": "Best at 2255 (80.2%), revision ab5fcdc1863977e39e73. Gains: plain C with the frame now 0x60 (s6 = D_800D571C and s7 = s6+0x83 kept as locals, so the compiler saves s0..s7); thr/cnt separate; count loop on u8 (sltu != 0); nested `if (s3 < v) if (v < thr)`; `while ((s32) v1 < (s32) end)`. Tried and worse: `off = s4*2` shared index for the three stores (2575). Remaining diffs are register choice in the search loop (target uses a2 for the offset, a1 for the pointer) and the store block order (target computes sll s1,s4,1 early and loads D_80155526 via s0). Next step: swap the declaration order of the search-loop pointer and offset (p vs off) to move the offset into a2, then re-check the store block order.\nshared off = s4*2 index for the three store stores\n2575 (worse than 2255)",
+  "by": "claude-haiku-126",
+  "created_at": 1797961448.251022,
+  "score_before": 6653,
+  "score_after": 2255,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:44baffb41b550380d2d3d93a360845baf7da2a365498a2fbb9d8e9cb5a46eda3"
  }
 ]

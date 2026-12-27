@@ -24,20 +24,17 @@ s32 func_80058724(void) {
     s32 cnt;
     u8 *v1;
     u8 *end;
-    s16 *s0;
-    s16 *s1p;
+    char *str;
     s32 tmp;
-
     s32 *s6;
     char *s7;
 
-    s6 = D_800D571C;
-    s7 = (void *) ((0x83) + (s32) D_800D571C);
     thr = 0x989680;
     s4 = 0;
     s2 = 0;
-    do {
-s5 = 0x3C;
+    s6 = D_800D571C;
+    s7 = (char *) s6 + 0x83;
+    s5 = 0x3C;
 loop_1:
     s3 = -1;
     a0 = 0;
@@ -67,17 +64,14 @@ loop_1:
         cnt += (*v1 != 0);
         v1 += 1;
     } while ((s32) v1 < (s32) end);
-    s0 = (s16 *) ((char *) D_80155526 + s4 * 2);
-    *(s16 *) ((char *) D_8011FFD2 + s4 * 2) = s2;
-    do {*s0 = 0x20;}while(0);
-    s1p = (s16 *) ((char *) D_801553C4 + s4 * 2);
-    *s1p = s5;
-    sprintf(buf, D_800946F8, D_8008CEC4[*(s16 *) ((char *) D_800D575A + s2 * 0x70)], cnt);
-    tmp = s4 + 0x450;
-    func_800010CC(buf, *s0, *s1p, 1, D_80155524, D_800810A0, 1, tmp);
+    str = D_8008CEC4[*(s16 *) ((char *) D_800D575A + s2 * 0x70)];
+    D_8011FFD2[s4] = s2;
+    D_80155526[s4] = 0x20;
+    D_801553C4[s4] = s5;
+    sprintf(buf, D_800946F8, str, cnt);
+    func_800010CC(buf, D_80155526[s4], D_801553C4[s4], 1, D_80155524, D_800810A0, 1, s4 + 0x450);
     thr = s3;
     s5 += 0x17;
     s4 += 1;
     goto loop_1;
-} while (0);
 }
