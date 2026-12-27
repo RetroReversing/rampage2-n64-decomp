@@ -1,5 +1,3 @@
-/* its saved C fitted to the target by autopilot */
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -17,10 +15,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_8001B7D0(u16, s32);                      /* extern */
+void *func_8001B7D0(u16);                           /* extern */
 M2C_UNK func_8001D744(void *);                      /* extern */
 M2C_UNK func_80023E44(void *, void *);              /* extern */
-void *func_800306EC();                              /* extern */
+s32 func_800306EC();                              /* extern */
 M2C_UNK func_8003C5C8(u16, void *, M2C_UNK *);      /* extern */
 M2C_UNK func_80049200();                            /* extern */
 M2C_UNK func_80049560();                            /* extern */
@@ -44,14 +42,13 @@ void func_8003AA8C(void *arg0) {
     s32 temp_a1;
     u16 temp_a0;
     u16 temp_a0_2;
-    u16 temp_a0_3;
     u16 temp_v0;
     u16 temp_v1;
     u16 temp_v1_2;
-u16 __repair_result_temp_v1_2;
-    u16 var_v0;
+    u16 __repair_result_temp_v1_2;
     void *temp_a0_4;
     void *temp_v0_2;
+    void *temp_v0_b;
 
     temp_v0 = ((__repair_record_arg0*)arg0)->field_0;
     switch (temp_v0) {
@@ -59,64 +56,60 @@ u16 __repair_result_temp_v1_2;
         temp_v1 = ((__repair_record_arg0*)arg0)->field_CC;
         D_801731C4 = (s32) temp_v1;
         temp_a1 = *(s32 *)((temp_v1 * 4) + *(&D_80087954 + ((__repair_record_arg0*)arg0)->field_0));
-        if (((__repair_record_arg0*)arg0)->field_168 == 7) {
+        if (*(u16 *)((s8 *)arg0 + 0x168) == 7) {
             temp_a0 = ((__repair_record_arg0*)arg0)->field_CC;
-            if (((temp_a0 < 2U) | (temp_a0 == 5)) == 0) {
-                if (temp_a0 >= 5U) {
-                    ((__repair_record_arg0*)arg0)->field_100 = temp_a1;
-                }
- else {
-                    M2C_FIELD(D_801731C0[0], u16 *, 0x22) = (u16) (M2C_FIELD(D_801731C0[0], u16 *, 0x22) & 0xFFEF);
-                    var_v0 = 7;
-                    goto block_13;
-                }
-            }
- else {
-                goto block_14;
-            }
-        }
- else {
-            temp_a0_2 = ((__repair_record_arg0*)arg0)->field_CC;
-            if (((temp_a0_2 < 2U) | (temp_a0_2 == 5)) == 0) {
-                if (temp_a0_2 < 6U) {
-                    ((__repair_record_arg0*)arg0)->field_100 = temp_a1;
-                }
- else {
-                    M2C_FIELD(D_801731C0[0], u16 *, 0x22) = (u16) (M2C_FIELD(D_801731C0[0], u16 *, 0x22) | 0x10);
-block_13:
-                    ((__repair_record_arg0*)arg0)->field_168 = (3);
-                    goto block_14;
-                }
-            }
- else {
-block_14:
+            if (((temp_a0 < 2U) | (temp_a0 == 5)) != 0) {
                 ((__repair_record_arg0*)arg0)->field_100 = 0;
                 M2C_FIELD(D_801731C0[0], s32 *, 0xC) = 0;
+                goto after_168;
+            } else if (temp_a0 < 5U) {
+                M2C_FIELD(D_801731C0[0], u16 *, 0x22) &= 0xFFEF;
+                ((__repair_record_arg0*)arg0)->field_168 = 7;
+                ((__repair_record_arg0*)arg0)->field_100 = 0;
+                M2C_FIELD(D_801731C0[0], s32 *, 0xC) = 0;
+                goto after_168;
+            }
+        } else {
+            temp_a0_2 = ((__repair_record_arg0*)arg0)->field_CC;
+            if (((temp_a0_2 < 2U) | (temp_a0_2 == 5)) != 0) {
+                ((__repair_record_arg0*)arg0)->field_100 = 0;
+                M2C_FIELD(D_801731C0[0], s32 *, 0xC) = 0;
+                goto after_168;
+            } else if (temp_a0_2 >= 6U) {
+                M2C_FIELD(D_801731C0[0], u16 *, 0x22) |= 0x10;
+                ((__repair_record_arg0*)arg0)->field_168 = 3;
+                ((__repair_record_arg0*)arg0)->field_100 = 0;
+                M2C_FIELD(D_801731C0[0], s32 *, 0xC) = 0;
+                goto after_168;
             }
         }
+        ((__repair_record_arg0*)arg0)->field_100 = temp_a1;
+        goto after_168;
+zero_100:
+        ((__repair_record_arg0*)arg0)->field_100 = 0;
+        M2C_FIELD(D_801731C0[0], s32 *, 0xC) = 0;
+after_168:
         if (((__repair_record_arg0*)arg0)->field_1B0 == 3) {
-            temp_v0_2 = func_8001B7D0(((__repair_record_arg0*)arg0)->field_1B2, temp_a1);
+            temp_v0_b = func_8001B7D0(((__repair_record_arg0*)arg0)->field_1B2);
             __repair_result_temp_v1_2 = M2C_FIELD(D_801731C0[0], u16 *, 0x14);
-            if ((u16) M2C_FIELD(temp_v0_2, u16 *, 0x14) < 4U) {
-                if ((s16) __repair_result_temp_v1_2 < M2C_FIELD(temp_v0_2, s16 *, 4)) {
+            if ((u16) M2C_FIELD(temp_v0_b, u16 *, 0x14) < 4U) {
+                if ((s16) __repair_result_temp_v1_2 < M2C_FIELD(temp_v0_b, s16 *, 4)) {
                     ((__repair_record_arg0*)arg0)->field_1B0 = 0U;
                     return;
                 }
-                if (M2C_FIELD(temp_v0_2, s16 *, 0xE) < (s16) __repair_result_temp_v1_2) {
+                if (M2C_FIELD(temp_v0_b, s16 *, 0xE) < (s16) __repair_result_temp_v1_2) {
                     goto block_21;
                 }
-            }
- else {
+            } else {
 block_21:
                 ((__repair_record_arg0*)arg0)->field_1B0 = 0U;
                 return;
             }
-        }
- else {
+        } else {
             if (M2C_FIELD(D_801731C0[0], s16 *, 0x18) != 0xE1) {
-                M2C_FIELD(D_801731C0[0], s32 *, 0x18) = (s32) ((s32) M2C_FIELD(D_801731C0[0], s16 *, 0x18) + 0x18000);
+                M2C_FIELD(D_801731C0[0], s32 *, 0x18) += 0x18000;
                 if (M2C_FIELD(D_801731C0[0], s32 *, 0x18) > 0xE10000) {
-                    M2C_FIELD(D_801731C0[0], s16 *, 0x18) = 0xE10000;
+                    M2C_FIELD(D_801731C0[0], s32 *, 0x18) = 0xE10000;
                     return;
                 }
                 return;
@@ -143,12 +136,11 @@ block_21:
                 do {
                     if (M2C_FIELD(var_s0, u16 *, 0x14) != 0) {
                         var_s0 += 353;
-                    }
- else {
+                    } else {
                         M2C_UNK *temp_a2;
                         do {
- temp_a2 = var_s0;
- } while (0);
+                            temp_a2 = var_s0;
+                        } while (0);
                         temp_v1_2 = M2C_FIELD(var_s0, u16 *, 8);
                         var_s0 += 353;
                         func_8003C5C8(temp_v1_2, arg0, temp_a2);
@@ -160,15 +152,15 @@ block_21:
             if (((__repair_record_arg0*)arg0)->field_5A == 0) {
                 func_80049200();
                 func_8004C79C(0xE);
-                temp_v0_2 = func_800306EC();
-                D_801731DC = temp_v0_2;
-                M2C_FIELD(temp_v0_2, s32 *, 0x20) = 0x1006;
-                M2C_FIELD(temp_v0_2, s32 **, 0x28) = &D_800A8DD8[0];
-                M2C_FIELD(temp_v0_2, s32 *, 0) = (s32) D_800A8DD8[0];
-                ((__repair_field_14 *)temp_v0_2)->value = (s32) ((s32) M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x68), s32 *, 0x18) + 0xFFFB0000);
+                temp_a1 = func_800306EC();
+                D_801731DC = (void *)temp_a1;
+                M2C_FIELD((void *)temp_a1, s32 *, 0x20) = 0x1006;
+                M2C_FIELD((void *)temp_a1, s32 **, 0x28) = &D_800A8DD8[0];
+                M2C_FIELD((void *)temp_a1, s32 *, 0) = (s32) D_800A8DD8[0];
+                ((__repair_field_14 *)(void *)temp_a1)->value = (s32) ((s32) M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x68), s32 *, 0x18) + 0xFFFB0000);
                 temp_a0_4 = M2C_FIELD(arg0, M2C_UNK **, 0x68);
-                M2C_FIELD(temp_v0_2, s32 *, 0x10) = (s32) ((__repair_field_14 *)temp_a0_4)->value;
-                func_80023E44(temp_a0_4, temp_v0_2);
+                M2C_FIELD((void *)temp_a1, s32 *, 0x10) = (s32) ((__repair_field_14 *)temp_a0_4)->value;
+                func_80023E44(temp_a0_4, (void *)temp_a1);
             }
         }
         break;

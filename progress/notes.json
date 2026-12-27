@@ -22458,14 +22458,6 @@
   "score_after": 700
  },
  {
-  "function": "func_8003AA8C",
-  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 3930 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 4090 under its own settings, so func_8003AA8C now builds with it (this function only; score 3930). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797846974.2327838,
-  "score_before": 4090,
-  "score_after": 3930
- },
- {
   "function": "func_80042FE8",
   "text": "Profile probe: this saved C scores 930 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1404 functions of this project were built with it), 1090 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -31046,15 +31038,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2fe8cf538144b219cc246bf2c80d6445720427e9b6954521a6ab217a71ce2105"
  },
  {
-  "function": "func_8003AA8C",
-  "text": "Not matched. Best stays 2575 (86.3%), revision d7981aaa1d08fb38e94d. Tried and rejected this session: six local-repair families (best equal 2575, others 2685 to 3415); changing var_s2 to s32 (2968, worse). Findings: (1) frame is 0x28 vs target 0x20; target keeps arg0 in $s1, ours in $s2, so one extra saved local is the cause. (2) With the 2968 variant the jump table jtbl_80094060 differs by only 5 bytes, so the case order is close. Next step (untested): from the 2575 source, remove the case-4-only `temp_v1_2`/`var_s0` pair from the outer scope (declare them inside case 4) so that arg0 lands in $s1 and the frame drops to 0x20. Note: start_from takes C source, not a revision; the saved best is already the 2575 candidate.",
-  "by": "claude-haiku-126",
-  "created_at": 1797967234.95627,
-  "score_before": 3930,
-  "score_after": 2575,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:647167e50f883e070f2aa7b0ac8de025908ab4746d6190656a01c0218eb3e60c"
- },
- {
   "function": "func_80025220",
   "text": "Best under own profile: 9485 (revision ec07a4b208fac5e9d998) = saved draft 15f390e902876a9e8ba6 with `s16 var_s7` changed to `int var_s7` (local_widening). Next experiment result: the same change under the -g profile scores 9130 (worse than the 7130 recorded earlier, not a match). Remaining diffs: target frame 0x48 matches; target keeps sp14 (D_801731C0 reload) in $a1 and stores it at 0x14($sp), candidate uses $a2; target's var_s1 lives in $s1 (candidate $s0), and the target has a separate move $s3,$v0 for temp_v0 that the candidate lacks (candidate reuses $s1 for temp_v0). Also the candidate computes temp_a0 via sll/sra 0x10 casts that the target does not. Tried: hand-rewrite with pointer arithmetic (11425, worse); cfg_integer_lifetimes (9730, not kept); explicit loop backedge (10523, worse). Next step: declare temp_v0 and sp14 as separate locals in the order the target uses (temp_v0 in $s3, held across the first call) and drop the s16 cast on temp_a0.",
   "by": "claude-haiku-126",
@@ -39287,5 +39270,22 @@
   "score_before": 1430,
   "score_after": 470,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:76539b979cd0605e2998f5c127ff65d5eb223ef95578dd919c66caf62a1a03b7"
+ },
+ {
+  "function": "func_8003AA8C",
+  "text": "Profile probe: 10 of its 12 nearest matched neighbours were built with it, and this saved C scores 3930 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 4090 under its own settings, so func_8003AA8C now builds with it (this function only; score 3930). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797846974.2327838,
+  "score_before": 4090,
+  "score_after": 3930
+ },
+ {
+  "function": "func_8003AA8C",
+  "text": "Not matched. Best stays 2575 (86.3%), revision d7981aaa1d08fb38e94d. Tried and rejected this session: six local-repair families (best equal 2575, others 2685 to 3415); changing var_s2 to s32 (2968, worse). Findings: (1) frame is 0x28 vs target 0x20; target keeps arg0 in $s1, ours in $s2, so one extra saved local is the cause. (2) With the 2968 variant the jump table jtbl_80094060 differs by only 5 bytes, so the case order is close. Next step (untested): from the 2575 source, remove the case-4-only `temp_v1_2`/`var_s0` pair from the outer scope (declare them inside case 4) so that arg0 lands in $s1 and the frame drops to 0x20. Note: start_from takes C source, not a revision; the saved best is already the 2575 candidate.",
+  "by": "claude-haiku-126",
+  "created_at": 1797967234.95627,
+  "score_before": 3930,
+  "score_after": 2575,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:647167e50f883e070f2aa7b0ac8de025908ab4746d6190656a01c0218eb3e60c"
  }
 ]
