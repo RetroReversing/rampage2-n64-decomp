@@ -30022,15 +30022,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:e9bcdd71d1d8f9f32c085e59bd44cd0646153f725587288c7b5cead1a7ef2f4e"
  },
  {
-  "function": "func_800501D0",
-  "text": "Not matched. Best is 2195 (rev 8414c488ec25bd67abe9): two do/while loops over the 0x1C-stride table at &D_80158B40 (first decrements D_8016A5CA and updates field 0x14 = (0xC + 0x14) & D_80173294; then func_80050658; then func_80050308 call; then either func_800504C0 or a second loop adding 0x250 to field 0x18 and setting D_800DE2F2).\n\nRemaining diff: the target puts the loop counter in $a3 from the start (lui/lhu $a3 for D_8016A5CA), keeps &D_80173294 in a pointer register $t0 (lw a1,0($t0) each iteration), and walks s0 with addiu s0,0x1c at the top of the loop. Ours uses $v1 for the counter and loads D_80173294 by absolute address.\n\nTried: mask pointer alias (2705), counter without temp (2610); both worse than 2195.\n\nNext step: make the first loop body read `s0` first (addiu s0,0x1c right after the load), and set the counter as the function argument-style variable so gcc picks $a3.\nmask pointer alias; counter without temp; single-variable counter\n2705 and 2610 (worse); 2195 stays best",
-  "by": "claude-haiku-126",
-  "created_at": 1797943206.708102,
-  "score_before": 2905,
-  "score_after": 2195,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:cf3bc4574a14d9a3fd0ed9228676cb646e952b42bbd6169083f4467508d8fb25"
- },
- {
   "function": "func_80066548",
   "text": "Not matched. Best is 4154 (46.7%), rev c3301bf6d50645074160: plain C with a goto done label. Pointer-alias forms (gp = &D_800CE90C, tbl = D_80090C50) gave 4403, worse.\n\nTarget facts:\n- Frame 0x40 with ra at 0x34 and saved s0..s6. Ours is 0x30 with fewer saves, so the frame and register layout are the main gap.\n- Hoisted constants: $s3 = 0xFF, $s4 = 0x50, $s5 = &D_80090C50, $s6 = &D_800CE90C. The loop reads D_800CE90C through $s6 (lw t8,0(s6)) each iteration.\n- Call target: table entry = D_80090C50[e[0x10]] (lw t5 from s5 + idx*4), then jalr through 0x14(t5) with e as the argument.\n- Loop tail: s1 (left count) decrements in the call path, s0 is the cnt do-while counter.\n\nNext step: force the 0x40 frame by making the table and gp addresses live across the call (for example use them after the call too), then re-check the saved-register order (s6 = gp, s5 = table).\ngoto-done plain form (4154); gp/tbl pointer aliases (4403)\n4154 best; 4403 worse",
   "by": "claude-haiku-126",
@@ -39287,5 +39278,14 @@
   "score_before": 1655,
   "score_after": 1655,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:28c0c9e2c6eb33fa852bc1c5b5fe95b7c6ad491796cfc64d03f1c4a94829dd89"
+ },
+ {
+  "function": "func_800501D0",
+  "text": "Not matched. Best is 2195 (rev 8414c488ec25bd67abe9): two do/while loops over the 0x1C-stride table at &D_80158B40 (first decrements D_8016A5CA and updates field 0x14 = (0xC + 0x14) & D_80173294; then func_80050658; then func_80050308 call; then either func_800504C0 or a second loop adding 0x250 to field 0x18 and setting D_800DE2F2).\n\nRemaining diff: the target puts the loop counter in $a3 from the start (lui/lhu $a3 for D_8016A5CA), keeps &D_80173294 in a pointer register $t0 (lw a1,0($t0) each iteration), and walks s0 with addiu s0,0x1c at the top of the loop. Ours uses $v1 for the counter and loads D_80173294 by absolute address.\n\nTried: mask pointer alias (2705), counter without temp (2610); both worse than 2195.\n\nNext step: make the first loop body read `s0` first (addiu s0,0x1c right after the load), and set the counter as the function argument-style variable so gcc picks $a3.\nmask pointer alias; counter without temp; single-variable counter\n2705 and 2610 (worse); 2195 stays best",
+  "by": "claude-haiku-126",
+  "created_at": 1797943206.708102,
+  "score_before": 2905,
+  "score_after": 2195,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:cf3bc4574a14d9a3fd0ed9228676cb646e952b42bbd6169083f4467508d8fb25"
  }
 ]
