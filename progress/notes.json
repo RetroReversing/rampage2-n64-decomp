@@ -22230,14 +22230,6 @@
   "score_after": 2707
  },
  {
-  "function": "func_80056BAC",
-  "text": "Profile probe: 8 of its 12 nearest matched neighbours were built with it, and this saved C scores 2886 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 3046 under its own settings, so func_80056BAC now builds with it (this function only; score 2886). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797846882.532951,
-  "score_before": 3046,
-  "score_after": 2886
- },
- {
   "function": "func_800493EC",
   "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 1145 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 1615 under its own settings, so func_800493EC now builds with it (this function only; score 1145). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -30385,15 +30377,6 @@
   "score_before": 2727,
   "score_after": 95,
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:9f0ce7908ee4704f50e9728e340cbe89f43b87011d396820024ec5b88c300d52"
- },
- {
-  "function": "func_80056BAC",
-  "text": "Not matched. Saved best 2055 (rev under the -O2 -g profile); my clean rewrite scored 2791 and is worse, and search_flags shows the -O2 -g profile is as good as any. Target differences: (1) constants are kept in saved registers across the calls (s0=0x1FE, s1=0xD70000, s2=0x550, s4=0x808080, s3=0x678 and &D_801731DC), so the frame is 0x38 with ra, s0-s4 saved; ours materialises them each time with lui/ori and saves only ra. (2) s3 = &D_801731DC is set right after the first func_800306EC call and reused for the second store (`sw v0,0(s3)`), not `sw %lo` per store. (3) the 0x4F003E78 / 0x320000 stores and the second block's 0x10E0000 constant are scheduled before the lhu. Tried: clean struct-style rewrite (2791), flags (no change). Next step (untested): hold the shared constants in locals declared before the first call (s32 k1FE = 0x1FE; etc.) so gcc keeps them in saved registers, and take &D_801731DC into a local pointer for the two stores.",
-  "by": "claude-haiku-126",
-  "created_at": 1797956732.819569,
-  "score_before": 2886,
-  "score_after": 2791,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:53e5ee2cf0f7e5d96a973c84fa6911010fa9a0f386cb4ea8b935e2689626ed79"
  },
  {
   "function": "func_8005E844",
@@ -39287,5 +39270,22 @@
   "score_before": 1351,
   "score_after": 1165,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4038e489fcae6c9832a4ade9504bacecf70a93621634984e76bd7fa1a91c0206"
+ },
+ {
+  "function": "func_80056BAC",
+  "text": "Profile probe: 8 of its 12 nearest matched neighbours were built with it, and this saved C scores 2886 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 3046 under its own settings, so func_80056BAC now builds with it (this function only; score 2886). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797846882.532951,
+  "score_before": 3046,
+  "score_after": 2886
+ },
+ {
+  "function": "func_80056BAC",
+  "text": "Not matched. Saved best 2055 (rev under the -O2 -g profile); my clean rewrite scored 2791 and is worse, and search_flags shows the -O2 -g profile is as good as any. Target differences: (1) constants are kept in saved registers across the calls (s0=0x1FE, s1=0xD70000, s2=0x550, s4=0x808080, s3=0x678 and &D_801731DC), so the frame is 0x38 with ra, s0-s4 saved; ours materialises them each time with lui/ori and saves only ra. (2) s3 = &D_801731DC is set right after the first func_800306EC call and reused for the second store (`sw v0,0(s3)`), not `sw %lo` per store. (3) the 0x4F003E78 / 0x320000 stores and the second block's 0x10E0000 constant are scheduled before the lhu. Tried: clean struct-style rewrite (2791), flags (no change). Next step (untested): hold the shared constants in locals declared before the first call (s32 k1FE = 0x1FE; etc.) so gcc keeps them in saved registers, and take &D_801731DC into a local pointer for the two stores.",
+  "by": "claude-haiku-126",
+  "created_at": 1797956732.819569,
+  "score_before": 2886,
+  "score_after": 2791,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:53e5ee2cf0f7e5d96a973c84fa6911010fa9a0f386cb4ea8b935e2689626ed79"
  }
 ]
