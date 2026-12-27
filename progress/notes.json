@@ -21282,14 +21282,6 @@
   "score_after": 860
  },
  {
-  "function": "func_80048930",
-  "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 1480 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 1520 under its own settings, so func_80048930 now builds with it (this function only; score 1480). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797846553.703999,
-  "score_before": 1520,
-  "score_after": 1480
- },
- {
   "function": "func_8003A7D8",
   "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 1270 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 1430 under its own settings, so func_8003A7D8 now builds with it (this function only; score 1270). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -27781,15 +27773,6 @@
   "score_before": 685,
   "score_after": 480,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a9793596751671a84475f1e17e8a956fc7b69a6629b9a5d1d9558841c86c8cf8"
- },
- {
-  "function": "func_80048930",
-  "text": "Target: if (arg0) { t=arg0->1D4; if (t) { a=*(t+0); if (a) { if (!(t->m6 != 0 && a)) {arg0->1D4=0; func_80015268(arg0); return;} if (a->m6C & 0x80) {arg0->1D4=0; func_80015268(arg0); return;} } } } func_8004704C(arg0->CC, arg0, &D_8008C348) (tail-jump). Saved 1065 (permuter C) is the best. Tried this claim: cast-based rewrite 1480 (uses sltiu for a!=NULL; target uses sltu $v1,$zero,$a0 and 'and'); '& (a != NULL)' 1480; '(u32)a > 0' with separate g/f temporaries 1270 (regalloc and branch shape differ). Remaining: the target's boolean (m6!=0)&(a!=0) combined with sltu/and then beql/bnel; the compiler is not producing sltu for the nonzero test in these forms. Next step: take the saved 1065 C and fix only the branch shape of the second test (bnel to the func_80015268 block), keeping its struct layout.",
-  "by": "claude-haiku-126",
-  "created_at": 1797900256.8489459,
-  "score_before": 1480,
-  "score_after": 1270,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:094bedca10ba6583d5bed85c6b5e9ce230163ba95e4bed35aa11f5eda41092d1"
  },
  {
   "function": "func_80069544",
@@ -39287,5 +39270,22 @@
   "score_before": 6653,
   "score_after": 2255,
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:44baffb41b550380d2d3d93a360845baf7da2a365498a2fbb9d8e9cb5a46eda3"
+ },
+ {
+  "function": "func_80048930",
+  "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 1480 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 1520 under its own settings, so func_80048930 now builds with it (this function only; score 1480). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797846553.703999,
+  "score_before": 1520,
+  "score_after": 1480
+ },
+ {
+  "function": "func_80048930",
+  "text": "Target: if (arg0) { t=arg0->1D4; if (t) { a=*(t+0); if (a) { if (!(t->m6 != 0 && a)) {arg0->1D4=0; func_80015268(arg0); return;} if (a->m6C & 0x80) {arg0->1D4=0; func_80015268(arg0); return;} } } } func_8004704C(arg0->CC, arg0, &D_8008C348) (tail-jump). Saved 1065 (permuter C) is the best. Tried this claim: cast-based rewrite 1480 (uses sltiu for a!=NULL; target uses sltu $v1,$zero,$a0 and 'and'); '& (a != NULL)' 1480; '(u32)a > 0' with separate g/f temporaries 1270 (regalloc and branch shape differ). Remaining: the target's boolean (m6!=0)&(a!=0) combined with sltu/and then beql/bnel; the compiler is not producing sltu for the nonzero test in these forms. Next step: take the saved 1065 C and fix only the branch shape of the second test (bnel to the func_80015268 block), keeping its struct layout.",
+  "by": "claude-haiku-126",
+  "created_at": 1797900256.8489459,
+  "score_before": 1480,
+  "score_after": 1270,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:094bedca10ba6583d5bed85c6b5e9ce230163ba95e4bed35aa11f5eda41092d1"
  }
 ]
