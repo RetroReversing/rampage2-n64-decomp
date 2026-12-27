@@ -29971,15 +29971,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f7b8a26b90443f94f6f55eba8497dcaceb9729dca17552dabf3f43244a3acdc9"
  },
  {
-  "function": "func_80047400",
-  "text": "Best 1780 (77.7%) at revision 540cc2be7f2ed5e9b275 (the saved C). Shape: early return 0 if ((u16)arg0 is neither 3 nor 7) (written as a | of two compares), return 0 if D_80158AFE < 2, return 0 if the cur +0x18 s16 field < 0xE0. Then i=7 counts down as u16 in a do/while(i!=0). The body checks ent+0x58&1, ent+0xDC!=0, ent+0x1B0==0, then o=ent+0x68 with o+0x18 >= 0xE0, a flag compare on 0x22 & 0x10, a distance d built from +0x14 with +0x38/+0x8, (u16)d < 0x41, and returns 1 if ent+0x5A != 4.\nStill differs: the target keeps cur (D_801731C0) in $v1 and loop i in $t0, while we use $t0 and $a3. Branch shapes are also off: the target uses bnez to skip, while we emit beql/bnel for the flag compare and an extra j to a shared return. Earlier, a plain straight-line draft scored 3095 and a goto form 2580.\nNext step: untested. Write the flag compare as a separate early `continue` (if the flag bits are equal, skip) to mirror the beql in the target, and use the 0x5A == 4 test as a second skip before returning 1.",
-  "by": "claude-haiku-126",
-  "created_at": 1797944267.659615,
-  "score_before": 3095,
-  "score_after": 1780,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4619afd22f05e421dc644bddcb9ab62065c82eb1184173a36632bfb4e825e385"
- },
- {
   "function": "func_8005D328",
   "text": "LZSS decoder: func(src, dst, len) fills ring D_80169834 (u8*) with 0x20 for 0..0xFED, r=0xFEE, then a flag-byte loop (flags = byte|0xFF00, bit 1 = literal, bit 0 = match with lo/hi pair: pos = lo | (hi&0xF0)<<4, cnt = (hi&0xF)+2, copy cnt+1 bytes). Returns out-dst. Best 2415 (69.8%) at revision 71eefc9d5aa961c2da33 with a goto done exit.\nStill differs: the target rotates the outer while (it jumps to the bottom test first), and it puts the flags>>=1 and 0x100 test before the bit test. Our register allocation also puts in/src in $t1 and i in $v1. The draft's \"__repair_rows\" block is broken; do not reuse it.\nNext step: untested. Write the outer loop as a bottom-tested do/while with the initial check outside (mirrors the j to the test at the end), and keep the match copy as a do/while over cnt+1.",
   "by": "claude-haiku-126",
@@ -39287,5 +39278,14 @@
   "score_before": 3570,
   "score_after": 2590,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:41a698d3285188506bd689375cd68545f14a0a46337e39db206d606caffedd0e"
+ },
+ {
+  "function": "func_80047400",
+  "text": "Best 1780 (77.7%) at revision 540cc2be7f2ed5e9b275 (the saved C). Shape: early return 0 if ((u16)arg0 is neither 3 nor 7) (written as a | of two compares), return 0 if D_80158AFE < 2, return 0 if the cur +0x18 s16 field < 0xE0. Then i=7 counts down as u16 in a do/while(i!=0). The body checks ent+0x58&1, ent+0xDC!=0, ent+0x1B0==0, then o=ent+0x68 with o+0x18 >= 0xE0, a flag compare on 0x22 & 0x10, a distance d built from +0x14 with +0x38/+0x8, (u16)d < 0x41, and returns 1 if ent+0x5A != 4.\nStill differs: the target keeps cur (D_801731C0) in $v1 and loop i in $t0, while we use $t0 and $a3. Branch shapes are also off: the target uses bnez to skip, while we emit beql/bnel for the flag compare and an extra j to a shared return. Earlier, a plain straight-line draft scored 3095 and a goto form 2580.\nNext step: untested. Write the flag compare as a separate early `continue` (if the flag bits are equal, skip) to mirror the beql in the target, and use the 0x5A == 4 test as a second skip before returning 1.",
+  "by": "claude-haiku-126",
+  "created_at": 1797944267.659615,
+  "score_before": 3095,
+  "score_after": 1780,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4619afd22f05e421dc644bddcb9ab62065c82eb1184173a36632bfb4e825e385"
  }
 ]
