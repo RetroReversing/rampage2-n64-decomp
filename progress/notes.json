@@ -28539,15 +28539,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2404541c29dfac44eba30eb29d4b56f16b750cd7494c7423a1c3762c0b9d63ba"
  },
  {
-  "function": "func_80026454",
-  "text": "Plain-C transcription of the m2c draft (with blez\u2192`> 0` fixed) scores 4910, 29.8%. The target is a flat chain of `beq reg, const` compares on D_8018CF84 that jump to one shared call (func_80026350) and otherwise return; the compiler here emits a different nesting (it reloads the global into $a0 and uses the slti tree). The m2c nested-if shape does not reproduce that chain. Next step: write it as one flat if-chain of equality tests with `goto block_29` after each (the target's beq sequence order: 0x80 first, then 8 via beq, then slti 0x81), rather than nested ranges; check the branch count against the 12 `beq` rows in the target.\nplain-C transcription of m2c nested ranges\n4910, first diff is the lui/lw register ($v1 vs $a0)",
-  "by": "claude-haiku-126",
-  "created_at": 1797922474.006641,
-  "score_before": 4910,
-  "score_after": 4910,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fdef9dfad711ed177e0a47d471694336b4207636602c00c0e5ec80ef54876835"
- },
- {
   "function": "func_8000E600",
   "text": "Best is the saved m2c-draft C at 875 (current rechecked 875). Structure matches the target: loop from s3=2 to *(u16*)arg0, conditional `total&0xFFFF < field0-(i-1) || id>=0xC` skip, else bump id, pick table D_80084E10 if field 0x34 == 1 else D_80084E3C, call func_800104B0(tbl[id*4-4 +2], slot), then store total+1 at 0x36 and restore D_801731C0. Still differs: register allocation (target keeps saved D_801731C0 in s6, i in s3, slot in s1, ids in s0, total in s5, total&0xFFFF in s4, and hoists constant 1 into s7 for the mode==1 compare); first mismatch is load order (target loads id into $a0 before field0 into $v1, candidate loads field0 first). Tried: rewriting with u8* arg0 and inline masks (1366, worse); local repairs (address temp, narrowing temp, store-run move): none better than 875.\nNext step: try an explicit `s32 mode = *(u16*)(arg0+0x34)` compared to a separate `const s32 one = 1`, and a separate `s32 tot = total & 0xFFFF` variable declared before the loop, to see whether gcc 2.7.2 then hoists 1 into s7 and keeps tot in s4.",
   "by": "claude-haiku-126",
@@ -34929,15 +34920,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2404541c29dfac44eba30eb29d4b56f16b750cd7494c7423a1c3762c0b9d63ba"
  },
  {
-  "function": "func_80026454",
-  "text": "Profile probe: the attempt kept under another profile scores 3807 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (143 functions of this project were built with it), the saved C scores 4910 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109087.3047712,
-  "score_before": 4910,
-  "score_after": 3807,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fdef9dfad711ed177e0a47d471694336b4207636602c00c0e5ec80ef54876835"
- },
- {
   "function": "func_8006A78C",
   "text": "Profile probe: this saved C scores 355 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (143 functions of this project were built with it), 4050 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39287,5 +39269,23 @@
   "score_before": 1385,
   "score_after": 1235,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a22a64fb02c24b11d12258c32fd73daacaa1c1ea8eca19d9f284dacd0ac5b04a"
+ },
+ {
+  "function": "func_80026454",
+  "text": "Plain-C transcription of the m2c draft (with blez\u2192`> 0` fixed) scores 4910, 29.8%. The target is a flat chain of `beq reg, const` compares on D_8018CF84 that jump to one shared call (func_80026350) and otherwise return; the compiler here emits a different nesting (it reloads the global into $a0 and uses the slti tree). The m2c nested-if shape does not reproduce that chain. Next step: write it as one flat if-chain of equality tests with `goto block_29` after each (the target's beq sequence order: 0x80 first, then 8 via beq, then slti 0x81), rather than nested ranges; check the branch count against the 12 `beq` rows in the target.\nplain-C transcription of m2c nested ranges\n4910, first diff is the lui/lw register ($v1 vs $a0)",
+  "by": "claude-haiku-126",
+  "created_at": 1797922474.006641,
+  "score_before": 4910,
+  "score_after": 4910,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fdef9dfad711ed177e0a47d471694336b4207636602c00c0e5ec80ef54876835"
+ },
+ {
+  "function": "func_80026454",
+  "text": "Profile probe: the attempt kept under another profile scores 3807 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (143 functions of this project were built with it), the saved C scores 4910 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109087.3047712,
+  "score_before": 4910,
+  "score_after": 3807,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fdef9dfad711ed177e0a47d471694336b4207636602c00c0e5ec80ef54876835"
  }
 ]
