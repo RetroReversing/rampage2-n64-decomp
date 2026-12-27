@@ -6739,15 +6739,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b5e7715ef0b8d46a4ba67adba6c7a3c80f7fd01e5a6234e82e1a3d6bf31414a6"
  },
  {
-  "function": "func_80032EE0",
-  "text": "Profile probe: this saved C scores 1765 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 2240 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797712587.728766,
-  "score_before": 2240,
-  "score_after": 1765,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a98f0e4483c8bb13f5136df1b2f3b3bbbfaa271e516d316bd9bca191a5805032"
- },
- {
   "function": "func_8004C13C",
   "text": "Profile probe: this saved C scores 1275 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 1450 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -23707,15 +23698,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f39085e9cea85196ad4d81a6a89709162cd088b19b6579922f250f1ab6afdf17"
  },
  {
-  "function": "func_80032EE0",
-  "text": "Profile probe: this saved C scores 1765 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 1995 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797868736.24541,
-  "score_before": 1995,
-  "score_after": 1765,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a98f0e4483c8bb13f5136df1b2f3b3bbbfaa271e516d316bd9bca191a5805032"
- },
- {
   "function": "func_800663E0",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 410 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (143 functions of this project were built with it), the saved C scores 755 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -26488,15 +26470,6 @@
   "score_before": 1970,
   "score_after": 675,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:81fdace9b07feff0ac3a7ec7ad520e26e537ef4c6d5ae2e4f7278cf2e327336d"
- },
- {
-  "function": "func_80032EE0",
-  "text": "Not matched. Best 1865 (revision 56925b2c2d7e609eb65c, the same as 38d4f7c5900607eea052). The first-block and second-block checks match the target's control flow for the two 0x12 stores. The gap is the pointer walk. In the target, a0 advances by 0x54 once per path through the second block (the beql delay slot and the bne delay slot), not once per loop. My single advance compiles to 0xC8 and gets the register roles wrong: the target has a2 = arg0+0x98 as the record pointer, a1 = a2+0x24 for the second check, and a0 = arg0+0xB0 as the slot pointer. Next step: rewrite the loop so the second block increments a0 explicitly in each branch, and keep a2 and a1 as the only pointers that move per iteration.",
-  "by": "claude-haiku-126",
-  "created_at": 1797889445.295959,
-  "score_before": 2240,
-  "score_after": 1865,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a98f0e4483c8bb13f5136df1b2f3b3bbbfaa271e516d316bd9bca191a5805032"
  },
  {
   "function": "func_8000FE94",
@@ -34413,15 +34386,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2e8058c4962464cd662e36c48ced1cf4eb11cf2b655423f58f6ff089a26e5f22"
  },
  {
-  "function": "func_80032EE0",
-  "text": "Profile probe: this saved C scores 1570 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 1865 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109033.432321,
-  "score_before": 1865,
-  "score_after": 1570,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a98f0e4483c8bb13f5136df1b2f3b3bbbfaa271e516d316bd9bca191a5805032"
- },
- {
   "function": "func_80040348",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1855 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (another optimisation level of its compiler), 2080 under its own settings (the saved C: 110); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39287,5 +39251,41 @@
   "score_before": 3257,
   "score_after": 2727,
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:23c30c6fdaeb3f75174f2fcff977ce9e1d8c4c9341e5ce7bf8dc183c0822def3"
+ },
+ {
+  "function": "func_80032EE0",
+  "text": "Profile probe: this saved C scores 1765 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 2240 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797712587.728766,
+  "score_before": 2240,
+  "score_after": 1765,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a98f0e4483c8bb13f5136df1b2f3b3bbbfaa271e516d316bd9bca191a5805032"
+ },
+ {
+  "function": "func_80032EE0",
+  "text": "Profile probe: this saved C scores 1765 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 1995 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797868736.24541,
+  "score_before": 1995,
+  "score_after": 1765,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a98f0e4483c8bb13f5136df1b2f3b3bbbfaa271e516d316bd9bca191a5805032"
+ },
+ {
+  "function": "func_80032EE0",
+  "text": "Not matched. Best 1865 (revision 56925b2c2d7e609eb65c, the same as 38d4f7c5900607eea052). The first-block and second-block checks match the target's control flow for the two 0x12 stores. The gap is the pointer walk. In the target, a0 advances by 0x54 once per path through the second block (the beql delay slot and the bne delay slot), not once per loop. My single advance compiles to 0xC8 and gets the register roles wrong: the target has a2 = arg0+0x98 as the record pointer, a1 = a2+0x24 for the second check, and a0 = arg0+0xB0 as the slot pointer. Next step: rewrite the loop so the second block increments a0 explicitly in each branch, and keep a2 and a1 as the only pointers that move per iteration.",
+  "by": "claude-haiku-126",
+  "created_at": 1797889445.295959,
+  "score_before": 2240,
+  "score_after": 1865,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a98f0e4483c8bb13f5136df1b2f3b3bbbfaa271e516d316bd9bca191a5805032"
+ },
+ {
+  "function": "func_80032EE0",
+  "text": "Profile probe: this saved C scores 1570 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 1865 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109033.432321,
+  "score_before": 1865,
+  "score_after": 1570,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a98f0e4483c8bb13f5136df1b2f3b3bbbfaa271e516d316bd9bca191a5805032"
  }
 ]
