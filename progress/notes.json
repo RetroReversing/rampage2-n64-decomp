@@ -24916,15 +24916,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:97679493df08a988977b1cba22e0a5cfdee96164d68a80e9e40c00b7d6d9c9a9"
  },
  {
-  "function": "func_80049B90",
-  "text": "Profile probe: this saved C scores 1335 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 1595 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797868869.8018281,
-  "score_before": 1595,
-  "score_after": 1335,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4086da6557d5fc0ce8f8a946cca1a1fd5fd57c56a2b18d5b6fdfb6491b5951d0"
- },
- {
   "function": "func_80000560",
   "text": "Profile probe: this saved C scores 106 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1465 functions of this project were built with it), 426 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -30488,15 +30479,6 @@
   "score_before": 9085,
   "score_after": 7705,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:679e3ae96938b645eac93627bea75edadaea9cc96693439dce7f9365d39a5396"
- },
- {
-  "function": "func_80049B90",
-  "text": "Best 1095 (88.5%), revision bf706dcd9d51e503d615: s1 = D_801731C0 saved at entry, func_8004C79C(0x5B), s0 = D_801731C0->0x90 reloaded, s2 = &D_800A3E48 taken after func_800306EC(), flag tests on D_801731C0->0x22 & 0x10, FLD macros for offsets. Remaining diffs: (1) register swap s1/s2 (target keeps the D_801731C0 value in $s1 and the &D_800A3E48 address in $s2; ours swaps them, and the stack slots are 0x14 vs 0x18); (2) in the true-flag arm the target loads a1->0x14 after the 0xC store and before `lui v1,0xffda`; hoisting the a1->0x14 load into a shared local (tried, 1945) made it worse, so keep it inline per arm; (3) the true/false arm assignments of 0xFFFE8000/0xFFDA0000 vs 0x18000/0x260000 are right, only the order differs. Next step: swap the declaration order of s1/s2 to force the register assignment, and check whether the flag arms should be written as one `v1` select with the `0xC` store after the add.",
-  "by": "claude-haiku-126",
-  "created_at": 1797955464.9098911,
-  "score_before": 2850,
-  "score_after": 1095,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4086da6557d5fc0ce8f8a946cca1a1fd5fd57c56a2b18d5b6fdfb6491b5951d0"
  },
  {
   "function": "func_8004E394",
@@ -36090,15 +36072,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:442317b20511320596ff6c89bd2e84c51710cc98a760ad8d5409e027ebc837d8"
  },
  {
-  "function": "func_80049B90",
-  "text": "Profile probe: this saved C scores 935 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 1095 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109141.848017,
-  "score_before": 1095,
-  "score_after": 935,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4086da6557d5fc0ce8f8a946cca1a1fd5fd57c56a2b18d5b6fdfb6491b5951d0"
- },
- {
   "function": "func_8005D5A0",
   "text": "Profile probe: this saved C scores 965 under sn-n64-272-0001 -G0 -mips3 -mgp32 -mfp32 -O2 (it releases its frame before `jr ra; nop`, a slot KMC GCC 2.7.2 fills and SN GCC 2.7.2 leaves empty), 1125 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39287,5 +39260,32 @@
   "score_before": 1315,
   "score_after": 525,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c5b3439dae4fdcde3e64061d6f7f9cd1cb5b86776a78b8a836f647b3c5d60181"
+ },
+ {
+  "function": "func_80049B90",
+  "text": "Profile probe: this saved C scores 1335 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 1595 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797868869.8018281,
+  "score_before": 1595,
+  "score_after": 1335,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4086da6557d5fc0ce8f8a946cca1a1fd5fd57c56a2b18d5b6fdfb6491b5951d0"
+ },
+ {
+  "function": "func_80049B90",
+  "text": "Best 1095 (88.5%), revision bf706dcd9d51e503d615: s1 = D_801731C0 saved at entry, func_8004C79C(0x5B), s0 = D_801731C0->0x90 reloaded, s2 = &D_800A3E48 taken after func_800306EC(), flag tests on D_801731C0->0x22 & 0x10, FLD macros for offsets. Remaining diffs: (1) register swap s1/s2 (target keeps the D_801731C0 value in $s1 and the &D_800A3E48 address in $s2; ours swaps them, and the stack slots are 0x14 vs 0x18); (2) in the true-flag arm the target loads a1->0x14 after the 0xC store and before `lui v1,0xffda`; hoisting the a1->0x14 load into a shared local (tried, 1945) made it worse, so keep it inline per arm; (3) the true/false arm assignments of 0xFFFE8000/0xFFDA0000 vs 0x18000/0x260000 are right, only the order differs. Next step: swap the declaration order of s1/s2 to force the register assignment, and check whether the flag arms should be written as one `v1` select with the `0xC` store after the add.",
+  "by": "claude-haiku-126",
+  "created_at": 1797955464.9098911,
+  "score_before": 2850,
+  "score_after": 1095,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4086da6557d5fc0ce8f8a946cca1a1fd5fd57c56a2b18d5b6fdfb6491b5951d0"
+ },
+ {
+  "function": "func_80049B90",
+  "text": "Profile probe: this saved C scores 935 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 1095 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109141.848017,
+  "score_before": 1095,
+  "score_after": 935,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4086da6557d5fc0ce8f8a946cca1a1fd5fd57c56a2b18d5b6fdfb6491b5951d0"
  }
 ]

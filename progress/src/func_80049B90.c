@@ -17,7 +17,6 @@ void func_80049B90(void) {
     void *a0;
     void *a1;
     void *v0;
-    s32 v1;
 
     s1 = D_801731C0;
     func_8004C79C(0x5B);
@@ -31,32 +30,30 @@ void func_80049B90(void) {
         a1 = FLD_PTR(s0, 0x68);
         if (FLD_S32(a1, 0x48) != (s32)&D_800A3D74) {
             if (FLD_U16(D_801731C0, 0x22) & 0x10) {
-                FLD_S32(a0, 0xC) = 0xFFFE8000;
-                v1 = 0xFFDA0000;
+                FLD_S32(a0, 0x14) = FLD_S32(a1, 0x14) - 0x260000;
+                FLD_S32(a0, 0xC) = -0x18000;
             } else {
+                FLD_S32(a0, 0x14) = FLD_S32(a1, 0x14) + 0x260000;
                 FLD_S32(a0, 0xC) = 0x18000;
-                v1 = 0x260000;
             }
-            FLD_S32(a0, 0x14) = FLD_S32(a1, 0x14) + v1;
-            v1 = FLD_S32(FLD_PTR(s0, 0x68), 0x18);
-            FLD_S32(a0, 0x10) = 0xFFFD0000;
-            FLD_S32(a0, 0x18) = v1 + 0xFFC80000;
+            FLD_S32(a0, 0x18) = FLD_S32(FLD_PTR(s0, 0x68), 0x18) - 0x380000;
+            FLD_S32(a0, 0x10) = -0x30000;
         } else {
             if (FLD_U16(D_801731C0, 0x22) & 0x10) {
                 FLD_S32(a0, 0x14) = FLD_S32(a1, 0x14) + 0x60000;
             } else {
-                FLD_S32(a0, 0x14) = FLD_S32(a1, 0x14) + 0xFFFA0000;
+                FLD_S32(a0, 0x14) = FLD_S32(a1, 0x14) - 0x60000;
             }
             FLD_S32(a0, 0xC) = 0;
-            v1 = FLD_S32(FLD_PTR(s0, 0x68), 0x18);
-            FLD_S32(a0, 0x10) = 0xFFFB0000;
-            FLD_S32(a0, 0x18) = v1 + 0xFFCE0000;
+            FLD_S32(a0, 0x18) = FLD_S32(FLD_PTR(s0, 0x68), 0x18) - 0x320000;
+            FLD_S32(a0, 0x10) = -0x50000;
         }
+        FLD_U16(a0, 0x22) = FLD_U16(FLD_PTR(s0, 0x68), 0x22);
         FLD_S16(a0, 0x70) = 0x73A;
-        FLD_S32(a0, 0x50) = 0; FLD_S32(a0, 0x48) = (s32)s2;
+        FLD_S32(a0, 0x48) = (s32)s2;
+        FLD_S32(a0, 0x50) = 0;
         FLD_S32(a0, 0x54) = 0;
         FLD_S16(a0, 0x74) = 0x68A;
-        FLD_U16(a0, 0x22) = FLD_U16(FLD_PTR(s0, 0x68), 0x22);
         FLD_PTR(s0, 0xB4) = a0;
         D_801731C0 = s1;
     }
