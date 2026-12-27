@@ -26,7 +26,7 @@ extern s32 D_801731DC;
 void func_8000FAF0(void) {
     s32 **temp_a1;
     s32 temp_v0;
-    s32 var_v1;
+    s16 var_v1;
     u16 temp_a0;
     u16 temp_v1;
     void *temp_s0;
@@ -35,35 +35,31 @@ void func_8000FAF0(void) {
 
     temp_s0 = M2C_FIELD(D_801731C0.value, M2C_UNK **, 0x90);
     temp_s2 = D_801731C0.value;
-    if ((M2C_FIELD(temp_s0, u16 *, 8) == 0x300) && (M2C_FIELD(temp_s0, u16 *, 0x80) != 0)) {
-        temp_v0 = func_800306EC();
-        D_801731DC = temp_v0;
+    if (M2C_FIELD(temp_s0, u16 *, 8) == 0x300 && M2C_FIELD(temp_s0, u16 *, 0x80) != 0) {
+        temp_v0 = D_801731DC = func_800306EC();
         temp_v1 = M2C_FIELD(temp_s0, u16 *, 2);
         if (temp_v1 == 2) {
             var_v1 = 0x28;
-            goto block_6;
+        } else {
+            if (temp_v1 != 3) {
+                D_801731C0.value = temp_s2;
+                return;
+            }
+            var_v1 = 0x3C;
         }
-        var_v1 = 0x3C;
-        if (temp_v1 != 3) {
-            D_801731C0.value = temp_s2;
-            return;
-        }
-block_6:
         M2C_FIELD(temp_v0, s16 *, 0x10) = (s16) (var_v1 + M2C_FIELD(temp_s0, u16 *, 4));
         M2C_FIELD(temp_v0, u16 *, 0x14) = (u16) M2C_FIELD(temp_s0, u16 *, 6);
         temp_a0 = M2C_FIELD(temp_s0, u16 *, 0x80);
+        temp_a1 = (s32 **)&D_80084FE0;
         if ((temp_a0 != 0) & (temp_a0 < 4U)) {
-            temp_a1 = (temp_a0 * 4) + (s8 *)&D_80084FE0;
+            temp_a1 += temp_a0;
             M2C_FIELD(temp_v0, s32 **, 0x28) = (s32 *) *temp_a1;
-            M2C_FIELD(temp_v0, s32 *, 0x20) = 0x38F;
             M2C_FIELD(temp_v0, s32 *, 0) = (s32) **temp_a1;
-            temp_v0_2 = func_80023E44(temp_a0, temp_a1, temp_v0);
-            D_801731C0.value = temp_v0_2;
+            M2C_FIELD(temp_v0, s32 *, 0x20) = 0x38F;
+            temp_v0_2 = D_801731C0.value = func_80023E44(temp_a0, temp_a1, temp_v0);
             M2C_FIELD(temp_s0, M2C_UNK **, 0x7C) = temp_v0_2;
             func_8000FF38(D_801731C0.value, temp_s0);
         }
-        goto block_8;
     }
-block_8:
     D_801731C0.value = temp_s2;
 }
