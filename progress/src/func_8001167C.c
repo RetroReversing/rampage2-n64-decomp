@@ -38,7 +38,7 @@ void func_8001167C(void *arg0) {
         M2C_FIELD(arg0, u16 *, 0x1E) = 0U;
         M2C_FIELD(arg0, u16 *, 0x22) = 0U;
         M2C_FIELD(arg0, s16 *, 0xA) = 1;
-        do { func_80037DDC(&D_8009D144, D_801731C0[0]); } while (0);
+        ((void (*)(M2C_UNK *, void *))func_80037DDC)(&D_8009D144, D_801731C0[0]);
         return;
     }
     if (M2C_FIELD(arg0, u16 *, 0x22) != 0) {
