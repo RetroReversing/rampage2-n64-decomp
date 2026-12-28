@@ -29223,15 +29223,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7e895b02a85323fed23e7f306efc67072f3d5cbface2ea568e1fb06276ed49fc"
  },
  {
-  "function": "func_8002551C",
-  "text": "func_8002551C: best 5050 (rev b3e19ddfb3f6824e3712), down from 6310. Target keeps s0 = &D_801731C0 (the address, not the value) for the stores through it, and the /10 uses magic 0x66666667 in s7. Frame is 0x38 with ra, fp, s0-s7; mine is 0x40 with an extra s5 slot. Next step: use `void **slot = &D_801731C0` in all slot accesses and drop the extra saved local so the frame becomes 0x38.",
-  "by": "claude-haiku-126",
-  "created_at": 1797937717.630379,
-  "score_before": 6310,
-  "score_after": 5050,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b70633a7b668fa5084e199fc0b22b362bc7df227b21c2bc144d9ba65fa6400a5"
- },
- {
   "function": "func_8000C778",
   "text": "func_8000C778: saved best 3607 (draft). Routing the D_801731C0 global through a local `s32 *slot = &D_801731C0` matches the target's $s2 base and gives 3690 (67%); not better than 3607. Remaining diffs: target stores with `lui $at; sw` vs slot-based sw, and the compare on the u16 field at 0x14 is `slti` in the target but `sltiu` in mine (signed compare of an lhu value). Next step: find the C type that yields slti on an lhu value (try `(s16)` compare of a u16 field), then recheck the branch targets.",
   "by": "claude-haiku-126",
@@ -35743,15 +35734,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:8ac5eaf0ba62436d6c0e8768619643cdb89b3e4b3665ab2726126f9622284c3e"
  },
  {
-  "function": "func_8002551C",
-  "text": "Profile probe: the attempt kept under another profile scores 4195 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), the saved C scores 5050 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109168.3635268,
-  "score_before": 5050,
-  "score_after": 4195,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b70633a7b668fa5084e199fc0b22b362bc7df227b21c2bc144d9ba65fa6400a5"
- },
- {
   "function": "func_80069EC8",
   "text": "Profile probe: the attempt kept under another profile scores 6825 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), the saved C scores 8225 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39367,5 +39349,23 @@
   "score_before": 3625,
   "score_after": 1955,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:af0fb7f0ff947218a2753d9a55df56a49ae69b8377eeceb4d54ecb025e38572e"
+ },
+ {
+  "function": "func_8002551C",
+  "text": "func_8002551C: best 5050 (rev b3e19ddfb3f6824e3712), down from 6310. Target keeps s0 = &D_801731C0 (the address, not the value) for the stores through it, and the /10 uses magic 0x66666667 in s7. Frame is 0x38 with ra, fp, s0-s7; mine is 0x40 with an extra s5 slot. Next step: use `void **slot = &D_801731C0` in all slot accesses and drop the extra saved local so the frame becomes 0x38.",
+  "by": "claude-haiku-126",
+  "created_at": 1797937717.630379,
+  "score_before": 6310,
+  "score_after": 5050,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b70633a7b668fa5084e199fc0b22b362bc7df227b21c2bc144d9ba65fa6400a5"
+ },
+ {
+  "function": "func_8002551C",
+  "text": "Profile probe: the attempt kept under another profile scores 4195 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), the saved C scores 5050 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109168.3635268,
+  "score_before": 5050,
+  "score_after": 4195,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b70633a7b668fa5084e199fc0b22b362bc7df227b21c2bc144d9ba65fa6400a5"
  }
 ]
