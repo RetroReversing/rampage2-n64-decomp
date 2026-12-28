@@ -10663,15 +10663,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:14465caedade87cdd82d60cab1d293d58cbf7823fad632e02c059edcade66c07"
  },
  {
-  "function": "func_80007490",
-  "text": "Profile probe: this saved C scores 8949 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 10029 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797712920.599722,
-  "score_before": 10029,
-  "score_after": 8949,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:299e96585a94392f34ee6bd307abd3c3460c0703b01d19887747ed14a63062a6"
- },
- {
   "function": "func_80007EC0",
   "text": "Profile probe: this saved C scores 12431 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 14551 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -16844,15 +16835,6 @@
   "score_before": 13615,
   "score_after": 9850,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:9052392084eb888a4b81fc9e80ba4c98bb38139c24ac2332af862550c62930af"
- },
- {
-  "function": "func_80007490",
-  "text": "Profile probe: this saved C scores 8389 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 9639 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797782007.0697181,
-  "score_before": 9639,
-  "score_after": 8389,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:299e96585a94392f34ee6bd307abd3c3460c0703b01d19887747ed14a63062a6"
  },
  {
   "function": "func_80050E3C",
@@ -25536,15 +25518,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:9052392084eb888a4b81fc9e80ba4c98bb38139c24ac2332af862550c62930af"
  },
  {
-  "function": "func_80007490",
-  "text": "Profile probe: this saved C scores 8389 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 9639 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797868969.456393,
-  "score_before": 9639,
-  "score_after": 8389,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:299e96585a94392f34ee6bd307abd3c3460c0703b01d19887747ed14a63062a6"
- },
- {
   "function": "func_80007EC0",
   "text": "Profile probe: this saved C scores 12221 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), 14341 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -31911,15 +31884,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ed5399c3141e371f1ca7f50abba3de73a4f6018cdc56f28b330c71dadf87f740"
  },
  {
-  "function": "func_80007490",
-  "text": "Best: revision 1bcaa35a320507608658, score 8640 (about 77% match). Target 367 insns; candidate about 363. Rewritten from the m2c draft as valid C: M2C_FIELD expanded to casts, the goto-label loop_1 block turned into a do-while, and data-array accesses written as byte offsets (`(s8 *)&X + n`). Local repair variant 3 (store to D_8008F5DE as s16) gave the win from 8840 to 8640. Remaining mismatch: frame and first instructions. Target is addiu $sp,-0x30, saves s0 at 0x28, and loads D_80169790 into $s0 before D_80169710 is loaded and masked. Candidate is -0x28 and loads D_80169710 first, masking with lui 0x3fff/ori. Tried: loop-counter shifts and an if/goto copy of the D_800D4724 block (12170, worse). Next step (untested): make the first statement the D_80169790 load only, and move the D_80169710 mask into a separate temp so gcc schedules the $s0 load first; then check the -0x30 frame.",
-  "by": "claude-haiku-126",
-  "created_at": 1797974089.203413,
-  "score_before": 9639,
-  "score_after": 8640,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:299e96585a94392f34ee6bd307abd3c3460c0703b01d19887747ed14a63062a6"
- },
- {
   "function": "func_80061B00",
   "text": "Best so far: revision 9949dd1e5e077e12e45e, score 36548 (0%), a cast-style rewrite of the m2c draft. Target is 327 insns, candidate 268. Main structural mismatch: the target accesses D_800CE810, D_800CE814, D_800CE818, D_800CE81C, D_800CE820 and D_800CE824 through one base with `addiu $v1,$v1,%lo(D_800CE814)` and `sw ...($v1)`. This suggests they are fields of one struct (probably one global struct starting at D_800CE810), not separate globals. The target frame is -0x40 with ra at 0x3c and s0..s7 saved (more live values than the draft). Also the float division at the top (`(f32) arg0->0x18 / *(f32 *)arg1`) needs a check: the candidate's unset_v0 is an uninitialised local and may not match. Next step (untested): declare one struct for D_800CE810..D_800CE844 (guess_struct on arg0/arg1 first), then redo the alHeapDBAlloc loop with struct field stores, before any register tuning.",
   "by": "claude-haiku-126",
@@ -37057,15 +37021,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f3470ec0be47c397b3df7ecc08a27397674daed7e93023ee7826db6805836692"
  },
  {
-  "function": "func_80007490",
-  "text": "Profile probe: the attempt kept under another profile scores 5400 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), the saved C scores 8640 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109259.523259,
-  "score_before": 8640,
-  "score_after": 5400,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:299e96585a94392f34ee6bd307abd3c3460c0703b01d19887747ed14a63062a6"
- },
- {
   "function": "func_80062F3C",
   "text": "Profile probe: the attempt kept under another profile scores 18099 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (143 functions of this project were built with it), the saved C scores 37943 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39514,5 +39469,50 @@
   "score_before": 8584,
   "score_after": 6104,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:149bd3e154446318f13973489264ad1cfdae4245966f7898b0400d80fef0faff"
+ },
+ {
+  "function": "func_80007490",
+  "text": "Profile probe: this saved C scores 8949 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 10029 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797712920.599722,
+  "score_before": 10029,
+  "score_after": 8949,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:299e96585a94392f34ee6bd307abd3c3460c0703b01d19887747ed14a63062a6"
+ },
+ {
+  "function": "func_80007490",
+  "text": "Profile probe: this saved C scores 8389 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 9639 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797782007.0697181,
+  "score_before": 9639,
+  "score_after": 8389,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:299e96585a94392f34ee6bd307abd3c3460c0703b01d19887747ed14a63062a6"
+ },
+ {
+  "function": "func_80007490",
+  "text": "Profile probe: this saved C scores 8389 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 9639 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797868969.456393,
+  "score_before": 9639,
+  "score_after": 8389,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:299e96585a94392f34ee6bd307abd3c3460c0703b01d19887747ed14a63062a6"
+ },
+ {
+  "function": "func_80007490",
+  "text": "Best: revision 1bcaa35a320507608658, score 8640 (about 77% match). Target 367 insns; candidate about 363. Rewritten from the m2c draft as valid C: M2C_FIELD expanded to casts, the goto-label loop_1 block turned into a do-while, and data-array accesses written as byte offsets (`(s8 *)&X + n`). Local repair variant 3 (store to D_8008F5DE as s16) gave the win from 8840 to 8640. Remaining mismatch: frame and first instructions. Target is addiu $sp,-0x30, saves s0 at 0x28, and loads D_80169790 into $s0 before D_80169710 is loaded and masked. Candidate is -0x28 and loads D_80169710 first, masking with lui 0x3fff/ori. Tried: loop-counter shifts and an if/goto copy of the D_800D4724 block (12170, worse). Next step (untested): make the first statement the D_80169790 load only, and move the D_80169710 mask into a separate temp so gcc schedules the $s0 load first; then check the -0x30 frame.",
+  "by": "claude-haiku-126",
+  "created_at": 1797974089.203413,
+  "score_before": 9639,
+  "score_after": 8640,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:299e96585a94392f34ee6bd307abd3c3460c0703b01d19887747ed14a63062a6"
+ },
+ {
+  "function": "func_80007490",
+  "text": "Profile probe: the attempt kept under another profile scores 5400 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), the saved C scores 8640 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109259.523259,
+  "score_before": 8640,
+  "score_after": 5400,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:299e96585a94392f34ee6bd307abd3c3460c0703b01d19887747ed14a63062a6"
  }
 ]
