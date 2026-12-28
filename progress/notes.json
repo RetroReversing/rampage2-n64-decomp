@@ -22274,14 +22274,6 @@
   "score_after": 1842
  },
  {
-  "function": "func_80009474",
-  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 3084 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 3244 under its own settings, so func_80009474 now builds with it (this function only; score 3084). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797846903.252863,
-  "score_before": 3244,
-  "score_after": 3084
- },
- {
   "function": "func_8000CAC4",
   "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 1490 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 1510 under its own settings, so func_8000CAC4 now builds with it (this function only; score 1490). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -29385,15 +29377,6 @@
   "score_before": 255,
   "score_after": 255,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4db092cb5dfdb07257f493bab483a83f9aa74fee84de63a3307a3f6cc117942e"
- },
- {
-  "function": "func_80009474",
-  "text": "Not matched. Saved best 1785 (m2c draft + repairs) is still best. My hand rewrites score 2527 (u16 cnt, u8* e stepping 0x78) at best; 3021 and 4150 were worse. Local repairs (dead_backedge_label, temporary_hoist_block, narrow_widening) on 2ffd2d5f99a8ce790563 gave no gain. Blocking issue: the ROM jump table jtbl_80093628 needs case 0x3/0xF/0x3B/0x3C/0x42 target = 0x800095C4 and default = 0x80009610 (default increments the cursor then falls into the tail). Every rewrite lays the group at 0x800095C8 and default at 0x80009614, so the switch body layout is off by one instruction. Asm facts: s0=arg0, s1=entry ptr (stride 0x78, word0=obj), s2=entry+8 cursor, s4=cnt, s5=const 0x1E, s3=const 1; the 0x3E/0x3F block is laid out first after the jr, and the cursor add (+0x78) sits in every non-returning path. Next step (untested): write the 0x3E/0x3F block as a separate if-chain before the switch and use a single shared label for the 3/F group, so the jump table default is the add-only block.",
-  "by": "claude-haiku-126",
-  "created_at": 1797938896.569054,
-  "score_before": 3084,
-  "score_after": 2527,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:eca0d4fed365ed37d161bac0f248daf7d25f8320d5a8a42cee91c9fa2a6235ed"
  },
  {
   "function": "func_80025C60",
@@ -39296,5 +39279,22 @@
   "score_before": 2640,
   "score_after": 2170,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7febb27b75eedb672b60640b14fbbec275afa54a350f688753ff63ae0debb963"
+ },
+ {
+  "function": "func_80009474",
+  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 3084 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 3244 under its own settings, so func_80009474 now builds with it (this function only; score 3084). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797846903.252863,
+  "score_before": 3244,
+  "score_after": 3084
+ },
+ {
+  "function": "func_80009474",
+  "text": "Not matched. Saved best 1785 (m2c draft + repairs) is still best. My hand rewrites score 2527 (u16 cnt, u8* e stepping 0x78) at best; 3021 and 4150 were worse. Local repairs (dead_backedge_label, temporary_hoist_block, narrow_widening) on 2ffd2d5f99a8ce790563 gave no gain. Blocking issue: the ROM jump table jtbl_80093628 needs case 0x3/0xF/0x3B/0x3C/0x42 target = 0x800095C4 and default = 0x80009610 (default increments the cursor then falls into the tail). Every rewrite lays the group at 0x800095C8 and default at 0x80009614, so the switch body layout is off by one instruction. Asm facts: s0=arg0, s1=entry ptr (stride 0x78, word0=obj), s2=entry+8 cursor, s4=cnt, s5=const 0x1E, s3=const 1; the 0x3E/0x3F block is laid out first after the jr, and the cursor add (+0x78) sits in every non-returning path. Next step (untested): write the 0x3E/0x3F block as a separate if-chain before the switch and use a single shared label for the 3/F group, so the jump table default is the add-only block.",
+  "by": "claude-haiku-126",
+  "created_at": 1797938896.569054,
+  "score_before": 3084,
+  "score_after": 2527,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:eca0d4fed365ed37d161bac0f248daf7d25f8320d5a8a42cee91c9fa2a6235ed"
  }
 ]
