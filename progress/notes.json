@@ -29170,15 +29170,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:eae4d5cba42ce97a62d1284e1e52b907740479e0b103303c524d32b2e79b2f21"
  },
  {
-  "function": "func_80014E8C",
-  "text": "Best 3445 (revision ded919185a8426a26eb1): global accesses go through a void **pD = &D_801731C0 local. Prologue confirmed: s0 = arg2, s2 = &D_801731C0 (address, used for the sw stores in the fail path). Tried: direct D_801731C0 accesses (4601). The target mixes both: direct lui/lw reloads of D_801731C0 for the field loads and &D_801731C0 for the stores (sw v0,0(s2), sw s1,0(s2)). Frame: target saves s0..s4 and ra at 0x10..0x24 (s4 = arg0, s3 = arg1, s1 = old D).",
-  "by": "claude-haiku-126",
-  "created_at": 1797935509.523243,
-  "score_before": 4461,
-  "score_after": 3445,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b1df6015aba9b1f1c597f6d20c54f96a7da07611b00431ac68cc1ff6fb048a80"
- },
- {
   "function": "func_8002AB28",
   "text": "Best 2165 under the function's own profile (revision a0d9a720873f58fa2277), using `void *volatile D_801731C0` so every field access reloads the global. Remaining diffs are in the flag-update tail: the target branches to 0x17c where the draft uses 0x180, and the flag-update lines (&= 0xFFEF, |= temp->0x10, |= 0x10 on 0x6C) reload D_801731C0 with a different count and order. The draft's branch structure after the func_80001414 call is not yet matched. Saved C under the -O2 -g profile was 3530 and the draft scored 4250 under its own; the volatile form is the best so far under the own profile.",
   "by": "claude-haiku-126",
@@ -39367,5 +39358,14 @@
   "score_before": 3540,
   "score_after": 2860,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a434454204dddc1d7b7a9ddadcf63ba82580bde2f18a352cf6fe46da285740fc"
+ },
+ {
+  "function": "func_80014E8C",
+  "text": "Best 3445 (revision ded919185a8426a26eb1): global accesses go through a void **pD = &D_801731C0 local. Prologue confirmed: s0 = arg2, s2 = &D_801731C0 (address, used for the sw stores in the fail path). Tried: direct D_801731C0 accesses (4601). The target mixes both: direct lui/lw reloads of D_801731C0 for the field loads and &D_801731C0 for the stores (sw v0,0(s2), sw s1,0(s2)). Frame: target saves s0..s4 and ra at 0x10..0x24 (s4 = arg0, s3 = arg1, s1 = old D).",
+  "by": "claude-haiku-126",
+  "created_at": 1797935509.523243,
+  "score_before": 4461,
+  "score_after": 3445,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b1df6015aba9b1f1c597f6d20c54f96a7da07611b00431ac68cc1ff6fb048a80"
  }
 ]
