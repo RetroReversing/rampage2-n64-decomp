@@ -10033,15 +10033,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:6eda8188f515fa1bbb83eff395e8c1926936e0272552cf9046f4e4442a0570d9"
  },
  {
-  "function": "func_8006BBD8",
-  "text": "Profile probe: this saved C scores 11335 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 16364 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797712877.406108,
-  "score_before": 16364,
-  "score_after": 11335,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:684fadeb17b1dec89db058e3cea2baf54c4d0a73f916b9a007ac9cb7f5917d71"
- },
- {
   "function": "func_8001784C",
   "text": "Profile probe: this saved C scores 3690 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 4715 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -30371,15 +30362,6 @@
   "score_after": 1495
  },
  {
-  "function": "func_8006BBD8",
-  "text": "Best now 12199 (revision babf69898c9a541a670b), down from the m2c draft at 16169. Rewritten as a hand loop over struct Elem (stride 0x14: u32 flags with bit31 = active, idx@2, chan@3, vel@6, Sub* @8). arg0 fields are u8 and the globals are typed. The volume multiply order and the 0x1C index match. The remaining diff is structural: the target saves s0-s5 and ra (frame 0x30) and keeps loop-invariant addresses (&D_80090E6C, &D_80090E70, &alGlobals, &D_800CE820, 0x1C) in saved registers; the candidate saves only s0 and uses a 0x18 frame. Also, the target stores D_800D1120 = count before loading the element pointer, and the candidate's order differs. Tried: using D_800D1128 directly as the loop variable (13119, worse). Next step (untested): force the loop-invariant addresses to live across the call, for example with local pointers to the globals used inside the loop, to get the 6-register frame.",
-  "by": "claude-haiku-126",
-  "created_at": 1797967761.2316,
-  "score_before": 16169,
-  "score_after": 12199,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:684fadeb17b1dec89db058e3cea2baf54c4d0a73f916b9a007ac9cb7f5917d71"
- },
- {
   "function": "func_800606DC",
   "text": "Best 405 (97.0%), from the m2c draft at 815. Rewritten as a plain struct version: struct Q { u16 flags; s8 c2; s8 c3; } for arg0, struct E with 9 s32 fields (stride 0x24) for the table entry at D_8008F988 + arg1*0x24. The clamps, the flags |= bits, and the store order all match. The v0 = a3 + t0 value is computed after both clamps (the m2c draft computes it too early). What remains is register allocation only: the target uses a3 for the c2<-0x1E path and t0/t1/t2 as in the code, but the compiler picks other registers. Tried: moving the 0x10000 inits into separate statements (430, worse); declaration order changes (405 with `s32 a3, t2, t0, t1, v0`; `a3, t0, t1, t2, v0` no change). Next step (untested): change which variable holds the c3<-0x1E result (t1 vs a3), or split the zero-init into the first if-branch, to get lui a3 first.\ndeclaration order permutations of a3/t0/t1/t2\n405 best (97.0%); the lui and subu register assignments still differ",
   "by": "claude-haiku-126",
@@ -35135,15 +35117,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c3f0f68b0b86ce2c6fe14548ee26361a806e5e0fbe9c22e8da6c14790a1bb3c1"
  },
  {
-  "function": "func_8006BBD8",
-  "text": "Profile probe: the attempt kept under another profile scores 8743 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (143 functions of this project were built with it), the saved C scores 12199 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109196.959614,
-  "score_before": 12199,
-  "score_after": 8743,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:684fadeb17b1dec89db058e3cea2baf54c4d0a73f916b9a007ac9cb7f5917d71"
- },
- {
   "function": "func_80067024",
   "text": "Profile probe: the attempt kept under another profile scores 3396 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (8 of its 12 nearest matched neighbours were built with it), the saved C scores 13628 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39367,5 +39340,32 @@
   "score_before": 10365,
   "score_after": 6105,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:38d592eed93700041ff25ed1efd95eeb311dd85f6273430111592cb837d07607"
+ },
+ {
+  "function": "func_8006BBD8",
+  "text": "Profile probe: this saved C scores 11335 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 16364 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797712877.406108,
+  "score_before": 16364,
+  "score_after": 11335,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:684fadeb17b1dec89db058e3cea2baf54c4d0a73f916b9a007ac9cb7f5917d71"
+ },
+ {
+  "function": "func_8006BBD8",
+  "text": "Best now 12199 (revision babf69898c9a541a670b), down from the m2c draft at 16169. Rewritten as a hand loop over struct Elem (stride 0x14: u32 flags with bit31 = active, idx@2, chan@3, vel@6, Sub* @8). arg0 fields are u8 and the globals are typed. The volume multiply order and the 0x1C index match. The remaining diff is structural: the target saves s0-s5 and ra (frame 0x30) and keeps loop-invariant addresses (&D_80090E6C, &D_80090E70, &alGlobals, &D_800CE820, 0x1C) in saved registers; the candidate saves only s0 and uses a 0x18 frame. Also, the target stores D_800D1120 = count before loading the element pointer, and the candidate's order differs. Tried: using D_800D1128 directly as the loop variable (13119, worse). Next step (untested): force the loop-invariant addresses to live across the call, for example with local pointers to the globals used inside the loop, to get the 6-register frame.",
+  "by": "claude-haiku-126",
+  "created_at": 1797967761.2316,
+  "score_before": 16169,
+  "score_after": 12199,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:684fadeb17b1dec89db058e3cea2baf54c4d0a73f916b9a007ac9cb7f5917d71"
+ },
+ {
+  "function": "func_8006BBD8",
+  "text": "Profile probe: the attempt kept under another profile scores 8743 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (143 functions of this project were built with it), the saved C scores 12199 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109196.959614,
+  "score_before": 12199,
+  "score_after": 8743,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:684fadeb17b1dec89db058e3cea2baf54c4d0a73f916b9a007ac9cb7f5917d71"
  }
 ]
