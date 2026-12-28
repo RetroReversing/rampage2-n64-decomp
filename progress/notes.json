@@ -8674,15 +8674,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:e6276cd198baa6ce4d062d7d15c34665d9482bd1dc90aabb652ca7586836700e"
  },
  {
-  "function": "func_8004CE88",
-  "text": "Profile probe: this saved C scores 1040 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 1360 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797712762.8216372,
-  "score_before": 1360,
-  "score_after": 1040,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c9cb41d7b3f5b86ce99069e2a39945c0f5ec6285b7ff2a14bf36a3f5528f88a8"
- },
- {
   "function": "func_800521B0",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 4915 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), the saved C scores 5545 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -15314,15 +15305,6 @@
   "score_before": 5936,
   "score_after": 2760,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:713dc1a50041c274a852608cbd91f805b25c5fd06e2765e1212944f7f23efc1b"
- },
- {
-  "function": "func_8004CE88",
-  "text": "Profile probe: this saved C scores 1040 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), 1360 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797781859.374231,
-  "score_before": 1360,
-  "score_after": 1040,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c9cb41d7b3f5b86ce99069e2a39945c0f5ec6285b7ff2a14bf36a3f5528f88a8"
  },
  {
   "function": "func_80066A44",
@@ -22830,14 +22812,6 @@
   "score_after": 1550
  },
  {
-  "function": "func_8004CE88",
-  "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 1040 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 1360 under its own settings, so func_8004CE88 now builds with it (this function only; score 1040). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797847115.122753,
-  "score_before": 1360,
-  "score_after": 1040
- },
- {
   "function": "func_80009ED8",
   "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 3990 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 4150 under its own settings, so func_80009ED8 now builds with it (this function only; score 3990). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -29782,15 +29756,6 @@
   "score_before": 3868,
   "score_after": 3868,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:52304a05bb789c71250a16bc1759d647fdf743870c332b1c2992b8558bc58b78"
- },
- {
-  "function": "func_8004CE88",
-  "text": "Best this claim is 450 (revision 551f3b026719a4d3e035), worse than the saved 400, so the saved best stays. Changes that helped: the global D_801731C0 must be `extern void *volatile` (845 -> 695 -> 450), and the table is a 2-D array `s32 D_8008C630[4][4]` indexed [(arg0->0x2C & 3)][sp10], which gives the target's sll 4 scaling. Remaining diff: the target loads sp10 (lhu 0x10(sp)) into a0 before it computes the table address, and it keeps the loaded value in a0 for the call, with no extra move. Duplicating the index in the call did not change the score. Next step: restructure the else arm so sp10 is read into a local before the address expression, or make the func_80037DDC call take the table value directly from a0 (one move less).",
-  "by": "claude-haiku-126",
-  "created_at": 1797939976.574522,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c9cb41d7b3f5b86ce99069e2a39945c0f5ec6285b7ff2a14bf36a3f5528f88a8"
  },
  {
   "function": "func_800521B0",
@@ -38326,14 +38291,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:82c1ad05ae22787e50b569905e42c439411307831a071c393af8158d129d9bc6"
  },
  {
-  "function": "func_8004CE88",
-  "text": "Tried matching under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (start saved_best score 30, with __add_a/__add_b scaffolding). Key findings: (1) Removing scaffolding gives identical score 30: temp = (s32 *)((s8 *)&D_8008C630 + ((*(u16 *)((s8 *)arg0 + 0x2C) & 3) * 0x10)); temp2 = (s32 *)((s8 *)temp + (sp10 * 4)); temp_a0 = *temp2; \u2014 exact instruction order, only 6 $v0/$v1 regalloc swaps (addu $v0,$v0,$v1 vs $v1,$v0,$v1 and D_801731C0 in $v1 vs $v0). (2) Adding s32 idx = sp10; and splitting temp = (s8 *)&D_8008C630; temp += (*(u16 *)((s8 *)arg0 + 0x2C) & 3) * 0x10; temp2 = (s32 *)(temp + (idx * 4)); temp_a0 = *temp2; fixes ALL 6 register swaps (score 60) leaving only lhu $a0, 0x10($sp) scheduled 2 lines after lui/addiu %hi/%lo(D_8008C630) instead of before it. Narrow idx types (s8/u8/s16/u16) regress to 230; word types (s32/u32/long) all give 60. (3) Ruled out: prove_chain.py (400 variants, stuck at 30), flags (no -g: 510, -g3: 510, -mips2: 60, -O3: 60, -fschedule-insns: 60, -fno-schedule-insns2: 200, -fno-strength-reduce: 30, -fomit-frame-pointer: 30), flipped cmp (35), 2D array D_8008C630[4][4] direct (450/255/90), struct Row, D_8008C620+D_8008C630 combined struct (60), const/volatile qualifiers, early returns (60), flipped if/else (1950). Next worker: look at GCC 2.7.2 KMC sched1 tie-breaking / INSN_UID order between lhu $a0, 0x10($sp) and lui/addiu %hi/%lo(D_8008C630) in the idx60 (60) form, or how to get local_alloc to tie addu output to $v1 in the clean_30 (30) form.",
-  "by": "manual-5d3216fd4f2a4501",
-  "created_at": 1798389903.645803,
-  "score_before": 30,
-  "score_after": 30
- },
- {
   "function": "func_80068958",
   "text": "Improved 40 -> 20 (rev 6b3ccd80e45fba8ba0d2, 99.3% match, 33/33 insns identical). Dropped m2c extra args to func_80069338() (takes 0 args) and stripped M2C_DEFINES. Only 4 register rows remain: target uses $v0 for `D_80090CC4 + 0x85555` (`addu $v0, $t8, $at`, `srl $t1, $v0, 16`, `sw $v0, ($v1)`, `andi $t3, $v0, 0xFFFF`); ours uses `$t9` (`t6, t7, t8, t9, t0, t1, t2, t3`). Interesting lead: `D_80090CBC += (D_80090CC4 += 0x85555) >> 16;` (score 55) allocates `$v0` to `addu` (and `lw $v0, ($v1)`), whereas `D_80090CC4 += 0x85555;` allocates `$t8`/`$t9`. Tried prove_chain (40->351 children, 20->110 children), ido-7.1/ido-5.3 (-O2/-O3, -mips1/-mips2/-mips3, -g0/-g1/-g3, -KPIC, -signed, -std, -cckr, -ansi, -Olimit 2000, -32, w/o -Wab,-r4300_mul), statement orders, comma/one-line (30), temps/register locals (55-465), u16/u32/s32 casts, structs/pairs (770-1985), arrays, tentative/static defs, decl orders, predecessor func_800688E4 (20), control-flow wrappers (do/if/goto/early-return).",
   "by": "manual-090978913b6e42b9",
@@ -40025,5 +39982,48 @@
   "created_at": 1798391740.353287,
   "score_before": 65,
   "score_after": 65
+ },
+ {
+  "function": "func_8004CE88",
+  "text": "Profile probe: this saved C scores 1040 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 1360 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797712762.8216372,
+  "score_before": 1360,
+  "score_after": 1040,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c9cb41d7b3f5b86ce99069e2a39945c0f5ec6285b7ff2a14bf36a3f5528f88a8"
+ },
+ {
+  "function": "func_8004CE88",
+  "text": "Profile probe: this saved C scores 1040 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), 1360 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797781859.374231,
+  "score_before": 1360,
+  "score_after": 1040,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c9cb41d7b3f5b86ce99069e2a39945c0f5ec6285b7ff2a14bf36a3f5528f88a8"
+ },
+ {
+  "function": "func_8004CE88",
+  "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 1040 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 1360 under its own settings, so func_8004CE88 now builds with it (this function only; score 1040). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797847115.122753,
+  "score_before": 1360,
+  "score_after": 1040
+ },
+ {
+  "function": "func_8004CE88",
+  "text": "Best this claim is 450 (revision 551f3b026719a4d3e035), worse than the saved 400, so the saved best stays. Changes that helped: the global D_801731C0 must be `extern void *volatile` (845 -> 695 -> 450), and the table is a 2-D array `s32 D_8008C630[4][4]` indexed [(arg0->0x2C & 3)][sp10], which gives the target's sll 4 scaling. Remaining diff: the target loads sp10 (lhu 0x10(sp)) into a0 before it computes the table address, and it keeps the loaded value in a0 for the call, with no extra move. Duplicating the index in the call did not change the score. Next step: restructure the else arm so sp10 is read into a local before the address expression, or make the func_80037DDC call take the table value directly from a0 (one move less).",
+  "by": "claude-haiku-126",
+  "created_at": 1797939976.574522,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c9cb41d7b3f5b86ce99069e2a39945c0f5ec6285b7ff2a14bf36a3f5528f88a8"
+ },
+ {
+  "function": "func_8004CE88",
+  "text": "Tried matching under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (start saved_best score 30, with __add_a/__add_b scaffolding). Key findings: (1) Removing scaffolding gives identical score 30: temp = (s32 *)((s8 *)&D_8008C630 + ((*(u16 *)((s8 *)arg0 + 0x2C) & 3) * 0x10)); temp2 = (s32 *)((s8 *)temp + (sp10 * 4)); temp_a0 = *temp2; \u2014 exact instruction order, only 6 $v0/$v1 regalloc swaps (addu $v0,$v0,$v1 vs $v1,$v0,$v1 and D_801731C0 in $v1 vs $v0). (2) Adding s32 idx = sp10; and splitting temp = (s8 *)&D_8008C630; temp += (*(u16 *)((s8 *)arg0 + 0x2C) & 3) * 0x10; temp2 = (s32 *)(temp + (idx * 4)); temp_a0 = *temp2; fixes ALL 6 register swaps (score 60) leaving only lhu $a0, 0x10($sp) scheduled 2 lines after lui/addiu %hi/%lo(D_8008C630) instead of before it. Narrow idx types (s8/u8/s16/u16) regress to 230; word types (s32/u32/long) all give 60. (3) Ruled out: prove_chain.py (400 variants, stuck at 30), flags (no -g: 510, -g3: 510, -mips2: 60, -O3: 60, -fschedule-insns: 60, -fno-schedule-insns2: 200, -fno-strength-reduce: 30, -fomit-frame-pointer: 30), flipped cmp (35), 2D array D_8008C630[4][4] direct (450/255/90), struct Row, D_8008C620+D_8008C630 combined struct (60), const/volatile qualifiers, early returns (60), flipped if/else (1950). Next worker: look at GCC 2.7.2 KMC sched1 tie-breaking / INSN_UID order between lhu $a0, 0x10($sp) and lui/addiu %hi/%lo(D_8008C630) in the idx60 (60) form, or how to get local_alloc to tie addu output to $v1 in the clean_30 (30) form.",
+  "by": "manual-5d3216fd4f2a4501",
+  "created_at": 1798389903.645803,
+  "score_before": 30,
+  "score_after": 30
  }
 ]
