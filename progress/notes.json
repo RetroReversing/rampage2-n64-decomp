@@ -31144,14 +31144,6 @@
   "score_after": 4615
  },
  {
-  "function": "func_8000B8E8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed as the session wound down; not worked on, no compile run. The draft has a goto-heavy tail with the block_23/block_31/block_33/block_35 labels; start by rewriting that tail as a single if-chain and checking the D_800D474C[0] branch.",
-  "by": "claude-haiku-126",
-  "created_at": 1797963878.548756,
-  "score_before": 10484,
-  "score_after": 10484
- },
- {
   "function": "func_8001784C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g: score 320 (97.7%), not exact. Changes from saved draft: read s2->0x22 once into u16 flags after func_80023E44; loop step var_s6 += 1; positive term on bit set; D_801731C0 reloaded per arm; a1 assigned before a0 in final if. Tried and worse: flipped final if (1200); 0x20000/0x50000 before test (475). Remaining: prologue saved-register order (fp/s6 swapped vs target) and lui $v0,2 delay-slot placement.\nstatement order and local types for the tail and loop variables\n320 best; 475-1515 for intermediate variants",
   "by": "claude-haiku-126",
@@ -33099,15 +33091,6 @@
   "created_at": 1797978680.843085,
   "score_before": 4615,
   "score_after": 4615
- },
- {
-  "function": "func_8000B8E8",
-  "text": "Best candidate revision ca698c48207871e04bdd, score 2305 (down from 10484; not exact). Structure: function-level `ret` variable with `goto end`, table loop as `do { if (!(x < D_80083D60[i].lo || D_80083D60[i].hi < x)) return 0; i++; } while (i < 4); return 1;`, `Range` struct for the D_80083D60/D62 pairs, `s32 a` for the `a<2` slti. Layout is the remaining problem: the target tests `a == 1` as a forward `beq` to a block placed early, and handles `a>=2` with `beql` on `a<2`. Tried and worse: a==1 block moved last with `if (a != 1)` wrapper (3755); extra `if (a == 0x34) goto bad4;` before the a<2 test (2370); volatile loads (3660); unsigned index (3890); the loop as goto (3765/4590); `(s32)D_8012011C > (s16)b` mirror (equal, 2305). Next step: an `if (a == 1)` block placed before the `D_800D5A2A` test, or the whole function as a `switch (a)`, untested.\nSingle result variable with goto end; a==1 branch first; struct range table; s32 a. Layout variants (a!=1 wrapper, a==0x34 early goto) were worse\nscore 2305 (from 10484); remaining diff starts at the a==1 compare (beq vs bne) and the slti/beql for a<2",
-  "by": "claude-haiku-126",
-  "created_at": 1797978929.281389,
-  "score_before": 10484,
-  "score_after": 2305,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a90a50343960af3717f916f1170806cf5e11d8b8e542c35fd9d683fd5c1023d4"
  },
  {
   "function": "func_80020E28",
@@ -36927,15 +36910,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7fdfedc615dfe4aa08af5b213be9490f8ea4c17a60dbd8ff3d0cf4c4509957b7"
  },
  {
-  "function": "func_8000B8E8",
-  "text": "Profile probe: the attempt kept under another profile scores 1635 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1538 functions of this project were built with it), the saved C scores 2305 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109199.1256828,
-  "score_before": 2305,
-  "score_after": 1635,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a90a50343960af3717f916f1170806cf5e11d8b8e542c35fd9d683fd5c1023d4"
- },
- {
   "function": "func_8003D7D4",
   "text": "Profile probe: the attempt kept under another profile scores 3792 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), the saved C scores 5661 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -38169,15 +38143,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7fdfedc615dfe4aa08af5b213be9490f8ea4c17a60dbd8ff3d0cf4c4509957b7"
  },
  {
-  "function": "func_8000B8E8",
-  "text": "Profile probe: the attempt kept under another profile scores 1635 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1539 functions of this project were built with it), the saved C scores 2305 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798192849.392669,
-  "score_before": 2305,
-  "score_after": 1635,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a90a50343960af3717f916f1170806cf5e11d8b8e542c35fd9d683fd5c1023d4"
- },
- {
   "function": "func_80020E28",
   "text": "Profile probe: the attempt kept under another profile scores 1235 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1539 functions of this project were built with it), the saved C scores 1555 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39367,5 +39332,40 @@
   "score_before": 2050,
   "score_after": 1480,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ac8de4ae23be889d24fe64972e76335eaa574ff670a6a011a8fd32b70e007395"
+ },
+ {
+  "function": "func_8000B8E8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed as the session wound down; not worked on, no compile run. The draft has a goto-heavy tail with the block_23/block_31/block_33/block_35 labels; start by rewriting that tail as a single if-chain and checking the D_800D474C[0] branch.",
+  "by": "claude-haiku-126",
+  "created_at": 1797963878.548756,
+  "score_before": 10484,
+  "score_after": 10484
+ },
+ {
+  "function": "func_8000B8E8",
+  "text": "Best candidate revision ca698c48207871e04bdd, score 2305 (down from 10484; not exact). Structure: function-level `ret` variable with `goto end`, table loop as `do { if (!(x < D_80083D60[i].lo || D_80083D60[i].hi < x)) return 0; i++; } while (i < 4); return 1;`, `Range` struct for the D_80083D60/D62 pairs, `s32 a` for the `a<2` slti. Layout is the remaining problem: the target tests `a == 1` as a forward `beq` to a block placed early, and handles `a>=2` with `beql` on `a<2`. Tried and worse: a==1 block moved last with `if (a != 1)` wrapper (3755); extra `if (a == 0x34) goto bad4;` before the a<2 test (2370); volatile loads (3660); unsigned index (3890); the loop as goto (3765/4590); `(s32)D_8012011C > (s16)b` mirror (equal, 2305). Next step: an `if (a == 1)` block placed before the `D_800D5A2A` test, or the whole function as a `switch (a)`, untested.\nSingle result variable with goto end; a==1 branch first; struct range table; s32 a. Layout variants (a!=1 wrapper, a==0x34 early goto) were worse\nscore 2305 (from 10484); remaining diff starts at the a==1 compare (beq vs bne) and the slti/beql for a<2",
+  "by": "claude-haiku-126",
+  "created_at": 1797978929.281389,
+  "score_before": 10484,
+  "score_after": 2305,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a90a50343960af3717f916f1170806cf5e11d8b8e542c35fd9d683fd5c1023d4"
+ },
+ {
+  "function": "func_8000B8E8",
+  "text": "Profile probe: the attempt kept under another profile scores 1635 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1538 functions of this project were built with it), the saved C scores 2305 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109199.1256828,
+  "score_before": 2305,
+  "score_after": 1635,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a90a50343960af3717f916f1170806cf5e11d8b8e542c35fd9d683fd5c1023d4"
+ },
+ {
+  "function": "func_8000B8E8",
+  "text": "Profile probe: the attempt kept under another profile scores 1635 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1539 functions of this project were built with it), the saved C scores 2305 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798192849.392669,
+  "score_before": 2305,
+  "score_after": 1635,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a90a50343960af3717f916f1170806cf5e11d8b8e542c35fd9d683fd5c1023d4"
  }
 ]
