@@ -10537,15 +10537,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:9d50404a4d967edc0c39a6bc40bfee21d161d8f5c4bd2d1200d4ab42bcc54280"
  },
  {
-  "function": "func_8004DAC4",
-  "text": "Profile probe: this saved C scores 6145 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 6985 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797712896.100579,
-  "score_before": 6985,
-  "score_after": 6145,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c64e399271f38a8bfa575aedb64c09e68e28abc695af70378b305f7474034e3e"
- },
- {
   "function": "func_80023B30",
   "text": "Profile probe: this saved C scores 11053 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 13224 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -31866,14 +31857,6 @@
   "score_after": 7785
  },
  {
-  "function": "func_8004DAC4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Probed the saved C: under gcc-2.7.2-kmc -O1 it scores 7245 for my FLD-macro rewrite (not the saved C itself). The handoff's saved C scores 6150 under -O2 -g. Not exact under either. Remaining diffs (from the -O1 rewrite): the target keeps D_801731C0 in $a1 and loads its fields through it, with the global address recomputed per use, while the rewrite loads the pointer into $s4 once; the target also uses sh/jal ordering and a j to the loop head at +0x2c0 that the rewrite does not produce.\nNext step: start from the saved C (not the FLD rewrite) under -O2 -g, and make the D_801731C0 global a fresh load at each use (declared volatile as in the saved C) to see if the register and ordering pattern moves toward the target.",
-  "by": "claude-haiku-126",
-  "created_at": 1797969268.852274,
-  "score_before": 6985,
-  "score_after": 6985
- },
- {
   "function": "func_80055C28",
   "text": "Compiled the current m2c-based candidate (revision 19d09a96ce6c450d92a7) under the function's own profile: score 8823, same as saved best, not exact. First mismatch is the prologue/stack frame: target `addiu $sp,-0x40` with saves of $s1, $s4, $s3, $ra at 0x24/0x30/0x2c/0x38; candidate `-0x38`. Target also reuses $s1 as the arg0 shifted value and computes `sll $s0,$s0,1` where candidate uses `sll $v1,$s0,3`, so the temp_s0 / temp_s3 indexing (arg0*0xA vs arg0*4) is probably being folded differently. Not yet tried: spill/stack_padding repair families via try_local_repairs; a version that keeps arg1 in a named local across the first func_800306EC call. Next step: try_local_repairs with spill_normalization and stack_padding on the 8823 revision before rewriting.",
   "by": "claude-haiku-126",
@@ -33678,15 +33661,6 @@
   "score_before": 7785,
   "score_after": 7785,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:9d50404a4d967edc0c39a6bc40bfee21d161d8f5c4bd2d1200d4ab42bcc54280"
- },
- {
-  "function": "func_8004DAC4",
-  "text": "Best now 6200 (revision 5c5e48e69318fbc56fb5): volatile D_801731C0 extern plus `u16 var_s2`. Not exact. Tried: volatile global (6985 -> 6205), u16 loop counter (-> 6200). Remaining: arg0 kept in $s2 instead of $s3; the target loads &D_801731C0 once per group (lui+addiu, then lw) while ours recomputes lui/lw per access; the loop tail calls differ (target jumps to func_8004DAC4+0x2c0, i.e. block tail; ours jumps into func_8004DDB0). try_local_repairs timed out without variants. Next step: make the global address one local pointer (`void *volatile *gp = &D_801731C0;`) and check the tail block for the missing `lw $v1,0x10(...)` before touching registers.",
-  "by": "claude-haiku-126",
-  "created_at": 1797984276.99171,
-  "score_before": 6985,
-  "score_after": 6200,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c64e399271f38a8bfa575aedb64c09e68e28abc695af70378b305f7474034e3e"
  },
  {
   "function": "func_8000894C",
@@ -37394,15 +37368,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d8db3e9766bf2f10420f4291031c7594b7ea3cbd618370a42dbe1ee22138ebeb"
  },
  {
-  "function": "func_8004DAC4",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 6295 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 7135 under its own settings (the saved C: 6200); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109228.988014,
-  "score_before": 6200,
-  "score_after": 6295,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c64e399271f38a8bfa575aedb64c09e68e28abc695af70378b305f7474034e3e"
- },
- {
   "function": "func_80055C28",
   "text": "Profile probe: the attempt kept under another profile scores 7348 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1538 functions of this project were built with it), the saved C scores 8823 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39514,5 +39479,40 @@
   "score_before": 2340,
   "score_after": 345,
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f91ccc4ee8f79be78a54122fe699f9efbc941380eed731a41ee230d8d92f011d"
+ },
+ {
+  "function": "func_8004DAC4",
+  "text": "Profile probe: this saved C scores 6145 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 6985 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797712896.100579,
+  "score_before": 6985,
+  "score_after": 6145,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c64e399271f38a8bfa575aedb64c09e68e28abc695af70378b305f7474034e3e"
+ },
+ {
+  "function": "func_8004DAC4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Probed the saved C: under gcc-2.7.2-kmc -O1 it scores 7245 for my FLD-macro rewrite (not the saved C itself). The handoff's saved C scores 6150 under -O2 -g. Not exact under either. Remaining diffs (from the -O1 rewrite): the target keeps D_801731C0 in $a1 and loads its fields through it, with the global address recomputed per use, while the rewrite loads the pointer into $s4 once; the target also uses sh/jal ordering and a j to the loop head at +0x2c0 that the rewrite does not produce.\nNext step: start from the saved C (not the FLD rewrite) under -O2 -g, and make the D_801731C0 global a fresh load at each use (declared volatile as in the saved C) to see if the register and ordering pattern moves toward the target.",
+  "by": "claude-haiku-126",
+  "created_at": 1797969268.852274,
+  "score_before": 6985,
+  "score_after": 6985
+ },
+ {
+  "function": "func_8004DAC4",
+  "text": "Best now 6200 (revision 5c5e48e69318fbc56fb5): volatile D_801731C0 extern plus `u16 var_s2`. Not exact. Tried: volatile global (6985 -> 6205), u16 loop counter (-> 6200). Remaining: arg0 kept in $s2 instead of $s3; the target loads &D_801731C0 once per group (lui+addiu, then lw) while ours recomputes lui/lw per access; the loop tail calls differ (target jumps to func_8004DAC4+0x2c0, i.e. block tail; ours jumps into func_8004DDB0). try_local_repairs timed out without variants. Next step: make the global address one local pointer (`void *volatile *gp = &D_801731C0;`) and check the tail block for the missing `lw $v1,0x10(...)` before touching registers.",
+  "by": "claude-haiku-126",
+  "created_at": 1797984276.99171,
+  "score_before": 6985,
+  "score_after": 6200,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c64e399271f38a8bfa575aedb64c09e68e28abc695af70378b305f7474034e3e"
+ },
+ {
+  "function": "func_8004DAC4",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 6295 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 7135 under its own settings (the saved C: 6200); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109228.988014,
+  "score_before": 6200,
+  "score_after": 6295,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c64e399271f38a8bfa575aedb64c09e68e28abc695af70378b305f7474034e3e"
  }
 ]
