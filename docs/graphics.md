@@ -24,13 +24,13 @@ The game's own code for graphics, and why each function is listed. A reason is a
 | Address | Function | What it does | Why it's here | Based on |
 | --- | --- | --- | --- | --- |
 | `0x8005BA80` | [decodeTextureBlocks](../src/main_047BE8/decodeTextureBlocks.c "[[decodeTextureBlocks]]") |  | Its name | Matched C |
-| `0x8005C44C` | [func\_8005C44C](../src/main_047BE8/func_8005C44C.c "[[func_8005C44C]]") |  | Calls osViBlack, osViSetMode | Not matched yet |
-| `0x8005C5F0` | [func\_8005C5F0](../src/main_047BE8/func_8005C5F0.c "[[func_8005C5F0]]") |  | Calls osViSetEvent | Not matched yet |
+| `0x8005C44C` | [func\_8005C44C](../src/main_047BE8/func_8005C44C.c "[[func_8005C44C]]") |  | Calls osViBlack, osViSetMode | Matched C |
+| `0x8005C5F0` | [func\_8005C5F0](../src/main_047BE8/func_8005C5F0.c "[[func_8005C5F0]]") |  | Calls osViSetEvent | Matched C |
 | `0x8005C984` | [runGfxMessageLoop](../src/main_047BE8/runGfxMessageLoop.c "[[runGfxMessageLoop]]") |  | Its name | Matched C |
 | `0x8005CB80` | [func\_8005CB80](../src/main_047BE8/func_8005CB80.c "[[func_8005CB80]]") |  | Calls osViBlack, osViSetMode, osViSetSpecialFeatures and 1 more | Matched C |
 | `0x8005CF00` | [func\_8005CF00](../src/main_047BE8/func_8005CF00.c "[[func_8005CF00]]") |  | Calls osViBlack, osViSetMode | Matched C |
 | `0x8005CF98` | [requestGfxPump](../src/main_047BE8/requestGfxPump.c "[[requestGfxPump]]") |  | Its name | Matched C |
-| `0x8005E198` | [func\_8005E198](../src/main_047BE8/func_8005E198.c "[[func_8005E198]]") |  | Calls guFrustum, guMtxIdent | Not matched yet |
+| `0x8005E198` | [func\_8005E198](../src/main_047BE8/func_8005E198.c "[[func_8005E198]]") |  | Calls guFrustum, guMtxIdent | Matched C |
 
 ## Library functions
 

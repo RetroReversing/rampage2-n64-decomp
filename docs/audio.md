@@ -38,26 +38,26 @@ The game's own code for sound and music, and why each function is listed. A reas
 
 | Address | Function | What it does | Why it's here | Based on |
 | --- | --- | --- | --- | --- |
-| `0x8005C44C` | [func\_8005C44C](../src/main_047BE8/func_8005C44C.c "[[func_8005C44C]]") |  | Calls osAiSetFrequency | Not matched yet |
+| `0x8005C44C` | [func\_8005C44C](../src/main_047BE8/func_8005C44C.c "[[func_8005C44C]]") |  | Calls osAiSetFrequency | Matched C |
 | `0x8005D0E8` | [func\_8005D0E8](../src/main_047BE8/func_8005D0E8.c "[[func_8005D0E8]]") |  | Calls alHeapDBAlloc | Matched C |
-| `0x8005D158` | [func\_8005D158](../src/main_047BE8/func_8005D158.c "[[func_8005D158]]") |  | Calls alHeapDBAlloc, alHeapInit | Not matched yet |
-| `0x8006190C` | [func\_8006190C](../src/main_047BE8/func_8006190C.c "[[func_8006190C]]") |  | Calls osAiSetFrequency | Not matched yet |
-| `0x80061B00` | [func\_80061B00](../src/main_047BE8/func_80061B00.c "[[func_80061B00]]") |  | Calls alHeapDBAlloc, alInit, alLink | Not matched yet |
-| `0x800620C8` | [func\_800620C8](../src/main_047BE8/func_800620C8.c "[[func_800620C8]]") |  | Calls alAudioFrame | Not matched yet |
-| `0x80062278` | [func\_80062278](../src/main_047BE8/func_80062278.c "[[func_80062278]]") |  | Calls alLink, alUnlink | Not matched yet |
-| `0x80062480` | [func\_80062480](../src/main_047BE8/func_80062480.c "[[func_80062480]]") |  | Calls alLink, alUnlink | Not matched yet |
+| `0x8005D158` | [func\_8005D158](../src/main_047BE8/func_8005D158.c "[[func_8005D158]]") |  | Calls alHeapDBAlloc, alHeapInit | Matched C |
+| `0x8006190C` | [func\_8006190C](../src/main_047BE8/func_8006190C.c "[[func_8006190C]]") |  | Calls osAiSetFrequency | Matched C |
+| `0x80061B00` | [func\_80061B00](../src/main_047BE8/func_80061B00.c "[[func_80061B00]]") |  | Calls alHeapDBAlloc, alInit, alLink | Matched C |
+| `0x800620C8` | [func\_800620C8](../src/main_047BE8/func_800620C8.c "[[func_800620C8]]") |  | Calls alAudioFrame | Matched C |
+| `0x80062278` | [func\_80062278](../src/main_047BE8/func_80062278.c "[[func_80062278]]") |  | Calls alLink, alUnlink | Matched C |
+| `0x80062480` | [func\_80062480](../src/main_047BE8/func_80062480.c "[[func_80062480]]") |  | Calls alLink, alUnlink | Matched C |
 | `0x800625D0` | [func\_800625D0](../src/main_047BE8/func_800625D0.c "[[func_800625D0]]") |  | Calls alClose | Matched C |
 | `0x80062600` | [func\_80062600](../src/main_047BE8/func_80062600.c "[[func_80062600]]") |  | Calls alSynAddPlayer | Matched C |
 | `0x8006418C` | [AudioHeap\_ApplySampleBankCache](../src/main_047BE8/AudioHeap_ApplySampleBankCache.c "[[AudioHeap_ApplySampleBankCache]]") |  | Its name | Matched C |
-| `0x8006AF64` | [func\_8006AF64](../src/main_047BE8/func_8006AF64.c "[[func_8006AF64]]") |  | Calls alSynAllocVoice, alSynStartVoiceParams | Not matched yet |
-| `0x8006B924` | [func\_8006B924](../src/main_047BE8/func_8006B924.c "[[func_8006B924]]") |  | Calls alSynSetPitch | Not matched yet |
-| `0x8006BBD8` | [func\_8006BBD8](../src/main_047BE8/func_8006BBD8.c "[[func_8006BBD8]]") |  | Calls alSynSetVol | Not matched yet |
-| `0x8006BDFC` | [func\_8006BDFC](../src/main_047BE8/func_8006BDFC.c "[[func_8006BDFC]]") |  | Calls alSynSetPan | Not matched yet |
-| `0x8006C0D8` | [func\_8006C0D8](../src/main_047BE8/func_8006C0D8.c "[[func_8006C0D8]]") |  | Calls alSynSetPan | Not matched yet |
-| `0x8006C2E4` | [func\_8006C2E4](../src/main_047BE8/func_8006C2E4.c "[[func_8006C2E4]]") |  | Calls alSynFreeVoice, alSynStopVoice | Not matched yet |
-| `0x8006C3F8` | [func\_8006C3F8](../src/main_047BE8/func_8006C3F8.c "[[func_8006C3F8]]") |  | Calls alSynSetVol | Not matched yet |
-| `0x8006C4BC` | [func\_8006C4BC](../src/main_047BE8/func_8006C4BC.c "[[func_8006C4BC]]") |  | Calls alSynSetVol | Not matched yet |
-| `0x8006C584` | [func\_8006C584](../src/main_047BE8/func_8006C584.c "[[func_8006C584]]") |  | Calls alSynSetVol | Not matched yet |
+| `0x8006AF64` | [func\_8006AF64](../src/main_047BE8/func_8006AF64.c "[[func_8006AF64]]") |  | Calls alSynAllocVoice, alSynStartVoiceParams | Matched C |
+| `0x8006B924` | [func\_8006B924](../src/main_047BE8/func_8006B924.c "[[func_8006B924]]") |  | Calls alSynSetPitch | Matched C |
+| `0x8006BBD8` | [func\_8006BBD8](../src/main_047BE8/func_8006BBD8.c "[[func_8006BBD8]]") |  | Calls alSynSetVol | Matched C |
+| `0x8006BDFC` | [func\_8006BDFC](../src/main_047BE8/func_8006BDFC.c "[[func_8006BDFC]]") |  | Calls alSynSetPan | Matched C |
+| `0x8006C0D8` | [func\_8006C0D8](../src/main_047BE8/func_8006C0D8.c "[[func_8006C0D8]]") |  | Calls alSynSetPan | Matched C |
+| `0x8006C2E4` | [func\_8006C2E4](../src/main_047BE8/func_8006C2E4.c "[[func_8006C2E4]]") |  | Calls alSynFreeVoice, alSynStopVoice | Matched C |
+| `0x8006C3F8` | [func\_8006C3F8](../src/main_047BE8/func_8006C3F8.c "[[func_8006C3F8]]") |  | Calls alSynSetVol | Matched C |
+| `0x8006C4BC` | [func\_8006C4BC](../src/main_047BE8/func_8006C4BC.c "[[func_8006C4BC]]") |  | Calls alSynSetVol | Matched C |
+| `0x8006C584` | [func\_8006C584](../src/main_047BE8/func_8006C584.c "[[func_8006C584]]") |  | Calls alSynSetVol | Matched C |
 | `0x80078080` | [\_pullSubFrame](../src/main_047BE8/_pullSubFrame.c "[[_pullSubFrame]]") |  | Calls _getRate | Matched C |
 
 ## Library functions

@@ -8,25 +8,135 @@ Found from the vtables constructors store. The size is the least it can be: the 
 
 | Class | Virtual table | Base class | Virtual functions | Fields seen | At least | Methods |
 | --- | --- | --- | --- | --- | --- | --- |
-| `D_80096000` | `0x80096000` |  | 1 | 0 | 4 bytes | 1: [func\_80043568](../src/main_025364/func_80043568.c "[[func_80043568]]") |
-| `D_8009D19C` | `0x8009D19C` |  | 1 | 0 | 4 bytes | 1: [func\_80043568](../src/main_025364/func_80043568.c "[[func_80043568]]") |
-| `D_8009D150` | `0x8009D150` |  | 1 | 0 | 4 bytes | 1: [func\_80043568](../src/main_025364/func_80043568.c "[[func_80043568]]") |
 | `D_8009D398` | `0x8009D398` |  | 1 | 0 | 4 bytes | 1: [func\_80046338](../src/main_025364/func_80046338.c "[[func_80046338]]") |
 | `D_8009D330` | `0x8009D330` |  | 1 | 0 | 4 bytes | 1: [func\_80046338](../src/main_025364/func_80046338.c "[[func_80046338]]") |
-| `D_8009D28C` | `0x8009D28C` |  | 1 | 0 | 4 bytes | 1: [func\_80043568](../src/main_025364/func_80043568.c "[[func_80043568]]") |
-| `D_8009D55C` | `0x8009D55C` |  | 1 | 0 | 4 bytes | 1: [func\_80043568](../src/main_025364/func_80043568.c "[[func_80043568]]") |
-| `D_80095D94` | `0x80095D94` |  | 1 | 0 | 4 bytes | 1: [func\_80043568](../src/main_025364/func_80043568.c "[[func_80043568]]") |
-| `D_80095F98` | `0x80095F98` |  | 1 | 0 | 4 bytes | 1: [func\_80043568](../src/main_025364/func_80043568.c "[[func_80043568]]") |
-| `D_800A0EE0` | `0x800A0EE0` |  | 1 | 0 | 4 bytes | 1: [func\_80044514](../src/main_025364/func_80044514.c "[[func_80044514]]") |
-| `D_800A0EF0` | `0x800A0EF0` |  | 1 | 0 | 4 bytes | 1: [func\_80044514](../src/main_025364/func_80044514.c "[[func_80044514]]") |
+| `D_80096000` | `0x80096000` |  | 1 | 0 | 4 bytes | 1: [func\_80043568](../src/main_025364/func_80043568.c "[[func_80043568]]") |
 | `D_800A5A4C` | `0x800A5A4C` |  | 1 | 0 | 4 bytes | 1: [func\_80046EC0](../src/main_025364/func_80046EC0.c "[[func_80046EC0]]") |
 | `D_800A59FC` | `0x800A59FC` |  | 1 | 0 | 4 bytes | 1: [func\_80046EC0](../src/main_025364/func_80046EC0.c "[[func_80046EC0]]") |
+| `D_800A0EE0` | `0x800A0EE0` |  | 1 | 0 | 4 bytes | 1: [func\_80044514](../src/main_025364/func_80044514.c "[[func_80044514]]") |
+| `D_800A0EF0` | `0x800A0EF0` |  | 1 | 0 | 4 bytes | 1: [func\_80044514](../src/main_025364/func_80044514.c "[[func_80044514]]") |
+| `D_80095D94` | `0x80095D94` |  | 1 | 0 | 4 bytes | 1: [func\_80043568](../src/main_025364/func_80043568.c "[[func_80043568]]") |
+| `D_80095F98` | `0x80095F98` |  | 1 | 0 | 4 bytes | 1: [func\_80043568](../src/main_025364/func_80043568.c "[[func_80043568]]") |
+| `D_8009609C` | `0x8009609C` |  | 1 | 0 | 4 bytes | 1: [func\_80033EC8](../src/main_025364/func_80033EC8.c "[[func_80033EC8]]") |
+| `D_8009D28C` | `0x8009D28C` |  | 1 | 0 | 4 bytes | 1: [func\_80043568](../src/main_025364/func_80043568.c "[[func_80043568]]") |
+| `D_8009D19C` | `0x8009D19C` |  | 1 | 0 | 4 bytes | 1: [func\_80043568](../src/main_025364/func_80043568.c "[[func_80043568]]") |
+| `D_8009D150` | `0x8009D150` |  | 1 | 0 | 4 bytes | 1: [func\_80043568](../src/main_025364/func_80043568.c "[[func_80043568]]") |
 | `D_80088180` | `0x80088180` |  | 1 | 2 | 48 bytes | 1: [func\_80040DD0](../src/main_025364/func_80040DD0.c "[[func_80040DD0]]") |
 | `D_80088208` | `0x80088208` |  | 1 | 0 | 4 bytes | 1: [func\_80040310](../src/main_025364/func_80040310.c "[[func_80040310]]") |
-| `D_8009609C` | `0x8009609C` |  | 1 | 0 | 4 bytes | 1: [func\_80033EC8](../src/main_025364/func_80033EC8.c "[[func_80033EC8]]") |
+| `D_8009D55C` | `0x8009D55C` |  | 1 | 0 | 4 bytes | 1: [func\_80043568](../src/main_025364/func_80043568.c "[[func_80043568]]") |
+
+```c
+class D_8009D398: vtable at 0x8009D398, 1 virtual functions from +0x8
+size: at least 0x4 bytes (the furthest field its functions touch)
+
+fields (offset: type, the functions that use it):
+  +0x00: vtable pointer
+
+virtual functions (slot: offset in the vtable, function; a virtual call loads vtable+offset):
+  0 (+0x8): func_80046338, new
+```
+
+```c
+class D_8009D330: vtable at 0x8009D330, 1 virtual functions from +0x8
+size: at least 0x4 bytes (the furthest field its functions touch)
+
+fields (offset: type, the functions that use it):
+  +0x00: vtable pointer
+
+virtual functions (slot: offset in the vtable, function; a virtual call loads vtable+offset):
+  0 (+0x8): func_80046338, new
+```
 
 ```c
 class D_80096000: vtable at 0x80096000, 1 virtual functions from +0x8
+size: at least 0x4 bytes (the furthest field its functions touch)
+
+fields (offset: type, the functions that use it):
+  +0x00: vtable pointer
+
+virtual functions (slot: offset in the vtable, function; a virtual call loads vtable+offset):
+  0 (+0x8): func_80043568, new
+```
+
+```c
+class D_800A5A4C: vtable at 0x800A5A4C, 1 virtual functions from +0x8
+size: at least 0x4 bytes (the furthest field its functions touch)
+
+fields (offset: type, the functions that use it):
+  +0x00: vtable pointer
+
+virtual functions (slot: offset in the vtable, function; a virtual call loads vtable+offset):
+  0 (+0x8): func_80046EC0, new
+```
+
+```c
+class D_800A59FC: vtable at 0x800A59FC, 1 virtual functions from +0x8
+size: at least 0x4 bytes (the furthest field its functions touch)
+
+fields (offset: type, the functions that use it):
+  +0x00: vtable pointer
+
+virtual functions (slot: offset in the vtable, function; a virtual call loads vtable+offset):
+  0 (+0x8): func_80046EC0, new
+```
+
+```c
+class D_800A0EE0: vtable at 0x800A0EE0, 1 virtual functions from +0x8
+size: at least 0x4 bytes (the furthest field its functions touch)
+
+fields (offset: type, the functions that use it):
+  +0x00: vtable pointer
+
+virtual functions (slot: offset in the vtable, function; a virtual call loads vtable+offset):
+  0 (+0x8): func_80044514, new
+```
+
+```c
+class D_800A0EF0: vtable at 0x800A0EF0, 1 virtual functions from +0x8
+size: at least 0x4 bytes (the furthest field its functions touch)
+
+fields (offset: type, the functions that use it):
+  +0x00: vtable pointer
+
+virtual functions (slot: offset in the vtable, function; a virtual call loads vtable+offset):
+  0 (+0x8): func_80044514, new
+```
+
+```c
+class D_80095D94: vtable at 0x80095D94, 1 virtual functions from +0x8
+size: at least 0x4 bytes (the furthest field its functions touch)
+
+fields (offset: type, the functions that use it):
+  +0x00: vtable pointer
+
+virtual functions (slot: offset in the vtable, function; a virtual call loads vtable+offset):
+  0 (+0x8): func_80043568, new
+```
+
+```c
+class D_80095F98: vtable at 0x80095F98, 1 virtual functions from +0x8
+size: at least 0x4 bytes (the furthest field its functions touch)
+
+fields (offset: type, the functions that use it):
+  +0x00: vtable pointer
+
+virtual functions (slot: offset in the vtable, function; a virtual call loads vtable+offset):
+  0 (+0x8): func_80043568, new
+```
+
+```c
+class D_8009609C: vtable at 0x8009609C, 1 virtual functions from +0x8
+size: at least 0x4 bytes (the furthest field its functions touch)
+
+fields (offset: type, the functions that use it):
+  +0x00: vtable pointer
+
+virtual functions (slot: offset in the vtable, function; a virtual call loads vtable+offset):
+  0 (+0x8): func_80033EC8, new
+```
+
+```c
+class D_8009D28C: vtable at 0x8009D28C, 1 virtual functions from +0x8
 size: at least 0x4 bytes (the furthest field its functions touch)
 
 fields (offset: type, the functions that use it):
@@ -59,116 +169,6 @@ virtual functions (slot: offset in the vtable, function; a virtual call loads vt
 ```
 
 ```c
-class D_8009D398: vtable at 0x8009D398, 1 virtual functions from +0x8
-size: at least 0x4 bytes (the furthest field its functions touch)
-
-fields (offset: type, the functions that use it):
-  +0x00: vtable pointer
-
-virtual functions (slot: offset in the vtable, function; a virtual call loads vtable+offset):
-  0 (+0x8): func_80046338, new
-```
-
-```c
-class D_8009D330: vtable at 0x8009D330, 1 virtual functions from +0x8
-size: at least 0x4 bytes (the furthest field its functions touch)
-
-fields (offset: type, the functions that use it):
-  +0x00: vtable pointer
-
-virtual functions (slot: offset in the vtable, function; a virtual call loads vtable+offset):
-  0 (+0x8): func_80046338, new
-```
-
-```c
-class D_8009D28C: vtable at 0x8009D28C, 1 virtual functions from +0x8
-size: at least 0x4 bytes (the furthest field its functions touch)
-
-fields (offset: type, the functions that use it):
-  +0x00: vtable pointer
-
-virtual functions (slot: offset in the vtable, function; a virtual call loads vtable+offset):
-  0 (+0x8): func_80043568, new
-```
-
-```c
-class D_8009D55C: vtable at 0x8009D55C, 1 virtual functions from +0x8
-size: at least 0x4 bytes (the furthest field its functions touch)
-
-fields (offset: type, the functions that use it):
-  +0x00: vtable pointer
-
-virtual functions (slot: offset in the vtable, function; a virtual call loads vtable+offset):
-  0 (+0x8): func_80043568, new
-```
-
-```c
-class D_80095D94: vtable at 0x80095D94, 1 virtual functions from +0x8
-size: at least 0x4 bytes (the furthest field its functions touch)
-
-fields (offset: type, the functions that use it):
-  +0x00: vtable pointer
-
-virtual functions (slot: offset in the vtable, function; a virtual call loads vtable+offset):
-  0 (+0x8): func_80043568, new
-```
-
-```c
-class D_80095F98: vtable at 0x80095F98, 1 virtual functions from +0x8
-size: at least 0x4 bytes (the furthest field its functions touch)
-
-fields (offset: type, the functions that use it):
-  +0x00: vtable pointer
-
-virtual functions (slot: offset in the vtable, function; a virtual call loads vtable+offset):
-  0 (+0x8): func_80043568, new
-```
-
-```c
-class D_800A0EE0: vtable at 0x800A0EE0, 1 virtual functions from +0x8
-size: at least 0x4 bytes (the furthest field its functions touch)
-
-fields (offset: type, the functions that use it):
-  +0x00: vtable pointer
-
-virtual functions (slot: offset in the vtable, function; a virtual call loads vtable+offset):
-  0 (+0x8): func_80044514, new
-```
-
-```c
-class D_800A0EF0: vtable at 0x800A0EF0, 1 virtual functions from +0x8
-size: at least 0x4 bytes (the furthest field its functions touch)
-
-fields (offset: type, the functions that use it):
-  +0x00: vtable pointer
-
-virtual functions (slot: offset in the vtable, function; a virtual call loads vtable+offset):
-  0 (+0x8): func_80044514, new
-```
-
-```c
-class D_800A5A4C: vtable at 0x800A5A4C, 1 virtual functions from +0x8
-size: at least 0x4 bytes (the furthest field its functions touch)
-
-fields (offset: type, the functions that use it):
-  +0x00: vtable pointer
-
-virtual functions (slot: offset in the vtable, function; a virtual call loads vtable+offset):
-  0 (+0x8): func_80046EC0, new
-```
-
-```c
-class D_800A59FC: vtable at 0x800A59FC, 1 virtual functions from +0x8
-size: at least 0x4 bytes (the furthest field its functions touch)
-
-fields (offset: type, the functions that use it):
-  +0x00: vtable pointer
-
-virtual functions (slot: offset in the vtable, function; a virtual call loads vtable+offset):
-  0 (+0x8): func_80046EC0, new
-```
-
-```c
 class D_80088180: vtable at 0x80088180, 1 virtual functions from +0x0
 size: at least 0x30 bytes (the furthest field its functions touch)
 
@@ -193,14 +193,14 @@ virtual functions (slot: offset in the vtable, function; a virtual call loads vt
 ```
 
 ```c
-class D_8009609C: vtable at 0x8009609C, 1 virtual functions from +0x8
+class D_8009D55C: vtable at 0x8009D55C, 1 virtual functions from +0x8
 size: at least 0x4 bytes (the furthest field its functions touch)
 
 fields (offset: type, the functions that use it):
   +0x00: vtable pointer
 
 virtual functions (slot: offset in the vtable, function; a virtual call loads vtable+offset):
-  0 (+0x8): func_80033EC8, new
+  0 (+0x8): func_80043568, new
 ```
 
 ## Struct layouts
