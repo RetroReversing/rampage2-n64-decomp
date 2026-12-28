@@ -10195,15 +10195,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:da896738e78e04888fc69b4fd46ff6876d99080374599d68f7ddea8c3acf08cb"
  },
  {
-  "function": "func_800147D4",
-  "text": "Profile probe: this saved C scores 6074 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 6948 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797712871.589108,
-  "score_before": 6948,
-  "score_after": 6074,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:32fff6f31ea3147ec9765d5e0bb0367fffec2340be8bf35972d2a90512d81bab"
- },
- {
   "function": "func_800553A8",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 6280 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 7568 under its own settings (the saved C: 3480); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -31022,15 +31013,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b189394dccf4abb44dff3ce4ab9e0b10857805fad71f91b21ec05ba9b9909ecf"
  },
  {
-  "function": "func_800147D4",
-  "text": "Not matched. Saved best 6948 (m2c draft, goto loop_12). A do-while rewrite of the same logic scores 7128. Target frame is 0x30 with s0..s6 + ra; gcc hoists three invariants into callee-saved regs: s3 = &D_80153F94, s4 = 0x12 (compared with arg0->0x8), s5 = 0x10 (stored to arg0->0xA). Ours keeps none of them, so the frame is 0x28. Target also keeps temp_s6 = D_801731C0 across the whole function and reloads D_801731C0 per field access. Asm facts: loop index starts at 7 (s1) and each failed test sets s1 = s1-1 in the delay slot; success path does the 0x1C000/0x18000 call (0x12 check) then sets arg0->0xA = 0x10 and D_801731C0->0x44 = &D_80098204, then exits. Next step (untested): write the constants as locals (u16 mA_val = 0x10; s32 base = (s32)&D_80153F94) so gcc keeps them in s3..s5 before the loop, and use the draft's goto form for the loop exit.\ndo-while rewrite with break on success\n7128 (saved best 6948); frame 0x28 vs 0x30, no constant hoisting",
-  "by": "claude-haiku-126",
-  "created_at": 1797963413.3905659,
-  "score_before": 6948,
-  "score_after": 6948,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:32fff6f31ea3147ec9765d5e0bb0367fffec2340be8bf35972d2a90512d81bab"
- },
- {
   "function": "func_800158E0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Saved best 5400 (m2c draft, unchanged). Display-list builder: a conditional block writes 12 s16 vertex fields into D_8018EFC8 (offsets 0xBC02..0xBC52, step 0x10) from D_801203A0[0] and a 0x78/0x118/var_a2 expression, then appends 0x30 bytes of GBI words to D_80173EF0 (with the pointer bumped in each store: +8, +0x10, ..., +0x30). Target reloads D_801203A0[0] with `lh` (signed) at each use; the candidate's first use compiles to `lhu`. Try-local-repairs signedness variant (u32 var_a2) changed nothing. Next step (untested): cast each D_801203A0[0] read to s16 at its use, and keep the bump-then-store order exactly as the asm (bump +8, bump +0x10, store word 8, bump +0x18, bump +0x20, bump +0x28, store 0x24, bump +0x30, then the word stores).",
   "by": "claude-haiku-126",
@@ -36731,15 +36713,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a6ea7bba4c80758d2f79072013547e3659d2aa157a8a84e09da18e3de61972bd"
  },
  {
-  "function": "func_800147D4",
-  "text": "Profile probe: the attempt kept under another profile scores 5567 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1538 functions of this project were built with it), the saved C scores 6948 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109192.7975428,
-  "score_before": 6948,
-  "score_after": 5567,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:32fff6f31ea3147ec9765d5e0bb0367fffec2340be8bf35972d2a90512d81bab"
- },
- {
   "function": "func_80018E30",
   "text": "Profile probe: the attempt kept under another profile scores 5610 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), the saved C scores 6935 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -38054,15 +38027,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d066ea818b9f37d8e1a154fcd2cf5d709c53fa461e80c453495abada3b6eecd6"
  },
  {
-  "function": "func_800147D4",
-  "text": "Profile probe: the attempt kept under another profile scores 5567 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1539 functions of this project were built with it), the saved C scores 6948 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798192844.627511,
-  "score_before": 6948,
-  "score_after": 5567,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:32fff6f31ea3147ec9765d5e0bb0367fffec2340be8bf35972d2a90512d81bab"
- },
- {
   "function": "func_8003098C",
   "text": "Profile probe: the attempt kept under another profile scores 3915 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1539 functions of this project were built with it), the saved C scores 4760 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39367,5 +39331,41 @@
   "score_before": 3305,
   "score_after": 3305,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:411743cc9bbbc8f2fee1be063709b472cf1bb91a3fcea27f1faa674e3b5088b4"
+ },
+ {
+  "function": "func_800147D4",
+  "text": "Profile probe: this saved C scores 6074 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 6948 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797712871.589108,
+  "score_before": 6948,
+  "score_after": 6074,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:32fff6f31ea3147ec9765d5e0bb0367fffec2340be8bf35972d2a90512d81bab"
+ },
+ {
+  "function": "func_800147D4",
+  "text": "Not matched. Saved best 6948 (m2c draft, goto loop_12). A do-while rewrite of the same logic scores 7128. Target frame is 0x30 with s0..s6 + ra; gcc hoists three invariants into callee-saved regs: s3 = &D_80153F94, s4 = 0x12 (compared with arg0->0x8), s5 = 0x10 (stored to arg0->0xA). Ours keeps none of them, so the frame is 0x28. Target also keeps temp_s6 = D_801731C0 across the whole function and reloads D_801731C0 per field access. Asm facts: loop index starts at 7 (s1) and each failed test sets s1 = s1-1 in the delay slot; success path does the 0x1C000/0x18000 call (0x12 check) then sets arg0->0xA = 0x10 and D_801731C0->0x44 = &D_80098204, then exits. Next step (untested): write the constants as locals (u16 mA_val = 0x10; s32 base = (s32)&D_80153F94) so gcc keeps them in s3..s5 before the loop, and use the draft's goto form for the loop exit.\ndo-while rewrite with break on success\n7128 (saved best 6948); frame 0x28 vs 0x30, no constant hoisting",
+  "by": "claude-haiku-126",
+  "created_at": 1797963413.3905659,
+  "score_before": 6948,
+  "score_after": 6948,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:32fff6f31ea3147ec9765d5e0bb0367fffec2340be8bf35972d2a90512d81bab"
+ },
+ {
+  "function": "func_800147D4",
+  "text": "Profile probe: the attempt kept under another profile scores 5567 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1538 functions of this project were built with it), the saved C scores 6948 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109192.7975428,
+  "score_before": 6948,
+  "score_after": 5567,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:32fff6f31ea3147ec9765d5e0bb0367fffec2340be8bf35972d2a90512d81bab"
+ },
+ {
+  "function": "func_800147D4",
+  "text": "Profile probe: the attempt kept under another profile scores 5567 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1539 functions of this project were built with it), the saved C scores 6948 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798192844.627511,
+  "score_before": 6948,
+  "score_after": 5567,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:32fff6f31ea3147ec9765d5e0bb0367fffec2340be8bf35972d2a90512d81bab"
  }
 ]
