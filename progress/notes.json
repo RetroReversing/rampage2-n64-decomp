@@ -9709,15 +9709,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:6916f3ce8175dd30a4d0ad4a9c8a90e184167ca4d4e57bdd26dbca4735496914"
  },
  {
-  "function": "func_80069EC8",
-  "text": "Profile probe: this saved C scores 6925 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 8225 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797712851.5964851,
-  "score_before": 8225,
-  "score_after": 6925,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1c8e2c88482adef29437f3374240404736f80396709e7b623900a7c33b0b51ad"
- },
- {
   "function": "func_8006D1E4",
   "text": "Profile probe: this saved C scores 1234 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (61 functions of this project were built with it), 10536 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -29718,15 +29709,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a01ac2d7ee881e180a3fec2d1a1eddff5bfdf96a80a2210df662062fb8a0b349"
  },
  {
-  "function": "func_80069EC8",
-  "text": "No better than saved 8225 (autopilot draft, own flags). My plain-C rewrites scored 9255, 9570 (worse). Facts from target: arg0->m34 is a byte pointer; D_800D0DCC = b[1] | b[2]<<8 is stored and then REREAD from the global (lh) before the range check against arg0->m18 (the reread is not a volatile read; using a volatile cast made it worse); index = arg0->u8@2 * 0x18 (struct stride 24, not 16); table entry at D_80090E10->m0C->m20 + idx2*16 read as s16 (lh) = count; loop body stride 0x50 over D_80090E08; loop continues while the top-of-body counter != 0 and the 0xFF skip still decrements the counter and advances the byte pointer (a2++ runs in the loop-back delay slot). Target byte-loads b[2] before b[1] (lbu, sll 8, or), not lhu. Next step: write the header load as two separate u8 loads in the target order (b2 first), and keep the reread via a second read of D_800D0DCC after the sh with no volatile; the m2c draft's temp_v1 is s32 but the asm uses lh so keep it s16.",
-  "by": "claude-haiku-126",
-  "created_at": 1797960834.851422,
-  "score_before": 8225,
-  "score_after": 8225,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1c8e2c88482adef29437f3374240404736f80396709e7b623900a7c33b0b51ad"
- },
- {
   "function": "func_8005D71C",
   "text": "Best C at 670 (94.0%), revision af8924f7b0416f566067. Structure is right: a dispatch label after the D_8008F934 check, st0/st1/st2 blocks with goto, fail/done exit (ret=1 at the bottom, return 5 for st1 default). r/s1/sp18 types and the findMemCardFile u32 return are confirmed. Remaining diffs: (1) the ROM has two copies of `j dispatch; addiu s0,1` (state0 case 5 at +0x7C and state1 case 0 at +0x13C); the compiler tail-merges them into one, so the jump tables jtbl_800C1E58/1E70/1E98 still differ; (2) the ROM frame is 0x30 (saves s0,s1,s2 only), ours saves s0..s4 with a 0x38 frame. The extra saved regs are the CSE'd addresses &D_8008F930 and &sp18 and arg0 copy. Next step: try making the state-case blocks distinct (e.g. case 5 of st0 goes via a separate label that sets s0 before a goto), or try_local_repairs(families=[structured_backedge, branch_orientation]) on af8924f7b0416f566067.",
   "by": "claude-haiku-126",
@@ -34704,15 +34686,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:8ac5eaf0ba62436d6c0e8768619643cdb89b3e4b3665ab2726126f9622284c3e"
  },
  {
-  "function": "func_80069EC8",
-  "text": "Profile probe: the attempt kept under another profile scores 6825 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), the saved C scores 8225 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109168.993653,
-  "score_before": 8225,
-  "score_after": 6825,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1c8e2c88482adef29437f3374240404736f80396709e7b623900a7c33b0b51ad"
- },
- {
   "function": "func_8004B390",
   "text": "Profile probe: this saved C scores 1575 under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (it releases its frame before `jr ra; nop`, a slot KMC GCC 2.7.2 fills and SN GCC 2.7.2 leaves empty), 1947 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39367,5 +39340,32 @@
   "score_before": 11632,
   "score_after": 13658,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f0bb462485f3a3d08d34de935e99bb556d6675c24a3a2a66faaa0dd18232d571"
+ },
+ {
+  "function": "func_80069EC8",
+  "text": "Profile probe: this saved C scores 6925 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 8225 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797712851.5964851,
+  "score_before": 8225,
+  "score_after": 6925,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1c8e2c88482adef29437f3374240404736f80396709e7b623900a7c33b0b51ad"
+ },
+ {
+  "function": "func_80069EC8",
+  "text": "No better than saved 8225 (autopilot draft, own flags). My plain-C rewrites scored 9255, 9570 (worse). Facts from target: arg0->m34 is a byte pointer; D_800D0DCC = b[1] | b[2]<<8 is stored and then REREAD from the global (lh) before the range check against arg0->m18 (the reread is not a volatile read; using a volatile cast made it worse); index = arg0->u8@2 * 0x18 (struct stride 24, not 16); table entry at D_80090E10->m0C->m20 + idx2*16 read as s16 (lh) = count; loop body stride 0x50 over D_80090E08; loop continues while the top-of-body counter != 0 and the 0xFF skip still decrements the counter and advances the byte pointer (a2++ runs in the loop-back delay slot). Target byte-loads b[2] before b[1] (lbu, sll 8, or), not lhu. Next step: write the header load as two separate u8 loads in the target order (b2 first), and keep the reread via a second read of D_800D0DCC after the sh with no volatile; the m2c draft's temp_v1 is s32 but the asm uses lh so keep it s16.",
+  "by": "claude-haiku-126",
+  "created_at": 1797960834.851422,
+  "score_before": 8225,
+  "score_after": 8225,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1c8e2c88482adef29437f3374240404736f80396709e7b623900a7c33b0b51ad"
+ },
+ {
+  "function": "func_80069EC8",
+  "text": "Profile probe: the attempt kept under another profile scores 6825 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), the saved C scores 8225 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109168.993653,
+  "score_before": 8225,
+  "score_after": 6825,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1c8e2c88482adef29437f3374240404736f80396709e7b623900a7c33b0b51ad"
  }
 ]
