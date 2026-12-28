@@ -13,7 +13,7 @@ void func_8003F5C8(u16 arg0, void *arg1) {
     s32 var_s5;
     u16 i;
     u16 var_s4;
-    u16 temp_s1;
+    s16 temp_s1;
     void *temp_s0;
     u8 *temp_s2;
     u8 *base;
@@ -41,9 +41,9 @@ void func_8003F5C8(u16 arg0, void *arg1) {
             } else if (M2C_FIELD(D_801731C0, u16 *, 0x22) & 0x10) {
                 M2C_FIELD(temp_s2, s32 *, -8) = 1;
             }
-            
             if (temp_s1 != 0) {
-                if ((sp10 >= 0 && var_s4 >= sp10) || (sp10 < 0 && -var_s4 >= sp10)) {
+                s32 t = var_s4 & 0xFFFF;
+                if ((sp10 >= 0 && sp10 <= t) || (sp10 < 0 && -sp10 <= t)) {
                     var_s5 = sp10;
                     var_s4 = temp_s1;
                     M2C_FIELD(D_801731C0, void **, 0x68) = temp_s0;
