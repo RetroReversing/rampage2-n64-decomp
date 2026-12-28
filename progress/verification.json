@@ -234400,6 +234400,98 @@
    "vram": 2147885256,
    "unit": "local_source_1202590845251",
    "mode": "rom"
+  },
+  "func_8006EBA8": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "36d1b741f6ea896b05ab7ceeac8b78684cbdac6b"
+   },
+   "symbols_sha256": "a8a80ae04e23c485e3c2d04024a7da43f57b4304544ef14d74cb9c5eec9fc759",
+   "recorded_at": 1798425568.0773382,
+   "attempt_id": 1202590859380,
+   "source_sha256": "25c1ee4181b7ab011289d5424fb21f63dc85bc6f49444cdd655bad534b56fd2a",
+   "header_sha256": "fee9559256b669303a817a40f12aba8a328e26d6421929b41b43cb17619f57fd",
+   "context_version": 1176,
+   "compiler": {
+    "toolchain": "ido-7.1",
+    "flags": [
+     "-O2",
+     "-mips1",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-woff",
+     "649,838,712"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "ido-7.1",
+    "registry_sha256": "ea87735cbb7ecc9d72af8fc64eff30124cbb7d5b4069bc146c795cd8901aa37b",
+    "install_sha256": "a89e916fb5a463b9f6862f83fe4f534e7bdb08442efb62e910e45801908e2552",
+    "executables": {}
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "ido-7.1",
+     "flags": [
+      "-O2",
+      "-mips1",
+      "-G",
+      "0",
+      "-non_shared",
+      "-Xcpluscomm",
+      "-Wab,-r4300_mul",
+      "-woff",
+      "649,838,712"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "36d1b741f6ea896b05ab7ceeac8b78684cbdac6b",
+     "game_code": "N2PE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/ido-7.1/cc",
+     "-c",
+     "-O2",
+     "-mips1",
+     "-G",
+     "0",
+     "-non_shared",
+     "-Xcpluscomm",
+     "-Wab,-r4300_mul",
+     "-woff",
+     "649,838,712",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "local_source_1202590845533",
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "fee9559256b669303a817a40f12aba8a328e26d6421929b41b43cb17619f57fd"
+   },
+   "target_sha256": "8f62c389c44533fd3f3c7f1ef8f3ba4596c9452bd78f77548624079feb0e7c9f",
+   "relocations_sha256": "c7befed051d2da2b67708604c3c5e50260e1e123b9b0bcd5548deb99e407c8c7",
+   "vram": 2147937192,
+   "unit": "local_source_1202590845533",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -237080,7 +237172,8 @@
   "cc30ff7e01b53182899aec96f76d06ebb5632d7cf1d6f72f2e490ebbcf19ef0a": "typedef struct {\n    u8 b0;\n    u8 b1;\n    u8 b2;\n} Sub;\n\ntypedef struct {\n    u8 pad0[4];\n    s16 h4;\n    u8 pad6[0x34 - 6];\n    Sub *p34;\n} Arg;\n\ntypedef struct {\n    u8 count;\n    u8 pad1;\n    s16 h2;\n} Entry0;\n\ntypedef struct {\n    u8 pad0[6];\n    u8 b6;\n    u8 b7;\n    u8 pad8[2];\n    s16 hA;\n    u8 padC[0x14 - 0xC];\n} Entry1;\n\ntypedef struct {\n    u8 pad[0x18];\n} Entry2;\n\nextern Entry0 *D_800D0E4C;\nextern Entry1 *D_800D0E50;\nextern Entry2 *D_800D0E54;\n\nvoid func_8006C6F8(Arg *, Entry1 *, Entry2 *, u8, u8);\n\nvoid func_8006C934(Arg *arg0) {\n    static s32 D_800D117C;\n    static u8 D_800D1180;\n    static u8 D_800D1181;\n    static u8 D_800D1182;\n    static Entry0 *D_800D1184;\n    static Entry1 *D_800D1188;\n    static Entry2 *D_800D118C;\n\n    D_800D1180 = arg0->p34->b1;\n    D_800D1181 = arg0->p34->b2;\n    D_800D1184 = &D_800D0E4C[arg0->h4];\n    D_800D1182 = D_800D1184->count;\n    D_800D117C = 0;\n    while (D_800D1182--) {\n        D_800D1188 = &D_800D0E50[D_800D1184->h2 + D_800D117C];\n        D_800D118C = &D_800D0E54[D_800D1188->hA];\n        if (D_800D1180 >= D_800D1188->b6 && D_800D1180 <= D_800D1188->b7) {\n            func_8006C6F8(arg0, D_800D1188, D_800D118C, D_800D1180, D_800D1181);\n        }\n        D_800D117C++;\n    }\n}\n",
   "255344d6a5b50606896543ac04f3e3d14d68788a4d135a03ae508af3dc5adcee": "typedef struct {\n    u32 b7 : 1;\n    u32 b6 : 1;\n    u32 b5 : 1;\n    u32 rest : 29;\n    u8 u4;\n    u8 u5;\n    u8 u6;\n    u8 u7;\n    u8 *p8;\n    s32 sC;\n    u32 s10;\n} S;\n\nextern S *D_800D0E3C;\nextern s32 D_800D0E40;\n\nvoid func_8006C234(S *arg0, void *arg1, u8 *arg2, void *arg3, u8 arg4, u8 arg5);\nvoid func_8006C2E4(S *arg0);\n\nvoid func_8006C6F8(void *arg0, u8 *arg1, void *arg2, u8 arg3, u8 arg4) {\n    static s32 D_800D1164;\n    static s32 D_800D1168;\n    static S *D_800D116C;\n    static S *D_800D1170;\n    static s32 D_800D1174;\n    static u32 D_800D1178;\n\n    D_800D1178 = 0xFFFFFFFF;\n    D_800D1174 = 0x100;\n    D_800D1164 = D_800D0E40;\n    D_800D116C = D_800D0E3C;\n    D_800D1170 = NULL;\n    D_800D1168 = 0;\n\n    while (D_800D1164--) {\n        if (!D_800D116C->b7) {\n            func_8006C234(D_800D116C, arg0, arg1, arg2, arg3, arg4);\n            D_800D1168 = 0;\n            break;\n        }\n        if (D_800D116C->u4 <= *arg1) {\n            if (D_800D116C->u4 < D_800D1174) {\n                D_800D1168 = 1;\n                D_800D1174 = D_800D116C->u4;\n                D_800D1178 = D_800D116C->s10;\n                D_800D1170 = D_800D116C;\n            } else if (D_800D116C->b6) {\n                if (D_800D1170->b6) {\n                    if (D_800D116C->s10 < D_800D1178) {\n                        D_800D1168 = 1;\n                        D_800D1174 = D_800D116C->u4;\n                        D_800D1178 = D_800D116C->s10;\n                        D_800D1170 = D_800D116C;\n                    }\n                } else {\n                    D_800D1168 = 1;\n                    D_800D1174 = D_800D116C->u4;\n                    D_800D1178 = D_800D116C->s10;\n                    D_800D1170 = D_800D116C;\n                }\n            } else if (!D_800D1170->b6) {\n                if (D_800D116C->s10 < D_800D1178) {\n                    D_800D1168 = 1;\n                    D_800D1174 = D_800D116C->u4;\n                    D_800D1178 = D_800D116C->s10;\n                    D_800D1170 = D_800D116C;\n                }\n            }\n        }\n        D_800D116C++;\n    }\n    if (D_800D1168) {\n        func_8006C2E4(D_800D1170);\n        func_8006C234(D_800D1170, arg0, arg1, arg2, arg3, arg4);\n    }\n}\n",
   "e0023827b6f10e3ab12e9e5493fa433247b0be1dd673175cd081bda319aa0ad1": "typedef struct {\n    u8 pad0[2];\n    u8 idx;\n    u8 pad3[0x31];\n    u8 *unk34;\n} Arg0;\n\ntypedef struct {\n    u8 pad0[2];\n    s16 defIdx;\n    u8 count;\n    u8 pad5[7];\n    u8 *data;\n    u8 pad10[8];\n} Entry; /* 0x18 */\n\ntypedef struct {\n    s16 count;\n    u8 pad2[14];\n} Def; /* 0x10 */\n\ntypedef struct {\n    u8 pad0[0x20];\n    Def *defs;\n} SubBank;\n\ntypedef struct {\n    u8 pad0[0xC];\n    SubBank *sub;\n} Bank;\n\ntypedef struct {\n    u8 pad0[0x14];\n    s16 unk14;\n    s16 unk16;\n    u8 pad18[4];\n    s32 unk1C;\n    u8 pad20[0x30];\n} Item; /* 0x50 */\n\nextern Item *D_80090E08;\nextern Entry *D_80090E0C;\nextern Bank *D_80090E10;\n\ns32 func_800688DC(void);\ns32 func_800688E4(s16, s16, s16);\n\nvoid func_80069D2C(Arg0 *arg0) {\n    static s16 s_n;\n    static u8 s_cnt;\n    static u8 *s_p;\n    static Item *s_item;\n    static Entry *s_entry;\n\n    s_entry = &D_80090E0C[arg0->idx];\n    s_n = D_80090E10->sub->defs[s_entry->defIdx].count;\n    s_cnt = s_entry->count;\n    s_p = s_entry->data;\n\n    while (s_n--) {\n        if (*s_p != 0xFF) {\n            s_item = &D_80090E08[*s_p];\n            s_item->unk16 = (arg0->unk34[2] << 8) | arg0->unk34[1];\n            s_item->unk1C = func_800688E4(func_800688DC(), s_item->unk14, s_item->unk16);\n            if (--s_cnt == 0) {\n                return;\n            }\n        }\n        s_p++;\n    }\n}\n",
-  "06c4888935354292de9deb43372352dbfa4580d08b403c406a6c36313280a393": "extern u8 D_8007E540[];\nextern u8 D_8007E610[];\nextern s32 D_8007FA40;\nextern s32 D_80092F60;\nextern s32 D_800C2034;\nextern void *D_80090BF0;\nextern s32 D_80090BE8;\nextern s32 D_80090C84;\nextern s32 D_800CE7A0[];\nextern u32 D_800CE810;\nextern s32 D_800CE814;\nextern u32 D_800CE81C;\n\nvoid *alAudioFrame(void *, s32 *, s16 *, s32);\nvoid func_8006879C(void *, s32, s32);\nu32 func_80071DC0(void);\nvoid func_80071DD0(s32, s32);\ns32 osVirtualToPhysical(s32);\nvoid func_80062480(void);\n\nvoid *func_800620C8(void *arg0) {\n    s32 pad;\n    s32 sp38;\n    void *var_v1;\n    s32 cmdLen;\n    s32 pad2;\n\n    func_80062480();\n    sp38 = osVirtualToPhysical(*(s32 *)arg0);\n    if (D_80090BF0 != NULL) {\n        func_80071DD0(*(s32 *)D_80090BF0, *(s16 *)((u8 *)D_80090BF0 + 4) * 4);\n    }\n    *(s16 *)((u8 *)arg0 + 4) = (((D_800CE814 - (func_80071DC0() >> 2)) + D_80090C84) & 0xFFF0) + 0x10;\n    if ((u32)*(s16 *)((u8 *)arg0 + 4) < D_800CE810) {\n        *(s16 *)((u8 *)arg0 + 4) = D_800CE810;\n    }\n    var_v1 = alAudioFrame((void *)D_800CE7A0[D_80090BE8], &cmdLen, (s16 *)sp38, *(s16 *)((u8 *)arg0 + 4));\n    if (D_800CE81C < (u32)cmdLen) {\n        func_8006879C(&D_800C2034, 0, 0);\n    }\n    *(s32 *)((u8 *)arg0 + 8) = 2;\n    *(s32 *)((u8 *)arg0 + 0xC) = 0;\n    *(s32 *)((u8 *)arg0 + 0x10) = (s32)D_8007E540;\n    *(s32 *)((u8 *)arg0 + 0x14) = (s32)(D_8007E610 - D_8007E540);\n    *(s32 *)((u8 *)arg0 + 0x18) = (s32)&D_8007FA40;\n    *(s32 *)((u8 *)arg0 + 0x20) = (s32)&D_80092F60;\n    *(s32 *)((u8 *)arg0 + 0x24) = 0x800;\n    *(s32 *)((u8 *)arg0 + 0x38) = D_800CE7A0[D_80090BE8];\n    *(s32 *)((u8 *)arg0 + 0x3C) = ((s32)((u8 *)var_v1 - D_800CE7A0[D_80090BE8]) >> 3) * 8;\n    *(s32 *)((u8 *)arg0 + 0x28) = 0;\n    *(s32 *)((u8 *)arg0 + 0x2C) = 0;\n    *(s32 *)((u8 *)arg0 + 0x30) = 0;\n    *(s32 *)((u8 *)arg0 + 0x34) = 0;\n    *(s32 *)((u8 *)arg0 + 0x40) = 0;\n    *(s32 *)((u8 *)arg0 + 0x44) = 0;\n    return (u8 *)arg0 + 8;\n}\n"
+  "06c4888935354292de9deb43372352dbfa4580d08b403c406a6c36313280a393": "extern u8 D_8007E540[];\nextern u8 D_8007E610[];\nextern s32 D_8007FA40;\nextern s32 D_80092F60;\nextern s32 D_800C2034;\nextern void *D_80090BF0;\nextern s32 D_80090BE8;\nextern s32 D_80090C84;\nextern s32 D_800CE7A0[];\nextern u32 D_800CE810;\nextern s32 D_800CE814;\nextern u32 D_800CE81C;\n\nvoid *alAudioFrame(void *, s32 *, s16 *, s32);\nvoid func_8006879C(void *, s32, s32);\nu32 func_80071DC0(void);\nvoid func_80071DD0(s32, s32);\ns32 osVirtualToPhysical(s32);\nvoid func_80062480(void);\n\nvoid *func_800620C8(void *arg0) {\n    s32 pad;\n    s32 sp38;\n    void *var_v1;\n    s32 cmdLen;\n    s32 pad2;\n\n    func_80062480();\n    sp38 = osVirtualToPhysical(*(s32 *)arg0);\n    if (D_80090BF0 != NULL) {\n        func_80071DD0(*(s32 *)D_80090BF0, *(s16 *)((u8 *)D_80090BF0 + 4) * 4);\n    }\n    *(s16 *)((u8 *)arg0 + 4) = (((D_800CE814 - (func_80071DC0() >> 2)) + D_80090C84) & 0xFFF0) + 0x10;\n    if ((u32)*(s16 *)((u8 *)arg0 + 4) < D_800CE810) {\n        *(s16 *)((u8 *)arg0 + 4) = D_800CE810;\n    }\n    var_v1 = alAudioFrame((void *)D_800CE7A0[D_80090BE8], &cmdLen, (s16 *)sp38, *(s16 *)((u8 *)arg0 + 4));\n    if (D_800CE81C < (u32)cmdLen) {\n        func_8006879C(&D_800C2034, 0, 0);\n    }\n    *(s32 *)((u8 *)arg0 + 8) = 2;\n    *(s32 *)((u8 *)arg0 + 0xC) = 0;\n    *(s32 *)((u8 *)arg0 + 0x10) = (s32)D_8007E540;\n    *(s32 *)((u8 *)arg0 + 0x14) = (s32)(D_8007E610 - D_8007E540);\n    *(s32 *)((u8 *)arg0 + 0x18) = (s32)&D_8007FA40;\n    *(s32 *)((u8 *)arg0 + 0x20) = (s32)&D_80092F60;\n    *(s32 *)((u8 *)arg0 + 0x24) = 0x800;\n    *(s32 *)((u8 *)arg0 + 0x38) = D_800CE7A0[D_80090BE8];\n    *(s32 *)((u8 *)arg0 + 0x3C) = ((s32)((u8 *)var_v1 - D_800CE7A0[D_80090BE8]) >> 3) * 8;\n    *(s32 *)((u8 *)arg0 + 0x28) = 0;\n    *(s32 *)((u8 *)arg0 + 0x2C) = 0;\n    *(s32 *)((u8 *)arg0 + 0x30) = 0;\n    *(s32 *)((u8 *)arg0 + 0x34) = 0;\n    *(s32 *)((u8 *)arg0 + 0x40) = 0;\n    *(s32 *)((u8 *)arg0 + 0x44) = 0;\n    return (u8 *)arg0 + 8;\n}\n",
+  "25c1ee4181b7ab011289d5424fb21f63dc85bc6f49444cdd655bad534b56fd2a": "s32 func_8006D920(u32 *, s32, s32, void *, void *, s32 *, s32 *);\nvoid func_8006E0E4(s32);\ns32 func_8006E0EC(s32, s32, s32, s32);\n\nextern s32 D_80090E90;\nextern s32 D_80090E94;\nextern u16 D_80090EE4[];\nextern u16 D_80090F24[];\nextern u16 D_80090F64[];\nextern u16 D_80090FA0[];\nextern s32 D_800D1220;\nextern s32 D_800D1224;\nextern u32 D_800D17C8[288];\n\ns32 func_8006EBA8(void) {\n    s32 e;\n    s32 i;\n\n    if (D_80090E90 == 0) {\n        for (i = 0; i < 144; i++) {\n            D_800D17C8[i] = 8;\n        }\n        for (; i < 256; i++) {\n            D_800D17C8[i] = 9;\n        }\n        for (; i < 280; i++) {\n            D_800D17C8[i] = 7;\n        }\n        for (; i < 288; i++) {\n            D_800D17C8[i] = 8;\n        }\n        D_800D1220 = 7;\n        if ((e = func_8006D920(D_800D17C8, 288, 257, D_80090EE4, D_80090F24, &D_80090E90, &D_800D1220)) != 0) {\n            D_80090E90 = 0;\n            return e;\n        }\n        for (e = 0; e < 30; e++) {\n            D_800D17C8[e] = 5;\n        }\n        D_800D1224 = 5;\n        if ((e = func_8006D920(D_800D17C8, 30, 0, D_80090F64, D_80090FA0, &D_80090E94, &D_800D1224)) != 0 && e != 2) {\n            func_8006E0E4(D_80090E90);\n            D_80090E90 = 0;\n            D_80090E94 = 0;\n            return e;\n        }\n    }\n    return func_8006E0EC(D_80090E90, D_80090E94, D_800D1220, D_800D1224);\n}\n"
  },
  "headers": {
   "fee9559256b669303a817a40f12aba8a328e26d6421929b41b43cb17619f57fd": "/* context.h for RAMPAGE2: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
