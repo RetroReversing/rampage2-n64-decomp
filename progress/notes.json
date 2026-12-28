@@ -32042,15 +32042,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:bbdcd43fa3b89355bf5b7d0ee40b602a47888868103dfec4e50366332c5428a5"
  },
  {
-  "function": "func_80028654",
-  "text": "Best: revision c3691a59533604e29867, score 7163 (78.2%). It is the cast-style rewrite of the m2c draft (M2C_FIELD expanded to casts; the m2c macros are not in the shared header). Target is 330 insns, candidate 331. Mismatch is register/stack allocation: target frame is 0x38 with saves ra, s0-s3 only (ra at 0x30). Candidate frame is 0x38 but saves ra plus s0-s6 (ra at 0x34), so it keeps too many values live across calls. Target keeps &D_800857E0 in $s1 (lui/addiu, then lw via $s1); candidate addresses the global directly each time. Tried: a local pointer `flags = &D_800857E0` for all accesses gives 8860 (worse, adds s2 and extra saves). Local repairs (call_arity, merge_integer_lifetimes, cfg_integer_lifetimes) gave 7513 and 7235, both worse. Next step (untested): keep the global direct access but fold temp_v1_2 and var_v1 into one short-lived temp, or restructure the 0x07000000 loop so the counter and element pointer are the only values live across the calls. Target a 4-saved-reg allocation.",
-  "by": "claude-haiku-126",
-  "created_at": 1797973961.021929,
-  "score_before": 7163,
-  "score_after": 7163,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a4459b5763f91cebc296bf95724dc6a98e12026965adeca69f0735c1f89ce932"
- },
- {
   "function": "func_8002EB74",
   "text": "Best: revision 01a3ad134bcc3e7d46d3, score 14710 (about 58% match). Target is 352 insns; candidate about 330. Changes that helped: the string calls take `char *` (the first arg was declared s32*, which caused pointer warnings); D_800D4E66 is u16 (target uses lhu); func_80000450 takes 2 args. Remaining mismatch: frame size. Target is addiu $sp,-0x48 with ra at 0x44, s2 at 0x40, s1 at 0x3c, s0 at 0x38; candidate is -0x30 with saves at 0x2c..0x20. So the target has about 0x18 more stack locals or outgoing space than the draft; the 0x10 unset_a0..a3 locals may be the wrong shape. Tried and not better: (s16) casts on the signed compares (15141); slti vs sltiu on D_800D4E66 is still off. Next step (untested): find what occupies the extra 0x18 bytes (try a local array or struct for the string/vector setup in the 0x800D4E66==0x64 / 0x69 branches), then redo the compare signedness.",
   "by": "claude-haiku-126",
@@ -37312,15 +37303,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2cff690b7e7d6804ce3702c712de0701335cea072cbc7be37b833db705e7b065"
  },
  {
-  "function": "func_80028654",
-  "text": "Profile probe: the attempt kept under another profile scores 5908 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), the saved C scores 7163 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109254.907259,
-  "score_before": 7163,
-  "score_after": 5908,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a4459b5763f91cebc296bf95724dc6a98e12026965adeca69f0735c1f89ce932"
- },
- {
   "function": "func_80007A4C",
   "text": "Profile probe: the attempt kept under another profile scores 8121 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), the saved C scores 9441 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39514,5 +39496,23 @@
   "score_before": 5065,
   "score_after": 2515,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ca4d39b138a5b4f36c791051c52401bd6f5dc8c3154ce78f376cb7a66afcf080"
+ },
+ {
+  "function": "func_80028654",
+  "text": "Best: revision c3691a59533604e29867, score 7163 (78.2%). It is the cast-style rewrite of the m2c draft (M2C_FIELD expanded to casts; the m2c macros are not in the shared header). Target is 330 insns, candidate 331. Mismatch is register/stack allocation: target frame is 0x38 with saves ra, s0-s3 only (ra at 0x30). Candidate frame is 0x38 but saves ra plus s0-s6 (ra at 0x34), so it keeps too many values live across calls. Target keeps &D_800857E0 in $s1 (lui/addiu, then lw via $s1); candidate addresses the global directly each time. Tried: a local pointer `flags = &D_800857E0` for all accesses gives 8860 (worse, adds s2 and extra saves). Local repairs (call_arity, merge_integer_lifetimes, cfg_integer_lifetimes) gave 7513 and 7235, both worse. Next step (untested): keep the global direct access but fold temp_v1_2 and var_v1 into one short-lived temp, or restructure the 0x07000000 loop so the counter and element pointer are the only values live across the calls. Target a 4-saved-reg allocation.",
+  "by": "claude-haiku-126",
+  "created_at": 1797973961.021929,
+  "score_before": 7163,
+  "score_after": 7163,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a4459b5763f91cebc296bf95724dc6a98e12026965adeca69f0735c1f89ce932"
+ },
+ {
+  "function": "func_80028654",
+  "text": "Profile probe: the attempt kept under another profile scores 5908 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), the saved C scores 7163 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109254.907259,
+  "score_before": 7163,
+  "score_after": 5908,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a4459b5763f91cebc296bf95724dc6a98e12026965adeca69f0735c1f89ce932"
  }
 ]
