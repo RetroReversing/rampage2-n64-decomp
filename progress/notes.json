@@ -8962,15 +8962,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:6dc843afd49bf0b4163a7c3b44241016ee37991aec3aa830f3a8da3a5d57c9dc"
  },
  {
-  "function": "func_8006A210",
-  "text": "Profile probe: this saved C scores 6370 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 8410 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797712789.603188,
-  "score_before": 8410,
-  "score_after": 6370,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:9bf2033430715fd658cf76e65b32a0294fceec7313d0169194bc264d8c12ccb4"
- },
- {
   "function": "func_8004FD00",
   "text": "Profile probe: this saved C scores 1315 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 1775 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -29337,15 +29328,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b02c5349f365a03b904f84f00b9d40f8658babfe3afaa54f0f69cf21200b41de"
  },
  {
-  "function": "func_8006A210",
-  "text": "Not matched. Saved best is 8410 (draft-derived, own profile). My rewrite gave 8740 (rev 6739a2de4a99d45846b8) and 8740 again with (x*3)*8 for the 0x18 stride (rev 0758b87e0fb2071f89ea). Both are worse than the saved best.\n\nTarget facts:\n- The entry index is arg0[2]*0x18, computed as x*3 then <<3 (sll/subu/sll). Load order: lbu a0+2 first, then the D_80090E10 base, then +0xC, +0x20, lh of the table at 0x10 stride.\n- The loop counter n is kept in $a1 (decremented inside the FF-skip path), while the per-iteration v1 is kept in $a3 for the zero test.\n- Early return stores D_800D0E00 = a2, D_800D0DFE = 0, D_800D0DFC = v1 (the un-decremented v1).\n- Mismatch of the saved 8410 comes from the register and load order at entry, not the loop logic.\n\nNext step: start from the saved 8410 draft and change only the entry load order (lbu t6 first, then lui t8 for D_80090E0C) with compile_patch.\nx*3*8 stride; typed locals for loop body\n8740 (worse than saved 8410)",
-  "by": "claude-haiku-126",
-  "created_at": 1797943375.506708,
-  "score_before": 8410,
-  "score_after": 8410,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:9bf2033430715fd658cf76e65b32a0294fceec7313d0169194bc264d8c12ccb4"
- },
- {
   "function": "func_8006B574",
   "text": "Not matched. Saved best is 5291 (the m2c draft, rev 649df5911a2be6334b58). My rewrite scored 9377 (rev a56fa4b6898b05dfa0ad), so the draft is better.\n\nTarget facts:\n- Frame 0x20, saves ra (0x1C) and s0 (0x18) only. The loop pointer a0 is the only live register besides s0 (&D_800D0E48).\n- Entry: D_800D10E0 = lbu D_800D0E30+6; if nonzero, D_800D10E4 = D_800D0E40 (written twice: store value, then value-1), D_800D10E8 = D_800D0E3C.\n- Per entry v = a0[0]: bit31 clear -> skip to the count step. Bit31 set -> (bit30 && a0[0x10] < *D_800D0E48) calls func_8006C2E4; else if bit29 && a0[0x10] + a0[8]->u16[0xC] < *D_800D0E48 calls func_8006C584. Both branches store D_800D10E8 = a0 first. Then D_800D10E0--, exit if zero.\n- Count step: t = D_800D10E4; D_800D10E4 = t-1; a0 += 0x14; exit (storing D_800D10E8 = a0) when t == 0.\n\nNext step: start from the saved draft's structure; keep the D_800D10E8 stores exactly where the target has them, and drop the extra temporaries that gave a 0x30 frame.\nstructured for(;;) rewrite with explicit D_800D10E8 stores\n9377 (worse than saved draft 5291)",
   "by": "claude-haiku-126",
@@ -34409,15 +34391,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b02c5349f365a03b904f84f00b9d40f8658babfe3afaa54f0f69cf21200b41de"
  },
  {
-  "function": "func_8006A210",
-  "text": "Profile probe: the attempt kept under another profile scores 5970 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), the saved C scores 8410 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109104.9377,
-  "score_before": 8410,
-  "score_after": 5970,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:9bf2033430715fd658cf76e65b32a0294fceec7313d0169194bc264d8c12ccb4"
- },
- {
   "function": "func_8006ADA8",
   "text": "Profile probe: the attempt kept under another profile scores 1110 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (143 functions of this project were built with it), the saved C scores 4165 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39367,5 +39340,32 @@
   "score_before": 4760,
   "score_after": 3915,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:db4764ed7c19daa7359031efece68ca355adce9fa49ac7c3f8ec7ea48f393d4d"
+ },
+ {
+  "function": "func_8006A210",
+  "text": "Profile probe: this saved C scores 6370 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 8410 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797712789.603188,
+  "score_before": 8410,
+  "score_after": 6370,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:9bf2033430715fd658cf76e65b32a0294fceec7313d0169194bc264d8c12ccb4"
+ },
+ {
+  "function": "func_8006A210",
+  "text": "Not matched. Saved best is 8410 (draft-derived, own profile). My rewrite gave 8740 (rev 6739a2de4a99d45846b8) and 8740 again with (x*3)*8 for the 0x18 stride (rev 0758b87e0fb2071f89ea). Both are worse than the saved best.\n\nTarget facts:\n- The entry index is arg0[2]*0x18, computed as x*3 then <<3 (sll/subu/sll). Load order: lbu a0+2 first, then the D_80090E10 base, then +0xC, +0x20, lh of the table at 0x10 stride.\n- The loop counter n is kept in $a1 (decremented inside the FF-skip path), while the per-iteration v1 is kept in $a3 for the zero test.\n- Early return stores D_800D0E00 = a2, D_800D0DFE = 0, D_800D0DFC = v1 (the un-decremented v1).\n- Mismatch of the saved 8410 comes from the register and load order at entry, not the loop logic.\n\nNext step: start from the saved 8410 draft and change only the entry load order (lbu t6 first, then lui t8 for D_80090E0C) with compile_patch.\nx*3*8 stride; typed locals for loop body\n8740 (worse than saved 8410)",
+  "by": "claude-haiku-126",
+  "created_at": 1797943375.506708,
+  "score_before": 8410,
+  "score_after": 8410,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:9bf2033430715fd658cf76e65b32a0294fceec7313d0169194bc264d8c12ccb4"
+ },
+ {
+  "function": "func_8006A210",
+  "text": "Profile probe: the attempt kept under another profile scores 5970 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), the saved C scores 8410 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109104.9377,
+  "score_before": 8410,
+  "score_after": 5970,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:9bf2033430715fd658cf76e65b32a0294fceec7313d0169194bc264d8c12ccb4"
  }
 ]
