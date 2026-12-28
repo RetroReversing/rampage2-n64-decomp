@@ -9556,15 +9556,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:38d592eed93700041ff25ed1efd95eeb311dd85f6273430111592cb837d07607"
  },
  {
-  "function": "func_80000560",
-  "text": "Profile probe: this saved C scores 1151 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 3111 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797712825.337475,
-  "score_before": 3111,
-  "score_after": 1151,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2f1c2123433a0362c0540c39535ee9d0b539ed06f50900e8b70ba3aa60ab919c"
- },
- {
   "function": "func_80053BC8",
   "text": "Profile probe: this saved C scores 4317 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 (another optimisation level of its compiler), 6327 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -15991,15 +15982,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d6f5ea6589c9676f237cc2549832a9a5336dfdeed00f932962a56d81d73132cc"
  },
  {
-  "function": "func_80000560",
-  "text": "Profile probe: this saved C scores 551 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (900 functions of this project were built with it), 1011 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797781940.039278,
-  "score_before": 1011,
-  "score_after": 551,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2f1c2123433a0362c0540c39535ee9d0b539ed06f50900e8b70ba3aa60ab919c"
- },
- {
   "function": "func_8000D55C",
   "text": "Profile probe: this saved C scores 5 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), 165 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -22061,14 +22043,6 @@
   "score_after": 1058
  },
  {
-  "function": "func_80000560",
-  "text": "Profile probe: this saved C scores 551 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1370 functions of this project were built with it), 1011 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797846862.897098,
-  "score_before": 1011,
-  "score_after": 551
- },
- {
   "function": "func_8001C324",
   "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 1131 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 1457 under its own settings, so func_8001C324 now builds with it (this function only; score 1131). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -24742,15 +24716,6 @@
   "score_before": 1595,
   "score_after": 1335,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4086da6557d5fc0ce8f8a946cca1a1fd5fd57c56a2b18d5b6fdfb6491b5951d0"
- },
- {
-  "function": "func_80000560",
-  "text": "Profile probe: this saved C scores 106 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1465 functions of this project were built with it), 426 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797868870.414005,
-  "score_before": 426,
-  "score_after": 106,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2f1c2123433a0362c0540c39535ee9d0b539ed06f50900e8b70ba3aa60ab919c"
  },
  {
   "function": "func_80059834",
@@ -29123,14 +29088,6 @@
   "score_after": 1766
  },
  {
-  "function": "func_80000560",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Best: score 6 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (the two-repair-operand variant, with the held_D_8012015A block pointer; the target uses addiu $v1,$a0,%lo(D_8012015A) for the held pointer, which this matches). Only difference left: stack frame is 0x20 in ours vs 0x18 in the target (saves ra at 0x14 and s0 at 0x10 in the target). Removing (void)&temp_v0, dropping temp_v0, and dropping the __repair_operand locals all keep the frame at 0x20 (score 6). Direct global access without the held pointer is worse (551). Next step: find what adds 8 bytes of frame (try a version with the 3 func_8001F310 calls restructured, or compile without the (s16) cast on temp_v0_2), not register changes.",
-  "by": "claude-haiku-126",
-  "created_at": 1797935177.571678,
-  "score_before": 426,
-  "score_after": 426
- },
- {
   "function": "func_800059B4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g: 2455 (75.2%), not exact. Changes from the saved C that helped: clamp written as var_a1 < (s32) 0xFFFD8000 (the unsigned literal made the compare sltu; target uses slt), and D_801731C0 as a plain global (not volatile). The volatile pointer version scored 2510 (reloads too often). Remaining diff: register allocation (target keeps the pointer in $a0/$v1 and does lui/lw reloads per store group), and the branch layout for `if (var_a1 < ...)` (target uses beql). Next step: write the first block so the clamp uses the loaded value directly, then compare the first mismatch row at the lui $v0,0xfffd line.",
   "by": "claude-haiku-126",
@@ -32406,15 +32363,6 @@
   "created_at": 1797976610.358703,
   "score_before": 1766,
   "score_after": 1766
- },
- {
-  "function": "func_80000560",
-  "text": "Best: score 6 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g with two repair operands (__repair_operand_1 = D_800D4E54 loaded first, __repair_operand_2 = D_800DDF80 + it, then (void)&temp_v0, held pointer in a block). Only remaining diff: stack frame 0x28 in ours vs 0x18 in target (ra at 0x24 vs 0x14, s0 at 0x20 vs 0x10). Tried, all worse: dropping (void)&temp_v0 with one temp (score 46, load order flips); single local with p pointer (score 26, frame 0x20, regalloc differs); no temps with D_800D4E54 + D_800DDF80 (score 531); held pointer declared at function top with the single repair operand (score 556 under the own profile, frame still 0x28, extra sh to stack slot 0x10). Next step: find what forces the frame to 0x18: the target needs only ra+s0 plus 16 bytes of outgoing args, so try removing the stack-address-taken temp entirely (no (void)&) while keeping the D_800D4E54-first load via a plain expression with an explicit cast.",
-  "by": "claude-haiku-126",
-  "created_at": 1797976785.39146,
-  "score_before": 426,
-  "score_after": 426,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2f1c2123433a0362c0540c39535ee9d0b539ed06f50900e8b70ba3aa60ab919c"
  },
  {
   "function": "func_800059B4",
@@ -35752,15 +35700,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ade51cbe364282b64b1087853d4ac4990f30671a77b630c58589d5c1a92a16ad"
  },
  {
-  "function": "func_80000560",
-  "text": "Profile probe: the attempt kept under another profile scores 6 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1538 functions of this project were built with it), the saved C scores 991 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109147.448423,
-  "score_before": 991,
-  "score_after": 6,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2f1c2123433a0362c0540c39535ee9d0b539ed06f50900e8b70ba3aa60ab919c"
- },
- {
   "function": "func_80012BC0",
   "text": "Profile probe: the attempt kept under another profile scores 2890 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1538 functions of this project were built with it), the saved C scores 3410 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -37588,15 +37527,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ade51cbe364282b64b1087853d4ac4990f30671a77b630c58589d5c1a92a16ad"
  },
  {
-  "function": "func_80000560",
-  "text": "Profile probe: the attempt kept under another profile scores 6 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1539 functions of this project were built with it), the saved C scores 991 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798192814.0714219,
-  "score_before": 991,
-  "score_after": 6,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2f1c2123433a0362c0540c39535ee9d0b539ed06f50900e8b70ba3aa60ab919c"
- },
- {
   "function": "func_8002DBA4",
   "text": "Profile probe: the attempt kept under another profile scores 2870 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1539 functions of this project were built with it), the saved C scores 3885 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -38433,14 +38363,6 @@
   "score_before": 985,
   "score_after": 0,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f6b071deaa94bc51724ec5a7890404756188290c26b73eec12dc927ed9395f77"
- },
- {
-  "function": "func_80000560",
-  "text": "Reached clean score 6 (99/99 instructions identical, only addiu $sp -0x20 vs -0x18) under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g by dropping (void)&temp_v0; and keeping the held u16 *p = &D_8012015A; block plus op1 = D_800D4E54; op2 = D_800DDF80 + op1;. The remaining vars= 8 (frame 32 vs 24) comes from a dead (use (reg:SI 103)) emitted by combine when folding D_80153F94 + func_8001F310(1)*0x21C into lhu $v0, %lo(D_80153F94)($v0) while hoisting $s0 = D_80153F94 for calls 2/3. global leaves reg 103 unallocated (ST_REGS or none; dies in 0 places) and reload1.c:alter_reg allocates vars=8. Tested struct/array/volatile/const/control-flow variants, 26+ KMC flags, SN GCC 2.7.2 toolchains (0001 scores 21 with $at and vars=8), and prove_chain.py --families all (0/375 improved on 6). Volatile/struct forms give vars=0 with $s0 saved but move lui $s0 above sll (score 375).",
-  "by": "manual-f02aaecdd0cb485e",
-  "created_at": 1798401848.274546,
-  "score_before": 426,
-  "score_after": 426
  },
  {
   "function": "func_80006570",
@@ -40025,5 +39947,83 @@
   "score_before": 1080,
   "score_after": 345,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f9022a642b948f01beee6fd62b421af935549ca0e2b20848c53d28bb1f569b15"
+ },
+ {
+  "function": "func_80000560",
+  "text": "Profile probe: this saved C scores 1151 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 3111 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797712825.337475,
+  "score_before": 3111,
+  "score_after": 1151,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2f1c2123433a0362c0540c39535ee9d0b539ed06f50900e8b70ba3aa60ab919c"
+ },
+ {
+  "function": "func_80000560",
+  "text": "Profile probe: this saved C scores 551 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (900 functions of this project were built with it), 1011 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797781940.039278,
+  "score_before": 1011,
+  "score_after": 551,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2f1c2123433a0362c0540c39535ee9d0b539ed06f50900e8b70ba3aa60ab919c"
+ },
+ {
+  "function": "func_80000560",
+  "text": "Profile probe: this saved C scores 551 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1370 functions of this project were built with it), 1011 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797846862.897098,
+  "score_before": 1011,
+  "score_after": 551
+ },
+ {
+  "function": "func_80000560",
+  "text": "Profile probe: this saved C scores 106 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1465 functions of this project were built with it), 426 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797868870.414005,
+  "score_before": 426,
+  "score_after": 106,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2f1c2123433a0362c0540c39535ee9d0b539ed06f50900e8b70ba3aa60ab919c"
+ },
+ {
+  "function": "func_80000560",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best: score 6 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (the two-repair-operand variant, with the held_D_8012015A block pointer; the target uses addiu $v1,$a0,%lo(D_8012015A) for the held pointer, which this matches). Only difference left: stack frame is 0x20 in ours vs 0x18 in the target (saves ra at 0x14 and s0 at 0x10 in the target). Removing (void)&temp_v0, dropping temp_v0, and dropping the __repair_operand locals all keep the frame at 0x20 (score 6). Direct global access without the held pointer is worse (551). Next step: find what adds 8 bytes of frame (try a version with the 3 func_8001F310 calls restructured, or compile without the (s16) cast on temp_v0_2), not register changes.",
+  "by": "claude-haiku-126",
+  "created_at": 1797935177.571678,
+  "score_before": 426,
+  "score_after": 426
+ },
+ {
+  "function": "func_80000560",
+  "text": "Best: score 6 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g with two repair operands (__repair_operand_1 = D_800D4E54 loaded first, __repair_operand_2 = D_800DDF80 + it, then (void)&temp_v0, held pointer in a block). Only remaining diff: stack frame 0x28 in ours vs 0x18 in target (ra at 0x24 vs 0x14, s0 at 0x20 vs 0x10). Tried, all worse: dropping (void)&temp_v0 with one temp (score 46, load order flips); single local with p pointer (score 26, frame 0x20, regalloc differs); no temps with D_800D4E54 + D_800DDF80 (score 531); held pointer declared at function top with the single repair operand (score 556 under the own profile, frame still 0x28, extra sh to stack slot 0x10). Next step: find what forces the frame to 0x18: the target needs only ra+s0 plus 16 bytes of outgoing args, so try removing the stack-address-taken temp entirely (no (void)&) while keeping the D_800D4E54-first load via a plain expression with an explicit cast.",
+  "by": "claude-haiku-126",
+  "created_at": 1797976785.39146,
+  "score_before": 426,
+  "score_after": 426,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2f1c2123433a0362c0540c39535ee9d0b539ed06f50900e8b70ba3aa60ab919c"
+ },
+ {
+  "function": "func_80000560",
+  "text": "Profile probe: the attempt kept under another profile scores 6 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1538 functions of this project were built with it), the saved C scores 991 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109147.448423,
+  "score_before": 991,
+  "score_after": 6,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2f1c2123433a0362c0540c39535ee9d0b539ed06f50900e8b70ba3aa60ab919c"
+ },
+ {
+  "function": "func_80000560",
+  "text": "Profile probe: the attempt kept under another profile scores 6 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1539 functions of this project were built with it), the saved C scores 991 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798192814.0714219,
+  "score_before": 991,
+  "score_after": 6,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2f1c2123433a0362c0540c39535ee9d0b539ed06f50900e8b70ba3aa60ab919c"
+ },
+ {
+  "function": "func_80000560",
+  "text": "Reached clean score 6 (99/99 instructions identical, only addiu $sp -0x20 vs -0x18) under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g by dropping (void)&temp_v0; and keeping the held u16 *p = &D_8012015A; block plus op1 = D_800D4E54; op2 = D_800DDF80 + op1;. The remaining vars= 8 (frame 32 vs 24) comes from a dead (use (reg:SI 103)) emitted by combine when folding D_80153F94 + func_8001F310(1)*0x21C into lhu $v0, %lo(D_80153F94)($v0) while hoisting $s0 = D_80153F94 for calls 2/3. global leaves reg 103 unallocated (ST_REGS or none; dies in 0 places) and reload1.c:alter_reg allocates vars=8. Tested struct/array/volatile/const/control-flow variants, 26+ KMC flags, SN GCC 2.7.2 toolchains (0001 scores 21 with $at and vars=8), and prove_chain.py --families all (0/375 improved on 6). Volatile/struct forms give vars=0 with $s0 saved but move lui $s0 above sll (score 375).",
+  "by": "manual-f02aaecdd0cb485e",
+  "created_at": 1798401848.274546,
+  "score_before": 426,
+  "score_after": 426
  }
 ]
