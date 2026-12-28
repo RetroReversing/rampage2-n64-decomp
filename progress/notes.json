@@ -9583,15 +9583,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2f1c2123433a0362c0540c39535ee9d0b539ed06f50900e8b70ba3aa60ab919c"
  },
  {
-  "function": "func_80053BC8",
-  "text": "Profile probe: this saved C scores 4317 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 (another optimisation level of its compiler), 6327 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797712825.552019,
-  "score_before": 6327,
-  "score_after": 4317,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:3acf537110db12760d4e0a06326f98cde0037b9a5e9985256544fd0831ac7977"
- },
- {
   "function": "func_800059B4",
   "text": "Profile probe: this saved C scores 2650 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 3465 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -30190,15 +30181,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b8faf227b0ac41380cb3391797d927d19cb31007dc65d8bc5617072ac5a035f2"
  },
  {
-  "function": "func_80053BC8",
-  "text": "Not matched. Saved best 4157 (58%) under the project's kmc -O2 profile; search_flags shows no flag variant helps. The last compile (merged shared-jal third block, 5242) is worse: start from saved_best, not the current candidate. Target: three func_800246DC calls (0x442, 0x443, 0x412); D_800DE2F6 = D_80155524, then if D_8018CF88 == k set D_800DE2F6 = D_800D4AAC (k = 0, 1, 2 per block); func_80000760 is called with a0 = (D_800813E6 == 1 ? &D_800A9608 : &D_800A9634), then with (D_800813E8 == 1 ? &D_800A9660 : &D_800A9688); the third takes &D_800A96E0 (EA==1), &D_800A96B4 (EA==0), &D_800A970C (EA==2), else return. Remaining diffs: (1) frame: target puts ra at 0x10 in a 0x18 frame, ours at 0x14; (2) ours keeps a value in $s0 across calls where the target reloads each global and materialises the constants per compare; (3) the target's three tails share one jal via `j`, the ternary/if forms do not. Tried: ternary vs pointer-variable a0 selection (both 4157; the pointer form adds an s0 save), -O1 -fschedule (4455), shared-jal third block (5242). Next step (untested): compile with the globals read in each compare (no cached D_80155524) and check whether the ra offset moves to 0x10; the frame offset is probably the most informative single change.",
-  "by": "claude-haiku-126",
-  "created_at": 1797956595.774099,
-  "score_before": 6327,
-  "score_after": 4157,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:3acf537110db12760d4e0a06326f98cde0037b9a5e9985256544fd0831ac7977"
- },
- {
   "function": "func_8006A080",
   "text": "Not matched. Saved best 10725 under the project's kmc -O2 profile. Under kmc -O1, the recorded 6450 source is still the best I measured; my clean rewrite scored 7105 at -O1 and 10815 at -O2 (both worse, so start from the recorded 6450 or the saved best). Target differences I can read: (1) the first statement is computed as `lbu t7,2(v0)` / `lbu t6,1(v0)` then `sll 8` and `or` (byte 2 loaded first), then the global is stored and immediately reloaded (`lui t3; lh t3,D_800D0DE4`) for the `>= 0` test, which the compiler does not forward; (2) the index `arg0[2] * 0x18` is `lbu t5,2(a0); sll t7,t5,2; subu t7,t7,t5; sll t7,t7,3` (x*3*8 via x*4-x), while ours is `sll 1 / addu / sll 3`; (3) the element pointer is then reloaded from D_80090E0C and D_80090E10 (two separate lui/lw pairs), so the two globals are loaded after the byte load, not before. Tried: m2c-derived loop with goto/continue (6450 at O1), clean for(;;) with explicit break and return (7105 at O1, 10815 at O2). Next step (untested): keep the (x*4-x)*8 index form via `(arg0->u8_2 * 4 - arg0->u8_2) * 8` and load D_80090E10 before D_80090E0C, then check whether the byte-load order follows.",
   "by": "claude-haiku-126",
@@ -35607,15 +35589,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d916ca43f99c61987e9fff18ce458f300816bb0cc6c65ae91338d67c456bdb98"
  },
  {
-  "function": "func_80053BC8",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 4317 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 (another optimisation level of its compiler), 6327 under its own settings (the saved C: 4157); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109148.200852,
-  "score_before": 4157,
-  "score_after": 4317,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:3acf537110db12760d4e0a06326f98cde0037b9a5e9985256544fd0831ac7977"
- },
- {
   "function": "func_80013D98",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 6839 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 8608 under its own settings (the saved C: 6868); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39367,5 +39340,32 @@
   "score_before": 3885,
   "score_after": 2870,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:504a2f6a31cfb0b38ea51ecb3519faddf1df18551728916621ab44194a41fa61"
+ },
+ {
+  "function": "func_80053BC8",
+  "text": "Profile probe: this saved C scores 4317 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 (another optimisation level of its compiler), 6327 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797712825.552019,
+  "score_before": 6327,
+  "score_after": 4317,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:3acf537110db12760d4e0a06326f98cde0037b9a5e9985256544fd0831ac7977"
+ },
+ {
+  "function": "func_80053BC8",
+  "text": "Not matched. Saved best 4157 (58%) under the project's kmc -O2 profile; search_flags shows no flag variant helps. The last compile (merged shared-jal third block, 5242) is worse: start from saved_best, not the current candidate. Target: three func_800246DC calls (0x442, 0x443, 0x412); D_800DE2F6 = D_80155524, then if D_8018CF88 == k set D_800DE2F6 = D_800D4AAC (k = 0, 1, 2 per block); func_80000760 is called with a0 = (D_800813E6 == 1 ? &D_800A9608 : &D_800A9634), then with (D_800813E8 == 1 ? &D_800A9660 : &D_800A9688); the third takes &D_800A96E0 (EA==1), &D_800A96B4 (EA==0), &D_800A970C (EA==2), else return. Remaining diffs: (1) frame: target puts ra at 0x10 in a 0x18 frame, ours at 0x14; (2) ours keeps a value in $s0 across calls where the target reloads each global and materialises the constants per compare; (3) the target's three tails share one jal via `j`, the ternary/if forms do not. Tried: ternary vs pointer-variable a0 selection (both 4157; the pointer form adds an s0 save), -O1 -fschedule (4455), shared-jal third block (5242). Next step (untested): compile with the globals read in each compare (no cached D_80155524) and check whether the ra offset moves to 0x10; the frame offset is probably the most informative single change.",
+  "by": "claude-haiku-126",
+  "created_at": 1797956595.774099,
+  "score_before": 6327,
+  "score_after": 4157,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:3acf537110db12760d4e0a06326f98cde0037b9a5e9985256544fd0831ac7977"
+ },
+ {
+  "function": "func_80053BC8",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 4317 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 (another optimisation level of its compiler), 6327 under its own settings (the saved C: 4157); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109148.200852,
+  "score_before": 4157,
+  "score_after": 4317,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:3acf537110db12760d4e0a06326f98cde0037b9a5e9985256544fd0831ac7977"
  }
 ]
