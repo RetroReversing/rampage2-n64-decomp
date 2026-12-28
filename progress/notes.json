@@ -29245,15 +29245,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:6ae1c35a8a6bda6090ca1018df07f824269a492d7211165af0f0c5f3e3761dc0"
  },
  {
-  "function": "func_8000AA30",
-  "text": "Best candidate revision d6cfc240d19b687849b2, score 2980 (from 3735). Helped: (1) local u16 n = 8 as the wrap bound; (2) separate u16 m for second loop (3010 -> 2985); (3) v = *(u16*)(A+0x58) ^ 1 as one expression (2985 -> 2980). No effect: bottom-tested first loop (if (a2!=0){a1++;continue;} break;); s32 v; moving n = 8 before the load.\n\nStill differs: target keeps v in $v0 through the D_80159210 test (lhu $v0; xori $v0,$v0,1; sh; lui/lhu D at $v1; bnez $v0). Candidate puts v in $v1 (xori $v1,$v0,1) and D in $v0. Target first loop is bottom-tested with a1++ in the back-edge delay slot; exit falls into the AAC0 store block; candidate emits a j back-edge. Target reuses $a3 as the D_80153F94 base pointer in the first path.\n\nNext step: force v into $v0 by restructuring the early D==0 return (e.g. separate the store from the load so v is a single-use temporary), then re-check the loop shapes on revision d6cfc240d19b687849b2.",
-  "by": "claude-haiku-126",
-  "created_at": 1797936857.2517052,
-  "score_before": 3735,
-  "score_after": 2980,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:94e6394293d5d4fc5181ff843e28dbe0c2e3de53aaa8a3fba9a55f300114bc0f"
- },
- {
   "function": "func_8001FDE8",
   "text": "Best: revision d10103ec8d628466ba30, score 115 (from 230). Expanded m2c draft with M2C_FIELD as plain casts; the compare block uses (s16) casts of s4/s5/s1 (no shared var_v0 shift). Instruction shapes now match the target; the remaining 23 differences are registers only: the s3-chain lhu lands in $s5 and the s2-chain lhu in $s4 (target: $s4 and $s5), which also permutes $a0/$a2/$a3 in the compare.\n\nFindings: declaration order of var_s4/var_s5 has no effect. Initialisation order does: s1,s4,s5 = 115 (best); s1,s5,s4 = 145; s4,s1,s5 = 145; s5,s1,s4 = 155. Local repairs (scratch_role_reuse, parameter_carriers, dead_copy_source) had no applicable family.\n\nNext step: try a different spelling of the s3-chain load (e.g. read through a temporary u8 *t = *(u8 **)(temp_s3 + 0x68) before the cast) or move the s2 block before the s3 block, then check whether the lhu registers swap.",
   "by": "claude-haiku-126",
@@ -39287,5 +39278,23 @@
   "score_before": 2260,
   "score_after": 1680,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d20eebb739a00bc2350f91b32ebf252697afadb203d8bd187e79ee113a7d3371"
+ },
+ {
+  "function": "func_8000AA30",
+  "text": "Best candidate revision d6cfc240d19b687849b2, score 2980 (from 3735). Helped: (1) local u16 n = 8 as the wrap bound; (2) separate u16 m for second loop (3010 -> 2985); (3) v = *(u16*)(A+0x58) ^ 1 as one expression (2985 -> 2980). No effect: bottom-tested first loop (if (a2!=0){a1++;continue;} break;); s32 v; moving n = 8 before the load.\n\nStill differs: target keeps v in $v0 through the D_80159210 test (lhu $v0; xori $v0,$v0,1; sh; lui/lhu D at $v1; bnez $v0). Candidate puts v in $v1 (xori $v1,$v0,1) and D in $v0. Target first loop is bottom-tested with a1++ in the back-edge delay slot; exit falls into the AAC0 store block; candidate emits a j back-edge. Target reuses $a3 as the D_80153F94 base pointer in the first path.\n\nNext step: force v into $v0 by restructuring the early D==0 return (e.g. separate the store from the load so v is a single-use temporary), then re-check the loop shapes on revision d6cfc240d19b687849b2.",
+  "by": "claude-haiku-126",
+  "created_at": 1797936857.2517052,
+  "score_before": 3735,
+  "score_after": 2980,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:94e6394293d5d4fc5181ff843e28dbe0c2e3de53aaa8a3fba9a55f300114bc0f"
+ },
+ {
+  "function": "func_8000AA30",
+  "text": "Matched to score 0 (105 insns, rev 2df52b342d3e4cd23276) under existing gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2. Two decisive edits from saved best (1305): (1) Pulled `a2 = a2 - 1;` out of `if (*(u16 *)(p + 0x58) & 1)` with `else { a2 = a2 + 1; }` (1305 -> 600); (2) Changed `short a2` + `a2 = a2 - 1; if ((u16)a2 == 0)` to `u16 a2` + `if (--a2 == 0)` / `while (--a2 != 0)` (600 -> 0). Retained existing saved-best names (`staged_field_global0`, `__repair_staged_field_global0_1`) and self-assign line (not tidied after match).",
+  "by": "manual-82a0ef1cdc6e4a14",
+  "created_at": 1798414792.127974,
+  "score_before": 1305,
+  "score_after": 0,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:94e6394293d5d4fc5181ff843e28dbe0c2e3de53aaa8a3fba9a55f300114bc0f"
  }
 ]

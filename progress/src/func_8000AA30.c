@@ -7,7 +7,7 @@ void func_8000AA30(void *arg0) {
     u8 *A;
     u8 *p;
     
-    short a2;
+    u16 a2;
     u16 v;
     u16 n;
     u16 m;
@@ -36,8 +36,7 @@ void func_8000AA30(void *arg0) {
             if (*(u16 *)(p + 0x58) & 1) {
                 break;
             }
-            a2 = a2 - 1;
-            if ((u16)a2 == 0) {
+            if (--a2 == 0) {
                 break;
             }
             v = v + 1;
@@ -51,18 +50,17 @@ void func_8000AA30(void *arg0) {
     do {
         p = D_80153F94 + v * 0x21C;
         if (*(u16 *)(p + 0x58) & 1) {
-            if (*(s32 *)(p + 0x40) >= 0x1C20 && *(s32 *)(p + 0x40) >= (u16)__repair_staged_field_global0_1) {
+            if (*(s32 *)(p + 0x40) >= 0x1C20 && *(s32 *)(p + 0x40) >= __repair_staged_field_global0_1) {
                 __repair_staged_field_global0_1 = *(s32 *)(p + 0x40);
             }
         }
-        a2 = a2 - 1;
         v = v + 1;
-    } while ((u16)a2 != 0);
+    } while (--a2 != 0);
     a2 = 7;
     v = *(u16 *)(A + 0x56);
     v += 1;
     m = 8;
-    __repair_staged_field_global0_1 = (u16)__repair_staged_field_global0_1;
+    __repair_staged_field_global0_1 = __repair_staged_field_global0_1;
     for (;;) {
         if (v >= m) {
             v = 1;
@@ -72,9 +70,10 @@ void func_8000AA30(void *arg0) {
             if (*(s32 *)(p + 0x40) + 0x12C >= __repair_staged_field_global0_1) {
                 break;
             }
-            a2 = a2 - 1;
+        } else {
+            a2 = a2 + 1;
         }
-        if ((u16)a2 == 0) {
+        if (--a2 == 0) {
             break;
         }
         v = v + 1;
