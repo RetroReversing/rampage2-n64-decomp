@@ -21949,7 +21949,8 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20
   },
   "251136:2147731712": {
    "vram": 2147731712,
@@ -37269,8 +37270,8 @@
   },
   "func_800415E8": {
    "vram": 2147751400,
-   "best_score": 1340,
-   "best_by": "autopilot"
+   "matched_by": "manual-5b579b37e1a74ec0",
+   "readable": false
   },
   "func_8004175C": {
    "vram": 2147751772,

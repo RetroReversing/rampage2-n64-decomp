@@ -22639,14 +22639,6 @@
   "score_after": 890
  },
  {
-  "function": "func_800415E8",
-  "text": "Profile probe: 8 of its 12 nearest matched neighbours were built with it, and this saved C scores 2632 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 2652 under its own settings, so func_800415E8 now builds with it (this function only; score 2632). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797847072.508554,
-  "score_before": 2652,
-  "score_after": 2632
- },
- {
   "function": "func_8003C900",
   "text": "Profile probe: 8 of its 12 nearest matched neighbours were built with it, and this saved C scores 1145 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 1305 under its own settings, so func_8003C900 now builds with it (this function only; score 1145). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -29927,15 +29919,6 @@
   "score_before": 3180,
   "score_after": 960,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:eaec4ea710a2a8f5c85e6d72742bd4eb8b1083e9ee70caaba8b0d1eda56d39ed"
- },
- {
-  "function": "func_800415E8",
-  "text": "Not matched. Best 1695 (saved best, revision 4a10b2521e05bca0529f): the nested if-structure with `(*__base_D_801731C0) = temp_s1; return;` at each exit, where __base = &D_801731C0. Target uses one shared exit that stores s1 back to &D_801731C0 (lui/addiu s2, sw s1,(s2) x4) and keeps s0/s1/s2 live with ra and s0-s2 saved (frame 0x28). Tried: goto-based flat version (3106, the store to the global directly), pointer-base goto version (2320). Both lose the nested layout that the 1695 source has. Remaining diff in the 1695 version is branch layout (`bnel`/`beql` delay-slot stores) and the 0x70 compare branch target. Next step: start from the 1695 source and try writing the three store-and-return exits as `goto` into one shared store label placed after the nested blocks, so the delay-slot stores come out as in the target.\ngoto flat version and pointer-base goto version\n3106 and 2320, both worse than 1695",
-  "by": "claude-haiku-126",
-  "created_at": 1797949557.895152,
-  "score_before": 2632,
-  "score_after": 2320,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:95a2d059cc823134f9cbd82c7209818fd987ad0d4cac2f24d4b380d0a20c3e37"
  },
  {
   "function": "func_80041DFC",
@@ -39296,5 +39279,22 @@
   "score_before": 3160,
   "score_after": 3160,
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:699b4c2975bc13ee910cca32ee3036f4fa3da6ecd58e6c069ef51f59d6c7641a"
+ },
+ {
+  "function": "func_800415E8",
+  "text": "Profile probe: 8 of its 12 nearest matched neighbours were built with it, and this saved C scores 2632 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 2652 under its own settings, so func_800415E8 now builds with it (this function only; score 2632). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797847072.508554,
+  "score_before": 2652,
+  "score_after": 2632
+ },
+ {
+  "function": "func_800415E8",
+  "text": "Not matched. Best 1695 (saved best, revision 4a10b2521e05bca0529f): the nested if-structure with `(*__base_D_801731C0) = temp_s1; return;` at each exit, where __base = &D_801731C0. Target uses one shared exit that stores s1 back to &D_801731C0 (lui/addiu s2, sw s1,(s2) x4) and keeps s0/s1/s2 live with ra and s0-s2 saved (frame 0x28). Tried: goto-based flat version (3106, the store to the global directly), pointer-base goto version (2320). Both lose the nested layout that the 1695 source has. Remaining diff in the 1695 version is branch layout (`bnel`/`beql` delay-slot stores) and the 0x70 compare branch target. Next step: start from the 1695 source and try writing the three store-and-return exits as `goto` into one shared store label placed after the nested blocks, so the delay-slot stores come out as in the target.\ngoto flat version and pointer-base goto version\n3106 and 2320, both worse than 1695",
+  "by": "claude-haiku-126",
+  "created_at": 1797949557.895152,
+  "score_before": 2632,
+  "score_after": 2320,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:95a2d059cc823134f9cbd82c7209818fd987ad0d4cac2f24d4b380d0a20c3e37"
  }
 ]
