@@ -9340,15 +9340,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4d112be02aaa01239955e9011236701e904bb5b11141fcbc2981ebc23e762ad1"
  },
  {
-  "function": "func_8005006C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3998 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 4453 under its own settings (the saved C: 3667); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797712808.02679,
-  "score_before": 3667,
-  "score_after": 3998,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:e84eea7d9abb6cd1acd1c62d8b515852933071476fa85ddf1cb4a9f008f89f62"
- },
- {
   "function": "func_8002DE00",
   "text": "Profile probe: this saved C scores 2900 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 3655 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -15782,15 +15773,6 @@
   "score_before": 915,
   "score_after": 435,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f26383e1f5b8aa29aff47b832c1da5ea3883dbdf67913d0cc550a2c164c3e92c"
- },
- {
-  "function": "func_8005006C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3770 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 4263 under its own settings (the saved C: 3032); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797781906.36242,
-  "score_before": 3032,
-  "score_after": 3770,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:e84eea7d9abb6cd1acd1c62d8b515852933071476fa85ddf1cb4a9f008f89f62"
  },
  {
   "function": "func_80015B68",
@@ -29769,15 +29751,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4c58b6938e3563bb0445320e079733c91ef417a87c6998c7da5c27100209b79f"
  },
  {
-  "function": "func_8005006C",
-  "text": "Best C is revision 5d17363453d3e25aa9d2, score 2859 (67.8%). It uses byte pointers (u8 *s1/s2, stride 0x1C bytes) over &D_80158B40, a single do-while on a2 != 0, and the func_800249B4 call with a branch-selected address. Remaining diff: target frame is 0x28 with s0..s4 saved; candidate frame is 0x30 and also saves s5, so one extra value is live across the loop. Target reloads D_800DE2F2 each iteration and compares with 7 kept in $s4. Next step (untested): hold the 7/8 mode in a local compared against the reloaded global, or drop the a3/v0 temporaries so only s0..s4 are needed. try_local_repairs (stack_padding, spill_normalization) found nothing untried. My claim lapsed during a long repair wait, so the claim is no longer held.",
-  "by": "claude-haiku-126",
-  "created_at": 1797948695.744771,
-  "score_before": 3032,
-  "score_after": 2859,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:e84eea7d9abb6cd1acd1c62d8b515852933071476fa85ddf1cb4a9f008f89f62"
- },
- {
   "function": "func_80064FAC",
   "text": "Not matched. Best is 8196 (revision e30c904b1c7175d33679, the saved-best source with `int *__repair_home0 = &arg0;` declared first). Its frame is 0x30; the target frame is 0x40 with arg0 stored at 0x40($sp) and reloaded in the loop, and saves ra, fp, s7..s0. Tried: plain arg0 with a for-loop rewrite (9955, arg moved to fp, no spill); address-taken home declared after other locals (10299, frame 0x48); rewrite with the saved-best locals (8196, same). Missing: 0x10 more stack and one more saved slot (fp and s7 are both saved in the target). Next step: find a local, e.g. a small struct or a second address-taken temporary, that makes the frame 0x40 without changing the loop body.\naddress-taken arg0 with saved-best locals, plus plain-arg for-loop rewrite\n8196 best; 9955 and 10299 worse",
   "by": "claude-haiku-126",
@@ -34977,15 +34950,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7dbeaba0886fa13f11ce2963d0c32f8ac6539aa335cd8784e51a076e328746d4"
  },
  {
-  "function": "func_8005006C",
-  "text": "Profile probe: the attempt kept under another profile scores 530 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), the saved C scores 2859 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109127.2690392,
-  "score_before": 2859,
-  "score_after": 530,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:e84eea7d9abb6cd1acd1c62d8b515852933071476fa85ddf1cb4a9f008f89f62"
- },
- {
   "function": "func_8000D19C",
   "text": "Profile probe: the attempt kept under another profile scores 3004 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), the saved C scores 3854 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39296,5 +39260,41 @@
   "score_before": 5197,
   "score_after": 2420,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:88d1fee40b5ecaefb43d451543f8f96f6cdfe546b85338dadc62e15c1c059ebd"
+ },
+ {
+  "function": "func_8005006C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3998 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 4453 under its own settings (the saved C: 3667); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797712808.02679,
+  "score_before": 3667,
+  "score_after": 3998,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:e84eea7d9abb6cd1acd1c62d8b515852933071476fa85ddf1cb4a9f008f89f62"
+ },
+ {
+  "function": "func_8005006C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3770 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 4263 under its own settings (the saved C: 3032); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797781906.36242,
+  "score_before": 3032,
+  "score_after": 3770,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:e84eea7d9abb6cd1acd1c62d8b515852933071476fa85ddf1cb4a9f008f89f62"
+ },
+ {
+  "function": "func_8005006C",
+  "text": "Best C is revision 5d17363453d3e25aa9d2, score 2859 (67.8%). It uses byte pointers (u8 *s1/s2, stride 0x1C bytes) over &D_80158B40, a single do-while on a2 != 0, and the func_800249B4 call with a branch-selected address. Remaining diff: target frame is 0x28 with s0..s4 saved; candidate frame is 0x30 and also saves s5, so one extra value is live across the loop. Target reloads D_800DE2F2 each iteration and compares with 7 kept in $s4. Next step (untested): hold the 7/8 mode in a local compared against the reloaded global, or drop the a3/v0 temporaries so only s0..s4 are needed. try_local_repairs (stack_padding, spill_normalization) found nothing untried. My claim lapsed during a long repair wait, so the claim is no longer held.",
+  "by": "claude-haiku-126",
+  "created_at": 1797948695.744771,
+  "score_before": 3032,
+  "score_after": 2859,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:e84eea7d9abb6cd1acd1c62d8b515852933071476fa85ddf1cb4a9f008f89f62"
+ },
+ {
+  "function": "func_8005006C",
+  "text": "Profile probe: the attempt kept under another profile scores 530 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), the saved C scores 2859 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109127.2690392,
+  "score_before": 2859,
+  "score_after": 530,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:e84eea7d9abb6cd1acd1c62d8b515852933071476fa85ddf1cb4a9f008f89f62"
  }
 ]
