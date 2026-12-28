@@ -47,14 +47,14 @@ void func_8003E2E8(void *arg0) {
     if (var_t1 != 0) {
         temp_a3 = M2C_FIELD(arg0, void **, 0x68);
         temp_t2 = M2C_FIELD(temp_a3, s16 *, 0x14);
-        copy_t2 = temp_t2;
         var_s0 = &D_800D4AB0 + 0xA;
+        copy_t2 = temp_t2;
 loop_2:
         temp_a3 = *var_a1;
         if (!(M2C_FIELD(temp_a3, u16 *, 0x6C) & 0x80) && (M2C_FIELD(var_s0, u16 *, -0x16) == 0) && (temp_v1 = M2C_FIELD(var_s0, u16 *, -0x24), (((u32) (temp_v1 - 0x54) < 2U) == 0)) && (temp_v0 = temp_v1 & 0xFFFF, (((temp_v0 != 0x56) & (temp_v0 != 0x8E)) != 0)) && (temp_a0 = M2C_FIELD(var_s0, s16 *, -0x22), temp_v0_3 = temp_a0, (((temp_a0 != 0) & (temp_a0 != 0xB)) != 0)) && ((temp_a0 != 0xE) & (temp_a0 != 1)) && ((u32) ((temp_v0_3 - 5) & 0xFFFF) >= 2U) && ((temp_a0 != 7) & (temp_a0 != 3))) {
             temp_v0_2 = M2C_FIELD(temp_a3, s16 *, 0x14);
             if ((temp_v0_2 - temp_t2) >= 0) {
-                var_v1 = temp_v0_2 - copy_t2;
+                do { var_v1 = temp_v0_2 - copy_t2; } while (0);
             } else {
                 var_v1 = copy_t2 - temp_v0_2;
             }
