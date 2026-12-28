@@ -30301,15 +30301,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:883b6ff59a8dd4ed003bc8c5565c9cfd7fa3a6de420df71f02c21ec85e91ff3e"
  },
  {
-  "function": "func_8004ED78",
-  "text": "No match yet. Best saved remains 4826 (historical autopilot draft); my plain-C rewrite scores 5603 (49%) and does not carry the target frame: target is 0x28 with saves s0-s4+ra and s4 holds the saved D_801731C0, s2 keeps the D_80153F94 base; mine has a 0x30 frame (extra s5 save). Structure is right: slot stride 0x21C (540 bytes; index = counter s1 & 0xFFFF, loop 7..1), skip tests on m58&1, *(m68)->m6C&0x80, m140!=0, func_8003B4A4 result&0xFFFF==0; success calls func_8003BA80(0xA000, slot), arg0->mA=0x10, func_800249B4(D_801731C0, D_80098204); D_801731C0 restored to saved on exit. Tried: local head pointer (5603), direct struct-index slot (5603), both no better. Next step: hoist the slot base into a local (char *base = D_80153F94) and compute slot = base + idx*540 by hand, and drop the a1 temp so the allocator stops needing s5; or use try_local_repairs(families=[spill_normalization, stack_padding]) on the 5603 revision 981ade2381a34f16a91a.",
-  "by": "claude-haiku-126",
-  "created_at": 1797960730.159484,
-  "score_before": 4826,
-  "score_after": 4826,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a01ac2d7ee881e180a3fec2d1a1eddff5bfdf96a80a2210df662062fb8a0b349"
- },
- {
   "function": "func_80069EC8",
   "text": "No better than saved 8225 (autopilot draft, own flags). My plain-C rewrites scored 9255, 9570 (worse). Facts from target: arg0->m34 is a byte pointer; D_800D0DCC = b[1] | b[2]<<8 is stored and then REREAD from the global (lh) before the range check against arg0->m18 (the reread is not a volatile read; using a volatile cast made it worse); index = arg0->u8@2 * 0x18 (struct stride 24, not 16); table entry at D_80090E10->m0C->m20 + idx2*16 read as s16 (lh) = count; loop body stride 0x50 over D_80090E08; loop continues while the top-of-body counter != 0 and the 0xFF skip still decrements the counter and advances the byte pointer (a2++ runs in the loop-back delay slot). Target byte-loads b[2] before b[1] (lbu, sll 8, or), not lhu. Next step: write the header load as two separate u8 loads in the target order (b2 first), and keep the reread via a second read of D_800D0DCC after the sh with no volatile; the m2c draft's temp_v1 is s32 but the asm uses lh so keep it s16.",
   "by": "claude-haiku-126",
@@ -39296,5 +39287,14 @@
   "score_before": 4140,
   "score_after": 2896,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d65722683290cd634bb748d095f09a475c927bb78283c896164ae803f2969f14"
+ },
+ {
+  "function": "func_8004ED78",
+  "text": "No match yet. Best saved remains 4826 (historical autopilot draft); my plain-C rewrite scores 5603 (49%) and does not carry the target frame: target is 0x28 with saves s0-s4+ra and s4 holds the saved D_801731C0, s2 keeps the D_80153F94 base; mine has a 0x30 frame (extra s5 save). Structure is right: slot stride 0x21C (540 bytes; index = counter s1 & 0xFFFF, loop 7..1), skip tests on m58&1, *(m68)->m6C&0x80, m140!=0, func_8003B4A4 result&0xFFFF==0; success calls func_8003BA80(0xA000, slot), arg0->mA=0x10, func_800249B4(D_801731C0, D_80098204); D_801731C0 restored to saved on exit. Tried: local head pointer (5603), direct struct-index slot (5603), both no better. Next step: hoist the slot base into a local (char *base = D_80153F94) and compute slot = base + idx*540 by hand, and drop the a1 temp so the allocator stops needing s5; or use try_local_repairs(families=[spill_normalization, stack_padding]) on the 5603 revision 981ade2381a34f16a91a.",
+  "by": "claude-haiku-126",
+  "created_at": 1797960730.159484,
+  "score_before": 4826,
+  "score_after": 4826,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a01ac2d7ee881e180a3fec2d1a1eddff5bfdf96a80a2210df662062fb8a0b349"
  }
 ]
