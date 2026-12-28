@@ -1,154 +1,172 @@
-/* its saved C fitted to the target by autopilot */
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct {
+    u8 pad_0[0x22];
+    u16 f22;
+} Arg0Sub;
 
-void func_8000F648(s32, s32, s32); /* matched callee */
-s32 func_80001414(M2C_UNK, M2C_UNK);           /* extern */
-M2C_UNK func_8000CF4C(void *, void *);              /* extern */
-M2C_UNK func_8000D55C(void *, void *, void *, void *, void *); /* extern */
-M2C_UNK func_8000F16C(void *, void *);              /* extern */
-M2C_UNK func_8000F218(void *, void *);              /* extern */
-M2C_UNK func_80010890();                            /* extern */
+typedef struct {
+    u8 pad_0[0x68];
+    Arg0Sub *f68;
+    u8 pad_6C[0xD6];
+    u16 f142;
+} Arg0;
+
+typedef struct Rec Rec;
+
+typedef struct {
+    u8 pad_0[0x2];
+    u16 f2;
+    u8 pad_4[0xE];
+    u16 f12;
+    u16 f14;
+    u8 pad_16[0x16];
+    u16 f2C;
+    u16 f2E;
+    u8 pad_30[0x40];
+    Rec *f70;
+} RecSub;
+
+typedef struct {
+    u8 pad_0[0x18];
+} Item;
+
+struct Rec {
+    s32 f0;
+    u16 f4;
+    u16 f6;
+    RecSub *f8;
+    Item fC[3];
+};
+
 extern s32 D_801731C0;
 
-typedef struct { u8 pad_0[0x68]; M2C_UNK * f68; u8 pad_6C[0xD6]; u16 f142; } PtrRec_arg0;
-void func_8000D304(void *arg0_in, void *arg1) {
-  void * arg0;
-    s32 temp_s6;
-    s32 temp_v1_2;
-    s32 var_v0;
-    u16 temp_a0;
-    u16 temp_a1;
-    u16 temp_a2;
-    u16 temp_v1;
-    u16 var_v1;
-    void *temp_s0;
-    void *temp_s4;
-    void *temp_s7;
-    void *var_s1;
-    void *var_s2;
-    void *var_s3;
-    void *var_t0;
-    void *join_arg;
-  arg0 = arg0_in;
+s32 func_80001414(s32, s32);
+void func_8000CF4C(Arg0 *, Rec *);
+void func_8000D55C(Item *, Item *, Arg0 *, Item *, Rec *);
+void func_8000F16C(Arg0 *, RecSub *);
+void func_8000F218(RecSub *, Arg0 *, Rec *);
+void func_8000F648(Arg0 *, Rec *);
+void func_80010890(Arg0 *, Rec *);
 
-    temp_s6 = D_801731C0;
+void func_8000D304(Arg0 *arg0, Rec *arg1) {
+    s32 saved;
+    RecSub *s0;
+    Item *s1;
+    Item *s2;
+    Item *s3;
+    Rec *next;
+    Rec *prev;
+    u16 a1;
+    u16 f6_next;
+    u16 f6_prev;
+    s32 or_val;
 
-    var_t0 = arg1;
-    if (((PtrRec_arg0 *) arg0)->f142 != 0) {
+    saved = D_801731C0;
+    if (arg0->f142 != 0) {
         func_80010890(arg0, arg1);
-    }
- else {
-        temp_s0 = M2C_FIELD(var_t0, M2C_UNK **, 8);
-        if ((M2C_FIELD(temp_s0, s32 *, 0x70) != var_t0) && (M2C_FIELD(temp_s0, u16 *, 0x14) == 0)) {
-            temp_v1 = M2C_FIELD(var_t0, u16 *, 4);
-            if (temp_v1 >= 2U) {
-                M2C_FIELD(temp_s0, u16 *, 0x2C) = temp_v1;
-                if (M2C_FIELD(((PtrRec_arg0 *) arg0)->f68, u16 *, 0x22) & 0x10) {
- M2C_FIELD(temp_s0, u16 *, 0x2E) = (u16) (1);
- }
- else {
- M2C_FIELD(temp_s0, u16 *, 0x2E) = (u16) (2);
- }
-                M2C_FIELD(temp_s0, u16 *, 0x14) = 2U;
-                var_s2 = var_t0 + 0x24;
-                if (M2C_FIELD(temp_s0, u16 *, 0x2E) == 1) {
-                    var_s2 = var_t0 + 0xC;
-                    var_s3 = var_t0 + 0x24;
+    } else {
+        s0 = arg1->f8;
+        if (s0->f70 == arg1) {
+            D_801731C0 = saved;
+            return;
+        }
+        if (s0->f14 != 0) {
+            D_801731C0 = saved;
+            return;
+        }
+        {
+            if (arg1->f4 < 2U) {
+                goto check_f6;
+            }
+            s0->f2C = arg1->f4;
+            s0->f2E = (arg0->f68->f22 & 0x10) ? 2 : 1;
+            s0->f14 = 2;
+            if (s0->f2E == 1) {
+                s2 = &arg1->fC[0];
+                s3 = &arg1->fC[1];
+            } else {
+                s2 = &arg1->fC[1];
+                s3 = &arg1->fC[0];
+            }
+            if (s0->f2 == 2) {
+                s1 = NULL;
+            } else {
+                s1 = &arg1->fC[2];
+            }
+            a1 = arg1->f6;
+            if (a1 == 0) {
+do_d55c:
+                func_8000D55C(s2, s3, arg0, s1, arg1);
+                D_801731C0 = saved;
+                return;
+            }
+            if (a1 == 2) {
+                D_801731C0 = saved;
+                return;
+            }
+            if (s0->f12 < 0x23U) {
+                goto do_f218;
+            }
+            f6_next = arg1[1].f6;
+            f6_prev = arg1[-1].f6;
+            next = arg1 + 1;
+            prev = arg1 - 1;
+            or_val = f6_next | f6_prev;
+            if (or_val == 0) {
+                if ((func_80001414(0x8000, 0) & 1) == 0) {
+                    goto do_next;
                 }
- else {
-                    var_s3 = var_t0 + 0xC;
-                }
-                var_s1 = var_t0 + 0x2;
-
-                temp_a1 = M2C_FIELD(var_t0, u16 *, 2);
-                if (temp_a1 == 0) {
-                    goto block_13;
-                }
-                if (temp_a1 != 60) {
-                    if ((u16) M2C_FIELD(temp_s0, u16 *, 0x12) >= 0x23U) {
-                        temp_a2 = M2C_FIELD(var_t0, u16 *, 0x5A);
-                        temp_a0 = M2C_FIELD(var_t0, u16 *, -0x4E);
-                        temp_s7 = var_t0 + 0x54;
-                        temp_v1_2 = temp_a2 | temp_a0;
-                        temp_s4 = var_t0 - 0x54;
-                        if (temp_v1_2 == 0) {
-                            if (func_80001414(0x8000, 0) & 1) {
-                                goto block_27;
-                            }
-                            goto block_23;
-                        }
-
-                        if (((temp_v1_2 != 3) || (var_v0 = temp_a0 & temp_a2, (temp_a1 != 1))) && (var_v0 == 0)) {
-                            if (temp_a0 != 0) {
-block_23:
-                                join_arg = var_s2;
-                                var_t0 = temp_s7;
-                                if (M2C_FIELD(temp_s0, s32 *, 0x70) == temp_s7) {
-                                    func_8000F16C(arg0, temp_s0);
-                                }
- else {
-                                    var_s2 += 0x54;
-                                    var_s3 += 0x54;
-                                    if (var_s1 != NULL) {
-                                        var_s1 += 0x54;
-                                    }
-                                    goto block_13;
-                                }
-                            }
- else {
-block_27:
-                                join_arg = var_s2;
-                                var_t0 = temp_s4;
-                                if (M2C_FIELD(temp_s4, u16 *, 4) != 1) {
-                                    goto block_28;
-                                }
-                                var_s2 -= 0x54;
-                                var_s3 -= 0xFFFFFFAC;
-                                if (var_s1 != NULL) {
-                                    var_s1 -= 0x54;
-                                }
-block_13:
-                                func_8000D55C(join_arg, var_s3, arg0, var_s1, var_t0);
-                            }
-                        }
- else {
-                            goto block_37;
-                        }
-                    }
- else {
-block_37:
-                        func_8000F648((s32) temp_s0, (s32) arg0, (s32) var_t0);
-                    }
+                goto do_prev;
+            }
+            if (or_val == 3) {
+                if (a1 == 1) {
+                    goto do_f218;
                 }
             }
- else {
-block_28:
-                if (M2C_FIELD(var_t0, u16 *, 6) != 0) {
-                    if (M2C_FIELD(var_t0 + 0x54, u16 *, 6) == 0) {
-                        func_8000CF4C(arg0, var_t0 + 0xFFFFFFAC);
+            if (f6_next & f6_prev) {
+                goto do_f218;
+            }
+            if (f6_prev == 0) {
+                goto do_prev;
+            }
+do_next:
+            if (s0->f70 == next) {
+                func_8000F16C(arg0, s0);
+                D_801731C0 = saved;
+                return;
+            }
+            arg1 = next;
+            s2 = (Item *)((u8 *)s2 + 0x54);
+            s3 = (Item *)((u8 *)s3 + 0x54);
+            if (s1 != NULL) {
+                s1 = (Item *)((u8 *)s1 + 0x54);
+            }
+            goto do_d55c;
+do_prev:
+            if (prev->f4 == 1) {
+                arg1 = prev;
+check_f6:
+                if (arg1->f6 == 0) {
+                    func_8000F648(arg0, arg1);
+                } else {
+                    arg1++;
+                    if (arg1->f6 == 0) {
+                        func_8000CF4C(arg0, arg1);
                     }
                 }
- else {
-                    func_8000F218(arg0, var_t0);
-                }
+                D_801731C0 = saved;
+                return;
             }
+            arg1 = prev;
+            s2 = (Item *)((u8 *)s2 - 0x54);
+            s3 = (Item *)((u8 *)s3 - 0x54);
+            if (s1 != NULL) {
+                s1 = (Item *)((u8 *)s1 - 0x54);
+            }
+            goto do_d55c;
+do_f218:
+            func_8000F218(s0, arg0, arg1);
         }
     }
-    D_801731C0 = temp_s6;
+done:
+    D_801731C0 = saved;
 }

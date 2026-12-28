@@ -1,72 +1,63 @@
-/* its saved C fitted to the target by autopilot */
-extern s16 D_800D46A8;
+extern s16 D_800D46A8[];
 extern char D_80153F94[];
-extern void *D_801731C0;
-extern u16 D_80173294;
+extern void *volatile D_801731C0;
+extern u16 D_80173294[];
 
 s32 func_80042B08(void) {
-  s32 unscaled_idx;
-    u8 pad[8];
-    s16 *pthr = &D_800D46A8;
-    u16 *pdelta = &D_80173294;
-    char *tbl = D_80153F94;
-    void *g;
-    s16 a0;
-    u16 a3;
-    u16 t1;
-    s32 t0;
-    s32 i;
-    s32 d;
-    void *ent;
-    void *src;
-    s16 v;
+    char *p;
+    char *q;
+    char *src;
+    s16 i;
+    s16 sx;
+    s16 dx;
+    s16 dy;
+    s16 sy;
+    s16 x;
+    s16 y;
 
-    g = D_801731C0;
-    a3 = *(u16 *)((u8 *)g + 0x14);
-    t1 = *(u16 *)((u8 *)g + 0x18);
-    if (*pthr >= *(s16 *)((u8 *)g + 0x14)) {
-        a3 += *pdelta;
+    p = (char *)D_801731C0;
+    x = *(s16 *)(p + 0x14);
+    y = *(s16 *)(p + 0x18);
+    if (x <= D_800D46A8[0]) {
+        x += D_80173294[0];
     }
-    t0 = 7;
     i = 7;
-    loop_goto_1:
-    if (i <= 0)
-    {
-    return 0;
-}
-    else {
-        unscaled_idx = tbl + i;
-        d = i - 1;
-        if (*(u16 *)((u8 *)(unscaled_idx * 0x21C) + 0x58) & 1) {
-            if (*(u16 *)((u8 *)(unscaled_idx * 0x21C) + 0xDC) != 0) {
-                src = *(void **)((u8 *)(unscaled_idx * 0x21C) + 0x68);
-                a0 = *(s16 *)((u8 *)src + 0x14);
-                if (*pthr >= *(s16 *)((u8 *)src + 0x14)) {
-                    a0 += *pdelta;
+    do {
+        q = D_80153F94 + i * 0x21C;
+        if (*(u16 *)(q + 0x58) & 1) {
+            if (*(u16 *)(q + 0xDC) != 0) {
+                src = *(char **)(q + 0x68);
+                if (*(s16 *)(src + 0x14) > D_800D46A8[0]) {
+                    sx = *(s16 *)(src + 0x14);
+                } else {
+                    sx = *(s16 *)(src + 0x14) + D_80173294[0];
                 }
-if ((((short) a0) - ((short) a3)) < 0) {
-                v = a0 - (s16)a3;
-}
-                if (v < 0) {
-                    a0 = v;
-                    a0 = a3 - a0;
+                if (sx - x >= 0) {
+                    dx = sx - x;
+                } else {
+                    dx = x - sx;
                 }
-                if (v < 0x11) {
-                    d = *(s16 *)((u8 *)src + 0x18) - t1;
-                    if (d < 0) {
-                        d = t1 - *(s16 *)((u8 *)src + 0x18);
+                if (dx < 0x11) {
+                    sy = *(s16 *)(src + 0x18);
+                    if (sy - y >= 0) {
+                        dy = sy - y;
+                    } else {
+                        dy = y - sy;
                     }
-                    if (d < 0x40) {
-                        *(s16 *)((u8 *)(unscaled_idx * 0x21C) + 0x5A) = 0x57;
-                        *(s16 *)((u8 *)(unscaled_idx * 0x21C) + 0x1B0) = 0;
-                        *(void **)((u8 *)(unscaled_idx * 0x21C) + 0x160) = D_801731C0;
-                        *(void **)((u8 *)D_801731C0 + 0x90) = (unscaled_idx * 0x21C);
+                    if (dy < 0x40) {
+                        *(s16 *)(q + 0x5A) = 0x57;
+                        {
+                            void *volatile *pp = &D_801731C0;
+                            *(void **)(q + 0x160) = *pp;
+                        }
+                        *(s16 *)(q + 0x1B0) = 0;
+                        *(char **)((char *)D_801731C0 + 0x90) = q;
                         return 1;
                     }
                 }
             }
         }
-        i = d;
-        goto loop_goto_1;
-    }
+        i--;
+    } while (i > 0);
+    return 0;
 }
