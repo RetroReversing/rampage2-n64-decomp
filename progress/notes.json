@@ -24238,15 +24238,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d4ae663025a72e7fa4046c40029ff59cd79ae3d2819bd698d9e6ef6799c64acb"
  },
  {
-  "function": "func_800644F0",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 5110 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (143 functions of this project were built with it), the saved C scores 6770 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797868846.9291232,
-  "score_before": 6770,
-  "score_after": 5110,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:9313c1a3fb26c58b2df8a15bd50cf909c87964af393f1bc6dd08d0ed92a0d464"
- },
- {
   "function": "func_8002A038",
   "text": "Profile probe: this saved C scores 2240 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1465 functions of this project were built with it), 2560 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -29299,15 +29290,6 @@
   "score_before": 651,
   "score_after": 651,
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7633c5c7c3c18923ba9d06a7028056a8e180dd58cfa68876b224d026e5e50a95"
- },
- {
-  "function": "func_800644F0",
-  "text": "Not matched. Best is 5830 (rev 3428f7ab02a6884a3525, gcc-style loop mirroring func_80069864). The saved m2c draft scored 6770 (ido probe 4410). Stopping here after one compile.\n\nTarget facts:\n- It is the same shape as func_80069864 (the matched neighbour in this family). Loop over 8-byte records at D_800CE90C+0x10, count from D_80090CA7, with D_800CE919 as a decrementing counter.\n- Target spills arg0 twice: sw a0,0x18(sp) and sb a0,0x1B(sp). It reloads lbu a1,0x1B(sp) after each call. The arg is live across two calls, so it lives in a stack slot, not an s-register.\n- The final call is func_8006889C() with no arguments (the m2c draft passes three; that is wrong).\n- Tail: D_800CE918 and D_800CE91C are stored once at the loop end, with the match path doing D_800CE90C[9]--.\n\nNext step: force arg0 to stay in a stack slot (for example by keeping its address live across the first call, or by declaring the parameter as a local copy used after func_8006885C). Then rebuild the loop from the 5830 form.",
-  "by": "claude-haiku-126",
-  "created_at": 1797942752.843613,
-  "score_before": 6770,
-  "score_after": 5830,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:9313c1a3fb26c58b2df8a15bd50cf909c87964af393f1bc6dd08d0ed92a0d464"
  },
  {
   "function": "func_80066B58",
@@ -34436,15 +34418,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:dd1073ca3dfa56065424752221f2af6262b2aa2ccbc6bda7f700beb51552b721"
  },
  {
-  "function": "func_800644F0",
-  "text": "Profile probe: the attempt kept under another profile scores 4025 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (143 functions of this project were built with it), the saved C scores 5695 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109102.319763,
-  "score_before": 5695,
-  "score_after": 4025,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:9313c1a3fb26c58b2df8a15bd50cf909c87964af393f1bc6dd08d0ed92a0d464"
- },
- {
   "function": "func_8005E398",
   "text": "Profile probe: this saved C scores 940 under sn-n64-272-0001 -G0 -mips3 -mgp32 -mfp32 -O2 (it releases its frame before `jr ra; nop`, a slot KMC GCC 2.7.2 fills and SN GCC 2.7.2 leaves empty), 1100 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39367,5 +39340,32 @@
   "score_before": 5215,
   "score_after": 5215,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c8f0f7ed59ba1c1c8c7ae5497cd24cffe3bd62291a4b44da8551a9e8aea1d471"
+ },
+ {
+  "function": "func_800644F0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 5110 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (143 functions of this project were built with it), the saved C scores 6770 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797868846.9291232,
+  "score_before": 6770,
+  "score_after": 5110,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:9313c1a3fb26c58b2df8a15bd50cf909c87964af393f1bc6dd08d0ed92a0d464"
+ },
+ {
+  "function": "func_800644F0",
+  "text": "Not matched. Best is 5830 (rev 3428f7ab02a6884a3525, gcc-style loop mirroring func_80069864). The saved m2c draft scored 6770 (ido probe 4410). Stopping here after one compile.\n\nTarget facts:\n- It is the same shape as func_80069864 (the matched neighbour in this family). Loop over 8-byte records at D_800CE90C+0x10, count from D_80090CA7, with D_800CE919 as a decrementing counter.\n- Target spills arg0 twice: sw a0,0x18(sp) and sb a0,0x1B(sp). It reloads lbu a1,0x1B(sp) after each call. The arg is live across two calls, so it lives in a stack slot, not an s-register.\n- The final call is func_8006889C() with no arguments (the m2c draft passes three; that is wrong).\n- Tail: D_800CE918 and D_800CE91C are stored once at the loop end, with the match path doing D_800CE90C[9]--.\n\nNext step: force arg0 to stay in a stack slot (for example by keeping its address live across the first call, or by declaring the parameter as a local copy used after func_8006885C). Then rebuild the loop from the 5830 form.",
+  "by": "claude-haiku-126",
+  "created_at": 1797942752.843613,
+  "score_before": 6770,
+  "score_after": 5830,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:9313c1a3fb26c58b2df8a15bd50cf909c87964af393f1bc6dd08d0ed92a0d464"
+ },
+ {
+  "function": "func_800644F0",
+  "text": "Profile probe: the attempt kept under another profile scores 4025 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (143 functions of this project were built with it), the saved C scores 5695 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109102.319763,
+  "score_before": 5695,
+  "score_after": 4025,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:9313c1a3fb26c58b2df8a15bd50cf909c87964af393f1bc6dd08d0ed92a0d464"
  }
 ]
