@@ -31412,15 +31412,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2236162e5b1ae419a19c2ac29d023232a0ea13a15c8474721cb562915650f1e3"
  },
  {
-  "function": "func_8003ADBC",
-  "text": "Best 15430 (32.9%) at revision a717eb664f13b2c98724: the m2c candidate with M2C_FIELD defines kept. Linker check: the switch jump table jtbl_80094080 in the ROM does not match ours (ROM entries start 80 03 af bc, 80 03 ae bc, 80 03 ae ac, ... ours start 80 03 af 6c, 80 03 ae cc, ...). So the case bodies are mapped to different targets than the ROM, or the case order is different: the ROM's case 0 (default-looking) target is 0x8003afbc. Register roles also differ from the start: the target loads D_801731C0 through $a2 (lui/lw) and reads 0x68 into $a0, ours uses $a3/$a2. Next step: rebuild the switch so the case order matches the ROM jump table entries (use the 0x8003AFBC / 0x8003AEBC / 0x8003AEAC / 0x8003AEEC / 0x8003AF8C / 0x8003AF5C order to assign cases), then fix the top-of-function register roles by holding D_801731C0 in a local pointer.",
-  "by": "claude-haiku-126",
-  "created_at": 1797970008.2566981,
-  "score_before": 15430,
-  "score_after": 15430,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:6f788854757d462bdb38c66f61e85a0c231d4de239bc17bbf8fa3db07d3d8699"
- },
- {
   "function": "func_800373F8",
   "text": "m2c-derived draft (revision 9f77e66e309444f73ae6) scores 9181 under the function's default profile. Target frame is -0x58 and saves s0..s7 plus ra (move $s6,$a0 keeps arg0 across calls, lhu $s2 loads D_801203E4 early). Ours is -0x48 with s6 unused and s7 holding arg0, so there is one fewer live callee-saved variable. The draft keeps three loop counters (var_s5, var_s5_2, var_s5_3) and many goto labels; merging them, or rewriting the loops as natural for-loops over the 0x584-byte entries (stride 353 halfwords), is the next thing to try. Also the store order to D_800DE296/D_800D475A differs. try_local_repairs (spill_normalization, stack_padding) found nothing applicable. Not tried: guess_struct for the 0x584 entry layout (fields used: 0, 2, 0x14, 0x1E, 0x24, 0x26, 0x28, 0x58, 0x70, 0x98 with 0x54-byte sub-entries and +0xEC).\ntry_local_repairs spill_normalization and stack_padding (none applicable)\nNo change; still 9181",
   "by": "claude-haiku-126",
@@ -39514,5 +39505,14 @@
   "score_before": 9895,
   "score_after": 9520,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:abd72d6d21778653be51b913519bdfe4f5ed0c9b9658b28183e9be5b60b9a9c2"
+ },
+ {
+  "function": "func_8003ADBC",
+  "text": "Best 15430 (32.9%) at revision a717eb664f13b2c98724: the m2c candidate with M2C_FIELD defines kept. Linker check: the switch jump table jtbl_80094080 in the ROM does not match ours (ROM entries start 80 03 af bc, 80 03 ae bc, 80 03 ae ac, ... ours start 80 03 af 6c, 80 03 ae cc, ...). So the case bodies are mapped to different targets than the ROM, or the case order is different: the ROM's case 0 (default-looking) target is 0x8003afbc. Register roles also differ from the start: the target loads D_801731C0 through $a2 (lui/lw) and reads 0x68 into $a0, ours uses $a3/$a2. Next step: rebuild the switch so the case order matches the ROM jump table entries (use the 0x8003AFBC / 0x8003AEBC / 0x8003AEAC / 0x8003AEEC / 0x8003AF8C / 0x8003AF5C order to assign cases), then fix the top-of-function register roles by holding D_801731C0 in a local pointer.",
+  "by": "claude-haiku-126",
+  "created_at": 1797970008.2566981,
+  "score_before": 15430,
+  "score_after": 15430,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:6f788854757d462bdb38c66f61e85a0c231d4de239bc17bbf8fa3db07d3d8699"
  }
 ]
