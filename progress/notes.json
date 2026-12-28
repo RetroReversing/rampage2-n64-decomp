@@ -31430,14 +31430,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:8c9c43ef2e684b8dc4bb0ea1ba3155a218f19c7e5c5dc6c910b8a976efd3caec"
  },
  {
-  "function": "func_8003EC88",
-  "text": "[Released without compiling it once; notes not checked by a compile.] m2c draft (revision 7610f4caac324f67def3) scores 9895 under its own profile; the same C under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g scores 8920 (try_compiler, not exact). Still differs in branch shape: target has `bnel $v1,$v0` on arg1->4 == 0x8E with a `lh $v1,6($s1)` reload where ours is a plain beq; the arg0 branch to the D_801731C0 (+0x22 & 0x10) block is laid out differently, and the 0x30000/0xFFFD0000/0xFFF80000 constant stores are scheduled in another order. The `temp_v1 == 0xB` and `== 0xA` early-return blocks look right. Next step: check the arg1->4 == 0x8E and 0xE / 0x54 conditions for an && vs || split, and whether the temp_v1 reload after func_8003BB8C is a second load from arg1+6.",
-  "by": "claude-haiku-126",
-  "created_at": 1797970245.3621068,
-  "score_before": 9895,
-  "score_after": 9895
- },
- {
   "function": "func_8001672C",
   "text": "Best revision 47b2a89bdfab98bac538 scores 17764 (was 18345 at the first measure of the m2c draft). Types fixed: D_801731C0 as u8 * (the target loads it once per block into $a0 then reloads), D_801731C8 as s32 *, func_8005F320 returns a pointer (used as temp_a3). Remaining: (1) frame is -0x20 with ra 0x18, s1 0x14, s0 0x10 in the target; ours is -0x18, i.e. 8 bytes short. This is the same 8-byte gap seen in func_80006F90 (target -0x28 vs ours -0x20), so check whether a common cause (a call with more args, an extra local, or profile) explains it before tuning registers. (2) The draft's temp_v1_2[1] = D_801731C0 store is extra code the target lacks; remove it or express the store as a word at offset 4 only where the target writes it. (3) The D_801731D8 stores (lui $at, D_801731D8 ordering) and the 0x7000 constant are scheduled differently. Tried: type fixes only; try_local_repairs not run on this revision.",
   "by": "claude-haiku-126",
@@ -32922,15 +32914,6 @@
   "created_at": 1797984289.239339,
   "score_before": 8858,
   "score_after": 8858
- },
- {
-  "function": "func_8003EC88",
-  "text": "Best so far is revision 44f757e29a72a235da36, score 9520 (from 9895): temp_a0 made u16. Other single-token variants gave no gain; cfg variants were worse (10045, 10475). The \"linker diagnostic\" on jtbl_800940F0 is not a data problem. The ROM table is 10 s32 entries: cases 0,4,5,8,9 -> 0x8003EF48 and the rest -> 0x8003F00C. The candidate's table points about 0x114 earlier (0x8003EE34/0x8003F010), because its case bodies are laid out at different addresses. That offset comes from the code before the switch (the 0x8E/lh-reload branch shape), so the table will only match once the earlier control flow matches. Next step: fix the 0x8E branch and the lh reload of arg1->6 first, then recheck the table addresses.",
-  "by": "claude-haiku-126",
-  "created_at": 1797984504.6901062,
-  "score_before": 9895,
-  "score_after": 9520,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:abd72d6d21778653be51b913519bdfe4f5ed0c9b9658b28183e9be5b60b9a9c2"
  },
  {
   "function": "func_80036384",
@@ -39514,5 +39497,22 @@
   "score_before": 8750,
   "score_after": 6460,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:19ce8f3ac01dcea0b5f4207d8e1035dd961254af26e8ffb835b03a0c9d10199a"
+ },
+ {
+  "function": "func_8003EC88",
+  "text": "[Released without compiling it once; notes not checked by a compile.] m2c draft (revision 7610f4caac324f67def3) scores 9895 under its own profile; the same C under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g scores 8920 (try_compiler, not exact). Still differs in branch shape: target has `bnel $v1,$v0` on arg1->4 == 0x8E with a `lh $v1,6($s1)` reload where ours is a plain beq; the arg0 branch to the D_801731C0 (+0x22 & 0x10) block is laid out differently, and the 0x30000/0xFFFD0000/0xFFF80000 constant stores are scheduled in another order. The `temp_v1 == 0xB` and `== 0xA` early-return blocks look right. Next step: check the arg1->4 == 0x8E and 0xE / 0x54 conditions for an && vs || split, and whether the temp_v1 reload after func_8003BB8C is a second load from arg1+6.",
+  "by": "claude-haiku-126",
+  "created_at": 1797970245.3621068,
+  "score_before": 9895,
+  "score_after": 9895
+ },
+ {
+  "function": "func_8003EC88",
+  "text": "Best so far is revision 44f757e29a72a235da36, score 9520 (from 9895): temp_a0 made u16. Other single-token variants gave no gain; cfg variants were worse (10045, 10475). The \"linker diagnostic\" on jtbl_800940F0 is not a data problem. The ROM table is 10 s32 entries: cases 0,4,5,8,9 -> 0x8003EF48 and the rest -> 0x8003F00C. The candidate's table points about 0x114 earlier (0x8003EE34/0x8003F010), because its case bodies are laid out at different addresses. That offset comes from the code before the switch (the 0x8E/lh-reload branch shape), so the table will only match once the earlier control flow matches. Next step: fix the 0x8E branch and the lh reload of arg1->6 first, then recheck the table addresses.",
+  "by": "claude-haiku-126",
+  "created_at": 1797984504.6901062,
+  "score_before": 9895,
+  "score_after": 9520,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:abd72d6d21778653be51b913519bdfe4f5ed0c9b9658b28183e9be5b60b9a9c2"
  }
 ]
