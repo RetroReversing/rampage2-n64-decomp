@@ -42,7 +42,7 @@ The game's own code for sound and music, and why each function is listed. A reas
 | `0x8005D0E8` | [func\_8005D0E8](../src/main_047BE8/func_8005D0E8.c "[[func_8005D0E8]]") |  | Calls alHeapDBAlloc | Matched C |
 | `0x8005D158` | [func\_8005D158](../src/main_047BE8/func_8005D158.c "[[func_8005D158]]") |  | Calls alHeapDBAlloc, alHeapInit | Not matched yet |
 | `0x8006190C` | [func\_8006190C](../src/main_047BE8/func_8006190C.c "[[func_8006190C]]") |  | Calls osAiSetFrequency | Not matched yet |
-| `0x80061B00` | [func\_80061B00](../progress/src/func_80061B00.c "[[func_80061B00]]") |  | Calls alHeapDBAlloc, alInit, alLink | Not matched yet |
+| `0x80061B00` | [func\_80061B00](../src/main_047BE8/func_80061B00.c "[[func_80061B00]]") |  | Calls alHeapDBAlloc, alInit, alLink | Not matched yet |
 | `0x800620C8` | [func\_800620C8](../src/main_047BE8/func_800620C8.c "[[func_800620C8]]") |  | Calls alAudioFrame | Not matched yet |
 | `0x80062278` | [func\_80062278](../src/main_047BE8/func_80062278.c "[[func_80062278]]") |  | Calls alLink, alUnlink | Not matched yet |
 | `0x80062480` | [func\_80062480](../src/main_047BE8/func_80062480.c "[[func_80062480]]") |  | Calls alLink, alUnlink | Not matched yet |
