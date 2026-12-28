@@ -1,5 +1,3 @@
-/* its saved C fitted to the target by autopilot */
-static __inline__ int __repair_inline(s32 a, s32 b) { return a < b; }
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
@@ -17,8 +15,8 @@ void func_8003888C(void *arg0) {
     s32 a;
     s32 d;
 
-    p = M2C_FIELD(arg0, void **, 0x68);
     D_801731C0 = M2C_FIELD(arg0, void **, 0x68);
+    p = D_801731C0;
     a1 = M2C_FIELD(arg0, u16 *, 0xCC);
     if (M2C_FIELD(p, u16 *, 0x6C) & 0x80) {
         goto block_10;
@@ -28,8 +26,7 @@ void func_8003888C(void *arg0) {
             if (a1 < 5 && a1 != 1) {
                 M2C_FIELD(arg0, s16 *, 0x5A) = 0xC;
             }
-        }
- else {
+        } else {
             if (a1 != 1 && a1 >= 6) {
                 M2C_FIELD(arg0, s16 *, 0x5A) = 0xC;
             }
@@ -37,8 +34,7 @@ void func_8003888C(void *arg0) {
     }
     if (D_800D46CE != 0 || D_801203A0 >= 0) {
         a1 = M2C_FIELD(arg0, u16 *, 0xCC);
-    }
- else {
+    } else {
 block_10:
         a1 = 1;
         if (M2C_FIELD(p, s32 *, 0x10) < 0) {
@@ -53,36 +49,40 @@ block_10:
     M2C_FIELD(arg0, s32 *, 0x198) = *row++;
     M2C_FIELD(arg0, s32 *, 0x19C) = *row;
 
-    if (M2C_FIELD(arg0, s32 *, 0x198) == -1) {
+    a1 = M2C_FIELD(arg0, s32 *, 0x198); if (a1 == -1) {
         a = M2C_FIELD(p, s32 *, 0xC);
-        if (a >= 0) {
-            d = (-0xA000 - a >= 0) ? -0xA000 - a : 0xA000 + a;
-        }
- else {
-            d = (a - 0x6000 >= 0) ? a - 0xA000 : 0xA000 - a;
+        if ((a >= 0) ? (a - 0xA000 < 0) : (-0xA000 - a < 0)) {
+            d = (a >= 0) ? (0xA000 - a) : (0xA000 - (-a));
+        } else {
+            d = (a >= 0) ? (a - 0xA000) : (-0xA000 - a);
         }
         if (0xA000 < d) {
-            M2C_FIELD(arg0, s32 *, 0x198) = (__repair_inline(0, a)) ? -0xA000 : 0xA000;
-        }
- else {
+            if (a > 0) {
+                a = -0xA000;
+            } else if (a < 0) {
+                a = 0xA000;
+            }
+        } else {
             M2C_FIELD(p, s32 *, 0xC) = 0;
-            M2C_FIELD(arg0, s32 *, 0x198) = a;
         }
+        M2C_FIELD(arg0, s32 *, 0x198) = a;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x19C) == -1) {
+    a1 = M2C_FIELD(arg0, s32 *, 0x19C); if (a1 == -1) {
         a = M2C_FIELD(p, s32 *, 0x10);
-        if (a >= 0) {
-            d = (a - 0xA000 < 0) ? a - 0xA000 : 0xA000 - a;
-        }
- else {
-            d = (-0xA000 - a >= 0) ? -0xA000 - a : 0xA000 + a;
+        if ((a >= 0) ? (a - 0xA000 < 0) : (-0xA000 - a < 0)) {
+            d = (a >= 0) ? (0xA000 - a) : (0xA000 - (-a));
+        } else {
+            d = (a >= 0) ? (a - 0xA000) : (-0xA000 - a);
         }
         if (0xA000 < d) {
-            M2C_FIELD(arg0, s32 *, 0x19C) = (__repair_inline(0, a)) ? -0xA000 : 0xA000;
-        }
- else {
+            if (a > 0) {
+                a = -0xA000;
+            } else if (a < 0) {
+                a = 0xA000;
+            }
+        } else {
             M2C_FIELD(p, s32 *, 0x10) = 0;
-            M2C_FIELD(arg0, s32 *, 0x19C) = a;
         }
+        M2C_FIELD(arg0, s32 *, 0x19C) = a;
     }
 }

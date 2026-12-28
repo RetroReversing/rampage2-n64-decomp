@@ -10330,15 +10330,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:04ffe0cb78fa31cd40d1704db79e34c41e82fa616070bf3f511b77af766439f7"
  },
  {
-  "function": "func_8003888C",
-  "text": "Profile probe: this saved C scores 8070 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 9250 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797712882.497341,
-  "score_before": 9250,
-  "score_after": 8070,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f0d0ca9eb2805f72ed74cd9d76fd4c3da4e8713584edecac1398152591e05922"
- },
- {
   "function": "func_800292A8",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2425 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 4868 under its own settings (the saved C: 2691); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -31230,15 +31221,6 @@
   "score_after": 5155
  },
  {
-  "function": "func_8003888C",
-  "text": "Best C: score 5020 (66%). Structure: flag check with goto block_10 into a shared 'a1 = 1' tail; row = D_800879FC + (a1*2+a1)*8 read as six s32 via *row++; two identical clamp blocks for field 0x198 (source 0xC) and 0x19C (source 0x10). Clamp semantics: d = |  |a| - 0xA000 |; if (d > 0xA000) X = a>0 ? -0xA000 : 0xA000, else {src = 0; X = a}. Tried: if-chain for sign of X (5410, worse); a<0 branch first (5310); branch orientation a-0xA000<0 first (5020, same); declaration reorder (no effect); try_local_repairs families (none better). Remaining diff is register allocation (target keeps a in $a1, p in $a2 reusing $v0) and branch layout in the clamp arms. Next step: a single helper-style clamp expression with one load of the source field per block, then compiler_experiments on the d computation.",
-  "by": "claude-haiku-126",
-  "created_at": 1797964745.4654279,
-  "score_before": 9250,
-  "score_after": 5020,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f0d0ca9eb2805f72ed74cd9d76fd4c3da4e8713584edecac1398152591e05922"
- },
- {
   "function": "func_800296B4",
   "text": "Best C: score 2017 (86.4%), revision 7bdfe9236691f724a8f8 (the saved draft with var_s3 init folded into one expression: var_s3 = (void *)((char *)&D_801550F8 + 0x1A)). Measured remaining diffs: (1) stack layout: target saves ra/fp/s7/s4/s3/s1 at 0x34..0x14, mine at 0x30..0x14, so the target keeps more values live: a constant 1 in $s7 (addiu s7,zero,1 at entry) used by both 'arg0->0x18A = 1' stores (sh $s7), and $fp = &D_80154198 kept live across the loop. (2) reg: target loads D_801550F8 into $v0 then lhu 0x6C($v0) rather than via $s7. (3) branch layout of the two 0x142 checks (beql vs beqz). Tried: none beyond the init fold. Next step: introduce a local 's16 one = 1' (or s32) used for both 0x18A stores and a local 'void **base = &D_80154198' so $fp is live; then re-check the stack offsets.",
   "by": "claude-haiku-126",
@@ -36947,15 +36929,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2c0b0f4128052721826ef6e2c27aac2277550dce3463e86d96d0df95a62a94db"
  },
  {
-  "function": "func_8003888C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 8220 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 9400 under its own settings (the saved C: 5020); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109201.9066482,
-  "score_before": 5020,
-  "score_after": 8220,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f0d0ca9eb2805f72ed74cd9d76fd4c3da4e8713584edecac1398152591e05922"
- },
- {
   "function": "func_8005EC18",
   "text": "Profile probe: this saved C scores 5 under sn-n64-272-0001 -G0 -mips3 -mgp32 -mfp32 -O2 (it releases its frame before `jr ra; nop`, a slot KMC GCC 2.7.2 fills and SN GCC 2.7.2 leaves empty), 165 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39585,5 +39558,32 @@
   "score_before": 9785,
   "score_after": 3460,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:bef689a68879852c788984b77f2fe972ec730d8ca98d01b2bed5d8b80c64d63f"
+ },
+ {
+  "function": "func_8003888C",
+  "text": "Profile probe: this saved C scores 8070 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 9250 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797712882.497341,
+  "score_before": 9250,
+  "score_after": 8070,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f0d0ca9eb2805f72ed74cd9d76fd4c3da4e8713584edecac1398152591e05922"
+ },
+ {
+  "function": "func_8003888C",
+  "text": "Best C: score 5020 (66%). Structure: flag check with goto block_10 into a shared 'a1 = 1' tail; row = D_800879FC + (a1*2+a1)*8 read as six s32 via *row++; two identical clamp blocks for field 0x198 (source 0xC) and 0x19C (source 0x10). Clamp semantics: d = |  |a| - 0xA000 |; if (d > 0xA000) X = a>0 ? -0xA000 : 0xA000, else {src = 0; X = a}. Tried: if-chain for sign of X (5410, worse); a<0 branch first (5310); branch orientation a-0xA000<0 first (5020, same); declaration reorder (no effect); try_local_repairs families (none better). Remaining diff is register allocation (target keeps a in $a1, p in $a2 reusing $v0) and branch layout in the clamp arms. Next step: a single helper-style clamp expression with one load of the source field per block, then compiler_experiments on the d computation.",
+  "by": "claude-haiku-126",
+  "created_at": 1797964745.4654279,
+  "score_before": 9250,
+  "score_after": 5020,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f0d0ca9eb2805f72ed74cd9d76fd4c3da4e8713584edecac1398152591e05922"
+ },
+ {
+  "function": "func_8003888C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 8220 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 9400 under its own settings (the saved C: 5020); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109201.9066482,
+  "score_before": 5020,
+  "score_after": 8220,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f0d0ca9eb2805f72ed74cd9d76fd4c3da4e8713584edecac1398152591e05922"
  }
 ]
