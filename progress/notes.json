@@ -7522,15 +7522,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b99c7f08b21d6deccf535959963c0971858ec18426e56c48cdba2cc07a979d23"
  },
  {
-  "function": "func_8006F61C",
-  "text": "Profile probe: this saved C scores 2300 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (61 functions of this project were built with it), 4570 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797712666.7240372,
-  "score_before": 4570,
-  "score_after": 2300,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:af0fb7f0ff947218a2753d9a55df56a49ae69b8377eeceb4d54ecb025e38572e"
- },
- {
   "function": "func_8002B3D4",
   "text": "Profile probe: this saved C scores 670 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 1120 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -14180,15 +14171,6 @@
   "score_before": 3072,
   "score_after": 411,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4659d7242fe549955788747ddcc8cdf060ad9aa7ddc8092d0d7f1fa512fc69c8"
- },
- {
-  "function": "func_8006F61C",
-  "text": "Profile probe: this saved C scores 2300 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (104 functions of this project were built with it), 4570 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797781797.03444,
-  "score_before": 4570,
-  "score_after": 2300,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:af0fb7f0ff947218a2753d9a55df56a49ae69b8377eeceb4d54ecb025e38572e"
  },
  {
   "function": "func_8005426C",
@@ -21429,14 +21411,6 @@
   "score_after": 3522
  },
  {
-  "function": "func_8006F61C",
-  "text": "Profile probe: this saved C scores 2300 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (134 functions of this project were built with it), 4570 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797846660.461403,
-  "score_before": 4570,
-  "score_after": 2300
- },
- {
   "function": "func_80067C68",
   "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 203 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 against 4418 under its own settings, so func_80067C68 now builds with it (this function only; score 203). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -23865,15 +23839,6 @@
   "score_before": 2530,
   "score_after": 3340,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f8e6035bc25c8891388d9d9411ae59dc6e7b1025d478a2d18c021c523da2a852"
- },
- {
-  "function": "func_8006F61C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2300 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (143 functions of this project were built with it), the saved C scores 3625 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797868761.739579,
-  "score_before": 3625,
-  "score_after": 2300,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:af0fb7f0ff947218a2753d9a55df56a49ae69b8377eeceb4d54ecb025e38572e"
  },
  {
   "function": "func_80032CC8",
@@ -28102,15 +28067,6 @@
   "score_before": 405,
   "score_after": 390,
   "handoff_inputs": "a0ddb84d13583fe955b5fa4edcd86148da022c0c225317cbe96254daef47175c:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4659d7242fe549955788747ddcc8cdf060ad9aa7ddc8092d0d7f1fa512fc69c8"
- },
- {
-  "function": "func_8006F61C",
-  "text": "Under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (try_compiler; these calls are slow, about 5 minutes each), the best I reached was 2005, with the early-return shape: if (arg0 == 0) return 1; var = arg2 ? 0 : &D_15DC0; if (arg1 < var) return 1; D_800D1210 = D_800D11F4; then the arg2 split with D_800D11FC as a pointer field. Under the function's own profile, compile_and_diff gave 4370 for the same C, so the ido profile is the one to use. Remaining structure diffs: (1) the target has one shared 'jr ra; addiu v0,1' epilogue for both the arg0==0 and arg1<var returns, while ours emits two copies and flips the branch sense; (2) the target stores D_800D1218 through a pointer held in $v0 (lui v0 + addiu v0, then sw t9,0(v0)), and the later D_800D121C store uses lui $at; a local pointer p=&D_800D1218 folds to a constant address and does not change the output; (3) the register diff (t6/t7/t8/t9 vs ours) follows from the structure. Not yet tried: a single shared return with goto, or writing the 1218 store as a volatile-style access.\nEarly-return shape with arg2 split into var (2005 under ido-7.1); the pointer form for D_800D1218 folds to the same constant address\n2005 vs 2215 vs 2435 for the if (arg0 != 0) nesting; the layout of the return-1 block moved",
-  "by": "claude-haiku-126",
-  "created_at": 1797912081.3772311,
-  "score_before": 4570,
-  "score_after": 4370,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:af0fb7f0ff947218a2753d9a55df56a49ae69b8377eeceb4d54ecb025e38572e"
  },
  {
   "function": "func_80064BF0",
@@ -34419,15 +34375,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d19e321cadca31bf54e643fd6f98ef616312aa933cbe4ba869fc39147020adb5"
  },
  {
-  "function": "func_8006F61C",
-  "text": "Profile probe: the attempt kept under another profile scores 1955 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (143 functions of this project were built with it), the saved C scores 3625 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109052.411811,
-  "score_before": 3625,
-  "score_after": 1955,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:af0fb7f0ff947218a2753d9a55df56a49ae69b8377eeceb4d54ecb025e38572e"
- },
- {
   "function": "func_80026010",
   "text": "Profile probe: the attempt kept under another profile scores 20 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1538 functions of this project were built with it), the saved C scores 220 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39367,5 +39314,58 @@
   "score_before": 4157,
   "score_after": 4317,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:3acf537110db12760d4e0a06326f98cde0037b9a5e9985256544fd0831ac7977"
+ },
+ {
+  "function": "func_8006F61C",
+  "text": "Profile probe: this saved C scores 2300 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (61 functions of this project were built with it), 4570 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797712666.7240372,
+  "score_before": 4570,
+  "score_after": 2300,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:af0fb7f0ff947218a2753d9a55df56a49ae69b8377eeceb4d54ecb025e38572e"
+ },
+ {
+  "function": "func_8006F61C",
+  "text": "Profile probe: this saved C scores 2300 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (104 functions of this project were built with it), 4570 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797781797.03444,
+  "score_before": 4570,
+  "score_after": 2300,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:af0fb7f0ff947218a2753d9a55df56a49ae69b8377eeceb4d54ecb025e38572e"
+ },
+ {
+  "function": "func_8006F61C",
+  "text": "Profile probe: this saved C scores 2300 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (134 functions of this project were built with it), 4570 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797846660.461403,
+  "score_before": 4570,
+  "score_after": 2300
+ },
+ {
+  "function": "func_8006F61C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2300 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (143 functions of this project were built with it), the saved C scores 3625 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797868761.739579,
+  "score_before": 3625,
+  "score_after": 2300,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:af0fb7f0ff947218a2753d9a55df56a49ae69b8377eeceb4d54ecb025e38572e"
+ },
+ {
+  "function": "func_8006F61C",
+  "text": "Under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (try_compiler; these calls are slow, about 5 minutes each), the best I reached was 2005, with the early-return shape: if (arg0 == 0) return 1; var = arg2 ? 0 : &D_15DC0; if (arg1 < var) return 1; D_800D1210 = D_800D11F4; then the arg2 split with D_800D11FC as a pointer field. Under the function's own profile, compile_and_diff gave 4370 for the same C, so the ido profile is the one to use. Remaining structure diffs: (1) the target has one shared 'jr ra; addiu v0,1' epilogue for both the arg0==0 and arg1<var returns, while ours emits two copies and flips the branch sense; (2) the target stores D_800D1218 through a pointer held in $v0 (lui v0 + addiu v0, then sw t9,0(v0)), and the later D_800D121C store uses lui $at; a local pointer p=&D_800D1218 folds to a constant address and does not change the output; (3) the register diff (t6/t7/t8/t9 vs ours) follows from the structure. Not yet tried: a single shared return with goto, or writing the 1218 store as a volatile-style access.\nEarly-return shape with arg2 split into var (2005 under ido-7.1); the pointer form for D_800D1218 folds to the same constant address\n2005 vs 2215 vs 2435 for the if (arg0 != 0) nesting; the layout of the return-1 block moved",
+  "by": "claude-haiku-126",
+  "created_at": 1797912081.3772311,
+  "score_before": 4570,
+  "score_after": 4370,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:af0fb7f0ff947218a2753d9a55df56a49ae69b8377eeceb4d54ecb025e38572e"
+ },
+ {
+  "function": "func_8006F61C",
+  "text": "Profile probe: the attempt kept under another profile scores 1955 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (143 functions of this project were built with it), the saved C scores 3625 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109052.411811,
+  "score_before": 3625,
+  "score_after": 1955,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:af0fb7f0ff947218a2753d9a55df56a49ae69b8377eeceb4d54ecb025e38572e"
  }
 ]
