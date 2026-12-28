@@ -31615,15 +31615,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:624f958ed650d71d6188e063270fc19f5bbc364f869d36aed728e9a17c300641"
  },
  {
-  "function": "func_8004F56C",
-  "text": "Not exact. Best 10755 (revision 8af757c6e0d1463a1a5b): the m2c typed-struct draft with temp_v1 as s32 (signed slti compare against 2 matches the target better than u16/sltiu). Tried: making D_801731C0 volatile (12265, worse, rejected). Remaining diffs: the target uses a fresh lui/lw of D_801731C0 at each use (no caching across the block), and the branch layout of the temp_v1 != 1 arm differs (target has j-to-epilogue jumps). Next step (untested): restructure the if-chain as an early-return switch on temp_v1 (0, 1, 2, 3, default) so the epilogue is shared, and reload D_801731C0 per access through a macro (not volatile).\ns16/u16 temp_v1 vs s32; volatile D_801731C0\n10955 -> 10755 with s32 temp_v1; volatile made it worse (12265)",
-  "by": "claude-haiku-126",
-  "created_at": 1797968763.040579,
-  "score_before": 10955,
-  "score_after": 10755,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:08ca2f0072ab7b7122c61163a8c6b75b0917a35f4314523f924f70884e134d92"
- },
- {
   "function": "func_8006A348",
   "text": "Best under the function's own profile is now 11632 (revision 72831aa87610515e9a1c), down from 18317. The source is the plain-C version: flag test on arg0 (bit 0x20000000) with two bodies that share the same loop, globals read/written directly, and `*(u32 *)arg0 |= 2` on the second path. Still differs: the target's prologue is 0x28 bytes and saves $ra,$s0-$s3 with $a0 spilled at 0x28; the target starts with `lw $t7,(arg0)`, `sll`, `bltz` (flag test first, before any D_80090E10 read); ours uses a 0x20 frame and reads D_80090E10 into a hoisted register. Under ido-7.1 -O2 -mips1 profile the same shape scored 13202 (not better). Next step (untested): raise the frame to 0x28 with an extra saved local, and reload D_80090E10 at each use instead of hoisting, so the lui/lw pairs match the target order.",
   "by": "claude-haiku-126",
@@ -39514,5 +39505,14 @@
   "score_before": 7163,
   "score_after": 5908,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a4459b5763f91cebc296bf95724dc6a98e12026965adeca69f0735c1f89ce932"
+ },
+ {
+  "function": "func_8004F56C",
+  "text": "Not exact. Best 10755 (revision 8af757c6e0d1463a1a5b): the m2c typed-struct draft with temp_v1 as s32 (signed slti compare against 2 matches the target better than u16/sltiu). Tried: making D_801731C0 volatile (12265, worse, rejected). Remaining diffs: the target uses a fresh lui/lw of D_801731C0 at each use (no caching across the block), and the branch layout of the temp_v1 != 1 arm differs (target has j-to-epilogue jumps). Next step (untested): restructure the if-chain as an early-return switch on temp_v1 (0, 1, 2, 3, default) so the epilogue is shared, and reload D_801731C0 per access through a macro (not volatile).\ns16/u16 temp_v1 vs s32; volatile D_801731C0\n10955 -> 10755 with s32 temp_v1; volatile made it worse (12265)",
+  "by": "claude-haiku-126",
+  "created_at": 1797968763.040579,
+  "score_before": 10955,
+  "score_after": 10755,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:08ca2f0072ab7b7122c61163a8c6b75b0917a35f4314523f924f70884e134d92"
  }
 ]
