@@ -9772,15 +9772,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c9cae0abcc41785f1899a342c03a1b3897662d7c030ddfcd4048b19346462302"
  },
  {
-  "function": "func_80025E3C",
-  "text": "Profile probe: this saved C scores 4923 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 5506 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797712840.251743,
-  "score_before": 5506,
-  "score_after": 4923,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fb3c134d94e8bba7c5474c44e2e1ed457ea90380d33af964829958e8e38f5606"
- },
- {
   "function": "func_8004EBC8",
   "text": "Profile probe: this saved C scores 3745 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 4365 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -29285,15 +29276,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c9cae0abcc41785f1899a342c03a1b3897662d7c030ddfcd4048b19346462302"
  },
  {
-  "function": "func_80025E3C",
-  "text": "Best 4388 at revision dbdc74dffe6c67d761d7 (C: struct FlagSet {s16 v[3]} local copied from D_800939A0; first/second/third loops as in the draft, with SLOT(i) macro for the 0x98 pointer array). Instruction shapes mostly match. Remaining diff: frame is 0x38 (target 0x30) and it persists even when the flags copy is removed, so the extra 8 bytes come from elsewhere; arg0 lives in $a3 where target uses $t1; loop counters sit in the wrong registers. Local repairs (6 families) gave no gain: a do-while fence, i_b/i_loop split, and continue-form for loop 2 were all equal or worse. Tried: s16 flags[3] with *(FlagSet*)flags copy = 4388 (same); no copy = 5303 (worse, the copy is needed).",
-  "by": "claude-haiku-126",
-  "created_at": 1797937193.617204,
-  "score_before": 5506,
-  "score_after": 4388,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fb3c134d94e8bba7c5474c44e2e1ed457ea90380d33af964829958e8e38f5606"
- },
- {
   "function": "func_800315C8",
   "text": "Best 10 (revision edf3f52a436889aa8f75; the score-10 candidates differ only in spelling). Structure now matches the target: func_8003154C first; if (lh 0x54 != 0) { decrement; if (D0 == 0) goto switch_part; idx=0x48; if (u16 at idx*2+0x4C == 0x1A) {func_80031500(arg0, idx); return;} if (idx != 2) goto not_two; } then block5 (func_8003179C, 0x52=2, 0x48=0/1/2 with func_800314AC) fallthrough; not_two: body with func_800313AC; switch_part: switch on u16 0xCC. Layout needed the goto/if(idx != 2) form to match the block order, and the jump table then matched. Remaining 2 differences: the two `(idx*2)+arg0` pointer adds in the switch (cases 1/7/8 and 3/4/5, lines temp_v1 and temp_a0) come out as addu $v1,$s0,$v0 instead of addu $v1,$v0,$s0. Tried: swapping operands (arg0 + x), (s8*) arg0 + (x << 1), (void*)((u32)arg0 + x), splitting the 0x48 load into temp_v0_2 (worse, 130), local repair families (no change). Not yet tried: a different declared type for the index (s16/u32 for the 0x48 value in the switch only), or making temp_a0/temp_v1 one shared local.\nOperand order and cast spellings of the (idx*2)+arg0 pointer adds in the switch\nscore 10 unchanged (addu $v1,$s0,$v0 vs target addu $v1,$v0,$s0); splitting the index load gave 130",
   "by": "claude-haiku-126",
@@ -35867,15 +35849,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:484226f2c59429e460146652da0dbaa98c98af47e2083a358a87669db5955365"
  },
  {
-  "function": "func_80025E3C",
-  "text": "Profile probe: the attempt kept under another profile scores 3583 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1538 functions of this project were built with it), the saved C scores 4388 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109163.4889479,
-  "score_before": 4388,
-  "score_after": 3583,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fb3c134d94e8bba7c5474c44e2e1ed457ea90380d33af964829958e8e38f5606"
- },
- {
   "function": "func_8004D184",
   "text": "Profile probe: the attempt kept under another profile scores 2870 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), the saved C scores 3545 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -37530,15 +37503,6 @@
   "score_before": 1900,
   "score_after": 1540,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:6bc04375e9733a9b8fdd43e157c61e046dd1c9c69a6dada8fa383902cafeb6ce"
- },
- {
-  "function": "func_80025E3C",
-  "text": "Profile probe: the attempt kept under another profile scores 3583 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1539 functions of this project were built with it), the saved C scores 4388 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798192824.897078,
-  "score_before": 4388,
-  "score_after": 3583,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fb3c134d94e8bba7c5474c44e2e1ed457ea90380d33af964829958e8e38f5606"
  },
  {
   "function": "func_80029D6C",
@@ -39367,5 +39331,41 @@
   "score_before": 4505,
   "score_after": 2740,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:97679493df08a988977b1cba22e0a5cfdee96164d68a80e9e40c00b7d6d9c9a9"
+ },
+ {
+  "function": "func_80025E3C",
+  "text": "Profile probe: this saved C scores 4923 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 5506 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797712840.251743,
+  "score_before": 5506,
+  "score_after": 4923,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fb3c134d94e8bba7c5474c44e2e1ed457ea90380d33af964829958e8e38f5606"
+ },
+ {
+  "function": "func_80025E3C",
+  "text": "Best 4388 at revision dbdc74dffe6c67d761d7 (C: struct FlagSet {s16 v[3]} local copied from D_800939A0; first/second/third loops as in the draft, with SLOT(i) macro for the 0x98 pointer array). Instruction shapes mostly match. Remaining diff: frame is 0x38 (target 0x30) and it persists even when the flags copy is removed, so the extra 8 bytes come from elsewhere; arg0 lives in $a3 where target uses $t1; loop counters sit in the wrong registers. Local repairs (6 families) gave no gain: a do-while fence, i_b/i_loop split, and continue-form for loop 2 were all equal or worse. Tried: s16 flags[3] with *(FlagSet*)flags copy = 4388 (same); no copy = 5303 (worse, the copy is needed).",
+  "by": "claude-haiku-126",
+  "created_at": 1797937193.617204,
+  "score_before": 5506,
+  "score_after": 4388,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fb3c134d94e8bba7c5474c44e2e1ed457ea90380d33af964829958e8e38f5606"
+ },
+ {
+  "function": "func_80025E3C",
+  "text": "Profile probe: the attempt kept under another profile scores 3583 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1538 functions of this project were built with it), the saved C scores 4388 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109163.4889479,
+  "score_before": 4388,
+  "score_after": 3583,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fb3c134d94e8bba7c5474c44e2e1ed457ea90380d33af964829958e8e38f5606"
+ },
+ {
+  "function": "func_80025E3C",
+  "text": "Profile probe: the attempt kept under another profile scores 3583 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1539 functions of this project were built with it), the saved C scores 4388 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798192824.897078,
+  "score_before": 4388,
+  "score_after": 3583,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fb3c134d94e8bba7c5474c44e2e1ed457ea90380d33af964829958e8e38f5606"
  }
 ]
