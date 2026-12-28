@@ -9448,15 +9448,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a4b11892dcaca77af0fa5a8babf741924230f070b5e27b63b5e52c0b241c1eeb"
  },
  {
-  "function": "func_8006C584",
-  "text": "Profile probe: this saved C scores 1980 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (61 functions of this project were built with it), 9660 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797712813.20472,
-  "score_before": 9660,
-  "score_after": 1980,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c0b1d9900cee1128f9a18ba5d08b6bec0e5c1419f56d863343e895e1e5cf882e"
- },
- {
   "function": "func_80041DFC",
   "text": "Profile probe: this saved C scores 1153 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 1618 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -15935,15 +15926,6 @@
   "score_before": 1618,
   "score_after": 1153,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:8da602ef1dee82281cc110594ee1e614ea6c5a674e4fc91216a36c0839f7c69a"
- },
- {
-  "function": "func_8006C584",
-  "text": "Profile probe: this saved C scores 1980 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (8 of its 12 nearest matched neighbours were built with it), 9660 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797781928.266644,
-  "score_before": 9660,
-  "score_after": 1980,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c0b1d9900cee1128f9a18ba5d08b6bec0e5c1419f56d863343e895e1e5cf882e"
  },
  {
   "function": "func_8004E944",
@@ -30498,15 +30480,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d52c4c3a4abbb78971fc50ddada1aa995319aff5d851ef66a2f2767ab84d069a"
  },
  {
-  "function": "func_8006C584",
-  "text": "Compiler: the brief's compiler map says IDO 7.1 (-O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712), not gcc-2.7.2-kmc; under gcc the saved best scores 9660 and everything I tried stayed near 9660. Under IDO the best is 1980 (78.7%): the first form of the source (D_800D1160 = temp_a1 inside each arm, temp_a1 = (u8 *) D_800D0E38 + (arg0->3 * 0x50), D_800D0E38 declared void *). Note: IDO rejects void* + int (\"Unacceptable operand of '+'\"), so the cast to (u8 *) is required. Hoisting D_800D1160 = temp_a1 above the branch scored 2285 (worse). Remaining diffs under IDO: the target stores temp_a1 to D_800D1160 in each arm after the multiply chain (lui at / sw a1), and register allocation (a1 vs v0). Next step: try the arm-local store placed after the first multu in each arm, and check where the target keeps temp_a1 (a1), using compiler_experiments under the IDO flags.\ngcc own-profile variants (9664); IDO-7.1 with (u8*) base cast (1980); IDO with the store hoisted above the branch (2285, worse).\nIDO 1980 is the best measured; hoisting changed the structure for the worse; gcc stays at 9660-9664.",
-  "by": "claude-haiku-126",
-  "created_at": 1797953689.745738,
-  "score_before": 9660,
-  "score_after": 9660,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c0b1d9900cee1128f9a18ba5d08b6bec0e5c1419f56d863343e895e1e5cf882e"
- },
- {
   "function": "func_8004B6DC",
   "text": "Best 65 (revision 0d5eac7c89ee, the goto-based draft). The remaining 11 rows are register allocation only: the target keeps the loop count in s4 (lui s4/lhu s4 of D_80158B10) and arg0 in s3 (move s3,a0), mine swaps them (count in s3, arg0 in s5), with the frame still 0x38. Local repairs on this revision: families parameter_read_scope, assignment_at_use, narrow_widening, local_web_split, single_use_inline, one_shot_unwrap; no variant better than 65 (one_shot_unwrap gave 70). A clean do/while rewrite scored 2220, so the goto/once structure is what holds the 65. Next step: keep the goto draft and change only the declaration order of count/temp_s5/var_s4 to move the count into s4.",
   "by": "claude-haiku-126",
@@ -36020,15 +35993,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:8da602ef1dee82281cc110594ee1e614ea6c5a674e4fc91216a36c0839f7c69a"
  },
  {
-  "function": "func_8006C584",
-  "text": "Profile probe: the attempt kept under another profile scores 1960 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (8 of its 12 nearest matched neighbours were built with it), the saved C scores 9660 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109133.515985,
-  "score_before": 9660,
-  "score_after": 1960,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c0b1d9900cee1128f9a18ba5d08b6bec0e5c1419f56d863343e895e1e5cf882e"
- },
- {
   "function": "func_800057A0",
   "text": "Profile probe: this saved C scores 1170 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 1330 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39371,22 +39335,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7e895b02a85323fed23e7f306efc67072f3d5cbface2ea568e1fb06276ed49fc"
  },
  {
-  "function": "func_8006C584",
-  "text": "Best measured: score 200 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (0 regalloc, 0 order, 0 opcode, ONLY 2 missing insns: duplicate lui/sw D_800D115C right before jal alSynSetVol). Also reached score 255 (0 missing/extra/order/opcode, just +1 $t ring shift from mflo $t0 instead of $v1) by writing `D_800D115C = (u32)(sub->u13 * vol) >> 7; vol = D_800D115C; if (D_80090CB0 != 0) { D_800D115C = vol; ... }` (NO volatile needed!). Key findings: D_800D115C and D_800D1160 MUST be function-local statics (file-scope static/extern jumped to 2450). Using D_800D1160 directly (no local Obj *obj) aligned every single register in the target. Tested ido-7.1 (1440/2370), ido-5.3 -O1/-O3/-mips2/-g2/-g3 (worse), volatile D_800D115C (445/1615/310), volatile cast (775/785), volatile D_800D1160 (2005), static vol (1345), S bitfield u32 (840), sub->u1 * arg0->u6 on P (245, 49 regalloc). Exact C structure:\nextern void *alGlobals;\nextern u8 *D_800CE820;\nextern s32 D_80090CB0;\nextern u8 D_80090E6C;\nextern u8 D_80090E70;\n\ntypedef struct {\n    u8 pad0[0x1];\n    u8 u1;\n    u8 pad2[0xC];\n    u16 hE;\n    u8 pad10[0x3];\n    u8 u13;\n} Sub;\n\ntypedef struct {\n    u8 b7 : 1;\n    u8 b6 : 1;\n    u8 b5 : 1;\n    u8 rest : 5;\n    u8 pad1;\n    u8 u2;\n    u8 u3;\n    u8 pad4[2];\n    u8 u6;\n    u8 pad7;\n    Sub *p8;\n} S;\n\ntypedef struct {\n    u8 pad0[0x3];\n    u8 u3;\n    u8 pad4[0x9];\n    u8 uD;\n    u8 padE[0x42];\n} Obj;\n\nextern Obj *D_800D0E38;\n\nvoid alSynSetVol(void *synth, void *voice, s32 vol, s32 t);\n\nvoid func_8006C584(S *arg0) {\n    static s32 D_800D115C;\n    static Obj *D_800D1160;\n    Sub *sub;\n    u32 vol;\n\n    D_800D1160 = &D_800D0E38[arg0->u3];\n    if (D_800D1160->u3 == 0) {\n        sub = arg0->p8;\n        vol = (u32)(arg0->u6 * sub->u1 * D_800D1160->uD * D_80090E6C) >> 13;\n    } else {\n        sub = arg0->p8;\n        vol = (u32)(arg0->u6 * sub->u1 * D_800D1160->uD * D_80090E70) >> 13;\n    }\n    vol = (u32)(sub->u13 * vol) >> 7;\n    D_800D115C = vol;\n    if (D_80090CB0 != 0) {\n        D_800D115C = vol;\n        alSynSetVol(alGlobals, &D_800CE820[arg0->u2 * 0x1C], (s16)vol, sub->hE * 1000);\n    }\n    arg0->b5 = 0;\n}",
-  "by": "manual-892c4aa5b54a48c3",
-  "created_at": 1798425535.003252,
-  "score_before": 7415,
-  "score_after": 7415
- },
- {
-  "function": "func_8006C584",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Reduced from 7415 to score 200 (0 regalloc, 2 missing duplicate store insns) and 255 (0 missing/extra/order, +1 $t shift) under ido-5.3 -O2 -mips1. Full C and dead ends saved in add_note.",
-  "by": "manual-892c4aa5b54a48c3",
-  "created_at": 1798425535.192244,
-  "score_before": 7415,
-  "score_after": 7415
- },
- {
   "function": "func_8006B2A8",
   "text": "Hand-off of func_8006B2A8: best 23996 (261 differing rows) in /tmp/dd-r2h519/c3.c.\n\nRemaining rows (marker | target | candidate):\n  < | addiu $sp, $sp, -0x18 | \n  o | lui $at, %hi(D_800D0E30) | \n  o | sw $a0, %lo(D_800D0E30)($at) | \n  < | lui $a2, %hi(D_800D0E30) | \n  i | lw $a2, %lo(D_800D0E30)($a2) | lw $t5, ($a0)\n  < | sw $s4, 0x14($sp) | \n  < | sw $s3, 0x10($sp) | \n  < | sw $s2, 0xc($sp) | \n  < | sw $s1, 8($sp) | \n  < | sw $s0, 4($sp) | \n  i | lw $t6, ($a2) | lw $t6, 0x18($a0)\n  < | lui $at, %hi(D_800D0E48) | \n  < | sw $t6, %lo(D_800D0E48)($at) | \n  i | lw $t7, 0x18($a2) | lw $t0, 0x14($a0)\n  o | lui $at, %hi(D_800D0E34) | \n  < | sw $t7, %lo(D_800D0E34)($at) | \n  r | lw $t8, 0x1c($a2) | lw $t3, 0x1c($a0)\n  o | lui $at, %hi(D_800D0E38) | \n  < | sw $t8, %lo(D_800D0E38)($at) | \n  < | lw $t9, 0x20($a2) | \n  o | lui $at, %hi(D_800D0E3C) | \n  < | sw $t9, %lo(D_800D0E3C)($at) | \n  < | lw $t6, 0x14($a2) | \n  < | lui $t4, %hi(D_800D0E44) | \n  < | addiu $t4, $t4, %lo(D_800D0E44) | \n  < | lui $t7, %hi(D_80090C8C) | \n  < | sw $t6, ($t4) | \n  < | lw $t7, %lo(D_80090C8C)($t7) | \n  o | lui $at, %hi(D_800D0E40) | \n  < | sw $t7, %lo(D_800D0E40)($at) | \n  i | lw $a1, ($t4) | lw $t4, 0x20($a0)\n  i | lui $at, %hi(D_800D0E4C) | lui $t2, %hi(D_80090C8C)\n  i | lw $t8, 0x18($a1) | lw $t2, %lo(D_80090C8C)($t2)\n  | | lui $t7, %hi(D_800D0E4C) | addiu $a3, $zero, -8\n  < | sw $t8, %lo(D_800D0E4C)($at) | \n  r | lh $t9, 4($a1) | lh $a2, 4($t0)\n  i | lw $t7, %lo(D_800D0E4C)($t7) | lw $t1, 0x18($t0)\n  > |  | lh $v0, 8($t0)\n  > |  | lh $v1, 0xc($t0)\n  r | sll $t6, $t9, 2 | sll $a2, $a2, 2\n  ... 221 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $v0 where the target has $t8 (5 rows):\n  why not $t8: block-local: local-alloc gives quantities registers in priority order and $t8 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $t8: block-local: local-alloc gives quantities registers in priority order and $t8 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $t8: block-local: local-alloc gives quantities registers in priority order and $t8 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  $v0 where the target has $t9 (5 rows):\n  why not $t9: block-local: local-alloc gives quantities registers in priority order and $t9 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $t9: block-local: local-alloc gives quantities registers in priority order and $t9 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $t9: block-local: local-alloc gives quantities registers in priority order and $t9 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  $a2 where the target has $t9 (4 rows):\n  why not $t9: block-local: local-alloc gives quantities registers in priority order and $t9 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $t9: block-local: local-alloc gives quantities registers in priority order and $t9 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $t9: $t9 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $a2 where the target has $t7 (3 rows):\n  why not $t7: block-local: local-alloc gives quantities registers in priority order and $t7 was taken or tied up in that block (also in $t7: pseudo 73 (0.33)). Move it: change its refs/length against those, or make ",
   "by": "manual-6322270a4b7a4f31",
@@ -39761,22 +39709,6 @@
   "score_after": 495
  },
  {
-  "function": "func_8006C584",
-  "text": "Reduced handoff 200 -> 195 -> 190 -> 155 -> 115 -> 35 (and 65 without do-while) under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712. Key breakthrough: *(u32 *)&D_800D115C = vol; (cast mismatch on static s32 D_800D115C) makes IDO 5.3 emit BOTH sw $t5, %lo(D_800D115C)($at) stores without volatile or duplicate statics. Two 0-missing/0-extra/0-order/0-operand near-matches:\n1) Score 35 (7 regalloc: only $t0<->$t1 between sra (s16)vol and hE*1000 shifts):\nvoid func_8006C584(S *arg0) { static s32 D_800D115C; static Obj *D_800D1160; Sub *sub; u32 vol; D_800D1160 = &D_800D0E38[arg0->u3]; if (D_800D1160->u3 == 0) { sub = arg0->p8; vol = (u32)(arg0->u6 * sub->u1 * D_800D1160->uD * D_80090E6C) >> 13; } else { sub = arg0->p8; vol = (u32)(arg0->u6 * sub->u1 * D_800D1160->uD * D_80090E70) >> 13; } vol = (u32)(sub->u13 * vol) >> 7; D_800D115C = vol; if (D_80090CB0 != 0) { void *g = alGlobals; void *v = &D_800CE820[arg0->u2 * 0x1C]; s32 v2 = (s16)vol; s32 t = sub->hE * 1000; do { *(u32 *)&D_800D115C = vol; } while (0); alSynSetVol(g, v, v2, t); } arg0->b5 = 0; }\n2) Score 65 (NO do-while; if-block is 100% exact incl $t0/$t1 & lui order; 13 regalloc: obj $v1 vs $a1, vol $a0 vs $v1): same but with `u32 vol_new;` + `vol_new = (u32)(sub->u13 * vol) >> 7; D_800D115C = vol_new;` and `s32 v2 = (s16)D_800D115C; *(u32 *)&D_800D115C = vol_new; alSynSetVol(g, v, v2, t);` on one line inside if.\nDead ends tested: prove_chain (all families) from 190->115 (fence_store_before_call), 155->35 (ido_same_line_block_collapse), 75->65 (self_update_local_split); stopped on 115 (605 judged), 35 (210 judged), 65 (400 judged). Also tested: -g3 (460), ido-7.1 (2245), volatile D_800D115C (445/615/785/1375), union (200), proto s16 (540), local Obj *obj (395/515/715/910), register locals, line-break positions (95/230), multiplication commutations (55/595).",
-  "by": "manual-15acf168fd454688",
-  "created_at": 1798438837.125098,
-  "score_before": 7415,
-  "score_after": 7415
- },
- {
-  "function": "func_8006C584",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
-  "by": "manual-15acf168fd454688",
-  "created_at": 1798438840.930184,
-  "score_before": 7415,
-  "score_after": 7415
- },
- {
   "function": "func_80056358",
   "text": "Diagnosed exact loop.c cause behind the remaining 345 diff under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (148/148 insns). Neighbour func_800569C8 confirms the original C uses plain for (i = 0; i < 3; i++) with D_801697E8[i], [i+6], [i+3], [i-6] (and i in loop 2, no key local). In passes.py, loop2_i_nokey_plain.c (score 875) has Loop from 281 to 473 = 53 real insns, and loop.c threshold = (loop_has_call ? 1 : 2) * (1 + n_non_fixed_regs) = 55, so insn 320 (&D_801697E8 + 0xC, savings 1, life 1) IS hoisted (55 >= 53). With address_second_name (data_8016980C on the ->unk48 read, score 465), insn 379 raises the outer loop to 56 real insns, so insn 320 becomes \"not desirable\" (55 < 56). That single flip produces exact $s0-$s7/$fp allocation, exact addu $v0, $fp, $s3; lw $a0, 0xc($v0), exact move $s1, $zero, and rematerializes D_8016980C as lui $t6; addiu $t6 inside .L800564B8. Only diffs in that 465 are the 4 extra data_8016980C reload insns and move $s7, $zero ordered 2 rows early before lui $fp. Next step for whoever resumes: find the faithful C shape that adds >=3 real insns in Loop 281..473 at loop.c time (eliminated by cse2/combine/jump2) without renaming D_8016980C. Tried and ruled out: Obj *o inner local (875), 2D/byte-offset/cast/deref/volatile spellings for [i+3] (all 875 identical), struct/row_ptr/while/dowhile/continue/ifelse/k_eq_i/proto_void/u8_ff/reg_ij (875-3060), s16/u32 counters (1275-12227), -O2/-O3/-fexpensive-optimizations/-fno-strength-reduce/etc. (875-7715).",
   "by": "manual-1be45a4125644de6",
@@ -40025,5 +39957,73 @@
   "score_before": 20778,
   "score_after": 16498,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d83f48b79fce7b4bd3caf5621d7b7c4af215d71bd50f865d45e6c05d3562bdb4"
+ },
+ {
+  "function": "func_8006C584",
+  "text": "Profile probe: this saved C scores 1980 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (61 functions of this project were built with it), 9660 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797712813.20472,
+  "score_before": 9660,
+  "score_after": 1980,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c0b1d9900cee1128f9a18ba5d08b6bec0e5c1419f56d863343e895e1e5cf882e"
+ },
+ {
+  "function": "func_8006C584",
+  "text": "Profile probe: this saved C scores 1980 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (8 of its 12 nearest matched neighbours were built with it), 9660 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797781928.266644,
+  "score_before": 9660,
+  "score_after": 1980,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c0b1d9900cee1128f9a18ba5d08b6bec0e5c1419f56d863343e895e1e5cf882e"
+ },
+ {
+  "function": "func_8006C584",
+  "text": "Compiler: the brief's compiler map says IDO 7.1 (-O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712), not gcc-2.7.2-kmc; under gcc the saved best scores 9660 and everything I tried stayed near 9660. Under IDO the best is 1980 (78.7%): the first form of the source (D_800D1160 = temp_a1 inside each arm, temp_a1 = (u8 *) D_800D0E38 + (arg0->3 * 0x50), D_800D0E38 declared void *). Note: IDO rejects void* + int (\"Unacceptable operand of '+'\"), so the cast to (u8 *) is required. Hoisting D_800D1160 = temp_a1 above the branch scored 2285 (worse). Remaining diffs under IDO: the target stores temp_a1 to D_800D1160 in each arm after the multiply chain (lui at / sw a1), and register allocation (a1 vs v0). Next step: try the arm-local store placed after the first multu in each arm, and check where the target keeps temp_a1 (a1), using compiler_experiments under the IDO flags.\ngcc own-profile variants (9664); IDO-7.1 with (u8*) base cast (1980); IDO with the store hoisted above the branch (2285, worse).\nIDO 1980 is the best measured; hoisting changed the structure for the worse; gcc stays at 9660-9664.",
+  "by": "claude-haiku-126",
+  "created_at": 1797953689.745738,
+  "score_before": 9660,
+  "score_after": 9660,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c0b1d9900cee1128f9a18ba5d08b6bec0e5c1419f56d863343e895e1e5cf882e"
+ },
+ {
+  "function": "func_8006C584",
+  "text": "Profile probe: the attempt kept under another profile scores 1960 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (8 of its 12 nearest matched neighbours were built with it), the saved C scores 9660 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109133.515985,
+  "score_before": 9660,
+  "score_after": 1960,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c0b1d9900cee1128f9a18ba5d08b6bec0e5c1419f56d863343e895e1e5cf882e"
+ },
+ {
+  "function": "func_8006C584",
+  "text": "Best measured: score 200 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (0 regalloc, 0 order, 0 opcode, ONLY 2 missing insns: duplicate lui/sw D_800D115C right before jal alSynSetVol). Also reached score 255 (0 missing/extra/order/opcode, just +1 $t ring shift from mflo $t0 instead of $v1) by writing `D_800D115C = (u32)(sub->u13 * vol) >> 7; vol = D_800D115C; if (D_80090CB0 != 0) { D_800D115C = vol; ... }` (NO volatile needed!). Key findings: D_800D115C and D_800D1160 MUST be function-local statics (file-scope static/extern jumped to 2450). Using D_800D1160 directly (no local Obj *obj) aligned every single register in the target. Tested ido-7.1 (1440/2370), ido-5.3 -O1/-O3/-mips2/-g2/-g3 (worse), volatile D_800D115C (445/1615/310), volatile cast (775/785), volatile D_800D1160 (2005), static vol (1345), S bitfield u32 (840), sub->u1 * arg0->u6 on P (245, 49 regalloc). Exact C structure:\nextern void *alGlobals;\nextern u8 *D_800CE820;\nextern s32 D_80090CB0;\nextern u8 D_80090E6C;\nextern u8 D_80090E70;\n\ntypedef struct {\n    u8 pad0[0x1];\n    u8 u1;\n    u8 pad2[0xC];\n    u16 hE;\n    u8 pad10[0x3];\n    u8 u13;\n} Sub;\n\ntypedef struct {\n    u8 b7 : 1;\n    u8 b6 : 1;\n    u8 b5 : 1;\n    u8 rest : 5;\n    u8 pad1;\n    u8 u2;\n    u8 u3;\n    u8 pad4[2];\n    u8 u6;\n    u8 pad7;\n    Sub *p8;\n} S;\n\ntypedef struct {\n    u8 pad0[0x3];\n    u8 u3;\n    u8 pad4[0x9];\n    u8 uD;\n    u8 padE[0x42];\n} Obj;\n\nextern Obj *D_800D0E38;\n\nvoid alSynSetVol(void *synth, void *voice, s32 vol, s32 t);\n\nvoid func_8006C584(S *arg0) {\n    static s32 D_800D115C;\n    static Obj *D_800D1160;\n    Sub *sub;\n    u32 vol;\n\n    D_800D1160 = &D_800D0E38[arg0->u3];\n    if (D_800D1160->u3 == 0) {\n        sub = arg0->p8;\n        vol = (u32)(arg0->u6 * sub->u1 * D_800D1160->uD * D_80090E6C) >> 13;\n    } else {\n        sub = arg0->p8;\n        vol = (u32)(arg0->u6 * sub->u1 * D_800D1160->uD * D_80090E70) >> 13;\n    }\n    vol = (u32)(sub->u13 * vol) >> 7;\n    D_800D115C = vol;\n    if (D_80090CB0 != 0) {\n        D_800D115C = vol;\n        alSynSetVol(alGlobals, &D_800CE820[arg0->u2 * 0x1C], (s16)vol, sub->hE * 1000);\n    }\n    arg0->b5 = 0;\n}",
+  "by": "manual-892c4aa5b54a48c3",
+  "created_at": 1798425535.003252,
+  "score_before": 7415,
+  "score_after": 7415
+ },
+ {
+  "function": "func_8006C584",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Reduced from 7415 to score 200 (0 regalloc, 2 missing duplicate store insns) and 255 (0 missing/extra/order, +1 $t shift) under ido-5.3 -O2 -mips1. Full C and dead ends saved in add_note.",
+  "by": "manual-892c4aa5b54a48c3",
+  "created_at": 1798425535.192244,
+  "score_before": 7415,
+  "score_after": 7415
+ },
+ {
+  "function": "func_8006C584",
+  "text": "Reduced handoff 200 -> 195 -> 190 -> 155 -> 115 -> 35 (and 65 without do-while) under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712. Key breakthrough: *(u32 *)&D_800D115C = vol; (cast mismatch on static s32 D_800D115C) makes IDO 5.3 emit BOTH sw $t5, %lo(D_800D115C)($at) stores without volatile or duplicate statics. Two 0-missing/0-extra/0-order/0-operand near-matches:\n1) Score 35 (7 regalloc: only $t0<->$t1 between sra (s16)vol and hE*1000 shifts):\nvoid func_8006C584(S *arg0) { static s32 D_800D115C; static Obj *D_800D1160; Sub *sub; u32 vol; D_800D1160 = &D_800D0E38[arg0->u3]; if (D_800D1160->u3 == 0) { sub = arg0->p8; vol = (u32)(arg0->u6 * sub->u1 * D_800D1160->uD * D_80090E6C) >> 13; } else { sub = arg0->p8; vol = (u32)(arg0->u6 * sub->u1 * D_800D1160->uD * D_80090E70) >> 13; } vol = (u32)(sub->u13 * vol) >> 7; D_800D115C = vol; if (D_80090CB0 != 0) { void *g = alGlobals; void *v = &D_800CE820[arg0->u2 * 0x1C]; s32 v2 = (s16)vol; s32 t = sub->hE * 1000; do { *(u32 *)&D_800D115C = vol; } while (0); alSynSetVol(g, v, v2, t); } arg0->b5 = 0; }\n2) Score 65 (NO do-while; if-block is 100% exact incl $t0/$t1 & lui order; 13 regalloc: obj $v1 vs $a1, vol $a0 vs $v1): same but with `u32 vol_new;` + `vol_new = (u32)(sub->u13 * vol) >> 7; D_800D115C = vol_new;` and `s32 v2 = (s16)D_800D115C; *(u32 *)&D_800D115C = vol_new; alSynSetVol(g, v, v2, t);` on one line inside if.\nDead ends tested: prove_chain (all families) from 190->115 (fence_store_before_call), 155->35 (ido_same_line_block_collapse), 75->65 (self_update_local_split); stopped on 115 (605 judged), 35 (210 judged), 65 (400 judged). Also tested: -g3 (460), ido-7.1 (2245), volatile D_800D115C (445/615/785/1375), union (200), proto s16 (540), local Obj *obj (395/515/715/910), register locals, line-break positions (95/230), multiplication commutations (55/595).",
+  "by": "manual-15acf168fd454688",
+  "created_at": 1798438837.125098,
+  "score_before": 7415,
+  "score_after": 7415
+ },
+ {
+  "function": "func_8006C584",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-15acf168fd454688",
+  "created_at": 1798438840.930184,
+  "score_before": 7415,
+  "score_after": 7415
  }
 ]
