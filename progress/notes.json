@@ -29639,15 +29639,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f7b8a26b90443f94f6f55eba8497dcaceb9729dca17552dabf3f43244a3acdc9"
  },
  {
-  "function": "func_8005D328",
-  "text": "LZSS decoder: func(src, dst, len) fills ring D_80169834 (u8*) with 0x20 for 0..0xFED, r=0xFEE, then a flag-byte loop (flags = byte|0xFF00, bit 1 = literal, bit 0 = match with lo/hi pair: pos = lo | (hi&0xF0)<<4, cnt = (hi&0xF)+2, copy cnt+1 bytes). Returns out-dst. Best 2415 (69.8%) at revision 71eefc9d5aa961c2da33 with a goto done exit.\nStill differs: the target rotates the outer while (it jumps to the bottom test first), and it puts the flags>>=1 and 0x100 test before the bit test. Our register allocation also puts in/src in $t1 and i in $v1. The draft's \"__repair_rows\" block is broken; do not reuse it.\nNext step: untested. Write the outer loop as a bottom-tested do/while with the initial check outside (mirrors the j to the test at the end), and keep the match copy as a do/while over cnt+1.",
-  "by": "claude-haiku-126",
-  "created_at": 1797944299.314015,
-  "score_before": 2945,
-  "score_after": 2415,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4a43ffdef685ace3ef2216247dbedbbb4eb27a6bfe293ba097271f5269d43836"
- },
- {
   "function": "func_80066CB0",
   "text": "Best 4183 (47.7%) at revision e3543e0b3c638d73b487. Logic: if func_800629A8()==0 return 0; func_8006885C(); e=func_80066380(arg0); if e: cnt=e[4], n=(*pbase)[0xA] with pbase=(u8**)&D_800CE90C, p=*(e+0xC); if n!=0: k=n-1, loop { if *p!=0xFF { ent = *(D_800CE90C+0x1C)+*p*0x50; call vtable D_80090C50[ent[0x10]]+0x18 (ent); zero ent+0x20/+0x28; ent+0x34 = func_80069480(ent+0x30, ent+8); cnt--; if cnt==0 goto out; } p++; if k==0 break; k--; }. out: func_8006889C(); return 0.\nStill differs: frame. Target is 0x38 with ra and s0..s7 saved; ours is 0x30 with s0..s6. The target keeps the loop constants in registers too: s4=0xFF, s5=0x50, s6=&D_80090C50, s7=&D_800CE90C. Ours uses immediates and recomputes the global address each time. The volatile scratch in the draft was a hack and is not needed.\nNext step: untested. Force a longer-lived callee-saved reg (e.g. a local holding D_80090C50 base, or cache 0xFF/0x50 in locals) to get the 0x38 frame, then fix the branch layout (target's first branch is bnez to the work path).",
   "by": "claude-haiku-126",
@@ -39296,5 +39287,14 @@
   "score_before": 1620,
   "score_after": 1290,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:3aa8a7f4780367d833d62a5545f56750603f4baabae887bc2b393473840a7db9"
+ },
+ {
+  "function": "func_8005D328",
+  "text": "LZSS decoder: func(src, dst, len) fills ring D_80169834 (u8*) with 0x20 for 0..0xFED, r=0xFEE, then a flag-byte loop (flags = byte|0xFF00, bit 1 = literal, bit 0 = match with lo/hi pair: pos = lo | (hi&0xF0)<<4, cnt = (hi&0xF)+2, copy cnt+1 bytes). Returns out-dst. Best 2415 (69.8%) at revision 71eefc9d5aa961c2da33 with a goto done exit.\nStill differs: the target rotates the outer while (it jumps to the bottom test first), and it puts the flags>>=1 and 0x100 test before the bit test. Our register allocation also puts in/src in $t1 and i in $v1. The draft's \"__repair_rows\" block is broken; do not reuse it.\nNext step: untested. Write the outer loop as a bottom-tested do/while with the initial check outside (mirrors the j to the test at the end), and keep the match copy as a do/while over cnt+1.",
+  "by": "claude-haiku-126",
+  "created_at": 1797944299.314015,
+  "score_before": 2945,
+  "score_after": 2415,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4a43ffdef685ace3ef2216247dbedbbb4eb27a6bfe293ba097271f5269d43836"
  }
 ]
