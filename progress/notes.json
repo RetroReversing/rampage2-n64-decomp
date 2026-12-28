@@ -10366,15 +10366,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:34cc56b840bc09074d49928c48c2980e4e9fd6d6c3287d0535d210c443caead3"
  },
  {
-  "function": "func_8002B11C",
-  "text": "Profile probe: this saved C scores 4215 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 5615 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797712885.998726,
-  "score_before": 5615,
-  "score_after": 4215,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:96868ac1942887cd9d9ba9679591025077116fc00fb17812c4d1c02f53b7ee72"
- },
- {
   "function": "func_8006779C",
   "text": "Profile probe: this saved C scores 4877 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (11 of its 12 nearest matched neighbours were built with it), 12654 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -16646,15 +16637,6 @@
   "score_before": 7220,
   "score_after": 5855,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:04ffe0cb78fa31cd40d1704db79e34c41e82fa616070bf3f511b77af766439f7"
- },
- {
-  "function": "func_8002B11C",
-  "text": "Profile probe: this saved C scores 4215 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 5615 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797781982.838794,
-  "score_before": 5615,
-  "score_after": 4215,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:96868ac1942887cd9d9ba9679591025077116fc00fb17812c4d1c02f53b7ee72"
  },
  {
   "function": "func_8006A348",
@@ -25383,15 +25365,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:9f01ea648620d2f43fc08e7fb87111dd05c829ac8bd1ae819a7d50365ebf65a1"
  },
  {
-  "function": "func_8002B11C",
-  "text": "Profile probe: this saved C scores 4215 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 5615 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797868929.7126012,
-  "score_before": 5615,
-  "score_after": 4215,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:96868ac1942887cd9d9ba9679591025077116fc00fb17812c4d1c02f53b7ee72"
- },
- {
   "function": "func_800656FC",
   "text": "Profile probe: this saved C scores 1504 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (143 functions of this project were built with it), 9853 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -31344,14 +31317,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4248874bff57022210d83a73688da899755a56214cdd922dc17eed1472646273"
  },
  {
-  "function": "func_8002B11C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched under the default flags. Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g the saved closer attempt scores 4215 (73.2%), and I could not get below it. Two tries under -g: the goto-tail version at 4215, and a version that moves the shared call into the first branch and adds a done: label at 4235. Remaining diffs:\n- Branch orientation of `if (type == 0x11)` for the a0 ternary. The target falls through to D_800A3434 and jumps to a shared tail. Mine falls through to D_80096EC4 with a different branch target.\n- The target reloads D_801731C0 into $v1 and $a1 separately (lui/lw at 3 sites) and writes `sw $zero,0x10(v0)` after a fresh load. Mine keeps one reg.\n- `bnel` vs `beq` at the 0x3A != 2 test, and the target clears 0x3A with `sh $zero` before `addiu $v0,$zero,2`.\nNext step: keep the -g profile and write the D_801731C0 reloads explicitly through the global at each store (no cached local), then recheck the 0x11 ternary orientation as an if/else with the constant on the else side.",
-  "by": "claude-haiku-126",
-  "created_at": 1797965643.323667,
-  "score_before": 5615,
-  "score_after": 5615
- },
- {
   "function": "func_80005230",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. The target is a binary compare tree on the u16 at arg1+8 with no jump table. Findings under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g:\n- A plain C switch compiles to a different tree (4410). Do not use a switch.\n- Hand tree with goto block_27/29/31/39 shared tails: 8440 with unsigned temp, 7500 once the variable is s32 (signed slti compares). That 7500 is the best so far under -g, better than the saved -g 7875 closer attempt. Not saved as a suggestion since it is not exact.\n- Remaining diff: the target shares tails with `beq` to a `move a0,s0` + `jal` pair. Mine duplicates `move a0,s0` before each `jal` and branches with `bne` to a separate block_39 copy. The target has 3 `j func_80005230+0x1cc` to one default block.\n- The 0x4C/0x4D cases are conditional on arg0 == &D_800816F8 and fall through to return. Keep that.\nNext step: write the tree with the same tail sharing as the target (one `move a0,s0` before the 0x36/0x37 jal and the 0x32/0x33 jal), and the default as a single block reached by `j`. Then judge with try_compiler -g, and suggest() if exact.",
   "by": "claude-haiku-126",
@@ -33145,14 +33110,6 @@
   "score_after": 1895
  },
  {
-  "function": "func_8002B11C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g: best 3655 (76.7%) from try_compiler (not recorded). Used the sibling pattern from func_8002B6B8: `extern void * volatile D_801731C0;` (volatile so the global is reloaded at every use) plus `tmp = D_801731C0;` for the `>>2` store pair. Flipping the 0x11 ternary in the D0B0 branch (`!= 0x11` -> D_80096EC4) gave 3655 vs 3765 before. Remaining diff is control flow: the draft tests func_8002D0B0 first, but the target seems to check `arg0+0x3A == 2` before that (as in func_8002B6B8), and the 0x11 arms are laid out differently. Next step: restructure as in func_8002B6B8 (0x3A==2 first, then D0B0==1, then the 0x11 selection), with the same volatile global; untested.",
-  "by": "claude-haiku-126",
-  "created_at": 1797979687.37704,
-  "score_before": 5615,
-  "score_after": 5615
- },
- {
   "function": "func_80005230",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g: the switch version in the saved closer attempt is the best found (4410 recorded). I tried the compare-tree version with the shared tails written as gotos (block_27/31/29/39, no switch): 7770 (51.1%), worse. Its diff: the target has `move $a0,$s0` before the shared `j func_80005230+0x1cc` tails for 0x32/0x33 and 0x36/0x37, and it tests `v == 0x37` first, then `slti 0x38`; ours orders the tests differently and branches out to the default block early. Next step: write the default block once as the shared tail target (`move $a0,$s0` in the delay slot before `jal`), keep the switch-style `case` order of the closer attempt, and compile under -g; untested.",
   "by": "claude-haiku-126",
@@ -33325,15 +33282,6 @@
   "score_before": 3060,
   "score_after": 420,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:273b784ed6d6e080a7a93b68b31efe95cc8d0c7ee20ffd2ca14fda6a553fc9c9"
- },
- {
-  "function": "func_8002B11C",
-  "text": "Not matched. Best C is revision fa56815e6fce65c5b177, score 4625 (70.5%), default profile. Findings: declaring D_801731C0 as `void * volatile` matches the target's reload-per-use (5615 to 5365), and a `tmp = D_801731C0` temporary for the `>> 2` store pair helps (5025). The success block's call is inline on each branch in the candidate; the target instead sets var_a0 on each branch and calls func_80037DDC once, which is the shape that the goto block_23 version had (5025) but the no-goto form with a shared var_a0 scored worse (5025 vs 4625). Remaining mismatch: the target's shared-tail jumps (j to one call site) and the register for the arg loaded from D_801731C0 (lw a1 from the global, once per branch). The -g profile scored 3655 in an earlier attempt, not a match. Next step: try a tail-shared call with the var_a0 selection placed before the store pair, so the call and the 0x10 store are in one block, and check whether the lw a1 move is then shared too.",
-  "by": "claude-haiku-126",
-  "created_at": 1797980969.932708,
-  "score_before": 5615,
-  "score_after": 4625,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:96868ac1942887cd9d9ba9679591025077116fc00fb17812c4d1c02f53b7ee72"
  },
  {
   "function": "func_80005230",
@@ -37099,15 +37047,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:3824a729dba5b1542a1cabb770a13259f7c323d733cedb9e20804b6ae9f0eebf"
  },
  {
-  "function": "func_8002B11C",
-  "text": "Profile probe: this saved C scores 3425 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 4625 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109212.5839481,
-  "score_before": 4625,
-  "score_after": 3425,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:96868ac1942887cd9d9ba9679591025077116fc00fb17812c4d1c02f53b7ee72"
- },
- {
   "function": "func_8006A348",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 13658 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1538 functions of this project were built with it), 18462 under its own settings (the saved C: 11632); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39514,5 +39453,66 @@
   "score_before": 4803,
   "score_after": 4083,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ac56f58fb78a8c5409ec73b72f03c1bad193bcd06a08848ba2a898fb6ed970be"
+ },
+ {
+  "function": "func_8002B11C",
+  "text": "Profile probe: this saved C scores 4215 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 5615 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797712885.998726,
+  "score_before": 5615,
+  "score_after": 4215,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:96868ac1942887cd9d9ba9679591025077116fc00fb17812c4d1c02f53b7ee72"
+ },
+ {
+  "function": "func_8002B11C",
+  "text": "Profile probe: this saved C scores 4215 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 5615 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797781982.838794,
+  "score_before": 5615,
+  "score_after": 4215,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:96868ac1942887cd9d9ba9679591025077116fc00fb17812c4d1c02f53b7ee72"
+ },
+ {
+  "function": "func_8002B11C",
+  "text": "Profile probe: this saved C scores 4215 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 5615 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797868929.7126012,
+  "score_before": 5615,
+  "score_after": 4215,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:96868ac1942887cd9d9ba9679591025077116fc00fb17812c4d1c02f53b7ee72"
+ },
+ {
+  "function": "func_8002B11C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched under the default flags. Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g the saved closer attempt scores 4215 (73.2%), and I could not get below it. Two tries under -g: the goto-tail version at 4215, and a version that moves the shared call into the first branch and adds a done: label at 4235. Remaining diffs:\n- Branch orientation of `if (type == 0x11)` for the a0 ternary. The target falls through to D_800A3434 and jumps to a shared tail. Mine falls through to D_80096EC4 with a different branch target.\n- The target reloads D_801731C0 into $v1 and $a1 separately (lui/lw at 3 sites) and writes `sw $zero,0x10(v0)` after a fresh load. Mine keeps one reg.\n- `bnel` vs `beq` at the 0x3A != 2 test, and the target clears 0x3A with `sh $zero` before `addiu $v0,$zero,2`.\nNext step: keep the -g profile and write the D_801731C0 reloads explicitly through the global at each store (no cached local), then recheck the 0x11 ternary orientation as an if/else with the constant on the else side.",
+  "by": "claude-haiku-126",
+  "created_at": 1797965643.323667,
+  "score_before": 5615,
+  "score_after": 5615
+ },
+ {
+  "function": "func_8002B11C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g: best 3655 (76.7%) from try_compiler (not recorded). Used the sibling pattern from func_8002B6B8: `extern void * volatile D_801731C0;` (volatile so the global is reloaded at every use) plus `tmp = D_801731C0;` for the `>>2` store pair. Flipping the 0x11 ternary in the D0B0 branch (`!= 0x11` -> D_80096EC4) gave 3655 vs 3765 before. Remaining diff is control flow: the draft tests func_8002D0B0 first, but the target seems to check `arg0+0x3A == 2` before that (as in func_8002B6B8), and the 0x11 arms are laid out differently. Next step: restructure as in func_8002B6B8 (0x3A==2 first, then D0B0==1, then the 0x11 selection), with the same volatile global; untested.",
+  "by": "claude-haiku-126",
+  "created_at": 1797979687.37704,
+  "score_before": 5615,
+  "score_after": 5615
+ },
+ {
+  "function": "func_8002B11C",
+  "text": "Not matched. Best C is revision fa56815e6fce65c5b177, score 4625 (70.5%), default profile. Findings: declaring D_801731C0 as `void * volatile` matches the target's reload-per-use (5615 to 5365), and a `tmp = D_801731C0` temporary for the `>> 2` store pair helps (5025). The success block's call is inline on each branch in the candidate; the target instead sets var_a0 on each branch and calls func_80037DDC once, which is the shape that the goto block_23 version had (5025) but the no-goto form with a shared var_a0 scored worse (5025 vs 4625). Remaining mismatch: the target's shared-tail jumps (j to one call site) and the register for the arg loaded from D_801731C0 (lw a1 from the global, once per branch). The -g profile scored 3655 in an earlier attempt, not a match. Next step: try a tail-shared call with the var_a0 selection placed before the store pair, so the call and the 0x10 store are in one block, and check whether the lw a1 move is then shared too.",
+  "by": "claude-haiku-126",
+  "created_at": 1797980969.932708,
+  "score_before": 5615,
+  "score_after": 4625,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:96868ac1942887cd9d9ba9679591025077116fc00fb17812c4d1c02f53b7ee72"
+ },
+ {
+  "function": "func_8002B11C",
+  "text": "Profile probe: this saved C scores 3425 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 4625 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109212.5839481,
+  "score_before": 4625,
+  "score_after": 3425,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:96868ac1942887cd9d9ba9679591025077116fc00fb17812c4d1c02f53b7ee72"
  }
 ]
