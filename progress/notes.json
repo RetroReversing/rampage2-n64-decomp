@@ -31452,14 +31452,6 @@
   "score_after": 6600
  },
  {
-  "function": "func_8004AB24",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of the session, not worked. Released with no compile attempted. The recorded -g closer attempt scores 4670; the own-profile best is 5265.",
-  "by": "claude-haiku-126",
-  "created_at": 1797967620.595802,
-  "score_before": 5265,
-  "score_after": 5265
- },
- {
   "function": "func_8004BD10",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of the session, not worked. Released with no compile attempted. Handoff: the recorded closer attempt under -O1 -fschedule-insns -fschedule-insns2 scores 720, which is the strongest lead for this function, so try that profile first with try_compiler.",
   "by": "claude-haiku-126",
@@ -33235,15 +33227,6 @@
   "score_before": 825,
   "score_after": 135,
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a38fee6db464ee852f48f021665e6cb2b6fedec1044570173c5dafd0cf2855c2"
- },
- {
-  "function": "func_8004AB24",
-  "text": "Tried a rewrite from the assembly's branch structure: entry guards, a wrap-around x test (left/right vs entry x-range m/e, with the skip when x94 holds), a y test (ylo/yhi vs y0/h), the bit set at block setbit, and a loop that advances the pointer by 0x584 each step while the index steps by +/-1. Compiles: 8165 with 16-bit temporaries, 6765 with 32-bit t0 and the wrap written on (s16)t0. Both are worse than the saved 5265 draft. Remaining diffs: arg4 is loaded into $v1 early and the target keeps $t7 as the array base; the target's bnel for the D_8018CF84 guard; the target's loop-body layout (x94 skip and y-test branch orientation) differs. Next step: start from saved_best (5265) and try the -g closer C under try_compiler, since the 4670 variant is the nearest recorded.\nexplicit goto structure from the assembly with 32-bit t0 wrap temporaries\nscore 6765, worse than saved 5265",
-  "by": "claude-haiku-126",
-  "created_at": 1797983125.1719942,
-  "score_before": 5265,
-  "score_after": 5265,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c3f0f68b0b86ce2c6fe14548ee26361a806e5e0fbe9c22e8da6c14790a1bb3c1"
  },
  {
   "function": "func_80009650",
@@ -36640,15 +36623,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:54dc1bee1fc948780a8a011f19e4f6e191863725702850aa434213ad70ad7482"
  },
  {
-  "function": "func_8004AB24",
-  "text": "Profile probe: the attempt kept under another profile scores 4670 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), the saved C scores 5265 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109196.241175,
-  "score_before": 5265,
-  "score_after": 4670,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c3f0f68b0b86ce2c6fe14548ee26361a806e5e0fbe9c22e8da6c14790a1bb3c1"
- },
- {
   "function": "func_8006BBD8",
   "text": "Profile probe: the attempt kept under another profile scores 8743 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (143 functions of this project were built with it), the saved C scores 12199 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39514,5 +39488,31 @@
   "score_before": 8700,
   "score_after": 6145,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:9b6b2e14459bb1bcc90d6027ac44fee60e38f3a0bf2838b4f914fb79807a169d"
+ },
+ {
+  "function": "func_8004AB24",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of the session, not worked. Released with no compile attempted. The recorded -g closer attempt scores 4670; the own-profile best is 5265.",
+  "by": "claude-haiku-126",
+  "created_at": 1797967620.595802,
+  "score_before": 5265,
+  "score_after": 5265
+ },
+ {
+  "function": "func_8004AB24",
+  "text": "Tried a rewrite from the assembly's branch structure: entry guards, a wrap-around x test (left/right vs entry x-range m/e, with the skip when x94 holds), a y test (ylo/yhi vs y0/h), the bit set at block setbit, and a loop that advances the pointer by 0x584 each step while the index steps by +/-1. Compiles: 8165 with 16-bit temporaries, 6765 with 32-bit t0 and the wrap written on (s16)t0. Both are worse than the saved 5265 draft. Remaining diffs: arg4 is loaded into $v1 early and the target keeps $t7 as the array base; the target's bnel for the D_8018CF84 guard; the target's loop-body layout (x94 skip and y-test branch orientation) differs. Next step: start from saved_best (5265) and try the -g closer C under try_compiler, since the 4670 variant is the nearest recorded.\nexplicit goto structure from the assembly with 32-bit t0 wrap temporaries\nscore 6765, worse than saved 5265",
+  "by": "claude-haiku-126",
+  "created_at": 1797983125.1719942,
+  "score_before": 5265,
+  "score_after": 5265,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c3f0f68b0b86ce2c6fe14548ee26361a806e5e0fbe9c22e8da6c14790a1bb3c1"
+ },
+ {
+  "function": "func_8004AB24",
+  "text": "Profile probe: the attempt kept under another profile scores 4670 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), the saved C scores 5265 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109196.241175,
+  "score_before": 5265,
+  "score_after": 4670,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c3f0f68b0b86ce2c6fe14548ee26361a806e5e0fbe9c22e8da6c14790a1bb3c1"
  }
 ]
