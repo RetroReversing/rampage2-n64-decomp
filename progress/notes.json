@@ -9538,15 +9538,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:442317b20511320596ff6c89bd2e84c51710cc98a760ad8d5409e027ebc837d8"
  },
  {
-  "function": "func_80014290",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 6644 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 7728 under its own settings (the saved C: 6208); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797712820.644076,
-  "score_before": 6208,
-  "score_after": 6644,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7d95f659e9dd6363440405dacbffccb0c32b02734ec94697db069225ecabcaa9"
- },
- {
   "function": "func_800654CC",
   "text": "Profile probe: this saved C scores 2175 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (61 functions of this project were built with it), 6338 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -29001,14 +28992,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:33684957b174b2728a564abcaf523190ac0bdd4cc4999e8a842a9dd67e33afc0"
  },
  {
-  "function": "func_80014290",
-  "text": "Best score 3370 at revision 1c49062c0cb2c32a254d (the claim's C). Remaining diff is structural: the target reloads D_801731C0 (lui/lw pair) at each statement group, while the candidate keeps the pointer in $a2 for the first block and orders the loads differently. Tried: compile of claim C (cached 3370); try_local_repairs compare: u16->s16 store on 0xA (3370, no change), do-while to goto loop (6498, worse), M2C_FIELD via struct view (3655, worse). Handoff from earlier agent: -O1 profile gives 6644 for the machine draft, not exact.",
-  "by": "claude-haiku-126",
-  "created_at": 1797935114.401603,
-  "score_before": 3370,
-  "score_after": 3370
- },
- {
   "function": "func_8001D744",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best: 1606 (83.6%) with the saved candidate C under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (own profile best 1766; not exact). Remaining diff: the target keeps the counter/loop pointer as &D_801731A8 + 0x38 (addiu $s5,$a0,0x38) and a0-based stores, while the candidate computes s5 from s4 - 0x10 and loads D_801731C0 per field. Tried: dropping the hoisted pointer and writing D_801731A8 directly through the global (4786, worse, lost the register/frame layout). Next step: keep the hoisted pointer, but make the loop counter a field of the hoisted base (M2C_FIELD(hoist, s32 *, 0x38)) and check whether temp_s4 should be &D_801731A8 + 0x38 rather than -4.",
   "by": "claude-haiku-126",
@@ -35377,15 +35360,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ad0f747cafeb75a3aa9f2857c990657eb51ca359a89f51a3d990513fac67d886"
  },
  {
-  "function": "func_80014290",
-  "text": "Profile probe: the attempt kept under another profile scores 2105 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), the saved C scores 3370 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109146.253711,
-  "score_before": 3370,
-  "score_after": 2105,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7d95f659e9dd6363440405dacbffccb0c32b02734ec94697db069225ecabcaa9"
- },
- {
   "function": "func_8001D744",
   "text": "Profile probe: the attempt kept under another profile scores 410 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1538 functions of this project were built with it), the saved C scores 705 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39296,5 +39270,31 @@
   "score_before": 6868,
   "score_after": 6839,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:0691acd8f41db607d9dc7e46bca7e215d02ee4eefef76fd4332ee0de4f9c3397"
+ },
+ {
+  "function": "func_80014290",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 6644 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 7728 under its own settings (the saved C: 6208); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797712820.644076,
+  "score_before": 6208,
+  "score_after": 6644,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7d95f659e9dd6363440405dacbffccb0c32b02734ec94697db069225ecabcaa9"
+ },
+ {
+  "function": "func_80014290",
+  "text": "Best score 3370 at revision 1c49062c0cb2c32a254d (the claim's C). Remaining diff is structural: the target reloads D_801731C0 (lui/lw pair) at each statement group, while the candidate keeps the pointer in $a2 for the first block and orders the loads differently. Tried: compile of claim C (cached 3370); try_local_repairs compare: u16->s16 store on 0xA (3370, no change), do-while to goto loop (6498, worse), M2C_FIELD via struct view (3655, worse). Handoff from earlier agent: -O1 profile gives 6644 for the machine draft, not exact.",
+  "by": "claude-haiku-126",
+  "created_at": 1797935114.401603,
+  "score_before": 3370,
+  "score_after": 3370
+ },
+ {
+  "function": "func_80014290",
+  "text": "Profile probe: the attempt kept under another profile scores 2105 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), the saved C scores 3370 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109146.253711,
+  "score_before": 3370,
+  "score_after": 2105,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7d95f659e9dd6363440405dacbffccb0c32b02734ec94697db069225ecabcaa9"
  }
 ]
