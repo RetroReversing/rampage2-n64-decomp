@@ -32262,15 +32262,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:299e96585a94392f34ee6bd307abd3c3460c0703b01d19887747ed14a63062a6"
  },
  {
-  "function": "func_80061B00",
-  "text": "Best so far: revision 9949dd1e5e077e12e45e, score 36548 (0%), a cast-style rewrite of the m2c draft. Target is 327 insns, candidate 268. Main structural mismatch: the target accesses D_800CE810, D_800CE814, D_800CE818, D_800CE81C, D_800CE820 and D_800CE824 through one base with `addiu $v1,$v1,%lo(D_800CE814)` and `sw ...($v1)`. This suggests they are fields of one struct (probably one global struct starting at D_800CE810), not separate globals. The target frame is -0x40 with ra at 0x3c and s0..s7 saved (more live values than the draft). Also the float division at the top (`(f32) arg0->0x18 / *(f32 *)arg1`) needs a check: the candidate's unset_v0 is an uninitialised local and may not match. Next step (untested): declare one struct for D_800CE810..D_800CE844 (guess_struct on arg0/arg1 first), then redo the alHeapDBAlloc loop with struct field stores, before any register tuning.",
-  "by": "claude-haiku-126",
-  "created_at": 1797974110.024595,
-  "score_before": 38113,
-  "score_after": 36548,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:8d7c26d2b3a5cd4269195cd9a6d38064277a2909df16a31ade80e49150f36d09"
- },
- {
   "function": "func_8005AC70",
   "text": "Best: revision 5af511629323be651dea, score 8584 (76.6%). Target 367 insns, candidate 343. The switch is a jump table (jtbl_80094CB8) and the table contents differ from the ROM, so the case-to-address mapping is wrong (the ROM table entries are 0x8005AD44, 0x8005ADB4, 0x8005AF58, ... vs ours 0x8005AD34, 0x8005ADB0, ...). Target starts with `sltiu $v0,$a0,0xb` (switch range 0..10), frame -0x80 with ra at 0x7c and s0 at 0x78, and its case 4 falls into a `slti $v0,$v1,5` compare. Ours is -0x40. Note the linker warns on the table, so a case body is probably longer in the original (the 0x80 frame suggests a big local, e.g. an array for pfsGetFileStates or the 0x60 slot). Also: the calls func_800010CC got `char *` string args; declare it with char * to silence the pointer warnings. Next step (untested): fix the frame by adding the local buffer used by pfsGetFileStates/deleteMemCardFile, then reorder the case bodies so the jump table entries match the ROM's order. Compare the table with get_assembly on jtbl_80094CB8 first.",
   "by": "claude-haiku-126",
@@ -37583,15 +37574,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5329a74f3aa8a2efb8434ec3d1ff973f87bea945c8c95548cac3b36100d9d910"
  },
  {
-  "function": "func_80061B00",
-  "text": "Profile probe: the attempt kept under another profile scores 32663 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), the saved C scores 36548 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109247.293899,
-  "score_before": 36548,
-  "score_after": 32663,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:8d7c26d2b3a5cd4269195cd9a6d38064277a2909df16a31ade80e49150f36d09"
- },
- {
   "function": "func_800682B4",
   "text": "Profile probe: the attempt kept under another profile scores 13208 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (10 of its 12 nearest matched neighbours were built with it), the saved C scores 28891 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39585,5 +39567,23 @@
   "score_before": 10725,
   "score_after": 10725,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f27458ac08239c77e95c20e9d4eb5acd2dc27e5ea32753bafe964e125b707286"
+ },
+ {
+  "function": "func_80061B00",
+  "text": "Best so far: revision 9949dd1e5e077e12e45e, score 36548 (0%), a cast-style rewrite of the m2c draft. Target is 327 insns, candidate 268. Main structural mismatch: the target accesses D_800CE810, D_800CE814, D_800CE818, D_800CE81C, D_800CE820 and D_800CE824 through one base with `addiu $v1,$v1,%lo(D_800CE814)` and `sw ...($v1)`. This suggests they are fields of one struct (probably one global struct starting at D_800CE810), not separate globals. The target frame is -0x40 with ra at 0x3c and s0..s7 saved (more live values than the draft). Also the float division at the top (`(f32) arg0->0x18 / *(f32 *)arg1`) needs a check: the candidate's unset_v0 is an uninitialised local and may not match. Next step (untested): declare one struct for D_800CE810..D_800CE844 (guess_struct on arg0/arg1 first), then redo the alHeapDBAlloc loop with struct field stores, before any register tuning.",
+  "by": "claude-haiku-126",
+  "created_at": 1797974110.024595,
+  "score_before": 38113,
+  "score_after": 36548,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:8d7c26d2b3a5cd4269195cd9a6d38064277a2909df16a31ade80e49150f36d09"
+ },
+ {
+  "function": "func_80061B00",
+  "text": "Profile probe: the attempt kept under another profile scores 32663 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), the saved C scores 36548 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109247.293899,
+  "score_before": 36548,
+  "score_after": 32663,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:8d7c26d2b3a5cd4269195cd9a6d38064277a2909df16a31ade80e49150f36d09"
  }
 ]
