@@ -242544,6 +242544,97 @@
    "vram": 2147774380,
    "unit": "local_source_1202590845792",
    "mode": "rom"
+  },
+  "func_8005363C": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "36d1b741f6ea896b05ab7ceeac8b78684cbdac6b"
+   },
+   "symbols_sha256": "a8a80ae04e23c485e3c2d04024a7da43f57b4304544ef14d74cb9c5eec9fc759",
+   "recorded_at": 1798441079.858357,
+   "attempt_id": 1202590859586,
+   "source_sha256": "381744b0451117db181428bba24b41e9d2613af016f4a69e29f1c992e0117e5d",
+   "header_sha256": "fee9559256b669303a817a40f12aba8a328e26d6421929b41b43cb17619f57fd",
+   "context_version": 1264,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2",
+     "-g",
+     "-fno-strength-reduce"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "43c56b87bd87fb36731c9029f5020b7be904166b739437dce49607151a7299dc",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O2",
+      "-g",
+      "-fno-strength-reduce"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "36d1b741f6ea896b05ab7ceeac8b78684cbdac6b",
+     "game_code": "N2PE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
+     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
+     "-c",
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2",
+     "-g",
+     "-fno-strength-reduce",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "local_source_1202590845016",
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "fee9559256b669303a817a40f12aba8a328e26d6421929b41b43cb17619f57fd"
+   },
+   "target_sha256": "92240f7b8ce475ae880c8d4500071f15db23a2ea96910081bbeecc435f6d004e",
+   "relocations_sha256": "41becfe91da95848197e3ce993f9755b89dcfa2855de434fb277b4e06051d9d2",
+   "vram": 2147825212,
+   "unit": "local_source_1202590845016",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -245317,7 +245408,8 @@
   "ef5a098a20cc9c5cc2a222b50e622c852e781f4b86a291dc8267552b7a2483f8": "void func_80024564(void);\n\nvoid func_80024544(void) {\n    func_80024564();\n}\n",
   "7bffbf5520fbbee156d5433e7e1ccaac446dd5519a7f7b2f17ec9681b4e3f784": "void func_8002461C(void);\n\nvoid func_800245FC(void) {\n    func_8002461C();\n}",
   "ee23e9a2a9448745f9ef71614866c071ad7b92d94fce7debd92d2812c5b550df": "void func_80024764(void);\nvoid func_80024744(void) { func_80024764(); }",
-  "c692f845164bd78a899a089454646795edb82afcc71dacd6d3c8cc31bc92060f": "typedef s32 M2C_UNK;\nM2C_UNK func_800434A0(s32, u16 *);\n\nvoid func_80046FAC(u16 *arg0, s32 arg1) {\n    u16 idx;\n    idx = *arg0 - 1;\n    arg1 = arg1 + idx * 4;\n    func_800434A0(*(s32 *)arg1, arg0);\n}"
+  "c692f845164bd78a899a089454646795edb82afcc71dacd6d3c8cc31bc92060f": "typedef s32 M2C_UNK;\nM2C_UNK func_800434A0(s32, u16 *);\n\nvoid func_80046FAC(u16 *arg0, s32 arg1) {\n    u16 idx;\n    idx = *arg0 - 1;\n    arg1 = arg1 + idx * 4;\n    func_800434A0(*(s32 *)arg1, arg0);\n}",
+  "381744b0451117db181428bba24b41e9d2613af016f4a69e29f1c992e0117e5d": "typedef struct {\n    u8 pad0[0x06];\n    s16 unk6;\n} SpriteData;\n\ntypedef struct {\n    u8 pad0[0x14];\n    s16 unk14;\n    u8 pad16[0x02];\n    u16 unk18;\n    u8 pad1A[0x08];\n    u16 unk22;\n} ActorObj;\n\nSpriteData *func_8005F340(s32);\nvoid func_800246DC(u16);\nvoid func_80000760(void *);\nvoid func_80016BA0(s32, u16, ActorObj *);\n\nextern s16 D_80158AF8[];\nextern s32 D_800D4DF8[];\nextern u16 *D_8008FB04[];\nextern s16 D_8008D64C[];\nextern u16 D_8008D63C[];\nextern s16 D_8008D61C[];\nextern s32 D_8008D5DC[];\nextern u16 D_8008D644[];\nextern u16 D_8008D624[];\nextern ActorObj *D_80169790[];\n\nextern u16 D_800A9844;\nextern u16 D_800A9846;\nextern s32 D_800A9850;\nextern u16 D_800A9864;\nextern u16 D_800A9866;\nextern s32 D_800A9870;\nextern u16 D_800A9884;\nextern u16 D_800A9886;\nextern s32 D_800A9890;\nextern u16 D_800A98A4;\nextern u16 D_800A98A6;\nextern s32 D_800A98B0;\n\nvoid func_8005363C(void) {\n    u16 *table[4];\n    s32 i;\n    s32 j;\n    u16 *p34;\n    s32 sp3C;\n    s16 *p44;\n    u16 *p4C;\n    s32 off;\n    s32 k;\n    s32 *s5;\n    u16 *s3;\n    u16 *s2;\n    ActorObj **s0;\n    s16 *s7;\n    s32 s1;\n    SpriteData *ret;\n    s32 limit;\n    s32 jj;\n    u8 *tbl_base;\n    u16 *s3_base;\n    u16 *tbl;\n    ActorObj **s0_base;\n\n    p44 = D_8008D64C;\n    i = 0;\n    p4C = D_8008D63C;\n    off = 0;\n    for (; i < 3; i++) {\n      s32 i_x4 = i * 4;\n        s16 *a1 = (s16 *)((u8 *)D_80158AF8 + off);\n        if (*a1 != D_800D4DF8[i]) {\n            *a1 = D_800D4DF8[i];\n            table[i] = D_8008FB04[D_800D4DF8[i]];\n            jj = *p44;\n            limit = jj + 4;\n            k = 0;\n            if (jj < limit) {\n                s32 lim = limit;\n                do {\n                    func_800246DC((u16)jj);\n                    jj++;\n                } while (jj < lim);\n            }\n            sp3C = i * 4;\n            p34 = p4C;\n            j = 0;\n            s3_base = D_8008D644;\n            {\n                s16 *pf = p44;\n            s7 = (s16 *)((u8 *)D_8008D61C + off);\n            s5 = D_8008D5DC;\n            s0_base = D_80169790;\n            tbl = D_8008D624;\n            s3 = &s3_base[k];\n            s2 = &tbl[i_x4];\n            s0 = &s0_base[i_x4];\n            do { for (; j < 16; j++) { tbl_base = (u8 *)table;\n                do { do { switch ((*(u16 **)(tbl_base + sp3C))[j]) {\n                    case 0x10:\n                        ret = func_8005F340(*s5);\n                        {\n                            s16 h = ret->unk6;\n                            ((struct { __typeof__(D_800A9844) m; } *) &D_800A9844)->m = *p34;\n                            D_800A9846 = *s3;\n                            s1 = (h / 2) - 2;\n                            D_800A9850 = *pf + k;\n                        }\n                        s3++;\n                        func_80000760((u8 *)&D_800A9844 - 8);\n                        k++;\n                        func_80016BA0(*s5, (*s0)->unk22, *s0);\n                        (*s0)->unk14 = *s7 - s1;\n                        (*s0)->unk18 = *s2++;\n                        s0++;\n                        break;\n                    case 0x20:\n                        ret = func_8005F340(*s5);\n                        {\n                            s16 h = ret->unk6;\n                            ((struct { __typeof__(D_800A9864) m; } *) &D_800A9864)->m = *p34;\n                            D_800A9866 = *s3;\n                            s1 = (h / 2) - 2;\n                            D_800A9870 = *pf + k;\n                        }\n                        s3++;\n                        func_80000760((u8 *)&D_800A9864 - 8);\n                        k++;\n                        func_80016BA0(*s5, (*s0)->unk22, *s0);\n                        (*s0)->unk14 = *s7 - s1;\n                        (*s0)->unk18 = *s2++;\n                        s0++;\n                        break;\n                    case 0x40:\n                        ret = func_8005F340(*s5);\n                        {\n                            s16 h = ret->unk6;\n                            ((struct { __typeof__(D_800A9884) m; } *) &D_800A9884)->m = *p34;\n                            D_800A9886 = *s3;\n                            s1 = (h / 2) - 2;\n                            D_800A9890 = *pf + k;\n                        }\n                        s3++;\n                        func_80000760((u8 *)&D_800A9884 - 8);\n                        k++;\n                        func_80016BA0(*s5, (*s0)->unk22, *s0);\n                        (*s0)->unk14 = *s7 - s1;\n                        (*s0)->unk18 = *s2++;\n                        s0++;\n                        break;\n                    case 0x80:\n                        ret = func_8005F340(*s5);\n                        {\n                            s16 h = ret->unk6;\n                            ((struct { __typeof__(D_800A98A4) m; } *) &D_800A98A4)->m = *p34;\n                            D_800A98A6 = *s3;\n                            s1 = (h / 2) - 2;\n                            D_800A98B0 = *pf + k;\n                        }\n                        s3++;\n                        func_80000760((u8 *)&D_800A98A4 - 8);\n                        k++;\n                        func_80016BA0(*s5, (*s0)->unk22, *s0);\n                        (*s0)->unk14 = *s7 - s1;\n                        (*s0)->unk18 = *s2++;\n                        s0++;\n                        break;\n                } } while (0); } while (0);\n                tbl_base = 0;\n                s5++;\n            } } while (0);\n            }\n        }\n        p44++;\n        p4C++;\n        off += 2;\n    }\n}\n"
  },
  "headers": {
   "fee9559256b669303a817a40f12aba8a328e26d6421929b41b43cb17619f57fd": "/* context.h for RAMPAGE2: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",

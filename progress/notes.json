@@ -32109,14 +32109,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2003543b77b82797aa989523f2c4b6c5954a6da429741661ab5834dcf2c04b42"
  },
  {
-  "function": "func_8005363C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not yet compiled by me. Structure from the first 120 target lines: frame 0x80 saving ra, fp, s0-s7. Outer loop of 3 over index s6 = i*4 (sp24) reads halfword D_80158AF8[i*2] and compares it to D_800D4DF8[i]; on change it stores the new value, writes D_8008FB04[val*4] into the 16-entry sp10 table, then loops over func_800246DC(u16 index) for the range sp44[0]..+4. Inner loop of 16 entries (sp2C) reads a u16 type code from the 256-byte sp table at offset i*0x10 (sp+sp3C+0x10 pointer) and dispatches on 0x10, 0x20, 0x40, 0x80 (other codes skip, pointer advance +4 on D_8008D5DC). Each hit calls func_8005F340(*D_8008D5DC walk) and writes a u16 pair to D_800A98xx/D_800A98xx+2, and a shared tail (block_17) calls func_80000760 and func_80016BA0 and stores s16 at record+0x14 and u16 at record+0x18. The draft's line 92 compile issue does not apply here (this is the m2c draft, which compiled). Next step: compile the draft once with the -g profile flags (the saved -g result is 15068 versus 17270 default), then fix the dispatch order (branch tree for 0x10/0x20/0x40/0x80 in the asm is 0x20 first, then slti 0x21 split).",
-  "by": "claude-haiku-126",
-  "created_at": 1797972107.737102,
-  "score_before": 17270,
-  "score_after": 17270
- },
- {
   "function": "func_80049D10",
   "text": "Best saved: 2290 (90.8%), revision 5f873386885a7d550360. Structure: state Anim at arg0+0xB4 with modes by f0C / f10 / f54; struct Anim with f48 pointer table, f4D u8 counter, f22 u16, f50/f54 s32. Mismatch starts at the top of the f10 branch: target loads f10 once into a0 and loads f18 before f10; my version reads f10 twice. Tried caching f10 in v0 (score 2675, worse, reverted). Next step: keep the f18 load first, then one f10 load, and branch on that register (target order is lw f18, lw f10, addu, addiu 0x2100, sw f18, blez, sw f10).\nsingle f10 load with v0 cache, and f18 += f10 before f10 + 0x2100\nscore 2675 (worse than 2290)",
   "by": "claude-haiku-126",
@@ -33748,14 +33740,6 @@
   "score_after": 2899
  },
  {
-  "function": "func_8005363C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (try_compiler) the handoff draft (the 'candidate C' with temp_v0_2) scores 17110 (31.6%), not a match. Its frame is 0x1c8 against the target's 0x80. The cause is the draft's `u8 sp[256]` stack buffer: the target has no 256-byte stack array. Target saves ra/fp/s0-s7 at 0x58..0x7c, so the locals are only about 0x48 bytes. The `sp + sp3C` read of offset 0x10 probably indexes a global table, not a stack buffer. Also the target loads the outer data from D_8008D64C/D_8008D63C via $a3 with lui/addiu, and computes `sll $s6, $a3, 2` for the index. Not yet done: the target's branch tree for the dispatch on the halfword value (0x10/0x20/0x40/0x80 cases) in the inner loop. Next step: drop the sp[256] array, declare the 0x10-entry table as a global or a local s32 array of at most 16 words, and compile under -g. Then compare the dispatch with the asm branch tree (the first 120 target lines).",
-  "by": "claude-haiku-126",
-  "created_at": 1797985735.126247,
-  "score_before": 17270,
-  "score_after": 17270
- },
- {
   "function": "func_80007A4C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (try_compiler): one shared Rec (0x20 bytes: m0, m6, m10, m14, m20) for the temp_v0_2/4/6/8/10/11/12 records scores 12526 (56%), worse than the recorded 9081. Two causes: (1) temp_v0_3 is a different record (fields 0x48, 0x4D, 0x5C, 0x60, 0x74, 0x80-ish), so it must keep its own type; the shared-struct attempt wrote the wrong offsets into it, which is my transcription error, not evidence against the idea. (2) var_s1 is typed M2C_UNK *, so `var_s1 += 0x10` steps 0x40 bytes; the target steps 0x10. Use a char * or u8 * for var_s1 and for the loop over D_80081E04. The target keeps the record pointers in s-registers across the func_800306EC/func_80023E44 pairs, and our copies go through D_801731DC each time; keep the D_801731DC store order. Next step: give temp_v0_3 its own struct, use char * for the stride-0x10 loop, and recompile under -g before judging the register allocation.",
   "by": "claude-haiku-126",
@@ -34108,15 +34092,6 @@
   "created_at": 1797992938.770396,
   "score_before": 2899,
   "score_after": 2899
- },
- {
-  "function": "func_8005363C",
-  "text": "Not matched. Best stays the saved m2c-derived C at 17270. My rewrites (index-based i/j loops, cases 0x20/0x10/0x40/0x80 each calling func_8005F340 and reading ret+6) score 17582 with frame 0x90 vs target 0x80. A pointer-walk variant (p44/p4c/p54/p5 pointers) scored 18872 and dropped to 207 insns, so it is the wrong shape.\n\nWhat the assembly actually says (corrections to the draft): the table loads are lhu (u16), not s32. sp44/sp4C/sp54 advance by 2 bytes per outer i. Inner counter j indexes D_8008D5DC (s32), the case loads ptrs[i]+2*j (u16). k (block_17 count, s4) starts at 0 each i and is used for D_8008D644[k] and D_800A9850-family = D_8008D64C[i]+k. D_80169790 is indexed 4*i+k (void*), D_8008D624 is u16 indexed 4*i+k. func_8005F340 returns a pointer (caller reads ret+6). The 0x20 case is the first branch. A dead 'addiu a0,a3,-8' appears in each case; it is probably a leftover address computation.\n\nNext step: untested. Reduce locals so the frame is 0x80 (target spill slots: ptrs at 0x10..0x1C, i 0x24, j 0x2C, 0x34, 0x3C, 0x44, 0x4C, 0x54). Try declaring only ptrs[3], i, j, k, s1 and the D_800A* stores, with no temps, to see whether the frame becomes 0x80 before touching register order.",
-  "by": "claude-haiku-126",
-  "created_at": 1797993361.928134,
-  "score_before": 17270,
-  "score_after": 17270,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4d66554416a33087b09fb55d010076d2965bfab00e6cc66512a04ae42932b1a2"
  },
  {
   "function": "func_80007A4C",
@@ -37547,15 +37522,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:aab13e9ebf60309501660e6fdcdee59f58a2d597000a260af3a431e28cf97cf8"
  },
  {
-  "function": "func_8005363C",
-  "text": "Profile probe: the attempt kept under another profile scores 15068 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), the saved C scores 17270 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109243.4398599,
-  "score_before": 17270,
-  "score_after": 15068,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4d66554416a33087b09fb55d010076d2965bfab00e6cc66512a04ae42932b1a2"
- },
- {
   "function": "func_800008BC",
   "text": "Profile probe: the attempt kept under another profile scores 6618 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), the saved C scores 10898 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39717,24 +39683,6 @@
   "score_after": 22452
  },
  {
-  "function": "func_8005363C",
-  "text": "Saved best improved 10851 -> 2332 (rev 069299b8e7088bbd9f30) under default profile, and 1333 (trial_id=75dfa5008300be114eec) under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g -fno-strength-reduce. Key findings: (1) Bogus u8 sp[256] removed; 0x10($sp) is u16 *table[4] (16 bytes). (2) addiu $a0, $a3, -8 in all 4 switch cases comes from u16 *p = &D_800A9844/64/84/A4; direct stores; func_80000760((u8 *)p - 8). (3) All 4 switch cases and common tail (func_80000760, func_80016BA0, unk14/unk18, s0/s2/s3/s4/s5/s7/fp) match byte-for-byte with do/while(0) fences around the j loop and switch, pf = p44 copy, explicit s32 off = 0 (off += 2), j = 0 before s2/s0, and *(u16 **)((u8 *)table + i_x4). (4) Remaining diff under -G0 -mips3 -mgp32 -mfp32 -O2 -g -fno-strength-reduce is only 1 extra / 4 missing / 1 diff / 6 reordered / 16 regalloc / 43 stack (frame 0x78 vs target 0x80): loop.c hoists addiu $a3, $sp, 0x10 out of the outer loop into 0x4c($sp) and puts &table[i] in $s6 instead of leaving 0x10($v0) in the j loop with i*4 spilled to 0x3c($sp). Tried: prove_chain (1306 via zero_from_unset_local_shift, not kept), table structs/casts/2D/fences, all GCC -fno-* flags, sn-n64-272-0001/0004/0006.",
-  "by": "manual-a49035b46bae4d76",
-  "created_at": 1798435632.985506,
-  "score_before": 10851,
-  "score_after": 2332,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4d66554416a33087b09fb55d010076d2965bfab00e6cc66512a04ae42932b1a2"
- },
- {
-  "function": "func_8005363C",
-  "text": "Reduced 10851 -> 2332 (rev 069299b8e7088bbd9f30, default profile) and 1333 (trial_id=75dfa5008300be114eec, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g -fno-strength-reduce). All 4 switch cases, addiu $a0,$a3,-8, and common tail match byte-for-byte. Stalled on loop.c hoisting addiu $a3,$sp,0x10 out of the outer loop into 0x4c($sp) (frame 0x78 vs 0x80) and placing &table[i] in $s6 instead of leaving lw $v1,0x10($v0) in the j loop with i*4 in 0x3c($sp). Tried table structs/casts/2D/fences, prove_chain (1306 via zero_from_unset_local_shift, rejected), all GCC -fno-* flags, and sn-n64-272-0001/0004/0006.",
-  "by": "manual-a49035b46bae4d76",
-  "created_at": 1798435639.139858,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4d66554416a33087b09fb55d010076d2965bfab00e6cc66512a04ae42932b1a2"
- },
- {
   "function": "func_8005FAA0",
   "text": "Not matched yet, but reduced 18321 -> 8750 (85.3%, default gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2); 6750 with -g (only 2 opcode diffs, 16 extra, 22 missing out of 598 insns). Rewrote as faithful GBI macros matching neighbour func_8005F950 (Gfx union, gDPPipeSync, gDPSetTextureImage, gDPSetTile, gDPLoadSync, gDPLoadTile, gDPSetTileSize, gSPTextureRectangle), return s32, branchless CLIP_NEG(x) = ((s32)(x) & ((s32)~(s32)(s16)(x) >> 31)) and CLIP_OFF ternary, s16 uls = 0 passed to gDPLoadTile, width <<= 2, ceil_div_increment, end_y_1/end_y_2 split (u16 end_y_2, end_y_1 reused for final s4_h), key = strip_h, key_copy = strips, do/while loop, inline D_8008F971, andMask on 0xDFFFFFFF. Dropped prove_chain __repair_unset_src_y suggestion (unfaithful). Remaining blocker: GCC loop.c still hoists mult (s16)xl * dsdx out of the do/while loop (keeping dsdx in $s0 instead of spilling to 0xC($sp), frame -0x68 vs target -0x70).",
   "by": "manual-7094bbf20cee40b8",
@@ -40025,5 +39973,57 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b44d36d1cad810a0fac9537522c112aca83a895fd912ddcf2d0b6176b60f6745"
+ },
+ {
+  "function": "func_8005363C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not yet compiled by me. Structure from the first 120 target lines: frame 0x80 saving ra, fp, s0-s7. Outer loop of 3 over index s6 = i*4 (sp24) reads halfword D_80158AF8[i*2] and compares it to D_800D4DF8[i]; on change it stores the new value, writes D_8008FB04[val*4] into the 16-entry sp10 table, then loops over func_800246DC(u16 index) for the range sp44[0]..+4. Inner loop of 16 entries (sp2C) reads a u16 type code from the 256-byte sp table at offset i*0x10 (sp+sp3C+0x10 pointer) and dispatches on 0x10, 0x20, 0x40, 0x80 (other codes skip, pointer advance +4 on D_8008D5DC). Each hit calls func_8005F340(*D_8008D5DC walk) and writes a u16 pair to D_800A98xx/D_800A98xx+2, and a shared tail (block_17) calls func_80000760 and func_80016BA0 and stores s16 at record+0x14 and u16 at record+0x18. The draft's line 92 compile issue does not apply here (this is the m2c draft, which compiled). Next step: compile the draft once with the -g profile flags (the saved -g result is 15068 versus 17270 default), then fix the dispatch order (branch tree for 0x10/0x20/0x40/0x80 in the asm is 0x20 first, then slti 0x21 split).",
+  "by": "claude-haiku-126",
+  "created_at": 1797972107.737102,
+  "score_before": 17270,
+  "score_after": 17270
+ },
+ {
+  "function": "func_8005363C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (try_compiler) the handoff draft (the 'candidate C' with temp_v0_2) scores 17110 (31.6%), not a match. Its frame is 0x1c8 against the target's 0x80. The cause is the draft's `u8 sp[256]` stack buffer: the target has no 256-byte stack array. Target saves ra/fp/s0-s7 at 0x58..0x7c, so the locals are only about 0x48 bytes. The `sp + sp3C` read of offset 0x10 probably indexes a global table, not a stack buffer. Also the target loads the outer data from D_8008D64C/D_8008D63C via $a3 with lui/addiu, and computes `sll $s6, $a3, 2` for the index. Not yet done: the target's branch tree for the dispatch on the halfword value (0x10/0x20/0x40/0x80 cases) in the inner loop. Next step: drop the sp[256] array, declare the 0x10-entry table as a global or a local s32 array of at most 16 words, and compile under -g. Then compare the dispatch with the asm branch tree (the first 120 target lines).",
+  "by": "claude-haiku-126",
+  "created_at": 1797985735.126247,
+  "score_before": 17270,
+  "score_after": 17270
+ },
+ {
+  "function": "func_8005363C",
+  "text": "Not matched. Best stays the saved m2c-derived C at 17270. My rewrites (index-based i/j loops, cases 0x20/0x10/0x40/0x80 each calling func_8005F340 and reading ret+6) score 17582 with frame 0x90 vs target 0x80. A pointer-walk variant (p44/p4c/p54/p5 pointers) scored 18872 and dropped to 207 insns, so it is the wrong shape.\n\nWhat the assembly actually says (corrections to the draft): the table loads are lhu (u16), not s32. sp44/sp4C/sp54 advance by 2 bytes per outer i. Inner counter j indexes D_8008D5DC (s32), the case loads ptrs[i]+2*j (u16). k (block_17 count, s4) starts at 0 each i and is used for D_8008D644[k] and D_800A9850-family = D_8008D64C[i]+k. D_80169790 is indexed 4*i+k (void*), D_8008D624 is u16 indexed 4*i+k. func_8005F340 returns a pointer (caller reads ret+6). The 0x20 case is the first branch. A dead 'addiu a0,a3,-8' appears in each case; it is probably a leftover address computation.\n\nNext step: untested. Reduce locals so the frame is 0x80 (target spill slots: ptrs at 0x10..0x1C, i 0x24, j 0x2C, 0x34, 0x3C, 0x44, 0x4C, 0x54). Try declaring only ptrs[3], i, j, k, s1 and the D_800A* stores, with no temps, to see whether the frame becomes 0x80 before touching register order.",
+  "by": "claude-haiku-126",
+  "created_at": 1797993361.928134,
+  "score_before": 17270,
+  "score_after": 17270,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4d66554416a33087b09fb55d010076d2965bfab00e6cc66512a04ae42932b1a2"
+ },
+ {
+  "function": "func_8005363C",
+  "text": "Profile probe: the attempt kept under another profile scores 15068 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), the saved C scores 17270 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109243.4398599,
+  "score_before": 17270,
+  "score_after": 15068,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4d66554416a33087b09fb55d010076d2965bfab00e6cc66512a04ae42932b1a2"
+ },
+ {
+  "function": "func_8005363C",
+  "text": "Saved best improved 10851 -> 2332 (rev 069299b8e7088bbd9f30) under default profile, and 1333 (trial_id=75dfa5008300be114eec) under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g -fno-strength-reduce. Key findings: (1) Bogus u8 sp[256] removed; 0x10($sp) is u16 *table[4] (16 bytes). (2) addiu $a0, $a3, -8 in all 4 switch cases comes from u16 *p = &D_800A9844/64/84/A4; direct stores; func_80000760((u8 *)p - 8). (3) All 4 switch cases and common tail (func_80000760, func_80016BA0, unk14/unk18, s0/s2/s3/s4/s5/s7/fp) match byte-for-byte with do/while(0) fences around the j loop and switch, pf = p44 copy, explicit s32 off = 0 (off += 2), j = 0 before s2/s0, and *(u16 **)((u8 *)table + i_x4). (4) Remaining diff under -G0 -mips3 -mgp32 -mfp32 -O2 -g -fno-strength-reduce is only 1 extra / 4 missing / 1 diff / 6 reordered / 16 regalloc / 43 stack (frame 0x78 vs target 0x80): loop.c hoists addiu $a3, $sp, 0x10 out of the outer loop into 0x4c($sp) and puts &table[i] in $s6 instead of leaving 0x10($v0) in the j loop with i*4 spilled to 0x3c($sp). Tried: prove_chain (1306 via zero_from_unset_local_shift, not kept), table structs/casts/2D/fences, all GCC -fno-* flags, sn-n64-272-0001/0004/0006.",
+  "by": "manual-a49035b46bae4d76",
+  "created_at": 1798435632.985506,
+  "score_before": 10851,
+  "score_after": 2332,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4d66554416a33087b09fb55d010076d2965bfab00e6cc66512a04ae42932b1a2"
+ },
+ {
+  "function": "func_8005363C",
+  "text": "Reduced 10851 -> 2332 (rev 069299b8e7088bbd9f30, default profile) and 1333 (trial_id=75dfa5008300be114eec, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g -fno-strength-reduce). All 4 switch cases, addiu $a0,$a3,-8, and common tail match byte-for-byte. Stalled on loop.c hoisting addiu $a3,$sp,0x10 out of the outer loop into 0x4c($sp) (frame 0x78 vs 0x80) and placing &table[i] in $s6 instead of leaving lw $v1,0x10($v0) in the j loop with i*4 in 0x3c($sp). Tried table structs/casts/2D/fences, prove_chain (1306 via zero_from_unset_local_shift, rejected), all GCC -fno-* flags, and sn-n64-272-0001/0004/0006.",
+  "by": "manual-a49035b46bae4d76",
+  "created_at": 1798435639.139858,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4d66554416a33087b09fb55d010076d2965bfab00e6cc66512a04ae42932b1a2"
  }
 ]
