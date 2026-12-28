@@ -31651,15 +31651,6 @@
   "score_after": 3155
  },
  {
-  "function": "func_80075CD0",
-  "text": "Stopping here at saved best 3460 (not exact), revision 9387ba5682af3ac0b95f. Tried the suggested next step: first copy block as four direct D_8000000x assignments from ((s32*)&func_80075360)[i] (5160, worse, rejected). Struct-copy form for the first block gives the lw/sw grouping closest so far (3460). Remaining diff: the target copies D_80000000 via lui a2,%hi(D_80000000) and direct sw %lo(...)(a2), and the later D_80092270/D_80092274 store order around func_8007E4E0 differs. Next step (untested): keep the struct copy for blocks 2-4 and try the first block as *(Blk16*)&D_80000000 with a local base pointer, or move the D_80092270 store before the bzero branch.",
-  "by": "claude-haiku-126",
-  "created_at": 1797968610.978789,
-  "score_before": 9785,
-  "score_after": 3460,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:bef689a68879852c788984b77f2fe972ec730d8ca98d01b2bed5d8b80c64d63f"
- },
- {
   "function": "func_800656FC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not exact. Under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 the saved C scores 1504 (the handoff's 913 did not reproduce from this source). Reordering the locals (sp34, sp30, temp_v0, sp2C) gives 1535, not better. Remaining diffs: frame is 0x40 in ours vs 0x38 in target; the char sp2C sits at 0x3f/0x33 in ours and 0x2c in the target; target has no separate sw of sp30 to 0x28($sp) (ours has an extra store); register allocation for temp_v0 (target uses v0, ours v1). Next step (untested): drop the sp30 assignments entirely (the target never re-reads a spilled sp30 except via v1 reload), and declare only sp34 and sp2C as locals so the frame shrinks to 0x38.",
   "by": "claude-haiku-126",
@@ -39585,5 +39576,14 @@
   "score_before": 5661,
   "score_after": 3792,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:28b98ff5136213ceb7038bd3ff390a1614352f5f6cbccee59c20a5db6060439e"
+ },
+ {
+  "function": "func_80075CD0",
+  "text": "Stopping here at saved best 3460 (not exact), revision 9387ba5682af3ac0b95f. Tried the suggested next step: first copy block as four direct D_8000000x assignments from ((s32*)&func_80075360)[i] (5160, worse, rejected). Struct-copy form for the first block gives the lw/sw grouping closest so far (3460). Remaining diff: the target copies D_80000000 via lui a2,%hi(D_80000000) and direct sw %lo(...)(a2), and the later D_80092270/D_80092274 store order around func_8007E4E0 differs. Next step (untested): keep the struct copy for blocks 2-4 and try the first block as *(Blk16*)&D_80000000 with a local base pointer, or move the D_80092270 store before the bzero branch.",
+  "by": "claude-haiku-126",
+  "created_at": 1797968610.978789,
+  "score_before": 9785,
+  "score_after": 3460,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:bef689a68879852c788984b77f2fe972ec730d8ca98d01b2bed5d8b80c64d63f"
  }
 ]
