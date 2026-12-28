@@ -10744,15 +10744,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a6fac8f1f0b64fdf99407477ea3a1e492beabc8d3897bfa8567c99deed99318e"
  },
  {
-  "function": "func_8004A0FC",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 15509 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), the saved C scores 19753 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797712929.425482,
-  "score_before": 19753,
-  "score_after": 15509,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:61d70a01ac57f7d8dda8ed9ef791635f993bc20a133f36faae09580dcc8e896e"
- },
- {
   "function": "func_80001FA0",
   "text": "Profile probe: this saved C scores 35115 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 39250 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -16970,15 +16961,6 @@
   "score_before": 39250,
   "score_after": 35115,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:96a9e81e40157e867011e8d3f126ad922f484ad0c9f040d8e53fcd7fe0ae7b25"
- },
- {
-  "function": "func_8004A0FC",
-  "text": "Profile probe: this saved C scores 16094 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 19753 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797782012.3548958,
-  "score_before": 19753,
-  "score_after": 16094,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:61d70a01ac57f7d8dda8ed9ef791635f993bc20a133f36faae09580dcc8e896e"
  },
  {
   "function": "func_800266C0",
@@ -32242,15 +32224,6 @@
   "score_after": 22093
  },
  {
-  "function": "func_8004A0FC",
-  "text": "Releasing: the frame mismatch (target addiu $sp,-0x48; candidate -0x38) needs a structural rewrite of locals and saved registers, which I can't verify at this effort level. Best is the variant 3 revision 8da19531087ee7852d69, score 19263. Other results: variant 6 (inline block_45 return) 19483; variant 4 (unsigned short func_8004AB24) 19948. Linker warnings (pointer vs integer comparison on D_800BE660/D_800BE75C/D_800B7968 and similar arrays declared as char[]) are warnings only; retype those globals as void* or u32 to remove them. Next step: retype the D_800BE660/D_800BE75C/D_800B7968/D_800B79D8/D_800B7A10/D_800B42D0/D_800B4270/D_800B4218 array externs to pointers, then rebuild the frame.",
-  "by": "claude-haiku-126",
-  "created_at": 1797974831.6466901,
-  "score_before": 19753,
-  "score_after": 19263,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:61d70a01ac57f7d8dda8ed9ef791635f993bc20a133f36faae09580dcc8e896e"
- },
- {
   "function": "func_80057038",
   "text": "Saved m2c draft scores 53979 (revision 795a836e15c437f41202, same as 7fc63cf549ac991693e4 apart from a comment). It is 4200 bytes, with the target at 1050 instructions against 997 in the draft and 898 differing rows, so a match needs a full structural rewrite that I can't verify at this effort level. First mismatch: frame. Target addiu $sp,-0x50 with sw $ra at 0x4c and sw $s6 at 0x48; draft -0x48 with sw $ra at 0x40. Local repairs found nothing better: variant 1 (inline var_s1_12 assignment) scored 54039, the rest kept 53979. The target has many sh $v0 to D_8018CF9A and j func_80057038+0x103c jumps the draft lacks. Next step: rewrite the first block (the D_800D4E66 switch arm) to match the target's stores to D_8018CF9A and the -0x50 frame, then re-measure.\ntry_local_repairs families 1-6 on the saved draft, and a comment-only compile_patch to measure it\nbest variant 1 scored 54039, worse than the 53979 baseline; the rest unchanged",
   "by": "claude-haiku-126",
@@ -37561,15 +37534,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:96a9e81e40157e867011e8d3f126ad922f484ad0c9f040d8e53fcd7fe0ae7b25"
  },
  {
-  "function": "func_8004A0FC",
-  "text": "Profile probe: this saved C scores 16224 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 19263 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109266.856092,
-  "score_before": 19263,
-  "score_after": 16224,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:61d70a01ac57f7d8dda8ed9ef791635f993bc20a133f36faae09580dcc8e896e"
- },
- {
   "function": "func_8001F378",
   "text": "Profile probe: the attempt kept under another profile scores 8386 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1538 functions of this project were built with it), the saved C scores 12305 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39455,24 +39419,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:11ac04ffd799d0c3ec5fa509c727083768f451cd814b2f78ab834053b6d0bef9"
  },
  {
-  "function": "func_8004A0FC",
-  "text": "Reduced from 8063 -> 2315 (default flags, rev ebc37b62decba3087daf) and 300 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (trial_id e9a8b2dbac1ab6fe894d; 602/620 insns exact, jtbl_800942B0 exact, frame 0x48 exact). Key fixes: (1) extern s32 D_8018EFCC[] (was char[], fixed 3 lw vs lb); (2) removed sentinel_const0 = 55; (3) u16 func_80044D2C(), u16 temp_v0_16; (4) case 6 else branch is D_800AD540, not D_800B4328 (m2c bug, -300 pts); (5) clean s16 var_s0 for-loops for both 0..12 bit scans, for(var_s2=1; var_s2<4; var_s2++) for all 3 entity loops; (6) case 6 loop 2 reuses temp_s0_2 ($s0), uses (temp_a0_2 < 2U) || (temp_a0_2 == c12) with s16 c12 = 12; (7) case 4 duplicates m10 = 0 in both arms + data_800B0BE0 alias (from prove_chain address_second_name). Note: scaffolding in saved best is data_800B0BE0 alias, s16 c12 = 12, and do{} around case 6 m10=0. Only 3 tiny diffs remain under -g: (a) case 2 beql vs beqz at 0x620 (1 op; swapping m10/m5A in else turned it into beql but aimed at 0x5bc); (b) case 5 guard loads D_800B4218 in $a0 instead of $v0, swapping m1B0/mCC ($a1/$a0) and aiming bnez at 0x978 instead of 0x764; (c) case 6 loop 2 swaps $s3/$s4 (0xf has 5 refs/88 live=0.114 -> $s3 vs target $s4; c12 has 3 refs/84 live=0.036 -> $s4 vs target $s3). sn-n64-272-0001 -O2 -g also scores 300.",
-  "by": "manual-4e911f728b224e15",
-  "created_at": 1798437095.970785,
-  "score_before": 8063,
-  "score_after": 2315,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:61d70a01ac57f7d8dda8ed9ef791635f993bc20a133f36faae09580dcc8e896e"
- },
- {
-  "function": "func_8004A0FC",
-  "text": "Released with `setup.py release`, without a hand-off note.",
-  "by": "manual-4e911f728b224e15",
-  "created_at": 1798437105.238809,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:61d70a01ac57f7d8dda8ed9ef791635f993bc20a133f36faae09580dcc8e896e"
- },
- {
   "function": "func_80025ABC",
   "text": "r2h619 hand-off (stalled at best 25, 105/105 exact): Remaining 5 rows are solely a $v0<->$v1 swap on rows 32-36 (lui/lhu D_8012015C, lw 0x78($a0), sll, andi). Analysis of gcc-2.7.2-kmc local-alloc.c + lreg/sched/combine dumps shows why: in best.c, insn 91 (D_8012015C) is scheduled before insn 95 (lw 0x78($a0)), and qty(98,99,100) (n_refs=6, len=4, pri=12) always beats qty(101) (n_refs=2, len=3, pri=2.67) in qty_compare_1, assigning $v0 to D_8012015C and $v1 to 0x78($a0). Flipping the OR (flip_or.c) gives 345 because global var (reg 82) takes $v1 and breaks bnel delay slot (lui $v0, 0xFF). In l11.c (var = *(s32*)(d+0x78) & 0xFF00FF), score is 70 and is an exact 14-row $v0<->$v1 mirror swap across the entire ==0x44 block (keeps bnel!). Tried: prove_chain --families all --max-judged 0 on best.c (947/957 judged, all >=25); prove_chain --families all on l11.c (70 -> 65 via live_range_retarget); -g/-g1/-g2/-g3 on best/flip_or/l11 (unchanged: 25/345/70); sn-n64-272-0001 (25), -0004 (955), -0006 (1480); 3-arg prototype from caller func_80022C44 (25); array externs (D_8012015C[] / D_801731C0[]), PtrBox/U16Box wrappers, volatile/register qualifiers, static inline helpers, goto crossjumps, do{}while(0) fences, switch, bit-mask/shift/mul1024 spellings, s16/u16/s32/u32 casts, inner blocks (all >=25). Also checked func_80001ABC (matched with extern u16 D_8012015C;). Note: `var = D_8012015C; var = *(s32*)(d+0x78) | ((var<<10)&0xE000);` scored 30 (only flips `or` operand order relative to 25). Next idea: investigate how gcc-2.7.2-kmc could assign $v0 to lw 0x78($a0) and $v1 to D_8012015C (e.g. a different prior-block register pressure/global-alloc interaction or different RTL ordering in sched before lreg, or another compiler/version not yet tested).",
   "by": "manual-7b490e63d6d04e16",
@@ -40272,5 +40218,59 @@
   "score_before": 510,
   "score_after": 210,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2e8058c4962464cd662e36c48ced1cf4eb11cf2b655423f58f6ff089a26e5f22"
+ },
+ {
+  "function": "func_8004A0FC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 15509 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), the saved C scores 19753 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797712929.425482,
+  "score_before": 19753,
+  "score_after": 15509,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:61d70a01ac57f7d8dda8ed9ef791635f993bc20a133f36faae09580dcc8e896e"
+ },
+ {
+  "function": "func_8004A0FC",
+  "text": "Profile probe: this saved C scores 16094 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 19753 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797782012.3548958,
+  "score_before": 19753,
+  "score_after": 16094,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:61d70a01ac57f7d8dda8ed9ef791635f993bc20a133f36faae09580dcc8e896e"
+ },
+ {
+  "function": "func_8004A0FC",
+  "text": "Releasing: the frame mismatch (target addiu $sp,-0x48; candidate -0x38) needs a structural rewrite of locals and saved registers, which I can't verify at this effort level. Best is the variant 3 revision 8da19531087ee7852d69, score 19263. Other results: variant 6 (inline block_45 return) 19483; variant 4 (unsigned short func_8004AB24) 19948. Linker warnings (pointer vs integer comparison on D_800BE660/D_800BE75C/D_800B7968 and similar arrays declared as char[]) are warnings only; retype those globals as void* or u32 to remove them. Next step: retype the D_800BE660/D_800BE75C/D_800B7968/D_800B79D8/D_800B7A10/D_800B42D0/D_800B4270/D_800B4218 array externs to pointers, then rebuild the frame.",
+  "by": "claude-haiku-126",
+  "created_at": 1797974831.6466901,
+  "score_before": 19753,
+  "score_after": 19263,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:61d70a01ac57f7d8dda8ed9ef791635f993bc20a133f36faae09580dcc8e896e"
+ },
+ {
+  "function": "func_8004A0FC",
+  "text": "Profile probe: this saved C scores 16224 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 19263 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109266.856092,
+  "score_before": 19263,
+  "score_after": 16224,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:61d70a01ac57f7d8dda8ed9ef791635f993bc20a133f36faae09580dcc8e896e"
+ },
+ {
+  "function": "func_8004A0FC",
+  "text": "Reduced from 8063 -> 2315 (default flags, rev ebc37b62decba3087daf) and 300 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (trial_id e9a8b2dbac1ab6fe894d; 602/620 insns exact, jtbl_800942B0 exact, frame 0x48 exact). Key fixes: (1) extern s32 D_8018EFCC[] (was char[], fixed 3 lw vs lb); (2) removed sentinel_const0 = 55; (3) u16 func_80044D2C(), u16 temp_v0_16; (4) case 6 else branch is D_800AD540, not D_800B4328 (m2c bug, -300 pts); (5) clean s16 var_s0 for-loops for both 0..12 bit scans, for(var_s2=1; var_s2<4; var_s2++) for all 3 entity loops; (6) case 6 loop 2 reuses temp_s0_2 ($s0), uses (temp_a0_2 < 2U) || (temp_a0_2 == c12) with s16 c12 = 12; (7) case 4 duplicates m10 = 0 in both arms + data_800B0BE0 alias (from prove_chain address_second_name). Note: scaffolding in saved best is data_800B0BE0 alias, s16 c12 = 12, and do{} around case 6 m10=0. Only 3 tiny diffs remain under -g: (a) case 2 beql vs beqz at 0x620 (1 op; swapping m10/m5A in else turned it into beql but aimed at 0x5bc); (b) case 5 guard loads D_800B4218 in $a0 instead of $v0, swapping m1B0/mCC ($a1/$a0) and aiming bnez at 0x978 instead of 0x764; (c) case 6 loop 2 swaps $s3/$s4 (0xf has 5 refs/88 live=0.114 -> $s3 vs target $s4; c12 has 3 refs/84 live=0.036 -> $s4 vs target $s3). sn-n64-272-0001 -O2 -g also scores 300.",
+  "by": "manual-4e911f728b224e15",
+  "created_at": 1798437095.970785,
+  "score_before": 8063,
+  "score_after": 2315,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:61d70a01ac57f7d8dda8ed9ef791635f993bc20a133f36faae09580dcc8e896e"
+ },
+ {
+  "function": "func_8004A0FC",
+  "text": "Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-4e911f728b224e15",
+  "created_at": 1798437105.238809,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:61d70a01ac57f7d8dda8ed9ef791635f993bc20a133f36faae09580dcc8e896e"
  }
 ]

@@ -261,7 +261,6 @@ block_45:
                     func_8003BB8C(0x30000, arg0);
                     (((Rec_func_8004A0FC_sp18 *) sp18)->m8) = temp_s0;
                 }
-                c12 = 12;
         for (var_s2 = 1; var_s2 < 4; var_s2++) {
                     if ((var_s2 != D_8018EFCC[((Rec_func_8004A0FC_arg0 *) arg0)->m0]) && (D_8018EFCC[((Rec_func_8004A0FC_arg0 *) arg0)->m0] != 0)) {
                         temp_s0_2 = (func_8001F310(var_s2) * 0x21C) + D_80153F94;
@@ -332,13 +331,11 @@ return;
             temp_v0_9 = (((Rec_func_8004A0FC_arg0 *) arg0)->m124) - 1;
             (((Rec_func_8004A0FC_arg0 *) arg0)->m124) = temp_v0_9;
             if (temp_v0_9 & 0xFFFF) {
-*(s16 *) ((u8 *) arg0 + 0x5a) = 0;
-                if ((func_80048DE0(arg0) << 0x10) != 0) {
+if ((func_80048DE0(arg0) << 0x10) != 0) {
                     func_8003AD80(arg0);
                     func_800434E8(D_800B7A10, arg0);
                     (((Rec_func_8004A0FC_arg0 *) arg0)->m10) = 0;
                 }
-                c12 = 12;
         for (var_s2 = 1; var_s2 < 4; var_s2++) {
                     if ((var_s2 != D_8018EFCC[((Rec_func_8004A0FC_arg0 *) arg0)->m0]) && (D_8018EFCC[((Rec_func_8004A0FC_arg0 *) arg0)->m0] != 0)) {
                         temp_s0_2 = (func_8001F310(var_s2) * 0x21C) + D_80153F94;
@@ -421,18 +418,18 @@ return;
  else {
                 temp_v0_14 = (((Rec_func_8004A0FC_arg0 *) arg0)->m5C);
                 if (((temp_v0_14 == 2) | (temp_v0_14 == 0x19)) && (M2C_FIELD((((Rec_func_8004A0FC_arg0 *) arg0)->m68), s16 *, 0x18) < 0xE1)) {
-                        if (temp_a0 == 0) {
-                            var_a0_3 = D_800B4328;
-                        } else {
-                            var_a0_3 = D_800B4218;
-                        }
-                } else {
-                    var_a0_3 = D_800B4218;
+                    if (temp_a0 == 0) {
+                        func_800434A0(D_800B4328, arg0);
+                        goto done_c5;
+                    }
                 }
+                func_800434A0(D_800B4218, arg0);
+                goto done_c5;
             }
 block_116:
             func_800434A0(var_a0_3, arg0);
         }
+done_c5:
         break;
     case 6:
         if ((u32) ((((Rec_func_8004A0FC_arg0 *) arg0)->m1B0) - 1) < 2U) {
@@ -467,9 +464,9 @@ block_116:
                 temp_a0_2 = (((Rec_func_8004A0FC_temp_s0_4 *) temp_s0_2)->m5A);
                 if (((temp_a0_2 != 0x64) & (temp_a0_2 != 0x37)) && ((((Rec_func_8004A0FC_temp_s0_4 *) temp_s0_2)->mDC) != 0)) {
                     if ((u32) ((((Rec_func_8004A0FC_temp_s0_4 *) temp_s0_2)->m1B0) - 1) < 2U) {
-                        (((Rec_func_8004A0FC_temp_s0_4 *) temp_s0_2)->m5A) = 0xFU;
-                    }
- else if (temp_a0_2 == 2) {
+                        goto set_15;
+                    } else if (temp_a0_2 == 2) {
+set_15:
                         (((Rec_func_8004A0FC_temp_s0_4 *) temp_s0_2)->m5A) = 0xFU;
                     }
  else if ((temp_a0_2 < 2U) || (temp_a0_2 == c12)) {
