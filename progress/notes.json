@@ -29295,15 +29295,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a8be592ef86f4a37fc036b58b2c3b305a2102bc8eb6215d939cb1d3cbba9133f"
  },
  {
-  "function": "func_80028E84",
-  "text": "Best 3008 (67%). Control flow matches the m2c draft (compare chain on D_800DE29A: ==0x31 / <0x32 / ==0x18 / ==0x4A / ==0x63 all reach the D_8016A504 block). Frame differs: target is 0x30 with s0,s1,s2,s3,ra saved; ours is 0x28 and keeps nothing in s-registers. Target keeps s2 = D_801731C0 (loaded once at entry, restored at both exits), s3 = &D_800857E0 across the calls, s1 = 0x7D0 across the call to func_800306EC, and s0 = &D_801731C0 for the store after func_80023E44. Tried: caching D_800DE29A in a local 'k' -> no change (compiler still loads it into a0). Next step: make D_800857E0 a pointer local (s3) and keep &D_801731C0 in a pointer local (s0) so the calls force the saved registers and the frame becomes 0x30.",
-  "by": "claude-haiku-126",
-  "created_at": 1797933685.435731,
-  "score_before": 3008,
-  "score_after": 3008,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f8e6cf2cfb04b4137cf180a3668ba6e119406c74a3f2d31efa1d5da4f9c87041"
- },
- {
   "function": "func_80013A1C",
   "text": "Not matched. Own profile (no -g): 440 (95.3%), down from saved 3575. Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (try_compiler only): 280 (97.0%). Key findings: (1) D_801731C0 must be `void *volatile` for reloads after the call and the stores; (2) a local `cur = D_801731C0` read once after the call feeds the 0x34 and 0x22 reads; (3) `void **slot = (void **)&D_801731C0` gives the `sw v0,(a0)` store pattern; (4) an early `if (temp_v0_2 == NULL) { *slot = temp_s1; return 1; }` gives the branch sense; (5) the 0x18 read is a separate load, placed after the 0x10 store and before the 0x20/0xC constant stores. Tried and worse: non-volatile global (2520 under -g), declaring the callee return as s32 (same 280), moving `cur = D_801731C0` before the call (1022). Remaining diff is register roles only: target keeps old struct in a2 and new in v0 until the 0x22 read; mine puts old in a1 and copies the new pointer into a2 early.",
   "by": "claude-haiku-126",
@@ -39367,5 +39358,14 @@
   "score_before": 2631,
   "score_after": 1561,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5d90ebcf30d85d104a1f14377b38c7c7eb5dd80dea594873a6e06886021738f6"
+ },
+ {
+  "function": "func_80028E84",
+  "text": "Best 3008 (67%). Control flow matches the m2c draft (compare chain on D_800DE29A: ==0x31 / <0x32 / ==0x18 / ==0x4A / ==0x63 all reach the D_8016A504 block). Frame differs: target is 0x30 with s0,s1,s2,s3,ra saved; ours is 0x28 and keeps nothing in s-registers. Target keeps s2 = D_801731C0 (loaded once at entry, restored at both exits), s3 = &D_800857E0 across the calls, s1 = 0x7D0 across the call to func_800306EC, and s0 = &D_801731C0 for the store after func_80023E44. Tried: caching D_800DE29A in a local 'k' -> no change (compiler still loads it into a0). Next step: make D_800857E0 a pointer local (s3) and keep &D_801731C0 in a pointer local (s0) so the calls force the saved registers and the frame becomes 0x30.",
+  "by": "claude-haiku-126",
+  "created_at": 1797933685.435731,
+  "score_before": 3008,
+  "score_after": 3008,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f8e6cf2cfb04b4137cf180a3668ba6e119406c74a3f2d31efa1d5da4f9c87041"
  }
 ]
