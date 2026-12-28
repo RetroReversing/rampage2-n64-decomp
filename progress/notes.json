@@ -9052,15 +9052,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fee49f65efc5fc2243a227ff9eae735905c2f26d2b7b0046b93b6dbe8a06b7f0"
  },
  {
-  "function": "func_8000A6A0",
-  "text": "Profile probe: this saved C scores 2289 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 2650 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797712794.059477,
-  "score_before": 2650,
-  "score_after": 2289,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:453f29f4a636207346de71c17f551df3665325d99306db347ff3c4d31a08e05a"
- },
- {
   "function": "func_8000FFD0",
   "text": "Profile probe: this saved C scores 2095 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 3355 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -28616,15 +28607,6 @@
   "score_after": 2560
  },
  {
-  "function": "func_8000A6A0",
-  "text": "Not matched. Best under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2: score 260 (96.7%), via try_compiler. Source: the saved C with `is_null = (arg0 == NULL);` moved to just after `var_s0 = D_800DDFB8 + 0x1A;` inside the `if (var_s3 != 0)` block (and the 0x42/0x44 stores kept before 0x3A). Own -O2 profile best is 2317 (70.6%), so the own profile is wrong for this function. Tried under -O1: is_null inline (829); var_s0 from var_s2 (570); hoisted constants 0x12/0x63 as locals (450); no schedule flags (1040). Remaining diff under the 260 source: target keeps 0x12/0x63/3 hoisted into s7/s6/s5 with sltiu into s4 before the row pointer; epilogue differs (target has addiu $sp then jr $ra then nop, ours fills the delay slot). Next step: under the -O1 schedule profile, try the 260 source with the 0x3A store moved before the 0x46 store and with the epilogue shaped by moving the loop-exit test, then check the delay-slot fill.\ntry_compiler under gcc-2.7.2-kmc -O1 -fschedule-insns -fschedule-insns2: is_null after var_s0 (260), is_null between var_s2 and var_s0 (260), inline is_null (829), var_s0 from var_s2 (570), hoisted 0x12/0x63 locals (450), no schedule flags (1040)\nbest 260 (96.7%) under -O1 schedule profile; not exact; own profile 2317",
-  "by": "claude-haiku-126",
-  "created_at": 1797927068.741766,
-  "score_before": 2650,
-  "score_after": 2317,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:453f29f4a636207346de71c17f551df3665325d99306db347ff3c4d31a08e05a"
- },
- {
   "function": "func_8001CAC0",
   "text": "Not matched. Under the -O2 -g neighbour profile, best 560 (92.9%) with the saved structure (arg1 compared to &D_80159390, var_s0 = p-0x584 or D_801203E4*0x584 + p-0x584; s32-typed helper prototypes). p = arg1 at the top gives 695. Hoisting the p+8 u16 load above the D_80159390 branch under the function's own profile gives 700 (91.1%), not better than saved best 510. Remaining diff: target keeps arg1 in $s0 and var_s0 in $s2, with lhu $a0,8($s0) before the D_80159390 compare; ours swaps the two registers and the D_801203E4 multiply uses different temporaries. Tip: M2C_UNK is not defined in plain try_compiler sources; use s32. Next step: start from the saved best (510), not from these variants, and swap which pointer local holds arg1 vs the row pointer before touching the multiply.\ncompile_and_diff own profile: hoisted p+8 load before the D_80159390 branch (700); try_compiler -O2 -g: saved structure (560), p = arg1 at top (695)\n700 under own profile, worse than saved best 510",
   "by": "claude-haiku-126",
@@ -34877,15 +34859,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f7b8a26b90443f94f6f55eba8497dcaceb9729dca17552dabf3f43244a3acdc9"
  },
  {
-  "function": "func_8000A6A0",
-  "text": "Profile probe: this saved C scores 1040 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 2317 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109108.9806132,
-  "score_before": 2317,
-  "score_after": 1040,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:453f29f4a636207346de71c17f551df3665325d99306db347ff3c4d31a08e05a"
- },
- {
   "function": "func_80050658",
   "text": "Profile probe: the attempt kept under another profile scores 1470 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), the saved C scores 1765 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39296,5 +39269,32 @@
   "score_before": 2632,
   "score_after": 2320,
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:95a2d059cc823134f9cbd82c7209818fd987ad0d4cac2f24d4b380d0a20c3e37"
+ },
+ {
+  "function": "func_8000A6A0",
+  "text": "Profile probe: this saved C scores 2289 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 2650 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797712794.059477,
+  "score_before": 2650,
+  "score_after": 2289,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:453f29f4a636207346de71c17f551df3665325d99306db347ff3c4d31a08e05a"
+ },
+ {
+  "function": "func_8000A6A0",
+  "text": "Not matched. Best under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2: score 260 (96.7%), via try_compiler. Source: the saved C with `is_null = (arg0 == NULL);` moved to just after `var_s0 = D_800DDFB8 + 0x1A;` inside the `if (var_s3 != 0)` block (and the 0x42/0x44 stores kept before 0x3A). Own -O2 profile best is 2317 (70.6%), so the own profile is wrong for this function. Tried under -O1: is_null inline (829); var_s0 from var_s2 (570); hoisted constants 0x12/0x63 as locals (450); no schedule flags (1040). Remaining diff under the 260 source: target keeps 0x12/0x63/3 hoisted into s7/s6/s5 with sltiu into s4 before the row pointer; epilogue differs (target has addiu $sp then jr $ra then nop, ours fills the delay slot). Next step: under the -O1 schedule profile, try the 260 source with the 0x3A store moved before the 0x46 store and with the epilogue shaped by moving the loop-exit test, then check the delay-slot fill.\ntry_compiler under gcc-2.7.2-kmc -O1 -fschedule-insns -fschedule-insns2: is_null after var_s0 (260), is_null between var_s2 and var_s0 (260), inline is_null (829), var_s0 from var_s2 (570), hoisted 0x12/0x63 locals (450), no schedule flags (1040)\nbest 260 (96.7%) under -O1 schedule profile; not exact; own profile 2317",
+  "by": "claude-haiku-126",
+  "created_at": 1797927068.741766,
+  "score_before": 2650,
+  "score_after": 2317,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:453f29f4a636207346de71c17f551df3665325d99306db347ff3c4d31a08e05a"
+ },
+ {
+  "function": "func_8000A6A0",
+  "text": "Profile probe: this saved C scores 1040 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 2317 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109108.9806132,
+  "score_before": 2317,
+  "score_after": 1040,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:453f29f4a636207346de71c17f551df3665325d99306db347ff3c4d31a08e05a"
  }
 ]
