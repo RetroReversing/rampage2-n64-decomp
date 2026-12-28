@@ -31747,14 +31747,6 @@
   "score_after": 15820
  },
  {
-  "function": "func_80009720",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released unattempted when this session stopped. Brief state: own-profile best 8700; closer C under gcc-2.7.2-kmc -O2 -g scores 8325 (not exact). The draft's guard chain uses many s16 comparisons on u16 fields at +0x3E..+0x4C of arg1 with the +0x120/+0x122 position fields, and a volatile u64 scratch array that is probably an artifact of the draft. Next step: try_compiler the closer C under -O2 -g, then drop the volatile scratch array and check whether the frame size matches before tuning comparisons.",
-  "by": "claude-haiku-126",
-  "created_at": 1797969534.355757,
-  "score_before": 8700,
-  "score_after": 8700
- },
- {
   "function": "func_8000ECB4",
   "text": "Best is 8780 (58.7%), at revision 083949f26d9918abd569 (equivalent to saved_best with an unused gsave pointer). It is stuck: 5 compiles since the last improvement, none better. Tried and no gain: the m2c draft (9604); a version with an Arg0 parameter and a pointer-addressed global (8905); masking t2 = t & 0xFFFF in the t-0x32 arm (no effect); the gsave pointer on the 8780 base (still 8780, same diff). The remaining diff is the prologue: the target stores s1 at 0x1c and s2 at 0x20 and loads &D_801731C0 into $s2 before the ra/s3/s0 saves, while the candidate spills s3 first. Next step (untested): write the prologue from the target's order by putting the global address load before any call and using `s2 = &D_801731C0` as a long-lived register (e.g. a second local pointer used at the end); or check whether the first mismatch is driven by `arg0` being reassigned to s1 before the first call.",
   "by": "claude-haiku-126",
@@ -33406,14 +33398,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4e090ccfe66631620165c8e65ba1acb9ea902cabc71d9b501ba48a8fdce17493"
  },
  {
-  "function": "func_80009720",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (claimed automatically after func_8002F3C0 and released unworked to keep the claim from staying held). Starting point: the saved C above (own-profile 8700; 8325 under -g). Its guard chain is a long mix of s16 compares on u16 fields at arg1 +0x3E..+0x4C and arg0 +0xDE/+0xEA; the volatile u64 scratch[8] is probably an artifact and should be dropped or replaced with the real local. Next step: check whether the original uses the s16 casts on the position fields at all (compare one branch's asm against the C), then compile a plain-if version before tuning the flags.",
-  "by": "claude-haiku-126",
-  "created_at": 1797984313.505132,
-  "score_before": 8700,
-  "score_after": 8700
- },
- {
   "function": "func_8003EC88",
   "text": "Best so far is revision 44f757e29a72a235da36, score 9520 (from 9895): temp_a0 made u16. Other single-token variants gave no gain; cfg variants were worse (10045, 10475). The \"linker diagnostic\" on jtbl_800940F0 is not a data problem. The ROM table is 10 s32 entries: cases 0,4,5,8,9 -> 0x8003EF48 and the rest -> 0x8003F00C. The candidate's table points about 0x114 earlier (0x8003EE34/0x8003F010), because its case bodies are laid out at different addresses. That offset comes from the code before the switch (the 0x8E/lh-reload branch shape), so the table will only match once the earlier control flow matches. Next step: fix the 0x8E branch and the lh reload of arg1->6 first, then recheck the table addresses.",
   "by": "claude-haiku-126",
@@ -33777,14 +33761,6 @@
   "score_after": 8858
  },
  {
-  "function": "func_80009720",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (try_compiler, not recorded) the best is 8680 (59.2%). Adding the draft's unused `volatile u64 scratch[8];` local fixes the frame (target -0x68 with s0-s4 and ra now agrees in size; the stack rows no longer differ), so keep it. Still different: the target evaluates the `arg1 +0x3E/+0x40/+0x44` compares as `lh`, then `lhu` for arg0 +0xDE/+0xEA; my version computes `(s16)` of the u16 field, which gives sll/sra pairs that aren't in the target. The guard chain order also differs: the target reads arg1 +0x40 before +0x44, and tests `EA == 1` with the constant 1 loaded before the `lhu`. Reading the first condition as written in the draft and making the `(s16)` casts match each field's own width should be the next thing to test. Next step (untested): write the first condition with per-field `lh` reads (no `(s16)` of u16) and rebuild the guard chain in the target's compare order before tuning the constants.",
-  "by": "claude-haiku-126",
-  "created_at": 1797992896.919018,
-  "score_before": 8700,
-  "score_after": 8700
- },
- {
   "function": "func_8004114C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (try_compiler, not recorded) the handoff's closer source (D_801731C0 as `void *volatile`, stores through `void *volatile *gp = &D_801731C0`) scores 365 (98.3%), and that is the best. What's left: (a) the 0x4F00000C constant is built twice (`lui $a1`/`ori $a1` for the func_800306EC store, then `ori $a0` for the second use); the target builds it once and reuses $a0. Hoisting `k = 0x4F00000C` to function scope made it worse (681, the frame gets an extra `sw $ra` and $s4 is used). (b) Delay slot: the target fills the `bnez $v0` delay slot with `sw $v0,($s0)`; ours has a nop there. Tried: a `t` local for `M2C_FIELD(temp_s3,u16*,0x80)+1` with a literal 0x4F00000C in both places: still 365. Next step (untested): compile the 365 source and try a `gp` that is set from `D_801731C0` once per use (`gp = &D_801731C0` moved to just before the `if (temp_v0 == NULL)`), so the store can fill the delay slot.",
   "by": "claude-haiku-126",
@@ -33843,15 +33819,6 @@
   "score_before": 22093,
   "score_after": 22093,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:11ac04ffd799d0c3ec5fa509c727083768f451cd814b2f78ab834053b6d0bef9"
- },
- {
-  "function": "func_80009720",
-  "text": "Not matched; best stays 8700 (59.1%) under own profile. Tried this session: s16 F16 reads for arg1 +0x3E..+0x4C with s2/s3 as s16 locals; variant without the volatile scratch local (8714, frame becomes 0x28 so the volatile local is needed). The target keeps s2 sign-extended once in a1 (sll/sra once) while the candidate re-extends at each use; s16 locals did not change that. Target uses lh for compares and lhu+addiu for the -4 values. Next step: test whether a single s16 temp for s2 declared after the arg1 reads changes the sign-extension placement, or try the -g closer profile (8325) with try_compiler.\ns16 F16 reads for arg1 fields with the volatile scratch[8] local kept (score 8700); same without s2/s3 typedef changes (8700); without scratch local (8714)\nNo improvement; instruction diff unchanged",
-  "by": "claude-haiku-126",
-  "created_at": 1797993891.287864,
-  "score_before": 8700,
-  "score_after": 8700,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:9b6b2e14459bb1bcc90d6027ac44fee60e38f3a0bf2838b4f914fb79807a169d"
  },
  {
   "function": "func_80045450",
@@ -37087,15 +37054,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fab49b0e31e853796a2af9cf4db92937561599e49974493f9c7f992ebb2c9db6"
  },
  {
-  "function": "func_80009720",
-  "text": "Profile probe: this saved C scores 6145 under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (it releases its frame before `jr ra; nop`, a slot KMC GCC 2.7.2 fills and SN GCC 2.7.2 leaves empty), 8700 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109235.639474,
-  "score_before": 8700,
-  "score_after": 6145,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:9b6b2e14459bb1bcc90d6027ac44fee60e38f3a0bf2838b4f914fb79807a169d"
- },
- {
   "function": "func_8000ECB4",
   "text": "Profile probe: the attempt kept under another profile scores 6827 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), the saved C scores 8780 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39514,5 +39472,47 @@
   "score_before": 7145,
   "score_after": 4265,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:bc1b764ce18589c0501fa97707d6a9fa923a9812c45feec96880586292345ea1"
+ },
+ {
+  "function": "func_80009720",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released unattempted when this session stopped. Brief state: own-profile best 8700; closer C under gcc-2.7.2-kmc -O2 -g scores 8325 (not exact). The draft's guard chain uses many s16 comparisons on u16 fields at +0x3E..+0x4C of arg1 with the +0x120/+0x122 position fields, and a volatile u64 scratch array that is probably an artifact of the draft. Next step: try_compiler the closer C under -O2 -g, then drop the volatile scratch array and check whether the frame size matches before tuning comparisons.",
+  "by": "claude-haiku-126",
+  "created_at": 1797969534.355757,
+  "score_before": 8700,
+  "score_after": 8700
+ },
+ {
+  "function": "func_80009720",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (claimed automatically after func_8002F3C0 and released unworked to keep the claim from staying held). Starting point: the saved C above (own-profile 8700; 8325 under -g). Its guard chain is a long mix of s16 compares on u16 fields at arg1 +0x3E..+0x4C and arg0 +0xDE/+0xEA; the volatile u64 scratch[8] is probably an artifact and should be dropped or replaced with the real local. Next step: check whether the original uses the s16 casts on the position fields at all (compare one branch's asm against the C), then compile a plain-if version before tuning the flags.",
+  "by": "claude-haiku-126",
+  "created_at": 1797984313.505132,
+  "score_before": 8700,
+  "score_after": 8700
+ },
+ {
+  "function": "func_80009720",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (try_compiler, not recorded) the best is 8680 (59.2%). Adding the draft's unused `volatile u64 scratch[8];` local fixes the frame (target -0x68 with s0-s4 and ra now agrees in size; the stack rows no longer differ), so keep it. Still different: the target evaluates the `arg1 +0x3E/+0x40/+0x44` compares as `lh`, then `lhu` for arg0 +0xDE/+0xEA; my version computes `(s16)` of the u16 field, which gives sll/sra pairs that aren't in the target. The guard chain order also differs: the target reads arg1 +0x40 before +0x44, and tests `EA == 1` with the constant 1 loaded before the `lhu`. Reading the first condition as written in the draft and making the `(s16)` casts match each field's own width should be the next thing to test. Next step (untested): write the first condition with per-field `lh` reads (no `(s16)` of u16) and rebuild the guard chain in the target's compare order before tuning the constants.",
+  "by": "claude-haiku-126",
+  "created_at": 1797992896.919018,
+  "score_before": 8700,
+  "score_after": 8700
+ },
+ {
+  "function": "func_80009720",
+  "text": "Not matched; best stays 8700 (59.1%) under own profile. Tried this session: s16 F16 reads for arg1 +0x3E..+0x4C with s2/s3 as s16 locals; variant without the volatile scratch local (8714, frame becomes 0x28 so the volatile local is needed). The target keeps s2 sign-extended once in a1 (sll/sra once) while the candidate re-extends at each use; s16 locals did not change that. Target uses lh for compares and lhu+addiu for the -4 values. Next step: test whether a single s16 temp for s2 declared after the arg1 reads changes the sign-extension placement, or try the -g closer profile (8325) with try_compiler.\ns16 F16 reads for arg1 fields with the volatile scratch[8] local kept (score 8700); same without s2/s3 typedef changes (8700); without scratch local (8714)\nNo improvement; instruction diff unchanged",
+  "by": "claude-haiku-126",
+  "created_at": 1797993891.287864,
+  "score_before": 8700,
+  "score_after": 8700,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:9b6b2e14459bb1bcc90d6027ac44fee60e38f3a0bf2838b4f914fb79807a169d"
+ },
+ {
+  "function": "func_80009720",
+  "text": "Profile probe: this saved C scores 6145 under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (it releases its frame before `jr ra; nop`, a slot KMC GCC 2.7.2 fills and SN GCC 2.7.2 leaves empty), 8700 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109235.639474,
+  "score_before": 8700,
+  "score_after": 6145,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:9b6b2e14459bb1bcc90d6027ac44fee60e38f3a0bf2838b4f914fb79807a169d"
  }
 ]
