@@ -6415,15 +6415,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a5f386f6bd25ff0e198de6ca4040cb5376f33239705c8b20c2c604c098d9e7f6"
  },
  {
-  "function": "func_80024228",
-  "text": "Profile probe: this saved C scores 2355 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 2645 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797712567.659271,
-  "score_before": 2645,
-  "score_after": 2355,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:46bc430b1834361446a9141c73b3c9d246dc608a77bf3d5274cea8c7ae5bd354"
- },
- {
   "function": "func_8002C694",
   "text": "Profile probe: this saved C scores 1045 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 1205 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -13271,15 +13262,6 @@
   "score_before": 970,
   "score_after": 80,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:36ba42ac98e3d5cc49f8c7d7a810ccccce283ad8ebb764cea954b81ac8c1daf7"
- },
- {
-  "function": "func_80024228",
-  "text": "Profile probe: this saved C scores 2355 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 2645 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797781740.638592,
-  "score_before": 2645,
-  "score_after": 2355,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:46bc430b1834361446a9141c73b3c9d246dc608a77bf3d5274cea8c7ae5bd354"
  },
  {
   "function": "func_80050368",
@@ -21740,14 +21722,6 @@
   "score_after": 440
  },
  {
-  "function": "func_80024228",
-  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 2355 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 2645 under its own settings, so func_80024228 now builds with it (this function only; score 2355). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797846763.251851,
-  "score_before": 2645,
-  "score_after": 2355
- },
- {
   "function": "func_80066030",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1743 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (145 functions of this project were built with it), the saved C scores 6192 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -26443,15 +26417,6 @@
   "score_before": 1100,
   "score_after": 1100,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:29bbbf6eb5a9ace0efbf2dc3e2cd2d5e0fed4ea3772bede86fd5fe57d3b9a233"
- },
- {
-  "function": "func_80024228",
-  "text": "Best 350 (90.7%), m2c-based list-unlink-and-reinsert loop over sentinel D_80120120 (head) with D_80120124 as a side slot. Target keeps head in $t0 and re-materializes &D_80120120 (lui/addiu into $a2) after the lhu of 0x80 key, used only by the inner-loop compare. Tried: inner loop compare on &D_80120120 instead of local base -> 450 (worse, compiler merges the two address uses into one reg). Not tried: splitting the head into two separate expressions, or using a local copy of the global as the fence variable only.",
-  "by": "claude-haiku-127",
-  "created_at": 1797888385.7321842,
-  "score_before": 350,
-  "score_after": 350,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:46bc430b1834361446a9141c73b3c9d246dc608a77bf3d5274cea8c7ae5bd354"
  },
  {
   "function": "func_80024564",
@@ -38725,15 +38690,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b03c16ea864f74e17f15d3c37e26db1c270e450da52c29fd75d52e55e9a33872"
  },
  {
-  "function": "func_80024228",
-  "text": "Hand-off of func_80024228: best 350 (13 differing rows) in /tmp/dd-r2h187/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  r | lui $a0, %hi(D_80120120) | lui $a2, %hi(D_80120120)\n  r | addiu $a0, $a0, %lo(D_80120120) | addiu $a2, $a2, %lo(D_80120120)\n  < | move $t0, $a0 | \n  r | lw $a0, ($a0) | lw $a0, ($a2)\n  r | sw $t0, ($t0) | sw $a2, ($a2)\n  r | sw $t0, %lo(D_80120124)($at) | sw $a2, %lo(D_80120124)($at)\n  r | beq $a0, $t0, 0x90 | beq $a0, $a2, 0x84\n  r | move $t1, $t0 | move $t0, $a2\n  r | lw $v1, ($t1) | lw $v1, ($t0)\n  r | beq $v1, $t1, 0x6c | beq $v1, $a2, 0x60\n  < | lui $a2, %hi(D_80120120) | \n  < | addiu $a2, $a2, %lo(D_80120120) | \n  r | bne $a0, $t0, 0x34 | bne $a0, $a2, 0x30\n\nRegister pairs (explain_regs.py):\n  $a2 where the target has $t0 (5 rows):\n  why not $t0: $t0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $a2 where the target has $a0 (3 rows):\n  why not $a0: pseudo 73 conflicts with it and was allocated first (priority 3.33 > 0.84) into $a0: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $t0 where the target has $t1 (2 rows):\n  why not $t1: $t1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $a2 where the target has $t1 (1 row):\n  why not $t1: $t1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n\nTried (approach: score):\n  - clean Node struct rewrite with ((Node *)&D_80120120) in outer while + inner loop (p4_head_next_is_head_cast.c): 350 -> 145 (96.1%, 37 vs 38 insns), saved to app\n  - p2_head_local_copy.c (while cur != head, inner ((Node *)&D_80120120)->next): 150\n  - all 16 H/D combinations for H1..H4 with H5=D: all 145\n  - prove_chain.py at 350 (400 judged cap) and 145 (361 judged): no improvement\n  - compiler flags on p4 (-O2 735, -O1 -g 460, -O3 -g 145, -g3 145, -fno-rerun-cse-after-loop 440, -fno-omit-frame-pointer 945, other -f flags 145)\n  - h=head copies, inline helpers, macros, char*/s32/u8[]/Node[]/List types, decl orders, for/while/do-while/goto, volatile: best stayed 145\n\nFindings:\nOnly remaining diff is prologue: target has lui $a0; addiu $a0; move $t0, $a0; lw $a0, ($a0) (head in $t0, copy in $t1) vs candidate lui $v1; addiu $v1; lw $a0, ($v1) (head in $v1, copy in $t0). Every other instruction, branch, load/store, and inner-loop/insertion register matches.",
-  "by": "manual-ff3aae67b8ed42ab",
-  "created_at": 1798399477.450909,
-  "score_before": 350,
-  "score_after": 145,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:46bc430b1834361446a9141c73b3c9d246dc608a77bf3d5274cea8c7ae5bd354"
- },
- {
   "function": "func_800241B8",
   "text": "Matched byte-identical (400 -> 0, 28 insns, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2). Decisive edits from plain.c (530): (1) rotate for(;;){next=cur->next; if(next==head) break; ...} to goto test; do { ... test: next=cur->next; } while (next != head); (530 -> 50, removes duplicated loop-entry lw/beq and gives target j .L80024210); (2) wrap the doubly-linked-list relink then-branch in do { ... } while (0); (RELINK_BEFORE macro, 50 -> 0, fixes $a1/$a2 swap between cur and key without best.c 4x outer wrapper). Typed with struct Node (next@0, prev@4, s16 key@0x80).",
   "by": "manual-e17504c383b24a74",
@@ -40025,5 +39981,49 @@
   "created_at": 1798389903.645803,
   "score_before": 30,
   "score_after": 30
+ },
+ {
+  "function": "func_80024228",
+  "text": "Profile probe: this saved C scores 2355 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 2645 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797712567.659271,
+  "score_before": 2645,
+  "score_after": 2355,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:46bc430b1834361446a9141c73b3c9d246dc608a77bf3d5274cea8c7ae5bd354"
+ },
+ {
+  "function": "func_80024228",
+  "text": "Profile probe: this saved C scores 2355 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 2645 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797781740.638592,
+  "score_before": 2645,
+  "score_after": 2355,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:46bc430b1834361446a9141c73b3c9d246dc608a77bf3d5274cea8c7ae5bd354"
+ },
+ {
+  "function": "func_80024228",
+  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 2355 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 2645 under its own settings, so func_80024228 now builds with it (this function only; score 2355). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797846763.251851,
+  "score_before": 2645,
+  "score_after": 2355
+ },
+ {
+  "function": "func_80024228",
+  "text": "Best 350 (90.7%), m2c-based list-unlink-and-reinsert loop over sentinel D_80120120 (head) with D_80120124 as a side slot. Target keeps head in $t0 and re-materializes &D_80120120 (lui/addiu into $a2) after the lhu of 0x80 key, used only by the inner-loop compare. Tried: inner loop compare on &D_80120120 instead of local base -> 450 (worse, compiler merges the two address uses into one reg). Not tried: splitting the head into two separate expressions, or using a local copy of the global as the fence variable only.",
+  "by": "claude-haiku-127",
+  "created_at": 1797888385.7321842,
+  "score_before": 350,
+  "score_after": 350,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:46bc430b1834361446a9141c73b3c9d246dc608a77bf3d5274cea8c7ae5bd354"
+ },
+ {
+  "function": "func_80024228",
+  "text": "Hand-off of func_80024228: best 350 (13 differing rows) in /tmp/dd-r2h187/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  r | lui $a0, %hi(D_80120120) | lui $a2, %hi(D_80120120)\n  r | addiu $a0, $a0, %lo(D_80120120) | addiu $a2, $a2, %lo(D_80120120)\n  < | move $t0, $a0 | \n  r | lw $a0, ($a0) | lw $a0, ($a2)\n  r | sw $t0, ($t0) | sw $a2, ($a2)\n  r | sw $t0, %lo(D_80120124)($at) | sw $a2, %lo(D_80120124)($at)\n  r | beq $a0, $t0, 0x90 | beq $a0, $a2, 0x84\n  r | move $t1, $t0 | move $t0, $a2\n  r | lw $v1, ($t1) | lw $v1, ($t0)\n  r | beq $v1, $t1, 0x6c | beq $v1, $a2, 0x60\n  < | lui $a2, %hi(D_80120120) | \n  < | addiu $a2, $a2, %lo(D_80120120) | \n  r | bne $a0, $t0, 0x34 | bne $a0, $a2, 0x30\n\nRegister pairs (explain_regs.py):\n  $a2 where the target has $t0 (5 rows):\n  why not $t0: $t0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $a2 where the target has $a0 (3 rows):\n  why not $a0: pseudo 73 conflicts with it and was allocated first (priority 3.33 > 0.84) into $a0: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $t0 where the target has $t1 (2 rows):\n  why not $t1: $t1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $a2 where the target has $t1 (1 row):\n  why not $t1: $t1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n\nTried (approach: score):\n  - clean Node struct rewrite with ((Node *)&D_80120120) in outer while + inner loop (p4_head_next_is_head_cast.c): 350 -> 145 (96.1%, 37 vs 38 insns), saved to app\n  - p2_head_local_copy.c (while cur != head, inner ((Node *)&D_80120120)->next): 150\n  - all 16 H/D combinations for H1..H4 with H5=D: all 145\n  - prove_chain.py at 350 (400 judged cap) and 145 (361 judged): no improvement\n  - compiler flags on p4 (-O2 735, -O1 -g 460, -O3 -g 145, -g3 145, -fno-rerun-cse-after-loop 440, -fno-omit-frame-pointer 945, other -f flags 145)\n  - h=head copies, inline helpers, macros, char*/s32/u8[]/Node[]/List types, decl orders, for/while/do-while/goto, volatile: best stayed 145\n\nFindings:\nOnly remaining diff is prologue: target has lui $a0; addiu $a0; move $t0, $a0; lw $a0, ($a0) (head in $t0, copy in $t1) vs candidate lui $v1; addiu $v1; lw $a0, ($v1) (head in $v1, copy in $t0). Every other instruction, branch, load/store, and inner-loop/insertion register matches.",
+  "by": "manual-ff3aae67b8ed42ab",
+  "created_at": 1798399477.450909,
+  "score_before": 350,
+  "score_after": 145,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:46bc430b1834361446a9141c73b3c9d246dc608a77bf3d5274cea8c7ae5bd354"
  }
 ]
