@@ -27013,15 +27013,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:e00cc21200f3a3ab55012c624d0ec92dae7dc69d69ec628098d6ba0db767593a"
  },
  {
-  "function": "func_8001391C",
-  "text": "Best 2200 (revision ce9f1c2090488cee362f), from saved 3368. The gp = &D_801731C0 pointer form matches the target's held address (s1). Volatile global form is worse (4263). Remaining diff: target frame 0x28 with s0..s3, ra; ours 0x20 with the old value kept in s2 but the global reloaded via lui/lw for the 0x34 table, and the arithmetic order of the a1/a3 loads differs. Not a match.\ngp = &D_801731C0 pointer (2200, best); plain global (3123); volatile global (4263, worse).\nBest 2200. Remaining diff: frame 0x28 vs 0x20 and reload order of D_801731C0 for the 0x34 table.",
-  "by": "claude-haiku-127",
-  "created_at": 1797896889.2761111,
-  "score_before": 3368,
-  "score_after": 2200,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:3969311fe7ebb4e826915945b915b601b07712a1ffbe9d0d7c633cfdd8a59ef4"
- },
- {
   "function": "func_8002A71C",
   "text": "Best is 530 (revision d70c5e52de6685df1667): a switch on s32 v = arg0->u16@8, with cases in source order 1->A904, 2->A81C, 3->AD3C, 4->AF70, 0x14->AFF8, 0x63->ACB8, 0x64->AB28, default: arg0->8 = 1. Every case returns after its call. 91.7% match. Remaining diff: gcc emits a linear compare chain, but the target compares 4 first, then 2 and 0x63 in a tree. Tried: if-chain mirroring the target tree (3120; blocks placed differently), cases ordered 4,2,1,3,0x14,0x63,0x64 (550). Also D_801731C0 = arg0->0 is written first, as in the target. Next step: keep the 530 switch and try a case order that puts 4 first with the default and 0x63 next, or try a compiler_experiments flag that changes switch lowering.",
   "by": "claude-haiku-126",
@@ -39296,5 +39287,14 @@
   "score_before": 2730,
   "score_after": 2730,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:e4f7b2175ea6f0b5b5a4d732252379fde667e3434e8c45bff5347c3a7e411e5d"
+ },
+ {
+  "function": "func_8001391C",
+  "text": "Best 2200 (revision ce9f1c2090488cee362f), from saved 3368. The gp = &D_801731C0 pointer form matches the target's held address (s1). Volatile global form is worse (4263). Remaining diff: target frame 0x28 with s0..s3, ra; ours 0x20 with the old value kept in s2 but the global reloaded via lui/lw for the 0x34 table, and the arithmetic order of the a1/a3 loads differs. Not a match.\ngp = &D_801731C0 pointer (2200, best); plain global (3123); volatile global (4263, worse).\nBest 2200. Remaining diff: frame 0x28 vs 0x20 and reload order of D_801731C0 for the 0x34 table.",
+  "by": "claude-haiku-127",
+  "created_at": 1797896889.2761111,
+  "score_before": 3368,
+  "score_after": 2200,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:3969311fe7ebb4e826915945b915b601b07712a1ffbe9d0d7c633cfdd8a59ef4"
  }
 ]
