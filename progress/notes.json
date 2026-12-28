@@ -31852,14 +31852,6 @@
   "score_after": 9581
  },
  {
-  "function": "func_8002771C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me. The m2c draft has several warnings (lines 117, 142, 151, 153): void-pointer deref and an int-to-pointer assignment on D_800857F6/D_80085828, so the types need fixing before the first compile. Untested next step: type D_800857F6 and D_800857F8 as arrays of s16 and s32 with the correct element sizes, make D_80085828/D_8008582C void* arrays, then compile and check the 0x3C timer branch and the D_80159210 loop.",
-  "by": "claude-haiku-126",
-  "created_at": 1797972608.332905,
-  "score_before": 19340,
-  "score_after": 19340
- },
- {
   "function": "func_8006CD0C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me. The draft is marked partial and still uses M2C_FIELD in every record access, with an s32 sp2C/sp3C stack layout that needs a real struct for the 0xC-stride entries and the 0x30-stride inner loop. Untested next step: write the entry and record structs (0x10 header with fields at 0, 2, 4, 8, 0xC; 0xC-byte and 0x30-byte items), then compile the unrolled loop shapes separately to see which one the target uses.",
   "by": "claude-haiku-126",
@@ -33367,15 +33359,6 @@
   "created_at": 1797985757.780436,
   "score_before": 9581,
   "score_after": 9581
- },
- {
-  "function": "func_8002771C",
-  "text": "Best source scores 8405 (m2c draft was 19340). Current best source: u16 table tbl16 = D_800857F6 with s32 view s7 = (s32*)((u8*)tbl16 - 0x12); D_800857F8 as void*[][3]; D_80085828 and D_8008582C as separate void* symbols; pp = &D_80085828 loop; MULT_HI as ((s64)val*0x66666667LL)>>32. Tried: pointer iteration over D_80120540 (9160, 10610, worse). Remaining diff: target frame 0x48 saves s0-s7, fp, ra (s3 holds arg0); mine 0x38 with s4 holding arg0. Target's val==0 block keeps s1=&D_80085828 live with beql-style test and the D_8008582C test uses a separate lui %hi. Untested next step: write the timer block so the arg0 copy lives in s3 (e.g. keep arg0 in a local used across calls) and the 0x66666667 mult/mulhi is shared across both loops, then re-check frame size before register names.",
-  "by": "claude-haiku-126",
-  "created_at": 1797986343.311209,
-  "score_before": 19340,
-  "score_after": 8405,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b6aa2dea87c3ebee33e4c7a4a0d1f89f33cce947e3d71ae1efe4116dd3ce62b7"
  },
  {
   "function": "func_8006CD0C",
@@ -39514,5 +39497,22 @@
   "score_before": 5883,
   "score_after": 1795,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5f662fc7e7dc779e0b0ce410b82c2208e6b69b6715ee1c3c7c4a50df2e61d7b0"
+ },
+ {
+  "function": "func_8002771C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me. The m2c draft has several warnings (lines 117, 142, 151, 153): void-pointer deref and an int-to-pointer assignment on D_800857F6/D_80085828, so the types need fixing before the first compile. Untested next step: type D_800857F6 and D_800857F8 as arrays of s16 and s32 with the correct element sizes, make D_80085828/D_8008582C void* arrays, then compile and check the 0x3C timer branch and the D_80159210 loop.",
+  "by": "claude-haiku-126",
+  "created_at": 1797972608.332905,
+  "score_before": 19340,
+  "score_after": 19340
+ },
+ {
+  "function": "func_8002771C",
+  "text": "Best source scores 8405 (m2c draft was 19340). Current best source: u16 table tbl16 = D_800857F6 with s32 view s7 = (s32*)((u8*)tbl16 - 0x12); D_800857F8 as void*[][3]; D_80085828 and D_8008582C as separate void* symbols; pp = &D_80085828 loop; MULT_HI as ((s64)val*0x66666667LL)>>32. Tried: pointer iteration over D_80120540 (9160, 10610, worse). Remaining diff: target frame 0x48 saves s0-s7, fp, ra (s3 holds arg0); mine 0x38 with s4 holding arg0. Target's val==0 block keeps s1=&D_80085828 live with beql-style test and the D_8008582C test uses a separate lui %hi. Untested next step: write the timer block so the arg0 copy lives in s3 (e.g. keep arg0 in a local used across calls) and the 0x66666667 mult/mulhi is shared across both loops, then re-check frame size before register names.",
+  "by": "claude-haiku-126",
+  "created_at": 1797986343.311209,
+  "score_before": 19340,
+  "score_after": 8405,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b6aa2dea87c3ebee33e4c7a4a0d1f89f33cce947e3d71ae1efe4116dd3ce62b7"
  }
 ]
