@@ -31951,15 +31951,6 @@
   "score_after": 9895
  },
  {
-  "function": "func_8001672C",
-  "text": "Best revision 47b2a89bdfab98bac538 scores 17764 (was 18345 at the first measure of the m2c draft). Types fixed: D_801731C0 as u8 * (the target loads it once per block into $a0 then reloads), D_801731C8 as s32 *, func_8005F320 returns a pointer (used as temp_a3). Remaining: (1) frame is -0x20 with ra 0x18, s1 0x14, s0 0x10 in the target; ours is -0x18, i.e. 8 bytes short. This is the same 8-byte gap seen in func_80006F90 (target -0x28 vs ours -0x20), so check whether a common cause (a call with more args, an extra local, or profile) explains it before tuning registers. (2) The draft's temp_v1_2[1] = D_801731C0 store is extra code the target lacks; remove it or express the store as a word at offset 4 only where the target writes it. (3) The D_801731D8 stores (lui $at, D_801731D8 ordering) and the 0x7000 constant are scheduled differently. Tried: type fixes only; try_local_repairs not run on this revision.",
-  "by": "claude-haiku-126",
-  "created_at": 1797970284.6282089,
-  "score_before": 18345,
-  "score_after": 17764,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7f1e9a04658c44e2dc9dfb42d78926887669267cc3a109388957c75857567f79"
- },
- {
   "function": "func_80036384",
   "text": "[Released without compiling it once; notes not checked by a compile.] m2c draft (revision de1f91092ef69b1fbd9f) scores 4602 under its own profile; the closer attempt (block with `block_7`, `block_16`, ... labels) scores 4442 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (try_compiler), not exact. Target frame is -0x48 with saves s0..s3, ra; ours is -0x30. The target reads arg0 +0x120 / +0x122 as signed (lh) into $t3/$t2 and keeps them live across the loop (move $t0,$t3; move $a3,$t2), where ours loads them unsigned (lhu) into different temps. Also the target keeps the loop pointer in $s0 (addiu $s0,$t1,0x1c) and holds `D_8016A538` as a base in $t1, which the draft has as var_t1 (a void ** walking by 9 words = 0x24 bytes). Next step: declare temp_t3/temp_t2 as s16 locals loaded at the top (they are already s16 in the draft, so check the -g build for the lh vs lhu choice), then rebuild the loop with an explicit s0 pointer and 0x24 stride before touching the case labels.",
   "by": "claude-haiku-126",
@@ -39393,14 +39384,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fa219db2bbfd91551847810045d5ffdf01bf26a8e082c48a7d341d6dcc16c836"
  },
  {
-  "function": "func_8001672C",
-  "text": "Dropped func_8001672C from saved 6518 to 230 (241/242 instructions exact, 1 single sw $a0, 4($v1) scheduling diff left at 0x8001683C) under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (matches 10/11 nearest neighbours).\nKey fixes verified locally:\n1. Compiler flags: gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (note: saved profile is -O3; best.c itself dropped 6518->6168 under -O2 -g).\n2. Typed Point16 bitfield struct { s32 y : 16; s32 x : 16; } for offsets 0x7C, 0x28, frame+8 (matches the entire 0x8000 block bitfield neg/add/sub with 0 structural diffs; fixed autopilot typo frame+40 -> frame+8).\n3. Fixed missing D_801731B8 = flags; at 0x800167E0 and missing 2nd arg D_801731C0[0] to func_8005F320(val, D_801731C0[0]).\n4. extern u8 *D_801731C0[]; (matches all reloads), s32 *b8_1 = &D_801731B8; / s32 *b8_2 = &D_801731B8; (gives $s1/$v1 and exact -0x20 frame), merged val and frame into one local ($a3).\n5. In if (flags & 0x1000): extern s32 *volatile D_801731C8; extern volatile s32 D_801731D8; extern volatile s32 D_801731A8; with _a8/_a8b cached reads (eliminates fake join_0/once_0 labels).\nRemaining diff (230): in if (flags & 0x1000), sw $a0, 4($a2) sinks below ori $a1, $a1, 3 causing _p to take $a2 instead of $v1. Making *(volatile s32 *)(_p + 1) fixes sw placement and registers (405) but pulls addiu $s0, $s0, 4 out of the beqz delay slot.",
-  "by": "manual-d6cbb38d47494f47",
-  "created_at": 1798433420.706824,
-  "score_before": 6518,
-  "score_after": 6518
- },
- {
   "function": "func_800373F8",
   "text": "Dropped func_800373F8 from 7370 -> 495 (-O2, saved best rev 263587c99650aef62988) and 175 (-O2 -g, trial_id=3a8c05a5eefd2a33904b). All 235 insns match in opcode, order, stack frame (0x58), and branches (0 extra, 0 missing, 0 reordered, 0 stack, 0 opcode diffs). Remaining 175 is pure global.c regalloc permutation: (1) arg0 in $s7 vs target $s6, var_s7 in $s6 vs target $s7 (prio 0.02 vs 0.04); (2) var_s5 in $s3 vs target $s5, var_s3 in $s2 vs target $s3, temp_s4 in $s5 vs target $s4, temp_s4 copy in $s4 vs target $s2; (3) lhu $v1, ($s1) vs target lhu $s2, ($s1). Key semantic fixes applied: D_801203E4 != 0, D_800D475A = *(u16*)(s1+0x1E), func_800377A4(s3,s0,s1), bounds check on f0 < 0x10 and f0-3 >= 0, *(s16*) lookup in D_8008740C, var_a0 >= D_801203E4 wrap order, var_s1 = &D_80159390, merged s16 var_s5, int pad[3], temp_s2 = *(u16*)&D_801203E4, f0u = *(volatile u16*)var_s1, if(0) reset_s0 block placement, do{row=...}while(0), plus prove_chain s16 var_a0 / temp_v0_5_ptr / var_v1 = var_a1.",
   "by": "manual-2ebbe06bc8c5440a",
@@ -39759,5 +39742,22 @@
   "created_at": 1798438504.142146,
   "score_before": 405,
   "score_after": 0
+ },
+ {
+  "function": "func_8001672C",
+  "text": "Best revision 47b2a89bdfab98bac538 scores 17764 (was 18345 at the first measure of the m2c draft). Types fixed: D_801731C0 as u8 * (the target loads it once per block into $a0 then reloads), D_801731C8 as s32 *, func_8005F320 returns a pointer (used as temp_a3). Remaining: (1) frame is -0x20 with ra 0x18, s1 0x14, s0 0x10 in the target; ours is -0x18, i.e. 8 bytes short. This is the same 8-byte gap seen in func_80006F90 (target -0x28 vs ours -0x20), so check whether a common cause (a call with more args, an extra local, or profile) explains it before tuning registers. (2) The draft's temp_v1_2[1] = D_801731C0 store is extra code the target lacks; remove it or express the store as a word at offset 4 only where the target writes it. (3) The D_801731D8 stores (lui $at, D_801731D8 ordering) and the 0x7000 constant are scheduled differently. Tried: type fixes only; try_local_repairs not run on this revision.",
+  "by": "claude-haiku-126",
+  "created_at": 1797970284.6282089,
+  "score_before": 18345,
+  "score_after": 17764,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7f1e9a04658c44e2dc9dfb42d78926887669267cc3a109388957c75857567f79"
+ },
+ {
+  "function": "func_8001672C",
+  "text": "Dropped func_8001672C from saved 6518 to 230 (241/242 instructions exact, 1 single sw $a0, 4($v1) scheduling diff left at 0x8001683C) under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (matches 10/11 nearest neighbours).\nKey fixes verified locally:\n1. Compiler flags: gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (note: saved profile is -O3; best.c itself dropped 6518->6168 under -O2 -g).\n2. Typed Point16 bitfield struct { s32 y : 16; s32 x : 16; } for offsets 0x7C, 0x28, frame+8 (matches the entire 0x8000 block bitfield neg/add/sub with 0 structural diffs; fixed autopilot typo frame+40 -> frame+8).\n3. Fixed missing D_801731B8 = flags; at 0x800167E0 and missing 2nd arg D_801731C0[0] to func_8005F320(val, D_801731C0[0]).\n4. extern u8 *D_801731C0[]; (matches all reloads), s32 *b8_1 = &D_801731B8; / s32 *b8_2 = &D_801731B8; (gives $s1/$v1 and exact -0x20 frame), merged val and frame into one local ($a3).\n5. In if (flags & 0x1000): extern s32 *volatile D_801731C8; extern volatile s32 D_801731D8; extern volatile s32 D_801731A8; with _a8/_a8b cached reads (eliminates fake join_0/once_0 labels).\nRemaining diff (230): in if (flags & 0x1000), sw $a0, 4($a2) sinks below ori $a1, $a1, 3 causing _p to take $a2 instead of $v1. Making *(volatile s32 *)(_p + 1) fixes sw placement and registers (405) but pulls addiu $s0, $s0, 4 out of the beqz delay slot.",
+  "by": "manual-d6cbb38d47494f47",
+  "created_at": 1798433420.706824,
+  "score_before": 6518,
+  "score_after": 6518
  }
 ]
