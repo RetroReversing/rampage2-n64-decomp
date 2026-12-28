@@ -23,61 +23,57 @@ void func_8004E944(void *, s32); /* matched callee */
 void func_8004F2B0(void *); /* matched callee */
 M2C_UNK func_80015304(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 s32 func_8004E330(s32, M2C_UNK, M2C_UNK);           /* extern */
-extern void *D_801731C0;
+extern void *D_801731C0[];
 
 void func_8004F9DC(void *arg0) {
     s32 var_v0_2;
     u16 temp_v0;
     u16 temp_v1;
-    u16 var_v0;
 
-    D_801731C0 = M2C_FIELD(arg0, M2C_UNK **, 0);
+    D_801731C0[0] = *(M2C_UNK **) ((s8 *) arg0 + 0);
     func_8002A5F0(arg0);
     func_8004F2B0(arg0);
-    temp_v1 = M2C_FIELD(arg0, u16 *, 8);
-    switch (temp_v1) {                              /* irregular */
+    temp_v1 = *(u16 *) ((s8 *) arg0 + 8);
+    switch (temp_v1) {
     case 0x3B:
     case 0x1:
-        M2C_FIELD(arg0, u16 *, 8) = 2U;
-        var_v0 = 0x14;
-block_19:
-        M2C_FIELD(arg0, u16 *, 0x1C) = var_v0;
-        return;
+        *(u16 *) ((s8 *) arg0 + 8) = 2U;
+        *(u16 *) ((s8 *) arg0 + 0x1C) = 0x14;
+        break;
     case 0x3:
         func_8004E944(arg0, 0);
-        return;
+        break;
     case 0x4:
         func_8004CD68(arg0);
-        return;
+        break;
     case 0x2:
-        var_v0_2 = 0xFFF90000;
-        if (!(M2C_FIELD(D_801731C0, u16 *, 0x22) & 0x10)) {
-            var_v0_2 = 0x70000;
-        }
-        M2C_FIELD(arg0, s32 *, 0x34) = var_v0_2;
-        M2C_FIELD(D_801731C0, s32 *, 0xC) = 0;
-        temp_v0 = M2C_FIELD(arg0, u16 *, 0x1C) - 1;
-        M2C_FIELD(arg0, u16 *, 0x1C) = temp_v0;
-        if ((temp_v0 << 0x10) == 0) {
-            if (!(M2C_FIELD(D_801731C0, u16 *, 0x22) & 0x10)) {
-                if (func_8004E330(M2C_FIELD(D_801731C0, s32 *, 0x14), 0xC80000, 0xFFF60000) == 0) {
-                    var_v0 = 5;
-                    if (M2C_FIELD(D_801731C0, u16 *, 0x22) & 0x10) {
+        if (!(*(u16 *) ((s8 *) D_801731C0[0] + 0x22) & 0x10)) { *(s32 *) ((s8 *) arg0 + 0x34) = 0x70000; } else { M2C_FIELD(arg0, s32 *, 0x34) = 0xFFF90000; }
+        *(s32 *) ((s8 *) D_801731C0[0] + 0xC) = 0;
+        temp_v0 = *(u16 *) ((s8 *) arg0 + 0x1C) - 1;
+        *(u16 *) ((s8 *) arg0 + 0x1C) = temp_v0;
+        if (temp_v0 << 0x10 == 0) {
+            if (!(*(u16 *) ((s8 *) D_801731C0[0] + 0x22) & 0x10)) {
+                if (func_8004E330(*(s32 *) ((s8 *) D_801731C0[0] + 0x14), 0xC80000, 0xFFF60000) == 0) {
+                    if (*(u16 *) ((s8 *) D_801731C0[0] + 0x22) & 0x10) {
                         goto block_16;
                     }
+                    *(u16 *) ((s8 *) arg0 + 0x1C) = 5;
+                    return;
                 } else {
                     goto block_17;
                 }
             } else {
 block_16:
-                if (func_8004E330(M2C_FIELD(D_801731C0, s32 *, 0x14), 0xFFF60000, 0xC80000) != 0) {
-block_17:
-                    func_8004C86C(0x32, 0xA);
-                    func_80015304(arg0, 0, 5, 0, 0);
+                if (func_8004E330(*(s32 *) ((s8 *) D_801731C0[0] + 0x14), 0xFFF60000, 0xC80000) == 0) {
+                    *(u16 *) ((s8 *) arg0 + 0x1C) = 5;
+                    return;
                 }
-                var_v0 = 5;
+block_17:
+                do { func_8004C86C(0x32, 0xA); } while (0);
+                func_80015304(arg0, 0, 5, 0, 0);
+                *(u16 *) ((s8 *) arg0 + 0x1C) = 5;
+                return;
             }
-            goto block_19;
         }
         break;
     }

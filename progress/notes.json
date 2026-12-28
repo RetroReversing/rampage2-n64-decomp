@@ -22879,14 +22879,6 @@
   "score_after": 3546
  },
  {
-  "function": "func_8004F9DC",
-  "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 3160 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 3480 under its own settings, so func_8004F9DC now builds with it (this function only; score 3160). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797847185.4466188,
-  "score_before": 3480,
-  "score_after": 3160
- },
- {
   "function": "func_80012F4C",
   "text": "Profile probe: this saved C scores 5455 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1460 functions of this project were built with it), 6300 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -30063,14 +30055,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:0b056e2c9a9837e01c80d02c93f2178153ffc41f43ff4c03e47e90417b47fca6"
  },
  {
-  "function": "func_8004F9DC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not started in this session; released unworked to free the claim. The inherited draft is malformed (a do/while(0) wrapping goto-target labels inside a switch-like if chain, and a stray `s32 temp;` line). Rebuild it from get_assembly before scoring. Profile note: the saved C was restored under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (score 3160 there, 3480 under its own settings).",
-  "by": "claude-haiku-126",
-  "created_at": 1797956273.1427891,
-  "score_before": 2535,
-  "score_after": 2535
- },
- {
   "function": "func_800654CC",
   "text": "Not matched. The ido-7.1 profile is the right one (compiler map; the target's stack frame and $s2-$s7 usage fit it). Under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (via try_compiler), the source below scores 295 (97%). Under the function's own kmc profile it scores 5397 (saved, not a match). Structure that matches under ido: outer loop with sp40[0] decrement that breaks to func_8006889C; inner loop is a for(;;) with post-decrement-style tail (temp = cnt; cnt = temp - 1; if (temp == 0) break;); flag byte write is `*p = *p & 0xFFEF` (u8 p, no cast); flag test is (v >> 31) && (v & 0x10000000); the 0xA count goes into temp_s2 with `temp_s2 - 1` before the != 0 guard. Remaining diff under ido is regalloc only: target keeps the flag count (lbu +4) in $s3 and the inner counter in $s2 with a `move $v0,$s2` copy; ours swaps s2/s3. Renaming and reordering declarations did not change the allocation. Next step (untested): declare temp_v0_3 as u8 or move the flag-count load after the flag byte store, then recheck with try_compiler under ido-7.1 (use that profile, not the kmc one).",
   "by": "claude-haiku-126",
@@ -32378,15 +32362,6 @@
   "created_at": 1797977969.134264,
   "score_before": 4687,
   "score_after": 4687
- },
- {
-  "function": "func_8004F9DC",
-  "text": "Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g. The inherited draft is malformed; I rebuilt the control flow from the assembly. Clean C (score 4575, rebuilt, worse than the saved 2535): D_801731C0 = arg0->0; func_8002A5F0(); func_8004F2B0(arg0); s = arg0->8 (u16). If s==3: func_8004E944(arg0,0), return. If (signed)s<4: s==1 goes to set_state; s!=2 returns; s==2: arg0->0x34 = (D->0x22&0x10) ? 0xFFF90000 : 0x70000; D->0xC=0; t=arg0->0x1C-1 stored back; if t!=0 return; E = (D->0x22&0x10) ? E330(D->0x14,0xFFF60000,0xC80000) : E330(D->0x14,0xC80000,0xFFF60000); if E!=0 {C86C(0x32,0xA); 80015304(arg0,0,5,0,0);} v=5; store. If s>=4: s==4: CD68(arg0), return; s!=0x3B returns; s==0x3B falls to set_state. set_state: arg0->8=2; v=0x14; store v to arg0->0x1C. Where the target differs: the target compares s==3 with beq to the call block (branch orientation), and does the signed slti test with a beq-to-block layout; ours uses bne with a return, so the blocks are laid out differently. Also the target keeps s in $v1 across the whole function. Next step: try a switch-free shape with the s==3 test negated (if (s != 3) { ... } else { E944; return; }), and check whether the 0x1C store ends as one shared tail. Compare with the saved 2535 before continuing.",
-  "by": "claude-haiku-126",
-  "created_at": 1797978013.310931,
-  "score_before": 3160,
-  "score_after": 3160,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:699b4c2975bc13ee910cca32ee3036f4fa3da6ecd58e6c069ef51f59d6c7641a"
  },
  {
   "function": "func_80069D2C",
@@ -39296,5 +39271,30 @@
   "score_before": 4826,
   "score_after": 4826,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a01ac2d7ee881e180a3fec2d1a1eddff5bfdf96a80a2210df662062fb8a0b349"
+ },
+ {
+  "function": "func_8004F9DC",
+  "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 3160 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 3480 under its own settings, so func_8004F9DC now builds with it (this function only; score 3160). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797847185.4466188,
+  "score_before": 3480,
+  "score_after": 3160
+ },
+ {
+  "function": "func_8004F9DC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started in this session; released unworked to free the claim. The inherited draft is malformed (a do/while(0) wrapping goto-target labels inside a switch-like if chain, and a stray `s32 temp;` line). Rebuild it from get_assembly before scoring. Profile note: the saved C was restored under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (score 3160 there, 3480 under its own settings).",
+  "by": "claude-haiku-126",
+  "created_at": 1797956273.1427891,
+  "score_before": 2535,
+  "score_after": 2535
+ },
+ {
+  "function": "func_8004F9DC",
+  "text": "Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g. The inherited draft is malformed; I rebuilt the control flow from the assembly. Clean C (score 4575, rebuilt, worse than the saved 2535): D_801731C0 = arg0->0; func_8002A5F0(); func_8004F2B0(arg0); s = arg0->8 (u16). If s==3: func_8004E944(arg0,0), return. If (signed)s<4: s==1 goes to set_state; s!=2 returns; s==2: arg0->0x34 = (D->0x22&0x10) ? 0xFFF90000 : 0x70000; D->0xC=0; t=arg0->0x1C-1 stored back; if t!=0 return; E = (D->0x22&0x10) ? E330(D->0x14,0xFFF60000,0xC80000) : E330(D->0x14,0xC80000,0xFFF60000); if E!=0 {C86C(0x32,0xA); 80015304(arg0,0,5,0,0);} v=5; store. If s>=4: s==4: CD68(arg0), return; s!=0x3B returns; s==0x3B falls to set_state. set_state: arg0->8=2; v=0x14; store v to arg0->0x1C. Where the target differs: the target compares s==3 with beq to the call block (branch orientation), and does the signed slti test with a beq-to-block layout; ours uses bne with a return, so the blocks are laid out differently. Also the target keeps s in $v1 across the whole function. Next step: try a switch-free shape with the s==3 test negated (if (s != 3) { ... } else { E944; return; }), and check whether the 0x1C store ends as one shared tail. Compare with the saved 2535 before continuing.",
+  "by": "claude-haiku-126",
+  "created_at": 1797978013.310931,
+  "score_before": 3160,
+  "score_after": 3160,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:699b4c2975bc13ee910cca32ee3036f4fa3da6ecd58e6c069ef51f59d6c7641a"
  }
 ]
