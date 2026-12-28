@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798446782.395455,
- "revision": 3143,
+ "saved_at": 1798448593.084018,
+ "revision": 3156,
  "title": "RAMPAGE2",
  "platform": "n64",
  "game": {
@@ -28570,8 +28570,7 @@
     "-non_shared",
     "-Xcpluscomm",
     "-Wab,-r4300_mul"
-   ],
-   "timeout": 20
+   ]
   },
   "122880:2147603456": {
    "vram": 2147603456,
@@ -28584,8 +28583,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "122736:2147603312": {
    "vram": 2147603312,
@@ -28598,8 +28596,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "123024:2147603600": {
    "vram": 2147603600,
@@ -28612,8 +28609,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "123180:2147603756": {
    "vram": 2147603756,
@@ -28626,8 +28622,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "306428:2147787004": {
    "vram": 2147787004,
@@ -28640,8 +28635,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   },
   "273264:2147753840": {
    "vram": 2147753840,
@@ -28654,8 +28648,7 @@
     "-mfp32",
     "-O2",
     "-g"
-   ],
-   "timeout": 20
+   ]
   }
  },
  "instructions": "",
@@ -29187,6 +29180,10 @@
   "local_source_1202590843690": "common_local_source_1202590843690.h",
   "local_source_1202590843691": "common_local_source_1202590843691.h",
   "local_source_1202590843701": "common_local_source_1202590843701.h",
+  "local_source_1202590843702": "common_local_source_1202590843702.h",
+  "local_source_1202590843703": "common_local_source_1202590843703.h",
+  "local_source_1202590843704": "common_local_source_1202590843704.h",
+  "local_source_1202590843705": "common_local_source_1202590843705.h",
   "local_source_1202590843707": "common_local_source_1202590843707.h",
   "local_source_1202590843709": "common_local_source_1202590843709.h",
   "local_source_1202590843711": "common_local_source_1202590843711.h",
@@ -29600,6 +29597,7 @@
   "local_source_1202590844568": "common_local_source_1202590844568.h",
   "local_source_1202590844569": "common_local_source_1202590844569.h",
   "local_source_1202590844571": "common_local_source_1202590844571.h",
+  "local_source_1202590844572": "common_local_source_1202590844572.h",
   "local_source_1202590844573": "common_local_source_1202590844573.h",
   "local_source_1202590844582": "common_local_source_1202590844582.h",
   "local_source_1202590844585": "common_local_source_1202590844585.h",
@@ -29702,6 +29700,7 @@
   "local_source_1202590844876": "common_local_source_1202590844876.h",
   "local_source_1202590844877": "common_local_source_1202590844877.h",
   "local_source_1202590844878": "common_local_source_1202590844878.h",
+  "local_source_1202590844879": "common_local_source_1202590844879.h",
   "local_source_1202590844883": "common_local_source_1202590844883.h",
   "local_source_1202590844884": "common_local_source_1202590844884.h",
   "local_source_1202590844885": "common_local_source_1202590844885.h",
@@ -29927,6 +29926,7 @@
   "local_source_1202590845507": "common_local_source_1202590845507.h",
   "local_source_1202590845510": "common_local_source_1202590845510.h",
   "local_source_1202590845513": "common_local_source_1202590845513.h",
+  "local_source_1202590845514": "common_local_source_1202590845514.h",
   "local_source_1202590845529": "common_local_source_1202590845529.h",
   "local_source_1202590845530": "common_local_source_1202590845530.h",
   "local_source_1202590845531": "common_local_source_1202590845531.h",
@@ -29943,14 +29943,7 @@
   "local_source_1202590845789": "common_local_source_1202590845789.h",
   "local_source_1202590845790": "common_local_source_1202590845790.h",
   "local_source_1202590845791": "common_local_source_1202590845791.h",
-  "local_source_1202590845792": "common_local_source_1202590845792.h",
-  "local_source_1202590845514": "common_local_source_1202590845514.h",
-  "local_source_1202590843703": "common_local_source_1202590843703.h",
-  "local_source_1202590843702": "common_local_source_1202590843702.h",
-  "local_source_1202590843704": "common_local_source_1202590843704.h",
-  "local_source_1202590843705": "common_local_source_1202590843705.h",
-  "local_source_1202590844879": "common_local_source_1202590844879.h",
-  "local_source_1202590844572": "common_local_source_1202590844572.h"
+  "local_source_1202590845792": "common_local_source_1202590845792.h"
  },
  "functions": {
   "func_80000450": {
@@ -33131,8 +33124,8 @@
   },
   "func_80015CCC": {
    "vram": 2147572940,
-   "best_score": 22452,
-   "best_by": "autopilot"
+   "best_score": 3056,
+   "best_by": "manual-79ae3f09cce64aa2"
   },
   "func_80016508": {
    "vram": 2147575048,
@@ -34882,22 +34875,26 @@
   "func_8001D370": {
    "vram": 2147603312,
    "matched_by": "manual-1f4a9171e543462f",
-   "readable": false
+   "readable": false,
+   "build": "src/main_0035D0/func_8001D370.c"
   },
   "func_8001D400": {
    "vram": 2147603456,
    "matched_by": "manual-d133315f560640e4",
-   "readable": false
+   "readable": false,
+   "build": "src/main_0035D0/func_8001D400.c"
   },
   "func_8001D490": {
    "vram": 2147603600,
    "matched_by": "manual-96f73e5365c84fb7",
-   "readable": false
+   "readable": false,
+   "build": "src/main_0035D0/func_8001D490.c"
   },
   "func_8001D52C": {
    "vram": 2147603756,
    "matched_by": "manual-95fa355e63d7457c",
-   "readable": false
+   "readable": false,
+   "build": "src/main_0035D0/func_8001D52C.c"
   },
   "func_8001D5C8": {
    "vram": 2147603912,
@@ -35734,8 +35731,8 @@
   },
   "func_80023B30": {
    "vram": 2147629872,
-   "best_score": 1246,
-   "best_by": "manual-1184c0059462454c"
+   "best_score": 1201,
+   "best_by": "manual-28f1db9425544dca"
   },
   "func_80023E44": {
    "vram": 2147630660,
@@ -40117,7 +40114,8 @@
   "func_80041F70": {
    "vram": 2147753840,
    "matched_by": "manual-4564d4e4a7fe460d",
-   "readable": false
+   "readable": false,
+   "build": "src/main_025364/func_80041F70.c"
   },
   "func_8004208C": {
    "vram": 2147754124,
@@ -40247,8 +40245,8 @@
   },
   "func_80042B08": {
    "vram": 2147756808,
-   "best_score": 415,
-   "best_by": "manual-c69da45959114191"
+   "best_score": 195,
+   "best_by": "manual-ab6035cc8a614939"
   },
   "func_80042C6C": {
    "vram": 2147757164,
@@ -41962,7 +41960,8 @@
   "func_8004A0FC": {
    "vram": 2147787004,
    "matched_by": "manual-0b49f5d119574734",
-   "readable": false
+   "readable": false,
+   "build": "src/main_047BE8/func_8004A0FC.c"
   },
   "func_8004AAAC": {
    "vram": 2147789484,
@@ -45415,12 +45414,14 @@
   "func_80069988": {
    "vram": 2147916168,
    "matched_by": "manual-dc1a60273a9d4d7c",
-   "readable": false
+   "readable": false,
+   "build": "src/main_047BE8/func_80069988.c"
   },
   "func_80069A68": {
    "vram": 2147916392,
    "matched_by": "manual-5059d7356c12469f",
-   "readable": false
+   "readable": false,
+   "build": "src/main_047BE8/func_80069A68.c"
   },
   "func_80069B54": {
    "vram": 2147916628,
@@ -45761,7 +45762,8 @@
   "func_8006CD0C": {
    "vram": 2147929356,
    "matched_by": "manual-db50171f73dd4780",
-   "readable": false
+   "readable": false,
+   "build": "src/main_047BE8/func_8006CD0C.c"
   },
   "func_8006D120": {
    "vram": 2147930400,
@@ -47532,6 +47534,10 @@
   "func_8001C99C": "local_source_1202590843690",
   "func_8001CA00": "local_source_1202590843691",
   "func_8001D330": "local_source_1202590843701",
+  "func_8001D370": "local_source_1202590843702",
+  "func_8001D400": "local_source_1202590843703",
+  "func_8001D490": "local_source_1202590843704",
+  "func_8001D52C": "local_source_1202590843705",
   "func_8001D644": "local_source_1202590843707",
   "func_8001D690": "local_source_1202590843709",
   "func_8001D6DC": "local_source_1202590843711",
@@ -47950,6 +47956,7 @@
   "func_80041BA0": "local_source_1202590844568",
   "func_80041D74": "local_source_1202590844569",
   "func_80041DFC": "local_source_1202590844571",
+  "func_80041F70": "local_source_1202590844572",
   "func_8004208C": "local_source_1202590844573",
   "func_80042304": "local_source_1202590844582",
   "func_80042388": "local_source_1202590844585",
@@ -48053,6 +48060,7 @@
   "func_80049730": "local_source_1202590844876",
   "func_80049B90": "local_source_1202590844877",
   "func_80049D10": "local_source_1202590844878",
+  "func_8004A0FC": "local_source_1202590844879",
   "func_8004AB24": "local_source_1202590844883",
   "func_8004AD44": "local_source_1202590844884",
   "func_8004AE5C": "local_source_1202590844885",
@@ -48278,6 +48286,7 @@
   "func_8006CAB4": "local_source_1202590845507",
   "func_8006CC0C": "local_source_1202590845510",
   "func_8006CCB8": "local_source_1202590845513",
+  "func_8006CD0C": "local_source_1202590845514",
   "func_8006D920": "local_source_1202590845529",
   "func_8006E0E4": "local_source_1202590845530",
   "func_8006E0EC": "local_source_1202590845531",
@@ -67853,7 +67862,7 @@
   },
   {
    "address": 2148054832,
-   "type": "u16",
+   "type": "s16",
    "source": "match"
   },
   {
@@ -69183,7 +69192,7 @@
   },
   {
    "address": 2148076712,
-   "type": "s32",
+   "type": "u32",
    "source": "match"
   },
   {
@@ -70637,12 +70646,77 @@
    "source": "match"
   },
   {
+   "address": 2148193420,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
+   "address": 2148193600,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
+   "address": 2148207584,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
+   "address": 2148221464,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
+   "address": 2148221552,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
    "address": 2148221648,
    "type": "char[]",
    "source": "match"
   },
   {
+   "address": 2148221736,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
    "address": 2148221848,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
+   "address": 2148235624,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
+   "address": 2148235736,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
+   "address": 2148235792,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
+   "address": 2148249624,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
+   "address": 2148263520,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
+   "address": 2148263772,
+   "type": "char[]",
+   "source": "match"
+  },
+  {
+   "address": 2148277488,
    "type": "char[]",
    "source": "match"
   },
@@ -70873,7 +70947,7 @@
   },
   {
    "address": 2148280052,
-   "type": "u16",
+   "type": "char[]",
    "source": "match"
   },
   {
@@ -71253,7 +71327,7 @@
   },
   {
    "address": 2148340160,
-   "type": "s32",
+   "type": "Outer0 *",
    "source": "match"
   },
   {
@@ -72528,7 +72602,7 @@
   },
   {
    "address": 2148876180,
-   "type": "S[]",
+   "type": "char[]",
    "source": "match"
   },
   {
@@ -73013,7 +73087,7 @@
   },
   {
    "address": 2148897680,
-   "type": "Struct584[]",
+   "type": "char[]",
    "source": "match"
   },
   {
@@ -73683,7 +73757,7 @@
   },
   {
    "address": 2149003924,
-   "type": "s32",
+   "type": "u16",
    "source": "match"
   },
   {

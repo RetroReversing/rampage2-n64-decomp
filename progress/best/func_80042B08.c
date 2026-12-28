@@ -14,11 +14,13 @@ s32 func_80042B08(void) {
     s16 sy;
     s16 x;
     s16 y;
+    s16 temp;
 
     p = (char *)D_801731C0;
-    x = *(s16 *)(p + 0x14);
+    do { x = *(s16 *)(p + 0x14); } while (0);
+    temp = D_800D46A8[0];
     y = *(s16 *)(p + 0x18);
-    if (x <= D_800D46A8[0]) {
+    if (temp >= x) {
         x += D_80173294[0];
     }
     i = 7;
@@ -26,7 +28,7 @@ s32 func_80042B08(void) {
         q = D_80153F94 + i * 0x21C;
         if (*(u16 *)(q + 0x58) & 1) {
             if (*(u16 *)(q + 0xDC) != 0) {
-                src = *(char **)(q + 0x68);
+                do { src = *(char **)(q + 0x68); } while (0);
                 if (*(s16 *)(src + 0x14) > D_800D46A8[0]) {
                     sx = *(s16 *)(src + 0x14);
                 } else {

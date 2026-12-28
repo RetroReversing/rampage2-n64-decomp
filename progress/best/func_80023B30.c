@@ -54,8 +54,9 @@ u16 func_80023B30(Obj *head) {
                 s32 wx = obj->x;
                 s32 wy = obj->y;
                 Pt hot = obj->hot7C;
-                Pt pos, p, flip = {0, 0}, br;
+                Pt pos, p, flip = {0, 0}, br, sz;
 
+                sz = size1;
                 if (!(flags & 0x20)) {
                     if (!(flags & 0x10)) {
                         wx -= D_800D46A8;
@@ -65,12 +66,12 @@ u16 func_80023B30(Obj *head) {
                 pos = size1;
                 pos.x = wx >> 16;
                 pos.y = wy >> 16;
-                p = size1;
+                p = sz;
                 p.x -= hot.x;
                 p.y -= hot.y;
                 do { if (obj->flags22 & 0x10) {
                     hot.x = p.x;
-                    flip.x = size1.x;
+                    flip.x = sz.x;
                     flip.y = 0;
                 } } while (0);
                 br = flip;
@@ -82,7 +83,7 @@ u16 func_80023B30(Obj *head) {
                 obj->pos28 = br;
                 if (p.x < D_800D4E0A[0] + 0x40 &&
                     p.y < D_800D4E0A[-1] + 0x20 &&
-                    (br = size1, br.x += p.x, br.y += p.y,
+                    (br = sz, br.x += p.x, br.y += p.y,
                      br.y > D_80152580.y - 0x20)) {
                     if (br.x > D_80152580.x - 0x80) {
                         count++;
@@ -112,4 +113,5 @@ u16 func_80023B30(Obj *head) {
         }
     }
 }
+
 
