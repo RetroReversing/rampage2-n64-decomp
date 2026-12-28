@@ -10051,15 +10051,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d614940ac727613b8212e5afc330d879011fc7d38dee17007c2388814ce4d810"
  },
  {
-  "function": "func_80051690",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1205 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), the saved C scores 2916 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797712865.2088478,
-  "score_before": 2916,
-  "score_after": 1205,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:86c602230a782a15fe22c0e686f7ec3b28d3b94b94c335f23bfbe23e6246b374"
- },
- {
   "function": "func_80063E78",
   "text": "Profile probe: this saved C scores 3712 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (61 functions of this project were built with it), 13661 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -16358,15 +16349,6 @@
   "score_before": 1255,
   "score_after": 1095,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4db092cb5dfdb07257f493bab483a83f9aa74fee84de63a3307a3f6cc117942e"
- },
- {
-  "function": "func_80051690",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1005 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), the saved C scores 2876 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797781965.5754728,
-  "score_before": 2876,
-  "score_after": 1005,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:86c602230a782a15fe22c0e686f7ec3b28d3b94b94c335f23bfbe23e6246b374"
  },
  {
   "function": "func_800180A8",
@@ -22696,14 +22678,6 @@
   "created_at": 1797847039.624903,
   "score_before": 5010,
   "score_after": 4850
- },
- {
-  "function": "func_80051690",
-  "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 1216 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 2876 under its own settings, so func_80051690 now builds with it (this function only; score 1216). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797847043.734563,
-  "score_before": 2876,
-  "score_after": 1216
  },
  {
   "function": "func_800504C0",
@@ -30899,15 +30873,6 @@
   "score_after": 10228
  },
  {
-  "function": "func_80051690",
-  "text": "Saved best stays 855 (inherited autopilot C with repair_nonzero helper, D_8008D144 as s8). Five variants this session all scored worse: plain u8 with early returns 1580; u8-cast first check with goto block_17 2100; plain u8 with goto block_17 1005; s8 with u8 casts on both checks 1385; s8 with u8 cast on second check only 1385 (same as previous). Target reloads D_8008D144 with lbu after the decrement merge and compares with slti; the compiled C keeps the decremented value in a register or adds a spurious address temp. Fallthrough to block_17 (goto, not return) is required for the epilogue layout. Next step: try the 855 source with only the first decrement block rewritten as `D_8008D144 = (u8)(D_8008D144 - 1)` to see if the reload survives CSE.\nu8 vs s8 global, u8 casts on reloads, goto block_17 vs return\nall worse than 855 (1005-2100)",
-  "by": "claude-haiku-126",
-  "created_at": 1797962349.5687082,
-  "score_before": 855,
-  "score_after": 855,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:86c602230a782a15fe22c0e686f7ec3b28d3b94b94c335f23bfbe23e6246b374"
- },
- {
   "function": "func_800646FC",
   "text": "Best stays 10170 (candidate feca3afe: m2c C with __repair_home0 = &arg0 spill and s8 sp50 scalar). Target frame is 0x68: sp50 block at 0x50, sp60 at 0x60, sp66/sp67 at 0x66/0x67, arg0 spilled at 0x68. Tried: removing __repair_home0 gives frame 0x40 (10273); sp50 as s8[0x10] gives frame 0x48 (10310, worse). Target also keeps arg0 in $s0 via `andi $s0,$a0,0xff` before the D_80090E6C store, so the store reads arg0 directly, not through the home pointer. Callee order: func_800629A8 then func_8006885C, then the loop over D_800CE90C records (0x18-byte stride at +0x18, table entries 0x50 stride at +0x1C). Next step: fix the frame to 0x68 first (add an extra 0x20-byte local or arrange sp50 as a 0x10 struct at 0x50 with sp60 at 0x60), then check the spill order before touching the loop body.\naddress-taken arg spill; array sp50\n10170 best; array variant 10310",
   "by": "claude-haiku-126",
@@ -38829,15 +38794,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c9cae0abcc41785f1899a342c03a1b3897662d7c030ddfcd4048b19346462302"
  },
  {
-  "function": "func_80051690",
-  "text": "Reduced func_80051690 from 265 -> 25 (120/120 insns, 99.7% match, zero scaffolding) by replacing the m2c if/goto chain with a clean switch(D_8008D144): case 1..4 -> D_8008D145=1, D_8008D146=1; case 5 -> D_8008D145=4, D_8008D146=1; default -> func_800012DC block. Note: 1 and 4 were swapped in the old best. Only 5 regalloc rows remain (both on func_800012DC() calls, while the middle & 3 stays in $v0): (1) target: andi $a0,$v0,0x1ff; addiu $v0,$zero,9; bne $a0,$v0 vs ours: andi $v0; addiu $v1,9; bne $v0,$v1; (2) target: andi $a0,$v0,1; jal func_8004C79C; addiu $a0,$a0,0x31 vs ours: andi $v0; addiu $a0,$v0,0x31. Ruled out: prove_chain --families all (400 judged), scratch_role_reuse/parameter_carriers/dead_copy_source (0 children), u32/s16/u16 decls, signed/unsigned % 512/4/2, static inline wrappers (grew frame +0x18), struct/array/volatile globals, and KMC flag variants (-O3/-mips2/-G8/-fno-schedule-insns/-fno-rerun-cse-after-loop/-fcaller-saves/etc). sn-n64-272-0001 -G0 -mips3 -O2 -g gives the exact same 25/5 rows; sn-n64-272-0004/0006 score 4510/4570. Without -g, KMC -O2 jumps to 1705. Candidate saved as revision 49f2e6b3b77bffae3a29.",
-  "by": "manual-139b6856c50942e5",
-  "created_at": 1798397746.036809,
-  "score_before": 265,
-  "score_after": 25,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:86c602230a782a15fe22c0e686f7ec3b28d3b94b94c335f23bfbe23e6246b374"
- },
- {
   "function": "func_8004DE70",
   "text": "Matched at 0 (54 insns, linked bytes verified) under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (also 0 with -g). Steps from saved best (315): constant_exits_as_returns -> 225; var_v0_3 &= -var_v0_2; if (var_v0_3 == 0) return 1; + invert upper-bound guard to if (var_v0_3 > D_801698E4 + 0x10) return 0; -> 15; final if/else assigning var_v0_2 instead of clobbering var_v0_3 -> 0.",
   "by": "manual-4a0a0086a80f463e",
@@ -40025,5 +39981,49 @@
   "score_before": 470,
   "score_after": 10,
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1b4f99afd4b109258a5bf531748be136ae2ca6757065845d85dea80bab1ac617"
+ },
+ {
+  "function": "func_80051690",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1205 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), the saved C scores 2916 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797712865.2088478,
+  "score_before": 2916,
+  "score_after": 1205,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:86c602230a782a15fe22c0e686f7ec3b28d3b94b94c335f23bfbe23e6246b374"
+ },
+ {
+  "function": "func_80051690",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1005 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), the saved C scores 2876 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797781965.5754728,
+  "score_before": 2876,
+  "score_after": 1005,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:86c602230a782a15fe22c0e686f7ec3b28d3b94b94c335f23bfbe23e6246b374"
+ },
+ {
+  "function": "func_80051690",
+  "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 1216 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 2876 under its own settings, so func_80051690 now builds with it (this function only; score 1216). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797847043.734563,
+  "score_before": 2876,
+  "score_after": 1216
+ },
+ {
+  "function": "func_80051690",
+  "text": "Saved best stays 855 (inherited autopilot C with repair_nonzero helper, D_8008D144 as s8). Five variants this session all scored worse: plain u8 with early returns 1580; u8-cast first check with goto block_17 2100; plain u8 with goto block_17 1005; s8 with u8 casts on both checks 1385; s8 with u8 cast on second check only 1385 (same as previous). Target reloads D_8008D144 with lbu after the decrement merge and compares with slti; the compiled C keeps the decremented value in a register or adds a spurious address temp. Fallthrough to block_17 (goto, not return) is required for the epilogue layout. Next step: try the 855 source with only the first decrement block rewritten as `D_8008D144 = (u8)(D_8008D144 - 1)` to see if the reload survives CSE.\nu8 vs s8 global, u8 casts on reloads, goto block_17 vs return\nall worse than 855 (1005-2100)",
+  "by": "claude-haiku-126",
+  "created_at": 1797962349.5687082,
+  "score_before": 855,
+  "score_after": 855,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:86c602230a782a15fe22c0e686f7ec3b28d3b94b94c335f23bfbe23e6246b374"
+ },
+ {
+  "function": "func_80051690",
+  "text": "Reduced func_80051690 from 265 -> 25 (120/120 insns, 99.7% match, zero scaffolding) by replacing the m2c if/goto chain with a clean switch(D_8008D144): case 1..4 -> D_8008D145=1, D_8008D146=1; case 5 -> D_8008D145=4, D_8008D146=1; default -> func_800012DC block. Note: 1 and 4 were swapped in the old best. Only 5 regalloc rows remain (both on func_800012DC() calls, while the middle & 3 stays in $v0): (1) target: andi $a0,$v0,0x1ff; addiu $v0,$zero,9; bne $a0,$v0 vs ours: andi $v0; addiu $v1,9; bne $v0,$v1; (2) target: andi $a0,$v0,1; jal func_8004C79C; addiu $a0,$a0,0x31 vs ours: andi $v0; addiu $a0,$v0,0x31. Ruled out: prove_chain --families all (400 judged), scratch_role_reuse/parameter_carriers/dead_copy_source (0 children), u32/s16/u16 decls, signed/unsigned % 512/4/2, static inline wrappers (grew frame +0x18), struct/array/volatile globals, and KMC flag variants (-O3/-mips2/-G8/-fno-schedule-insns/-fno-rerun-cse-after-loop/-fcaller-saves/etc). sn-n64-272-0001 -G0 -mips3 -O2 -g gives the exact same 25/5 rows; sn-n64-272-0004/0006 score 4510/4570. Without -g, KMC -O2 jumps to 1705. Candidate saved as revision 49f2e6b3b77bffae3a29.",
+  "by": "manual-139b6856c50942e5",
+  "created_at": 1798397746.036809,
+  "score_before": 265,
+  "score_after": 25,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:86c602230a782a15fe22c0e686f7ec3b28d3b94b94c335f23bfbe23e6246b374"
  }
 ]

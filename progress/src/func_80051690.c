@@ -13,6 +13,7 @@ extern s16 D_80120538;
 
 void func_80051690(void) {
     s32 i;
+    s32 r;
 
     if (D_8008D142 == 1) {
         for (i = 0; i < 0x50; i++) {
@@ -43,11 +44,13 @@ void func_80051690(void) {
                 D_8008D146 = 1;
                 break;
             default:
-                if ((func_800012DC() & 0x1FF) == 9) {
+                r = func_800012DC() & 0x1FF;
+                if (r == 9) {
                     D_8008D144 = 6;
                     D_8008D145 = (func_800012DC() & 3) + 9;
                     D_8008D146 = 2;
-                    func_8004C79C((func_800012DC() & 1) + 0x31);
+                    r = func_800012DC() & 1;
+                    func_8004C79C(r + 0x31);
                 }
                 break;
         }

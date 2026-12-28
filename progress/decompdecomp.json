@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798442164.728781,
- "revision": 3073,
+ "saved_at": 1798442255.185106,
+ "revision": 3074,
  "title": "RAMPAGE2",
  "platform": "n64",
  "game": {
@@ -21828,7 +21828,8 @@
     "-mfp32",
     "-O2",
     "-g"
-   ]
+   ],
+   "timeout": 20
   },
   "154628:2147635204": {
    "vram": 2147635204,
@@ -42352,8 +42353,8 @@
   },
   "func_80051690": {
    "vram": 2147817104,
-   "best_score": 25,
-   "best_by": "manual-139b6856c50942e5"
+   "matched_by": "manual-b1e1e651e5db4e8d",
+   "readable": false
   },
   "func_80051870": {
    "vram": 2147817584,
