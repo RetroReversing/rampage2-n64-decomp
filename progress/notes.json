@@ -31581,14 +31581,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ea1194e2e7dc973f4c3713d1b59393350c21bab59d9138707cdd57abb3e46f51"
  },
  {
-  "function": "func_8005A9CC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Probed the recorded -g profile (gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g). Scores: 4655 with D_800D5758 as u8[] (lbu, but target uses lh, so this typing is wrong), 5367 with D_800D5758 as s16[] (lh matches). Not exact. Remaining differences: the target tests `temp < 0x989680` first (constant 0x989680 held in $s2 via lui/ori) and then `var_a3 < temp`, with `addiu $a3,$zero,-1` before the loop; the target recomputes lui/addu/lh %lo(D_800D5758) inside the loop, where my build hoists the address into a register. The prologue is also 0x20 vs 0x28 in the -g build. Next step: rewrite the threshold check as `if (temp < 0x989680 && var_a3 < temp)` with s32 temp so the constant is loaded first, and keep D_800D5758 as s16[] with `(s16 *)&D_800D5758` plus offset var_a2 to avoid hoisting.",
-  "by": "claude-haiku-126",
-  "created_at": 1797967590.8904479,
-  "score_before": 5125,
-  "score_after": 5125
- },
- {
   "function": "func_800545D4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed but not worked: released at the end of this session with no compile attempted. Handoff note already present: the saved C scores 4035 under the -g profile. Start from there.",
   "by": "claude-haiku-126",
@@ -33484,14 +33476,6 @@
   "score_after": 3115
  },
  {
-  "function": "func_8005A9CC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a long session and released without compiling. No new evidence from this claim. Next agent: start from the handoff probe (4655 under -g, D_800D5758 as u8[]). Its remaining diff is the threshold compare order (0x989680 held in $s2 before the lh compare). Also check the lh vs lbu choice for D_800D5758 before editing the body.",
-  "by": "claude-haiku-126",
-  "created_at": 1797981930.0602539,
-  "score_before": 5125,
-  "score_after": 5125
- },
- {
   "function": "func_800545D4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a long session and released without compiling. The saved C scores 4035 under the -g profile, per the handoff. Next agent: start there.",
   "by": "claude-haiku-126",
@@ -33973,15 +33957,6 @@
   "created_at": 1797990335.860281,
   "score_before": 3115,
   "score_after": 3115
- },
- {
-  "function": "func_8005A9CC",
-  "text": "Saved best 5125 (61.1%) is the inherited m2c-based C. Remaining diff: the target hoists the constant 0x989680 into $s2 (lui/ori) in the prologue and uses it in the threshold compare, saves $s2 at 0x18(sp), and computes the loop base as `$s1 = &D_800D5718` with `addiu a0,s1,4` (byte offset 4, not the 0x10 that `&D_800D5718 + 4` gives for s32 pointers). The later D_800D5758 read is lh (s16). Tried this claim: a no-op compile_patch (5125, baseline); a full stub rewrite with byte-offset pointers that dropped the copy block (9961, worse, discard). Next step: rebuild the loop keeping the whole copy block (the 8 lhu/sh pairs from D_800D5796 and the 3-byte D_800D579C loop), with `0x989680` as a local s32 constant declared before the loop so gcc hoists it.",
-  "by": "claude-haiku-126",
-  "created_at": 1797990371.097929,
-  "score_before": 5125,
-  "score_after": 5125,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:8cec6601a4844cc00d61a0a34cb801d85e414897fcaa2cfd70bf9ab8fe22398f"
  },
  {
   "function": "func_800545D4",
@@ -36926,15 +36901,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b189394dccf4abb44dff3ce4ab9e0b10857805fad71f91b21ec05ba9b9909ecf"
  },
  {
-  "function": "func_8005A9CC",
-  "text": "Profile probe: the attempt kept under another profile scores 4505 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), the saved C scores 5125 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109193.105129,
-  "score_before": 5125,
-  "score_after": 4505,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:8cec6601a4844cc00d61a0a34cb801d85e414897fcaa2cfd70bf9ab8fe22398f"
- },
- {
   "function": "func_80038BB8",
   "text": "Profile probe: the attempt kept under another profile scores 1995 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), the saved C scores 2515 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39585,5 +39551,39 @@
   "score_before": 36548,
   "score_after": 32663,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:8d7c26d2b3a5cd4269195cd9a6d38064277a2909df16a31ade80e49150f36d09"
+ },
+ {
+  "function": "func_8005A9CC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Probed the recorded -g profile (gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g). Scores: 4655 with D_800D5758 as u8[] (lbu, but target uses lh, so this typing is wrong), 5367 with D_800D5758 as s16[] (lh matches). Not exact. Remaining differences: the target tests `temp < 0x989680` first (constant 0x989680 held in $s2 via lui/ori) and then `var_a3 < temp`, with `addiu $a3,$zero,-1` before the loop; the target recomputes lui/addu/lh %lo(D_800D5758) inside the loop, where my build hoists the address into a register. The prologue is also 0x20 vs 0x28 in the -g build. Next step: rewrite the threshold check as `if (temp < 0x989680 && var_a3 < temp)` with s32 temp so the constant is loaded first, and keep D_800D5758 as s16[] with `(s16 *)&D_800D5758` plus offset var_a2 to avoid hoisting.",
+  "by": "claude-haiku-126",
+  "created_at": 1797967590.8904479,
+  "score_before": 5125,
+  "score_after": 5125
+ },
+ {
+  "function": "func_8005A9CC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a long session and released without compiling. No new evidence from this claim. Next agent: start from the handoff probe (4655 under -g, D_800D5758 as u8[]). Its remaining diff is the threshold compare order (0x989680 held in $s2 before the lh compare). Also check the lh vs lbu choice for D_800D5758 before editing the body.",
+  "by": "claude-haiku-126",
+  "created_at": 1797981930.0602539,
+  "score_before": 5125,
+  "score_after": 5125
+ },
+ {
+  "function": "func_8005A9CC",
+  "text": "Saved best 5125 (61.1%) is the inherited m2c-based C. Remaining diff: the target hoists the constant 0x989680 into $s2 (lui/ori) in the prologue and uses it in the threshold compare, saves $s2 at 0x18(sp), and computes the loop base as `$s1 = &D_800D5718` with `addiu a0,s1,4` (byte offset 4, not the 0x10 that `&D_800D5718 + 4` gives for s32 pointers). The later D_800D5758 read is lh (s16). Tried this claim: a no-op compile_patch (5125, baseline); a full stub rewrite with byte-offset pointers that dropped the copy block (9961, worse, discard). Next step: rebuild the loop keeping the whole copy block (the 8 lhu/sh pairs from D_800D5796 and the 3-byte D_800D579C loop), with `0x989680` as a local s32 constant declared before the loop so gcc hoists it.",
+  "by": "claude-haiku-126",
+  "created_at": 1797990371.097929,
+  "score_before": 5125,
+  "score_after": 5125,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:8cec6601a4844cc00d61a0a34cb801d85e414897fcaa2cfd70bf9ab8fe22398f"
+ },
+ {
+  "function": "func_8005A9CC",
+  "text": "Profile probe: the attempt kept under another profile scores 4505 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), the saved C scores 5125 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109193.105129,
+  "score_before": 5125,
+  "score_after": 4505,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:8cec6601a4844cc00d61a0a34cb801d85e414897fcaa2cfd70bf9ab8fe22398f"
  }
 ]
