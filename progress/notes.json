@@ -29790,15 +29790,6 @@
   "score_after": 740
  },
  {
-  "function": "func_800620C8",
-  "text": "Best 7841 (27.3%) is the `s32 sp30[3]` source (revision 6eb118). Target frame is 0x40 with ra@0x1C, s0@0x18, sp30 at 0x30; ours is 0x38 and spills an extra $s1 holding the alAudioFrame result across func_8006879C. Tried and worse: scalar sp38 (11189, s1/s2 spilled); padding array sp20[4] (7932, frame 0x48); sp30[4] (same 7841, no change); collapsing var_v1 into sp30[1] (7991, call args reordered). Next step: keep only $s0 live across calls, e.g. drop the post-call `var_v1` read and store the 0x3C field from a fresh call-free expression, or try a struct local for sp30 at 0x30.\nsp30 as array of 3/4, padding array, collapsing var_v1\nbest 7841; others 7932/7991/11189, no match",
-  "by": "claude-haiku-126",
-  "created_at": 1797959499.039718,
-  "score_before": 11169,
-  "score_after": 7841,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:9568de378c59d344576d63a1cab3533ea85ab77ce2790d6f8d189ef66640b1c8"
- },
- {
   "function": "func_8007C060",
   "text": "Best remains 750 (temp_a0[4] != arg0[4] ordering, with the (temp_a1==0) if/else as in the 750 source). Tried this session: (1) flipping the temp_a1 branch to `if (temp_a1 != 0)` first, with the per-field stores inlined: score 910. The target's first branch is `bnez $a1` with `move $v1,$a0` in the delay slot, and my flip emitted `beqz`, so the block order is wrong. Next step: keep the 750 if/else order and only change how the pointer is kept in $v1 (the target copies temp into $v1 before the bnez and uses $v1 for the loads in both arms, while $a0 holds the loaded arg0 field).",
   "by": "claude-haiku-126",
@@ -34820,15 +34811,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:6bc04375e9733a9b8fdd43e157c61e046dd1c9c69a6dada8fa383902cafeb6ce"
  },
  {
-  "function": "func_800620C8",
-  "text": "Profile probe: this saved C scores 1591 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (8 of its 12 nearest matched neighbours were built with it), 7841 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109164.7125509,
-  "score_before": 7841,
-  "score_after": 1591,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:9568de378c59d344576d63a1cab3533ea85ab77ce2790d6f8d189ef66640b1c8"
- },
- {
   "function": "func_80041894",
   "text": "Profile probe: this saved C scores 580 under sn-n64-272-0001 -G0 -mips3 -mgp32 -mfp32 -O2 (it releases its frame before `jr ra; nop`, a slot KMC GCC 2.7.2 fills and SN GCC 2.7.2 leaves empty), 740 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39367,5 +39349,23 @@
   "score_before": 7515,
   "score_after": 9844,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b924f69ddb3463988defd10c4ffaadabfe848fbc529f6123a749beb1d747567a"
+ },
+ {
+  "function": "func_800620C8",
+  "text": "Best 7841 (27.3%) is the `s32 sp30[3]` source (revision 6eb118). Target frame is 0x40 with ra@0x1C, s0@0x18, sp30 at 0x30; ours is 0x38 and spills an extra $s1 holding the alAudioFrame result across func_8006879C. Tried and worse: scalar sp38 (11189, s1/s2 spilled); padding array sp20[4] (7932, frame 0x48); sp30[4] (same 7841, no change); collapsing var_v1 into sp30[1] (7991, call args reordered). Next step: keep only $s0 live across calls, e.g. drop the post-call `var_v1` read and store the 0x3C field from a fresh call-free expression, or try a struct local for sp30 at 0x30.\nsp30 as array of 3/4, padding array, collapsing var_v1\nbest 7841; others 7932/7991/11189, no match",
+  "by": "claude-haiku-126",
+  "created_at": 1797959499.039718,
+  "score_before": 11169,
+  "score_after": 7841,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:9568de378c59d344576d63a1cab3533ea85ab77ce2790d6f8d189ef66640b1c8"
+ },
+ {
+  "function": "func_800620C8",
+  "text": "Profile probe: this saved C scores 1591 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (8 of its 12 nearest matched neighbours were built with it), 7841 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109164.7125509,
+  "score_before": 7841,
+  "score_after": 1591,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:9568de378c59d344576d63a1cab3533ea85ab77ce2790d6f8d189ef66640b1c8"
  }
 ]
