@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_8008ED90 in ROAD RASH 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800912A0 in Virtual Pool 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80016620 in NBA IN THE ZONE 2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -15,3 +15,4 @@
 s32 func_80071DC0(void) {
     return *(volatile s32 *)0xA4500004;
 }
+

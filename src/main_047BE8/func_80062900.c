@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_80055E00 in Quake (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_801103F0 in Cruis'n USA (matched), with its names changed by decompdecomp */
 /* Partial candidate from function #1288490192065 in project #300; rechecked locally. */
@@ -29,3 +29,4 @@ void func_80062900(s32 arg0) {
         D_80090C20(D_80090C24, arg0);
     }
 }
+

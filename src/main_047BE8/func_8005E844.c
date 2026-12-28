@@ -1,4 +1,5 @@
-#include "common_local_source_1202590845181.h"
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 
 void func_8005E06C(s32);
 typedef struct {
@@ -72,3 +73,4 @@ void func_8005E844(void) {
         }
     }
 }
+

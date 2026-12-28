@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_8005C680 in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80282E18 in SCARS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007D050 in SNOWBOARD KIDS2 (local match library) (matched), with its names changed by decompdecomp */
@@ -104,3 +104,4 @@ typedef struct {
     func_80072BD0(dir.ext_name, state->ext_name, 4);
     return 0;
 }
+

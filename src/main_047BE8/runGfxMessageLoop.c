@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to runGfxMessageLoop in MK_MYTHOLOGIES (matched), with its names changed by decompdecomp */
 /* identical to runGfxMessageLoop in RUGRATS IN PARIS (matched), with its names changed by decompdecomp */
 s32 osRecvMesg(void *, void *, s32);
@@ -34,3 +34,4 @@ extern s32 D_801696F8;
         }
     }
 }
+

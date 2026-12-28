@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* adapted from similar verified C in readWritePakFile in Asteroids Hyper 64 (matched), with its names changed by decompdecomp */
 typedef struct {
     int status;
@@ -160,3 +160,4 @@ static s32 __osPfsGetNextPage(OSPfs *pfs, u8 *bank, __OSInode *inode, __OSInodeU
     }
     return 0;
 }
+

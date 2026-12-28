@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_80052828 in OFFROAD (matched), with its names changed by decompdecomp */
 typedef struct {
     u32 active : 1;
@@ -95,3 +95,4 @@ void func_80063E78(s32 arg0, s32 arg1, s32 arg2) {
         func_8006889C();
     }
 }
+

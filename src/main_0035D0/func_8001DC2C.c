@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad[8];
     u16 mode;
@@ -31,3 +31,4 @@ u16 func_8001DC2C(s32 arg0, Arg1 *arg1) {
     }
     return i;
 }
+

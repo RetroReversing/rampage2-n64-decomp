@@ -1,5 +1,5 @@
-#include "common_local_source_1202590843870.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 extern s32 D_801731A0[];
 extern struct {
     char pad0[0x5C];
@@ -17,3 +17,4 @@ void func_80024C14(void) {
     }
     D_8017321A = 0;
 }
+

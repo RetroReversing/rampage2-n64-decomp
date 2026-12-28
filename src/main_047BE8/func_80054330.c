@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 #define M2C_FIELD(expr, type_ptr, offset) (((struct { __typeof__(*(type_ptr)0) v; } *)((s8 *)(expr) + (offset)))->v)
@@ -40,3 +40,4 @@ void func_80054330(void) {
     }
     D_800D46C1 = 0;
 }
+

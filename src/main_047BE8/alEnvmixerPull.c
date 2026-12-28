@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to alEnvmixerPull in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80015210 in ROCKETROBOTONWHEELS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8004AB40 in RUGRATSSCAVENGERHUNT (local match library) (matched), with its names changed by decompdecomp */
@@ -98,3 +98,4 @@ done=env->ctrl;count-=delta;right+=delta*2;env->ctrl=done->next;if(!env->ctrl)en
 }
 cmd=_pullSubFrame(env,&left,&right,count,time,cmd);if(env->delta>env->segEnd)env->delta=env->segEnd;return cmd;
 }
+

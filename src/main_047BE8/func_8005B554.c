@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 extern char D_80094D24[];
 
 void func_8005B554(u8 *arg0, char *arg1) {
@@ -31,3 +31,4 @@ void func_8005B554(u8 *arg0, char *arg1) {
     }
     arg1[n] = 0;
 }
+

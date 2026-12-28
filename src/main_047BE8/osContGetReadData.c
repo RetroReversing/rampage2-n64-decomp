@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to osContGetReadData in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80085108 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osContGetReadData in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -77,3 +77,4 @@ void osContGetReadData(OSContPad *pad) {
         pad->stick_y = readformat.stick_y;
     }
 }
+

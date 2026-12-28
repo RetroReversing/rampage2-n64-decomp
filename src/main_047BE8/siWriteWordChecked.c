@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_800086E0 in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80139F88 in Re-Volt (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000D360 in Resident Evil II (local match library) (matched), with its names changed by decompdecomp */
@@ -61,3 +61,4 @@ s32 siWriteWordChecked(s32 arg0, s32 arg1) {
     *(volatile u32 *)(arg0 | 0xA0000000U) = arg1;
     return 0;
 }
+

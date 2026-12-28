@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_800579D4 in OFFROAD (matched), with its names changed by decompdecomp */
 typedef struct { u32 a : 1; u32 flag : 1; u32 rest : 30; char pad[0x10]; } ElemB14;
 typedef struct { char pad[0x20]; ElemB14 *list; } ObjB20;

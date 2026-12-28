@@ -1,5 +1,5 @@
-#include "common_local_source_1202590843952.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 #define FLD(p, t, o) (*(t *)((u8 *)(p) + (o)))
 extern u8 D_80095CF0[], D_80095CFC[], D_80095D14[], D_80095D20[];
 void func_800249B4(void *, s32);
@@ -48,3 +48,4 @@ void func_8002A038(void *arg0, void *arg1) {
         FLD(temp_a0, u16, 0x22) = FLD(arg0, u16, 0x22);
     }
 }
+

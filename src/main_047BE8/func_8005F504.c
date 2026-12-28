@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_800447FC in POLARISSNOCROSS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800C6D90 in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800E0904 in WIN BACK (local match library) (matched), with its names changed by decompdecomp */

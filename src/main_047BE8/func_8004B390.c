@@ -1,5 +1,5 @@
-#include "common_local_source_1202590844887.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 s32 func_8003C34C(s32, void *);
 s32 func_8004AE5C(s16, s16, s32, s16, void *, s32);
 extern struct Slot D_800DDFB8[];
@@ -94,3 +94,4 @@ s32 func_8004B390(void *arg0, void *arg1) {
         } while (--n != 0);
     return 0;
 }
+

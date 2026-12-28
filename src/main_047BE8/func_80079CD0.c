@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_80020530 in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008D8B0 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80011680 in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -90,3 +90,4 @@ void func_80079CD0(void) {
     osCreateMesgQueue(&D_8018EFB0, &D_800D4680, 1);
     osSendMesg(&D_8018EFB0, 0, 0);
 }
+

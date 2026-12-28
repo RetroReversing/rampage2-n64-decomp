@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 void func_800230B8(s32 arg0) {
     u16 temp_v0;
     u32 temp_a0;
@@ -17,3 +17,4 @@ void func_800230B8(s32 arg0) {
         } while (temp_a0 >= var_v1);
     }
 }
+

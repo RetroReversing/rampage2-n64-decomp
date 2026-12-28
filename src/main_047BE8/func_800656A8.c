@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_8013B668 in RAMPAGE (matched), with its names changed by decompdecomp */
 /* identical to func_8004E8E8 in Quake (matched), with its names changed by decompdecomp */
 /* identical to func_80080A88 in MK_MYTHOLOGIES (matched), with its names changed by decompdecomp */
@@ -28,3 +28,4 @@ extern void *D_800CE90C;
 void func_800656A8(s32 arg0, s32 arg1, s32 arg2) {
     func_8006386C(M2C_FIELD(M2C_FIELD(D_800CE90C, void **, 0xC), s32 *, 0x20) + (arg0 * 0x10), arg0, arg1, 0, arg2);
 }
+

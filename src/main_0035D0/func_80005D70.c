@@ -1,5 +1,5 @@
-#include "common_local_source_1202590843122.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 void func_80046288(void);
 extern s16 D_800D46A8;
 extern void *D_801731C0;
@@ -35,3 +35,4 @@ void func_80005D70(void *arg0) {
         }
     }
 }
+

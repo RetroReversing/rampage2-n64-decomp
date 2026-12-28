@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 extern u16 D_800C26E0;
 extern u16 D_800C26E2;
@@ -21,3 +21,4 @@ s16 func_80001258(void) {
     D_800C26E0 = temp_v1;
     return (s16) temp_v1;
 }
+

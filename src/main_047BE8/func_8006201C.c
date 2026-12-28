@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_8007D3FC in MK_MYTHOLOGIES (matched), with its names changed by decompdecomp */
 /* identical to func_80105BC4 in Cruis'n USA (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_8002EBDC in Doom64 (matched), with its names changed by decompdecomp */
@@ -32,3 +32,4 @@ s32 func_8006201C(void) {
     }
     return temp_v0;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 extern u16 *D_8016A600;
 extern s16 D_8016A78E;
 
@@ -15,3 +15,4 @@ void func_8002FCA0(void) {
         D_8016A600 = temp_s0;
     }
 }
+

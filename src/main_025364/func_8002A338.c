@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 void *func_80023E44(void);
 void *func_800306EC(void);
 extern void *D_801731DC;
@@ -48,3 +48,4 @@ void func_8002A338(void *arg0, s16 arg1, s16 arg2) {
         } while (--count);
     }
 }
+

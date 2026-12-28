@@ -1,5 +1,5 @@
-#include "common_local_source_1202590844976.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 typedef struct {
     s32 pad00[3];
     s32 f0C;
@@ -69,3 +69,4 @@ void func_80050658(void) {
     }
     D_801731C0 = saved;
 }
+

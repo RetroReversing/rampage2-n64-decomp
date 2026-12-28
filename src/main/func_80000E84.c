@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 u8 *func_8005F360(s32);
 extern u8 *D_8016975C;
 extern s16 D_80169778;
@@ -14,3 +14,4 @@ void func_80000E84(void) {
     t = *(u16 *)(p + 4);
     D_80169778 = t + ((s16)t >> 1);
 }
+

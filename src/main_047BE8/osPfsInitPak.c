@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_80283638 in SCARS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007D2F0 in SNOWBOARD KIDS2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80088010 in Starshot (local match library) (matched), with its names changed by decompdecomp */
@@ -141,3 +141,4 @@ s32 osPfsInitPak(OSMesgQueue* queue, OSPfs* pfs, int channel) {
 
     return ret;
 }
+

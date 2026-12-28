@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -50,3 +50,4 @@ void func_80017C00(void *arg0) {
     if (!((((Rec_func_80017C00_D_801731C0 *) D_801731C0[0])->m22) & 0x10)) { (((Rec_func_80017C00_D_801731C0 *) D_801731C0[0])->mC) = 0x50000; (((Rec_func_80017C00_arg0 *) arg0)->m8) = 2; } else { (((Rec_func_80017C00_D_801731C0 *) D_801731C0[0])->mC) = 0xFFFB0000; (((Rec_func_80017C00_arg0 *) arg0)->m8) = 2; }
     func_80037DDC(&D_80095CE4, D_801731C0[0]);
 }
+

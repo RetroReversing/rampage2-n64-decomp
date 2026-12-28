@@ -1,5 +1,5 @@
-#include "common_local_source_1202590844122.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 s32 func_80001414(s32, s32);
 void *func_80023E44();
 void *func_800306EC();
@@ -133,3 +133,4 @@ block_21:
         D_801696D4 = 0x1C - D_801731A8;
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to __osViInit in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008E780 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80011480 in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -103,3 +103,4 @@ extern void bzero(void *, s32);
     *(volatile u32 *)0xA4400000 = 0;
     __osViSwapContext();
 }
+

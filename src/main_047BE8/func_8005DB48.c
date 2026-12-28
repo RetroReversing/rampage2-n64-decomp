@@ -1,5 +1,5 @@
-#include "common_local_source_1202590845140.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_800105E0 in All Star Baseball 99 (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -20,3 +20,4 @@ extern s32 D_8008F944;
 void func_8005DB48(void) {
     D_8008F944 -= 1;
 }
+

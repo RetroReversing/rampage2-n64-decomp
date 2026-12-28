@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to __osViSwapContext in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008F040 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800A5080 in RAZOR FREESTYLE (local match library) (matched), with its names changed by decompdecomp */
@@ -92,3 +92,4 @@ void __osViSwapContext(void) {
     VI_CONTROL = ctrl;
     __builtin_memcpy(new_active_ctx, ctx, sizeof(ViContext));
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_1202590843415.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* its saved C fitted to the target by autopilot */
 extern u16 D_801698F0;
 extern s32 D_801731A0[];
@@ -48,3 +48,4 @@ s32 __repair_phase_v0;
         loop_goto_end_1:;
     }
 }
+

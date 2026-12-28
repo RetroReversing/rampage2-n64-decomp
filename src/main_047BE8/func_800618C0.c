@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_8007CCA0 in MK_MYTHOLOGIES (matched), with its names changed by decompdecomp */
 /* identical to func_800887B0 in MortalKombatTrilogy (matched), with its names changed by decompdecomp */
 /* identical to func_80050270 in OFFROAD (matched), with its names changed by decompdecomp */
@@ -9,3 +9,4 @@
 s32 func_800618C0(s32 arg0, f32 arg1) {
     return (s32) ((f32) arg0 * (arg1 / 1000.0f)) & ~7;
 }
+

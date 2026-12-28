@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_800530AC in OFFROAD (matched), with its names changed by decompdecomp */
 typedef struct Msg530 { u8 type; u8 arg; u8 pad[2]; } Msg530;
 typedef struct Obj530 {
@@ -62,3 +62,4 @@ void func_800646FC(u8 arg0) {
         func_8006889C();
     }
 }
+

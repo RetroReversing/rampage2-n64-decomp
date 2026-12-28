@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 extern struct { void *value; } D_801731C0;
 extern s32 D_801731EC;
 
@@ -21,3 +21,4 @@ void func_80040078(void *arg0) {
         func_80040EEC(0x10, arg0);
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* its saved C fitted to the target by autopilot */
 void func_80000760(void *);
 void func_800555C0(void *, s16, s32);
@@ -51,3 +51,4 @@ void func_80055684(s16 arg0) {
             break;
     }
 }
+

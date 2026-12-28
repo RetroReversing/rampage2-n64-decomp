@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 s32 func_8001F310(s32);
 extern u8 D_80153F94[];
 
@@ -66,3 +66,4 @@ b1:
     *(s16 *)(temp_s2 + 0x128) = var_v0_2;
     *(s16 *)(temp_v1 + 0x128) = var_a1;
 }
+

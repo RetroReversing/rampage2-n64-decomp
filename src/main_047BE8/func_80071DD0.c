@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_8005ADB0 in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80007980 in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8013A468 in Re-Volt (local match library) (matched), with its names changed by decompdecomp */
@@ -63,3 +63,4 @@ s32 func_80071DD0(s32 vaddr, s32 len)
   }
   return -1;
 }
+

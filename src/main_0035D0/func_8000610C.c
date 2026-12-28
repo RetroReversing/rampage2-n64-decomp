@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 void *func_800306EC();
 void *func_80023E44(u16);
 extern void *D_801731DC;
@@ -20,3 +20,4 @@ void func_8000610C(void *arg0) {
     temp_v0_2 = func_80023E44(temp_a0);
     *(u16 *)((s8 *)temp_v0_2 + 0x22) |= *(s32 *)((s8 *)arg0 + 4);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 struct A { u8 pad0[4]; u16 f4; u8 pad6[6]; u16 fC; u8 padE[6]; u16 f14; u8 pad16[0xE]; u16 f24; };
 struct B { u8 pad0[0x10]; s32 f10; s32 f14; u8 pad18[10]; u16 f22; };
 
@@ -67,3 +67,4 @@ void func_8004F2B0(struct A *arg0) {
         }
     }
 }
+

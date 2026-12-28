@@ -1,5 +1,5 @@
-#include "common_local_source_1202590844329.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 extern s32 D_8008774C;
 extern s32 D_801731AC;
 extern s32 D_801731B4;
@@ -29,3 +29,4 @@ void func_80037E70(void *arg0, void *arg1) {
     D_801731AC = (s16)var_a2;
     ((void (*)())*((s32 *)((s8 *)&D_8008774C + ((s16)var_v1 * 4))))(arg0, arg1, var_a2);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_8007AB68 in World Cup 98 (matched), with its names changed by decompdecomp */
 /* identical to func_80083E00 in W.G. 3DHOCKEY98 (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -25,3 +25,4 @@ M2C_UNK func_800251A0(s32);                         /* extern */
 void func_80025158(s32 arg0) {
     func_800251A0(arg0 & 0xFFFF);
 }
+

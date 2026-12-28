@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 extern u16 D_800D5A2A;
 extern u8 D_80120174[];
 extern u16 D_801698E4;
@@ -43,3 +43,4 @@ s32 func_8004DE70(void *arg0) {
     }
     return var_v0_2 ^ 1;
 }
+

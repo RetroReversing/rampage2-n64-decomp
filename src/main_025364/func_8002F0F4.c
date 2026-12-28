@@ -1,5 +1,5 @@
-#include "common_local_source_1202590844057.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_80003E7C in ARMYMEN SARGE 2 (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -20,3 +20,4 @@ extern s16 D_801696F0;
 s16 func_8002F0F4(void) {
     return D_801696F0;
 }
+

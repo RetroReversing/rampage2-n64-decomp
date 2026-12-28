@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 void func_8002492C(u16 *arg0, s32 arg1, u16 *arg2, s32 *arg3) {
     u32 v1;
     u32 a2v;

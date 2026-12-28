@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 s32 __osMotorAccess(void *, s32);
 void func_8005C3C0(s32, void *);
 extern u8 D_80158C00[];
@@ -34,3 +34,4 @@ void func_8006170C(s32 *arg0) {
         p += 26;
     } while (i < 3);
 }
+

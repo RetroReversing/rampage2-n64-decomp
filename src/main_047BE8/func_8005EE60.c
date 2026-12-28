@@ -1,5 +1,5 @@
-#include "common_local_source_1202590845189.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 extern s16 D_80120538;
 extern s16 D_80152560;
 extern s16 D_800DE29A;
@@ -23,3 +23,4 @@ void func_8005EE60(void) {
     p = (s32 *)(idx * 8 + base);
     func_80060D70(p[0], p[1] - p[0], (s32)D_8018F010);
 }
+

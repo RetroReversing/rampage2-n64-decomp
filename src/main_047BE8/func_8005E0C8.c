@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_8000F7C4 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006B094 in XENAWARRIORPRINCESS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80021D38 in Iggy's Reckin' Balls (local match library) (matched), with its names changed by decompdecomp */
@@ -34,3 +34,4 @@ void func_8005E0C8(void) {
         } while (var_v0 != NULL);
     }
 }
+

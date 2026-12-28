@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* its saved C fitted to the target by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -77,3 +77,4 @@ void func_8000FFD0(void) {
         func_8001011C(s0, M2C_FIELD(D_801731C0, s16 *, 0x18), D_801731C0, s1);
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_80081B78 in MK_MYTHOLOGIES (matched), with its names changed by decompdecomp */
 /* identical to func_80055148 in OFFROAD (matched), with its names changed by decompdecomp */
 /* identical to func_80172234 in BLADES OF STEEL '99 (matched), with its names changed by decompdecomp */
@@ -51,3 +51,4 @@ M2C_UNK func_80066680(int, M2C_UNK);                     /* extern */
 void func_80066798(int __reuse_arg0) {
     func_80066680(__reuse_arg0, 0);
 }
+

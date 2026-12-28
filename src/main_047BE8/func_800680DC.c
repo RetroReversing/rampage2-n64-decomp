@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_800834BC in MK_MYTHOLOGIES (matched), with its names changed by decompdecomp */
 /* identical to func_80006D2C in NBA HANGTIME (matched), with its names changed by decompdecomp */
 /* identical to func_8005131C in Quake (local match library) (matched), with its names changed by decompdecomp */
@@ -36,3 +36,4 @@ void func_800680DC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_80069248(&arg3, 4);
     func_8006889C();
 }
+

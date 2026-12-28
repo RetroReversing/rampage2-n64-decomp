@@ -1,5 +1,5 @@
-#include "common_local_source_1202590845418.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_80007730 in NBA HANGTIME (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -22,3 +22,4 @@ extern f32 m2c_fbits;
 s32 func_80068AE0(s32 arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
     return 0;
 }
+

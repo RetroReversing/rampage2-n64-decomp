@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 void osContGetQuery(void *); 
 s32 osContStartQuery(s32);
 s32 osRecvMesg(void *, void *, s32);
@@ -27,3 +27,4 @@ s32 func_8005C0DC(void) {
         return 1;
     }
 }
+

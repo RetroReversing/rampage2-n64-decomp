@@ -1,5 +1,5 @@
-#include "common_local_source_1202590843813.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 extern void (*D_80085BB4[])(void);
 extern void (*D_80085BD8[])(void);
 extern void (*D_80085BFC[])(void);
@@ -29,3 +29,4 @@ void func_800216F0(void *arg0) {
     tbl += idx;
     (*tbl)();
 }
+

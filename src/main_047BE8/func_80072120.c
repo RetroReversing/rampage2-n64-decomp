@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_8001D000 in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008E8D0 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80007CD0 in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -56,3 +56,4 @@ extern s32 *D_800925A0;
     __osRestoreInt(savedInterrupts);
     return counter;
 }
+

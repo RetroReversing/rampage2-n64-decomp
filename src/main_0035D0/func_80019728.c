@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -30,3 +30,4 @@ __repair_addr = (char *)(arg0 + ((((Rec_func_80019728_arg1 *) arg1)->mA) * 4));
 
     ((s32 (*)()) *(s32 *)(__repair_addr))(arg1);
 }
+

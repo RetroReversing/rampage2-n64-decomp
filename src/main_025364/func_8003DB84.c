@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 void func_8003DB84(void *arg0) {
     u16 i;
     s16 *p;
@@ -15,3 +15,4 @@ void func_8003DB84(void *arg0) {
         } while (--i != 0);
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 #define F(p, t, o) (*(t)((u8 *)(p) + (o)))
 
 void func_800425D8();
@@ -91,3 +91,4 @@ void func_800391EC(void *arg0) {
     }
     func_80038DF8(arg0);
 }
+

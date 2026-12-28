@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 struct Q { u16 flags; s8 c2; s8 c3; };
 struct E {
   char pad_0[0x4];
@@ -64,3 +64,4 @@ void func_800606DC(struct Q *arg0, s32 arg1) {
     e->f0C = t2;
     e->f08 = (t2 + t1) / 2;
 }
+

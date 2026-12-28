@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to alSynAllocFX in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80098914 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSynAllocFX in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -59,3 +59,4 @@ s32 alSynAllocFX(u8 *synth, s16 index, s32 arg2, s32 arg3) {
     func_800788F0(*(s32 *)(synth + 0x30), 2, *(s32 *)(synth + 0x34) + rec_off + 0x20);
     return *(s32 *)(synth + 0x34) + rec_off + 0x20;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to __osGetId in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80088F98 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osGetId in RAZOR FREESTYLE (local match library) (matched), with its names changed by decompdecomp */
@@ -43,3 +43,4 @@ if(raw[14]!=sum||raw[15]!=inv){ret=__osCheckPackId(pfs,blk);if(ret==10){ret=__os
 if(!(blk[12]&1)){ret=__osRepairPackId(pfs,blk,repaired);if(ret!=0)return ret;blk=repaired;if(!(blk[12]&1))return 11;}
 func_80072BD0(blk,(u8*)pfs+0xc,0x20);pfs->version=((u8*)blk)[0x1B];nbank=((u8*)blk)[0x1A];pfs->dir_size=0x10;pfs->inode_size=8;pfs->status64=nbank;pfs->off60=nbank*2+3;pfs->bank=(pfs->status64+1)*8;pfs->off5c=pfs->bank+pfs->status64*8;
 ret=__osContRamRead(pfs->channel,pfs->id,7,(u16*)((u8*)pfs+0x2c));if(ret!=0)return ret;return 0;}
+

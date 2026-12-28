@@ -1,5 +1,5 @@
-#include "common_local_source_1202590844035.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 s32 func_80001414(s32, s32);
 typedef struct {
@@ -52,3 +52,4 @@ s32 func_8002E25C(Rec_arg0 *arg0) {
     arg0->unk24 = 3;
     return 3;
 }
+

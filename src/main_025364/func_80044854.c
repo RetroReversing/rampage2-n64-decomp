@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 s32 func_80044854(s16 *arg0, u16 *arg1, s32 arg2) {
     s16 var_a1;
     u16 idx;
@@ -21,3 +21,4 @@ s32 func_80044854(s16 *arg0, u16 *arg1, s32 arg2) {
     *arg0 = var_a1;
     return arg2;
 }
+

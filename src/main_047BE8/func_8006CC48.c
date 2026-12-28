@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* Partial candidate from function #1288490192310 in project #300; rechecked locally. */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -37,3 +37,4 @@ s32 func_8006CC48(void) {
     D_800D11CC += 1;
     return 1;
 }
+

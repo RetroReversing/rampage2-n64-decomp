@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_800888F0 in MK_MYTHOLOGIES (matched), with its names changed by decompdecomp */
 /* identical to func_8000C150 in NBA HANGTIME (matched), with its names changed by decompdecomp */
 /* identical to func_8005BEC0 in OFFROAD (matched), with its names changed by decompdecomp */

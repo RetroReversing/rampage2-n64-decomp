@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 extern void *D_801731C0;
 
 void func_800460E4(void) {
@@ -21,3 +21,4 @@ do {
         *(s16 *)(a + 0x5A) = 3;
     }
 }
+

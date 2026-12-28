@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_800529E0 in Quake (matched), with its names changed by decompdecomp */
 /* identical to func_80084B80 in MK_MYTHOLOGIES (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008FBE0 in MortalKombatTrilogy (matched), with its names changed by decompdecomp */
@@ -27,3 +27,4 @@ void func_800697A0(void *arg0) {
     (((Rec_func_8006E000_arg0 *) arg0)->m4) = temp_t9;
     D_800D0D84 = (s8) temp_t9;
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_1202590843749.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 s32 func_8001EDC4(void *, s32 *);
 extern u16 D_801203E4;
 extern s32 D_80159390;
@@ -31,3 +31,4 @@ void func_8001ECEC(void *arg0) {
     }
     D_801731C0.value = temp_s4;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_80043E6C in RAMPAGE2 (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -32,3 +32,4 @@ void func_80043EB0(void) {
     M2C_FIELD(D_801731C0[0], s32 *, 0x48) = (s32) M2C_FIELD(temp_v0, s32 *, 0);
     do { M2C_FIELD(D_801731C0[0], s32 *, 0x44) = (s32) M2C_FIELD(temp_v0, s32 *, 4); } while (0);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_8005CB40 in Milos_Astro_Lanes (matched), with its names changed by decompdecomp */
 /* identical to func_8014A68C in NBA JAM 2000 (matched), with its names changed by decompdecomp */
 /* identical to func_80029CD0 in Rogue Squadron (matched), with its names changed by decompdecomp */
@@ -26,3 +26,4 @@ s32 func_800451E0();
 void func_800450E4(s32 arg0, s32 arg1, s32 arg2) {
     func_800451E0(arg1, arg2);
 }
+

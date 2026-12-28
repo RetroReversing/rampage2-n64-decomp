@@ -1,5 +1,5 @@
-#include "common_local_source_1202590844991.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 s32 func_800012DC(void);
 s32 func_800306EC(void);
 u16 func_80037DDC(s32, void *);
@@ -71,3 +71,4 @@ void func_80051E90(s32 arg0) {
     obj->f14 = ((u16)obj->f14 + obj->fC) & rnd;
     obj->f18 = (u16)obj->f18 + obj->fC;
 }
+

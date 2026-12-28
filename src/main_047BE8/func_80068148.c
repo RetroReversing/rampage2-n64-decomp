@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_80051388 in Quake (matched), with its names changed by decompdecomp */
 /* identical to func_80083528 in MK_MYTHOLOGIES (matched), with its names changed by decompdecomp */
 /* identical to func_8008EC90 in MortalKombatTrilogy (matched), with its names changed by decompdecomp */
@@ -36,3 +36,4 @@ void func_80068148(void) {
     func_800692F4(&sp18, 4);
     func_800681A8(sp24, sp20, sp1C, sp18);
 }
+

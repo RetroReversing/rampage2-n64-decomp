@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_8010DF70 in Cruis'n USA (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800372E0 in Doom64 (matched), with its names changed by decompdecomp */
 /* identical to func_800590E0 in OFFROAD (matched), with its names changed by decompdecomp */
@@ -24,3 +24,4 @@ void func_8006A730(Rec_func_800590E0_arg0 *arg0) {
     arg0->m8 = 0;
     arg0->b1 = 1;
 }
+

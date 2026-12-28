@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_8004E8A0 in Quake (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_801091F0 in Cruis'n USA (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
@@ -22,3 +22,4 @@ extern void *D_800CE90C;
 void func_80065660(s32 arg0, M2C_UNK arg1) {
     func_8006386C(M2C_FIELD(M2C_FIELD(D_800CE90C, void **, 0xC), s32 *, 0x20) + (arg0 * 0x10), arg0, arg1, 0, 0);
 }
+

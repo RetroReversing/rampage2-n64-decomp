@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_80071E48 in RALLY CHALLENGE (matched), with its names changed by decompdecomp */
 /* identical to func_80064A38 in MK_MYTHOLOGIES (matched), with its names changed by decompdecomp */
 /* identical to func_8004D8BC in OFFROAD (matched), with its names changed by decompdecomp */
@@ -41,3 +41,4 @@ M2C_UNK func_80000458();                            /* extern */
 void func_800004D8(void) {
     func_80000458();
 }
+

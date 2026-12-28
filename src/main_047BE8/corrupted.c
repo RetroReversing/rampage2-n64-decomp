@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to corrupted in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008A5D8 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80012FE4 in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -135,3 +135,4 @@ s32 __osPfsRWInode(OSPfs *pfs, __OSInode *inode, u8 flag, u8 bank);
     }
     return hits;
 }
+

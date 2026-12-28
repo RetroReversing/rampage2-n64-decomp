@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_8005A7AC in OFFROAD (matched), with its names changed by decompdecomp */
 typedef struct {
     u8 b0;
@@ -78,3 +78,4 @@ void func_8006BDFC(Arg5A7AC *arg0) {
         }
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_8005A104 in OFFROAD (matched), with its names changed by decompdecomp */
 typedef struct {
     u32 active : 1;
@@ -78,3 +78,4 @@ void func_8006B754(Arg5A104 *arg0) {
         D_800D10F8++;
     }
 }
+

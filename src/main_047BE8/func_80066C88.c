@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_80082068 in MK_MYTHOLOGIES (matched), with its names changed by decompdecomp */
 /* identical to func_80055638 in OFFROAD (matched), with its names changed by decompdecomp */
 /* identical to func_8007310C_program_8006A8A0 in KEN GRIFFEY SLUGFEST (matched), with its names changed by decompdecomp */
@@ -31,3 +31,4 @@ M2C_UNK func_800629A8();                            /* extern */
 void func_80066C88(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
     func_800629A8();
 }
+

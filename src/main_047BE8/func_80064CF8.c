@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_800536A8 in OFFROAD (matched), with its names changed by decompdecomp */
 typedef struct Ent {
     u8 pad0[0x10];
@@ -85,3 +85,4 @@ void func_80064CF8(s32 arg0, s32 arg1) {
         func_8006889C();
     }
 }
+

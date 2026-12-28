@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 extern void *volatile D_801731C0;
 
 void func_80045C5C(void) {
@@ -13,3 +13,4 @@ void func_80045C5C(void) {
     *(s32 *)((u8 *)D_801731C0 + 0x10) = 0xFFFD0000;
     *(s32 *)(a + 0x104) = 0x6000;
 }
+

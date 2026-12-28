@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 void *func_80023E44();                              /* extern */
 void *func_800306EC();                              /* extern */
 extern s32 D_800A4104;
@@ -69,3 +69,4 @@ void func_8000C938(void) {
     ((Rec_func_8000C938_temp_v0_2 *)temp_s4)->m70 = 0x749;
     D_801731C0.value = temp_s2;
 }
+

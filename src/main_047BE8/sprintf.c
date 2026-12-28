@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to sprintf in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008DCB0 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to sprintf in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -84,3 +84,4 @@ s32 sprintf(s32 arg0, s32 arg1, ...) {
     }
     return temp_v0;
 }
+

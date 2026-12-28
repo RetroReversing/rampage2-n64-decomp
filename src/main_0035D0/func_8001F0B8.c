@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to setTrackMapVisibleFlag in NHL_BREAKAWAY_98 (matched), with its names changed by decompdecomp */
 /* identical to func_8001F0B8 in NHL Breakaway '99 (matched), with its names changed by decompdecomp */
 /* identical to func_80078938 in Monaco Grand Prix (matched), with its names changed by decompdecomp */
@@ -23,3 +23,4 @@ M2C_UNK func_800648DC(s32);                         /* extern */
 void func_8001F0B8(s32 arg0) {
     func_800648DC(arg0 & 0xFF);
 }
+

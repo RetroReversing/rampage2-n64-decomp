@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_801456A0 in RAMPAGE (matched), with its names changed by decompdecomp */
 /* identical to func_8005F7E0 in ROBOTRON-64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80073F40 in BIOFREAKS (local match library) (matched), with its names changed by decompdecomp */
@@ -13,3 +13,4 @@ s32 func_8006F6E0(s32 arg0) {
     D_800D121C = (temp_v0 + arg0 + 7) & ~7;
     return temp_v0;
 }
+

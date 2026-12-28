@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to strchr in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008E220 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to strchr in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -41,3 +41,4 @@ u8 *strchr(u8 *str, s32 ch) {
     }
     return p;
 }
+

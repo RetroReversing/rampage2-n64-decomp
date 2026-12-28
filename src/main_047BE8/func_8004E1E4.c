@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 #define ABS(x) ((x) >= 0 ? (x) : -(x))
 
@@ -28,3 +28,4 @@ void *func_8004E1E4(s32 arg0) {
     }
     return best;
 }
+

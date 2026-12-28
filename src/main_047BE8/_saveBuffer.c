@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to _saveBuffer in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800981E0 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001089C in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -8251,3 +8251,4 @@ f32 _doModFunc(ALDelay *d, s32 count);
     return ptr;
 
 }
+

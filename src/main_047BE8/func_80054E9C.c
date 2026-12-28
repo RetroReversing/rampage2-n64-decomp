@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 s32 func_8000163C(s16, s32);
 
 void func_80054E9C(s32 *arg0_in, s32 arg1, s32 arg2, s32 arg3) {
@@ -18,3 +18,4 @@ void func_80054E9C(s32 *arg0_in, s32 arg1, s32 arg2, s32 arg3) {
         } while ((arg0[0] + 1) >= var_s1);
     }
 }
+

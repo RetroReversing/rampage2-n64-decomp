@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 s32 func_80060E40(void *, s32, s32);
 extern u8 D_80090B20[];
 extern u8 D_80090B22[];
@@ -21,3 +21,4 @@ void func_80060F30(void *arg0, u32 arg1) {
     }
     func_80060E40(arg0, var_a3, var_a2);
 }
+

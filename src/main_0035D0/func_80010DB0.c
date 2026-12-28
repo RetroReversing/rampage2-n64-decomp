@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 extern s32 D_800A4224;
 extern s32 D_801731C0;
 extern void *D_801731DC;
@@ -33,3 +33,4 @@ void func_80010DB0(void *arg0) {
     func_80023E44(a, out);
     D_801731C0 = saved;
 }
+

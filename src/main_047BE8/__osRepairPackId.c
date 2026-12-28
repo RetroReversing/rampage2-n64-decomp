@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_80281DA0 in SCARS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80081128 in SNOWBOARD KIDS2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006C1C8 in MAGICAL TETRIS (local match library) (matched), with its names changed by decompdecomp */
@@ -206,3 +206,4 @@ static inline static u16 inline_fn(u16 *arg0)
 
   return 0;
 }
+

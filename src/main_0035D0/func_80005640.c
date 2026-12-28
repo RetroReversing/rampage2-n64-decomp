@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_80056A30 in All Star Baseball 99 (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -21,3 +21,4 @@ extern M2C_UNK D_800816F8;
 void func_80005640(s32 arg0) {
     func_80005230(&D_800816F8, arg0);
 }
+

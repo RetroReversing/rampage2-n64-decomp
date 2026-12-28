@@ -1,5 +1,5 @@
-#include "common_local_source_1202590843313.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 void func_80010718(void *);
 
 void func_80010620(u16 *arg0) {
@@ -11,3 +11,4 @@ void func_80010620(u16 *arg0) {
         func_80010718(p);
     } while (--count != 0);
 }
+

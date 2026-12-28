@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* fitted from the matched look-alike func_8001263C (100% similar) by autopilot */
 /* fitted from the matched look-alike func_80012418 (100% similar) by autopilot */
 /* fitted from the matched look-alike func_80012320 (100% similar) by autopilot */
@@ -30,3 +30,4 @@ void func_800126B8(void) {
     }
     D_801731C0.value = temp_s1;
 }
+

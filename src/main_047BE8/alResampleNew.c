@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to alResampleNew in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80095AC4 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alResampleNew in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -72,3 +72,4 @@ void alResampleNew(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x2C) = 0;
     M2C_FIELD(arg0, f32 *, 0x18) = 1.0f;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -67,3 +67,4 @@ void func_8002E56C(s16 *arg0, s16 *arg1, void *arg2) {
     *arg0 = var_a3;
     *arg1 = var_a2;
 }
+

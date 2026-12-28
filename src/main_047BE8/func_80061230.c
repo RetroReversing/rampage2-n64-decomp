@@ -1,5 +1,5 @@
-#include "common_local_source_1202590845237.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -36,3 +36,4 @@ void func_80061230(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     sp10[3] = temp_a1;
     func_80061500(sp10, temp_a1, temp_a2, temp_a3);
 }
+

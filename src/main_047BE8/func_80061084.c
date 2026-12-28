@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 extern s32 D_80090B40;
 void func_80060E40(u16 *, s16, s16, s32);
 
@@ -28,3 +28,4 @@ loop_2:
         }
     }
 }
+

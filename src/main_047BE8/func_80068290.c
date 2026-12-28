@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_80015498 in RIDGE RACER 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800544B4 in Supercross (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800315D0 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
@@ -33,3 +33,4 @@ void func_80068290(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     D_80090C38 = arg2;
     D_80090C3C = arg3;
 }
+

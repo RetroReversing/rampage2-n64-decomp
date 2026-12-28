@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_8000F0C0 in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80015830 in ROCKETROBOTONWHEELS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8004B160 in RUGRATSSCAVENGERHUNT (local match library) (matched), with its names changed by decompdecomp */
@@ -133,3 +133,4 @@ Acmd *_pullSubFrame(void *filter, s16 *inp, s16 *outp, s32 outCount, s32 sampleO
     e->delta += outCount;
     return ptr;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_80092B30 in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
 extern u8 *D_80091090[];
 extern u8 D_800C2658[];
@@ -56,3 +56,4 @@ s32 func_8007C060(u8 *arg0, s32 arg1, s32 *arg2) {
     *arg2 = *(s32 *)(*(u32 *)(arg0 + 0xC) | arg1 | 0xA0000000);
     return 0;
 }
+

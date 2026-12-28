@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to __osDevMgrMain in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008B590 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osDevMgrMain in RAZOR FREESTYLE (local match library) (matched), with its names changed by decompdecomp */
@@ -223,3 +223,4 @@ void __osDevMgrMain(void* args) {
         }
     }
 }
+

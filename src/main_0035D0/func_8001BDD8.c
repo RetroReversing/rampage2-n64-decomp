@@ -1,4 +1,5 @@
-#include "common.h"
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 
 void func_8001BE58(u16, s32, void *);
 extern s32 D_80159390;
@@ -17,3 +18,4 @@ void func_8001BDD8(s32 arg0, s8 *arg1) {
         func_8001BE58(x, arg0, p + 0x584);
     } while (0);
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_1202590844010.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -47,3 +47,4 @@ s16 func_8002CDC0(s32 arg0) {
     } while (temp_v0 & 0xFFFF);
     return (s16) (var_a3 - 0x46);
 }
+

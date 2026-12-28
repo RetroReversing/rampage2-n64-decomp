@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_8010E5E8 in Cruis'n USA (matched), with its names changed by decompdecomp */
 /* identical to func_80037958 in Doom64 (matched), with its names changed by decompdecomp */
 /* identical to func_80059758 in OFFROAD (matched), with its names changed by decompdecomp */
@@ -20,3 +20,4 @@ void func_8006ADA8(u8 *arg0, s16 arg1, s16 arg2, u8 arg3, u8 arg4, s32 arg5, s32
         }
     }
 }
+

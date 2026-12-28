@@ -1,5 +1,5 @@
-#include "common_local_source_1202590845435.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 u8 func_80069544(u32 v) {
     u8 buf[12];
     u8 *p;
@@ -19,3 +19,4 @@ u8 func_80069544(u32 v) {
     }
     return o - out;
 }
+

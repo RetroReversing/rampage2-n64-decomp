@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 void func_80060908(void);
 s32 func_80060964(u16, u16);
 
@@ -37,3 +37,4 @@ void func_80060A0C(s32 arg0) {
         } while (i < 3);
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_1202590845307.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_800E61C0 in FIFA: RTWC 98 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006251C in OLYMPIC HOCKEY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_801184E4 in BODY HARVEST (local match library) (matched), with its names changed by decompdecomp */
@@ -27,3 +27,4 @@ extern s8 D_80090E74;
 void func_80064B34(u8 arg0) {
     (*(u8 *)&D_80090E74) = arg0;
 }
+

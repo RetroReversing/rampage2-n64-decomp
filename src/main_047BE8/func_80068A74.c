@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_80051CB4 in Quake (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_8010C2B4 in Cruis'n USA (matched), with its names changed by decompdecomp */
 /* Partial candidate from function #1288490192216 in project #300; rechecked locally. */
@@ -34,3 +34,4 @@ s32 func_80068A74(void *arg0, s32 arg1, s32 arg2) {
     }
     return ret;
 }
+

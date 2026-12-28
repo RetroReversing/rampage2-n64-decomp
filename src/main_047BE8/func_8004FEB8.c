@@ -1,5 +1,5 @@
-#include "common_local_source_1202590844969.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 struct Obj {
     s32 f00;
     s32 f04;
@@ -104,3 +104,4 @@ void func_8004FEB8(void) {
     D_8016A5CA = 3;
     D_801731C0.value = saved;
 }
+

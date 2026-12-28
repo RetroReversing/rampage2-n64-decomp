@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 typedef s32 M2C_UNK;
 M2C_UNK func_80024564(void *);                      /* extern */
 M2C_UNK func_8002461C(void *);                      /* extern */
@@ -15,3 +15,4 @@ void func_800233C4(void *arg0) {
         func_80024564(temp_v0);
     }
 }
+

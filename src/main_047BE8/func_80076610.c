@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_80055550 in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80095420 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000D650 in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -7585,3 +7585,4 @@ void func_80076610 (ALLowPass *lp)
 	lp->fcvec.fccoef[i] = (s16)(fcoef * 16384 );
     }
 }
+

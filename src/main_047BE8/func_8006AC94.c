@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* fitted from the matched look-alike func_8010E4D4 in Cruis'n USA (100% similar) by autopilot */
 /* identical to func_80037844 in Doom64 (matched), with its names changed by decompdecomp */
 /* identical to func_80059644 in OFFROAD (matched), with its names changed by decompdecomp */

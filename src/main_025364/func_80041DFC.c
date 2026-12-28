@@ -1,5 +1,5 @@
-#include "common_local_source_1202590844571.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 typedef struct {
     /* 0x00 */ u8 pad00[0x04];
     /* 0x04 */ s16 x4;
@@ -63,3 +63,4 @@ void func_80041DFC(void) {
         p++;
     } while (--i != 0);
 }
+

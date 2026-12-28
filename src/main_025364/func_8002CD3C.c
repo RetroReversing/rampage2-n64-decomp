@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 extern u16 D_80159210;
 extern char *volatile D_801731C0;
 
@@ -27,3 +27,4 @@ void func_8002CD3C(char *arg0) {
     }
     *(s16 *)(D_801731C0 + 0x14) = v;
 }
+

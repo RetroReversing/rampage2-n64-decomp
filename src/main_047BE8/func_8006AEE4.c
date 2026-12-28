@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_80063DEC in Virtual Pool 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000EF98 in NBA IN THE ZONE 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8002B360 in WWF No Mercy (local match library) (matched), with its names changed by decompdecomp */
@@ -15,3 +15,4 @@ extern s32 D_80090E78;
 void func_8006AEE4(s32 arg0) {
     D_80090E78 = arg0;
 }
+

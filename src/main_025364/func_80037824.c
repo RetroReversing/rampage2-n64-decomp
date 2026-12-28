@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 extern char D_80153F94[];
 
 void func_80037824(void *arg0) {
@@ -20,3 +20,4 @@ void func_80037824(void *arg0) {
     *(char **)((s8 *)arg0 + 0x14) = p;
     *(u16 *)((s8 *)arg0 + 4) = i;
 }
+

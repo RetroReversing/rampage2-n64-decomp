@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0x70];
     void *unk70;
@@ -63,3 +63,4 @@ Ret *func_8000CAC4(s32 arg0, Arg1 *arg1, Arg2 *arg2) {
     }
     return ret;
 }
+

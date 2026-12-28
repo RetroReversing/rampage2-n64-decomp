@@ -1,5 +1,5 @@
-#include "common_local_source_1202590844620.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 s32 func_80027338(void);
 extern void *D_801731C0;
 extern s32 D_8018CF84;
@@ -51,3 +51,4 @@ void func_800437C8(void) {
         *(u16 *)((u8 *)temp_s0 + 0x184) = 1U;
     }
 }
+

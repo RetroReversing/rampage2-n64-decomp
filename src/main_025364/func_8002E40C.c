@@ -1,5 +1,5 @@
-#include "common_local_source_1202590844041.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 void func_8002E6C0(void *); /* matched callee */
 extern u16 D_800D46A8;
 extern void *D_801731C0;
@@ -30,3 +30,4 @@ block_6:
     }
     func_8002E6C0(arg0);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_80094640 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSynAddPlayer in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800A0380 in RAZOR FREESTYLE (local match library) (matched), with its names changed by decompdecomp */
@@ -56,3 +56,4 @@ void alSynAddPlayer(void *arg0, void *arg1) {
     M2C_FIELD(arg0, M2C_UNK **, 0) = arg1;
     func_80076180(temp_v0);
 }
+

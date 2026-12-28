@@ -1,5 +1,5 @@
-#include "common_local_source_1202590845191.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 extern s32 D_800D5A30[];
 
 void func_8005E06C(s32);
@@ -27,3 +27,4 @@ void func_8005EEEC(s32 arg0) {
         }
     }
 }
+

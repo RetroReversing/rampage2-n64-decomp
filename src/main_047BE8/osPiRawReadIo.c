@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to osPiRawReadIo in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osPiRawReadIo in Re-Volt (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osPiRawReadIo in Resident Evil II (local match library) (matched), with its names changed by decompdecomp */

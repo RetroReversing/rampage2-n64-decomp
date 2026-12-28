@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_80080D8C in MK_MYTHOLOGIES (matched), with its names changed by decompdecomp */
 /* identical to func_8010953C in Cruis'n USA (matched), with its names changed by decompdecomp */
 /* identical to func_8003255C in Doom64 (local match library) (matched), with its names changed by decompdecomp */
@@ -38,3 +38,4 @@ void func_800659AC(void) {
     func_800692F4(sp18, 0x14);
     func_800659E8(sp2C, sp18);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* its saved C fitted to the target by autopilot */
 extern u8 *volatile D_801731C0;
 extern u8 D_800967AC[], D_80096BB4[], D_800A2E24[], D_800A3124[];

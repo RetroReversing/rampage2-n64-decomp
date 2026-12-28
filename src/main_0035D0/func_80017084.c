@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 extern struct { void *value; } D_801731C0;
 extern void *D_801731DC;
 void *func_800306EC(void);
@@ -24,3 +24,4 @@ void func_80017084(void *arg0, s32 *arg1) {
     }
     D_801731C0.value = temp_s2;
 }
+

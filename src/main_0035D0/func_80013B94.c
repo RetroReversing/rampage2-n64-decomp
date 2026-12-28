@@ -1,5 +1,5 @@
-#include "common_local_source_1202590843378.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 extern u8 *D_801731C0[];
 extern char D_80153F94[];
 extern char D_8009D150[];
@@ -65,3 +65,4 @@ void func_80013B94(Arg0 *arg0) {
     }
     D_801731C0[0] = saved;
 }
+

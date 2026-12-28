@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_800949D0 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSynSetPan in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800A0700 in RAZOR FREESTYLE (local match library) (matched), with its names changed by decompdecomp */
@@ -97,3 +97,4 @@ void alSynSetPan(void *synth, void *voice, s32 pan)
     }
   }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to _decodeChunk in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800972FC in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _decodeChunk in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -7989,3 +7989,4 @@ _a->words.w1 = (unsigned int)(  ((u32)( filter->state )&0x1FFFFFFF)  );
 
     return cmd;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_80055C08 in OFFROAD (matched), with its names changed by decompdecomp */
 typedef struct { u8 pad[0x18]; void (*fn)(void *); } VT;
 typedef struct { u8 pad0[0x10]; u8 type; u8 pad1[0x17]; s32 off; u8 pad2[0x24]; } Obj;
@@ -48,3 +48,4 @@ s32 func_80067258(s32 arg0, s32 arg1) {
     func_8006889C();
     return func_80067510(arg0);
 }
+

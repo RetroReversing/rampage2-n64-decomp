@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to __osInsertTimer in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008E4E0 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osInsertTimer in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -75,3 +75,4 @@ OSTime __osInsertTimer(OSTimer* t) {
     __osRestoreInt(savedMask);
     return tim;
 }
+

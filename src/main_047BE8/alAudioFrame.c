@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to alAudioFrame in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80094F9C in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alAudioFrame in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -4367,3 +4367,4 @@ Acmd *alAudioFrame(Acmd *cmdList, s32 *cmdLen, s16 *outBuf, s32 outLen)
 
     return cmdlEnd;
 }
+

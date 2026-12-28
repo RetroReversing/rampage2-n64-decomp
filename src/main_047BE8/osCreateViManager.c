@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to osCreateViManager in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008E910 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osCreateViManager in Mega Man 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -194,3 +194,4 @@ void osCreateViManager(OSPri pri) {
         osSetThreadPri(0 , old_pri);
     }
 }
+

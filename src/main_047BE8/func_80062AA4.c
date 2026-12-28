@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_8004BCE4 in Quake (matched), with its names changed by decompdecomp */
 /* identical to func_8007DE84 in MK_MYTHOLOGIES (matched), with its names changed by decompdecomp */
 /* identical to func_80089984 in MortalKombatTrilogy (matched), with its names changed by decompdecomp */
@@ -47,3 +47,4 @@ s32 func_80062AA4(void) {
     }
     return var_v1;
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_1202590844443.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* draft from the matched look-alike func_8003E2C4 (100% similar), tried by autopilot */
 /* identical to func_8013ACE4 in NBA JAM 2000 (matched), with its names changed by decompdecomp */
 /* identical to func_8001A304 in NBA JAM 99 (matched), with its names changed by decompdecomp */
@@ -23,3 +23,4 @@ s32 func_8007DEC0();
 void func_8003CB7C(s32 arg0) {
     func_8007DEC0(arg0, 0, 32);
 }
+

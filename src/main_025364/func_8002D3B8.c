@@ -1,5 +1,5 @@
-#include "common_local_source_1202590844021.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 void func_8000AA30(void *);
 extern void *D_801731C0;
 
@@ -32,3 +32,4 @@ block_10:
     *(s32 *)((s8 *)D_801731C0 + 0x10) = (s32) (diff >= 0 ? 0x18000 : -0x18000);
     return 0;
 }
+

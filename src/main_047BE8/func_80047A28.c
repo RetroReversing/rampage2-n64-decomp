@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 void func_80046F70(void *, s32 *);
 void func_80047AE8(void *);
 extern s32 D_8008BB84;
@@ -35,3 +35,4 @@ void func_80047A28(void *arg0) {
     *(s32 *)((s8 *)arg0 + 0x100) = 0;
     func_80046F70(arg0, var_a1);
 }
+

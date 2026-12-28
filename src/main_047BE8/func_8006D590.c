@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_800567D0 in Quake (matched), with its names changed by decompdecomp */
 /* identical to func_80088970 in MK_MYTHOLOGIES (matched), with its names changed by decompdecomp */
 /* identical to func_80110DC0 in Cruis'n USA (matched), with its names changed by decompdecomp */

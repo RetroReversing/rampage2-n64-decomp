@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_80081148 in MK_MYTHOLOGIES (matched), with its names changed by decompdecomp */
 /* identical to func_80054718 in OFFROAD (matched), with its names changed by decompdecomp */
 /* identical to func_80030304 in STAR WARS EP1 RACER (matched), with its names changed by decompdecomp */
@@ -33,3 +33,4 @@ M2C_UNK func_80065C58(int, M2C_UNK, M2C_UNK);            /* extern */
 void func_80065D68(int __reuse_arg0) {
     func_80065C58(__reuse_arg0, 0, 0);
 }
+

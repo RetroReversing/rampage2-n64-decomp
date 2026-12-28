@@ -1,4 +1,5 @@
-#include "common_local_source_1202590843396.h"
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 
 typedef struct {
     s32 f0;
@@ -108,3 +109,4 @@ u16 func_80015304(s32 arg0, u16 arg1, u16 arg2, s16 arg3, s16 arg4) {
     D_801731C0 = saved;
     return i;
 }
+

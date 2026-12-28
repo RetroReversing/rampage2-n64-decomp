@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to __osPfsGetOneChannelData in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80089CC4 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osPfsGetOneChannelData in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -81,3 +81,4 @@ void __osPfsGetOneChannelData(s32 arg0, void *arg1) {
         M2C_FIELD(arg1, u8 *, 2) = __repair_channel.bytes[5];
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to osViSetEvent in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008ED80 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osViSetEvent in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -96,3 +96,4 @@ void osViSetEvent(s32 mq, s32 msg, s16 retraceCount) {
     M2C_FIELD(D_800925A4, s16 *, 2) = retraceCount;
     __osRestoreInt(saved);
 }
+

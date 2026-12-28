@@ -1,4 +1,5 @@
-#include "common.h"
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 
 typedef struct { u8 pad[0x10]; s32 f10; u8 pad2[4]; s16 f18; } S1C0;
 typedef struct { u8 pad[0x5A]; u16 f5A; } SArg;
@@ -26,3 +27,4 @@ void func_80039730(SArg *arg0) {
         }
     }
 }
+

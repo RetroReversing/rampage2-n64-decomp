@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to osYieldThread in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80084F90 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osYieldThread in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -57,3 +57,4 @@ void osYieldThread(void)
   func_800759DC(&__osRunQueue, 2);
   __osRestoreInt(saved);
 }
+

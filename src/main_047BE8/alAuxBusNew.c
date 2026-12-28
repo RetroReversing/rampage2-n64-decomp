@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to alAuxBusNew in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80095B50 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alAuxBusNew in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -58,3 +58,4 @@ void alAuxBusNew(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x18) = arg2;
     M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
 }
+

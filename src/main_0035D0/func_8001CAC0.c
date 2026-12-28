@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 typedef struct Obj {
     u8 pad0[0x8];
     u16 f8;
@@ -50,3 +50,4 @@ void func_8001CAC0(void *arg0, Obj *arg1) {
         D_801731B4 = 0xD;
     }
 }
+

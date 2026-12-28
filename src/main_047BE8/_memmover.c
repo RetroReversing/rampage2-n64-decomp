@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_800160B0 in Rayman 2 (matched), with its names changed by decompdecomp */
 /* identical to _memmover in MORTAL KOMBAT 4 (matched), with its names changed by decompdecomp */
 /* identical to func_80089390 in monopoly (matched), with its names changed by decompdecomp */
@@ -21,3 +21,4 @@ void *_memmover(void *dstBase, u8 *srcBase, u32 size) {
     }
     return dstBase;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to findMemCardFile in MK_MYTHOLOGIES (matched), with its names changed by decompdecomp */
 /* identical to findMemCardFile in RUGRATS IN PARIS (matched), with its names changed by decompdecomp */
 /* Partial candidate from function #1430224110472 in project #333; rechecked locally. */
@@ -8,3 +8,4 @@ s32 osPfsFindFile(void *, u16, u32, u8 *, u8 *, s32 *); /* matched callee */
 /* Looks up a memory pack file by company code, game code, name and extension through osPfsFindFile. */ void findMemCardFile(void *pfs, s32 companyCode, u32 gameCode, u8 *gameName, u8 *extName, s32 *fileNo) {
     osPfsFindFile(pfs, companyCode & 0xFFFF, gameCode, gameName, extName, fileNo);
 }
+

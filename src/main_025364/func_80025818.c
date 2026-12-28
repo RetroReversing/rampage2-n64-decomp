@@ -1,5 +1,5 @@
-#include "common_local_source_1202590843894.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 typedef struct {
     u16 f0;
     u16 f2;
@@ -35,3 +35,4 @@ Rec *func_80025818(Rec *arg0) {
     }
     return ret;
 }
+

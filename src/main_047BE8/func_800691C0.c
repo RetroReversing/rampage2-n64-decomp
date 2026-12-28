@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_8013F180 in RAMPAGE (matched), with its names changed by decompdecomp */
 /* identical to func_80052400 in Quake (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800845A0 in MK_MYTHOLOGIES (local match library) (matched), with its names changed by decompdecomp */
@@ -15,3 +15,4 @@ void func_800691C0(u8 *arg0, u8 *arg1, s32 arg2) {
         *arg0++ = *arg1++;
     }
 }
+

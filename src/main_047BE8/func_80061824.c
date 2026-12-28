@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_8004AA74 in Quake (matched), with its names changed by decompdecomp */
 /* identical to func_8007CC04 in MK_MYTHOLOGIES (matched), with its names changed by decompdecomp */
 /* identical to func_80000484 in NBA HANGTIME (matched), with its names changed by decompdecomp */
@@ -27,3 +27,4 @@ s32 func_80061824(s32 arg0, s32 arg1, s32 arg2) {
     osRecvMesg(&D_800CE848, &sp2C, 1);
     return arg2;
 }
+

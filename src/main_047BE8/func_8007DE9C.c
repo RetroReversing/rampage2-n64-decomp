@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_800161FC in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8005F6CC in Starshot (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8002FF1C in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -28,3 +28,4 @@ M2C_UNK memmove(M2C_UNK, s32);                /* extern */
 /* Calls memmove with its two arguments swapped: the first parameter is the source and the second is the destination. */ void func_8007DE9C(s32 src, M2C_UNK dst) {
     memmove(dst, src);
 }
+

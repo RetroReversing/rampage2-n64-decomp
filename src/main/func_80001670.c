@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 char *func_80001670(char *arg0, s32 arg1, s32 arg2) {
     s32 tmp[8];
     s32 n;
@@ -23,3 +23,4 @@ char *func_80001670(char *arg0, s32 arg1, s32 arg2) {
     }
     return ret;
 }
+

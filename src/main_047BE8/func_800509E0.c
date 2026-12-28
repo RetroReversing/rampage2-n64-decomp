@@ -1,5 +1,5 @@
-#include "common_local_source_1202590844981.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 u32 func_80001334(u32);
 void *func_80023E44(void);
 void *func_800306EC(void);
@@ -61,3 +61,4 @@ void func_800509E0(void) {
     temp_v0_2->m6C |= 0x10;
     func_8005E750(temp_v0_2);
 }
+

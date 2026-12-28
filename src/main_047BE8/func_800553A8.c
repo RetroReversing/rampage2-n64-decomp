@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 void *func_80023E44();
 void *func_800306EC();
@@ -77,3 +77,4 @@ do {
         M2C_FIELD(D_801731C0, s8 *, 0x4D) = 0;
     } if (i < 3) { goto loop_0; }
 }
+

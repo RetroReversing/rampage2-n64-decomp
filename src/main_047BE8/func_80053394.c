@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 extern s16 D_80173298;
 extern s16 D_800DE300;
 extern void *D_801731DC;
@@ -96,3 +96,4 @@ s32 func_80053394(void) {
     }
     return 1;
 }
+

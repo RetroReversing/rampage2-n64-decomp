@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 void func_80032E0C(void *arg0) {
     u16 v;
 
@@ -27,3 +27,4 @@ void func_80032E0C(void *arg0) {
     }
     *(u16 *)((u8 *)arg0 + 8) = v;
 }
+

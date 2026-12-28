@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_800519DC in Quake (matched), with its names changed by decompdecomp */
 /* identical to func_80005930 in PIAZZA STRIKEZONE (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_80083B7C in MK_MYTHOLOGIES (matched), with its names changed by decompdecomp */
@@ -28,3 +28,4 @@ void func_8006879C(void) {
         D_800CE950();
     }
 }
+

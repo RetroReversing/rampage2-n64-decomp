@@ -1,5 +1,5 @@
-#include "common_local_source_1202590843875.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 extern s16 D_8017321A;
 
 s32 func_80024CB0(void) {
@@ -15,3 +15,4 @@ s32 func_80024CB0(void) {
     D_8017321A = 0;
     return 0;
 }
+

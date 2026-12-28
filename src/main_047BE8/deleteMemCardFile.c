@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_80001B6C in MK_MYTHOLOGIES (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_80028948 in RUGRATS IN PARIS (matched), with its names changed by decompdecomp */
 /* Partial candidate from function #1284195221538 in project #299; rechecked locally. */
@@ -26,3 +26,4 @@ s32 osPfsDeleteFile();
 void deleteMemCardFile(s32 arg0, void *arg1) {
     osPfsDeleteFile(arg0, M2C_FIELD(arg1, u16 *, 8), M2C_FIELD(arg1, s32 *, 4), arg1 + 0xE, arg1 + 0xA);
 }
+

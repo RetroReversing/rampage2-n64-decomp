@@ -1,5 +1,5 @@
-#include "common_local_source_1202590844593.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad00[0x0C];
     s32 x0C;
@@ -48,3 +48,4 @@ void func_800429B0(void) {
         D_801731C0[0]->x44 = D_801731C0[0]->x5C[1];
     }
 }
+

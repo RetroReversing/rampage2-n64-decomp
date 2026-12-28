@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 extern s32 D_800D46C4;
 extern u16 D_801203E4;
 extern u32 D_801593A0;
@@ -30,3 +30,4 @@ void func_80050794(void) {
     }
     D_800D46C4 = var_a2;
 }
+

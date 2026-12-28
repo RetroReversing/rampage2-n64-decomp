@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_80076F44 in RALLY CHALLENGE (matched), with its names changed by decompdecomp */
 /* identical to func_800DB2A4 in World Cup 98 (matched), with its names changed by decompdecomp */
 /* identical to func_80052E44 in Fighting Force (matched), with its names changed by decompdecomp */
@@ -10,3 +10,4 @@ s32 func_8005F220();
 void func_8005F340(s32 arg0) {
     func_8005F220(arg0, 0);
 }
+

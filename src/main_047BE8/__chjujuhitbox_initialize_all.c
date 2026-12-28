@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to __chjujuhitbox_initialize_all in MK_MYTHOLOGIES (matched), with its names changed by decompdecomp */
 /* identical to __chjujuhitbox_initialize_all in OFFROAD (matched), with its names changed by decompdecomp */
 /* identical to func_8018E198 in BLADES OF STEEL '99 (matched), with its names changed by decompdecomp */
@@ -33,3 +33,4 @@ M2C_UNK func_800629A8();                            /* extern */
 void __chjujuhitbox_initialize_all(s32 arg0, M2C_UNK arg1) {
     func_800629A8();
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_1202590845210.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 extern void *D_80173EF0;
 
 void func_8005F7E0(s32 arg0, s32 arg1) {
@@ -33,3 +33,4 @@ void func_8005F7E0(s32 arg0, s32 arg1) {
     *(s32 *)temp_a0_3 = 0xFA000000;
     *(s32 *)((char *)temp_a0_3 + 4) = r_shift | ((var_a2 & 0xFF) << 0x10) | ((var_a3 & 0xFF) << 8) | (arg1 & 0xFF);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 typedef struct {
     s16 unk0;
     s16 unk2;
@@ -60,3 +60,4 @@ void func_8000E71C(Obj *arg0) {
     func_800104B0(p1->unk2, item);
     arg0->unk2A++;
 }
+

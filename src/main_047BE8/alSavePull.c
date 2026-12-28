@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_80010B40 in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80016F80 in ROCKETROBOTONWHEELS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8004C8A0 in RUGRATSSCAVENGERHUNT (local match library) (matched), with its names changed by decompdecomp */
@@ -7523,3 +7523,4 @@ Acmd *alSavePull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset,
     {	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = ((unsigned int) (((unsigned int)( 6  ) & ((0x01 << (  8 )) - 1)) << (  24 ))) ;	_a->words.w1 = (unsigned int)(  f->dramout );	} ;
     return ptr;
 }
+

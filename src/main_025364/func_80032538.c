@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 extern void func_80031F94(void *);
 
 void func_80032538(char *arg0) {
@@ -16,3 +16,4 @@ void func_80032538(char *arg0) {
         func_80031F94(p);
     }
 }
+

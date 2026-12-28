@@ -1,5 +1,5 @@
-#include "common_local_source_1202590845132.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 s32 findMemCardFile(void *, s32, u32, u8 *, u8 *, s32 *);
 s32 func_8005C0A4(void *, s32, u32, u8 *, u8 *, s32 *);
 s32 func_8005C38C(void *, s32 *, s32);
@@ -94,3 +94,4 @@ s32 func_8005D71C(s32 arg0) {
         }
     }
 }
+

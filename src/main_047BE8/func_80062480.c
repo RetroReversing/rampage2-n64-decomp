@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* fitted from the matched look-alike func_80106014 in Cruis'n USA (100% similar) by autopilot */
 /* fitted from the matched look-alike func_80050E30 in OFFROAD (100% similar) by autopilot */
 typedef struct ALLink_s { struct ALLink_s *next; struct ALLink_s *prev; } ALLink;
@@ -46,3 +46,4 @@ void func_80062480(void) {
     D_80090BE4 = 0;
     D_80090BE0++;
 }
+

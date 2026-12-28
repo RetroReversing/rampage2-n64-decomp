@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 s32 func_800322E0(void *arg0, void *arg1) {
     u16 expected;
 
@@ -39,3 +39,4 @@ s32 func_800322E0(void *arg0, void *arg1) {
     }
     return 0;
 }
+

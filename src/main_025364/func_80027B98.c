@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 static __inline__ s32 __repair_inline(s32 a) { return a; }
 
 s32 func_8001F310(s32);
@@ -47,3 +47,4 @@ void func_80027B98(void) {
         } while (var_s0 < (s32) D_80159210);
     }
 }
+

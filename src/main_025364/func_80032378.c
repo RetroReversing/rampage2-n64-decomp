@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 s16 func_80032378(void *arg0, s32 arg1) {
     if (arg1 != 0) {
         u16 v = *(u16 *)((s8 *)arg0 + 6);
@@ -12,3 +12,4 @@ s16 func_80032378(void *arg0, s32 arg1) {
     }
     return 0;
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_1202590845102.h"
-
+#include "decompdecomp_sync_a9c510078a7258fe2561.h"
+#line 1 "func.c"
 /* identical to main in MK_MYTHOLOGIES (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 void osStartThread(void *); /* matched callee */
@@ -14,3 +14,4 @@ void main(void) {
     osCreateThread(D_800C2718, 1, &func_8005C44C, 0, D_800C2CD0, 0);
     osStartThread(D_800C2718);
 }
+

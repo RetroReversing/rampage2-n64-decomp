@@ -1,5 +1,5 @@
-#include "common_local_source_1202590844542.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 void *func_8005F340(s32);
 void func_80040CD8(s32, void *);
 void func_80040EEC(s32, void *);
@@ -45,3 +45,4 @@ block_5:
     *(u16 *)((u8 *)arg0 + 0x28) = 0U;
     D_801731C0.value = temp_s3;
 }
+

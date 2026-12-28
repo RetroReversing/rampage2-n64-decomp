@@ -1,5 +1,5 @@
-#include "common_local_source_1202590842948.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 typedef s32 M2C_UNK;
 
 void func_800028C8(s16, s16, u16);

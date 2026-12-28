@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 typedef struct {
     u16 unk0;
     u8 pad2[0xE];
@@ -34,3 +34,4 @@ void func_8001FD04(Obj1FD04 *arg0) {
         }
     }
 }
+

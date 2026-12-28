@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to AudioHeap_ApplySampleBankCache in MK_MYTHOLOGIES (matched), with its names changed by decompdecomp */
 /* identical to AudioHeap_ApplySampleBankCache in OFFROAD (matched), with its names changed by decompdecomp */
 /* identical to func_8017E974 in NBA IN THE ZONE '99 (matched), with its names changed by decompdecomp */
@@ -34,3 +34,4 @@ M2C_UNK func_80064078(M2C_UNK, s32);                /* extern */
 void AudioHeap_ApplySampleBankCache(s32 arg0) {
     func_80064078(1, arg0);
 }
+

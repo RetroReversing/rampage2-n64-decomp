@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 typedef struct {
     s32 unk0;
     s32 unk4;
@@ -31,3 +31,4 @@ search:
     }
     return -1;
 }
+

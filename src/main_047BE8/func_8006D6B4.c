@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 s32 func_8006D510(s32);
 extern s32 D_800D11E0;
 s32 func_8006D6B4(s32 var_s1)
@@ -31,3 +31,5 @@ s32 func_8006D6B4(s32 var_s1)
   }
   return sp28;
 }
+
+

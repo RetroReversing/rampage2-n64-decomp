@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 extern u8 *D_801731C0[];
 
 void func_8004593C(void) {
@@ -13,3 +13,4 @@ void func_8004593C(void) {
     *(s32 *)(p + 0x100) = 0;
     *(s32 *)(p + 0x104) = 0;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_8008F680 in ROAD RASH 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80002820 in Virtual Pool 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001A2C0 in NBA IN THE ZONE 2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -43,3 +43,4 @@ s32 func_800763D0(void *arg0) {
     }
     return M2C_FIELD(var_a0, s32 *, 4);
 }
+

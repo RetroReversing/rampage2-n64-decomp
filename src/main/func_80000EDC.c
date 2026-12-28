@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 func_80000F80(s32);                             /* extern */
 extern u16 D_80169756[];
@@ -23,3 +23,4 @@ void func_80000EDC(void) {
     }
     D_80169756[0] -= var_a0;
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_1202590845243.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 void func_800612F8(s32);
 void func_80061374(s32);
 
@@ -67,3 +67,4 @@ void func_80061500(Arg *arg0) {
         i++;
     } while (i < 3);
 }
+

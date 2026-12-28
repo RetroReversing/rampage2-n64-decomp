@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_8004B908 in Milos_Astro_Lanes (matched), with its names changed by decompdecomp */
 /* identical to func_80043CFC in PUZZLE LEAGUE N64 (matched), with its names changed by decompdecomp */
 /* identical to func_801D86DC in HYDRO THUNDER (matched), with its names changed by decompdecomp */
@@ -24,3 +24,4 @@ extern char D_8008C4B4[];
 void func_80048A98(s32 arg0) {
     func_80046F70(arg0, D_8008C4B4);
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_1202590845103.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 typedef struct {
     u32 w[20];
 } ViMode;
@@ -45,3 +45,4 @@ void func_8005C44C(void) {
     for (;;) {
     }
 }
+

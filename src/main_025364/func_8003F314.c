@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 void func_8003F408(void *arg0);
 void func_8003F438(void *arg0);
 extern s32 D_801731A0;
@@ -40,3 +40,4 @@ not_one:
         func_8003F438(arg0);
     }
 }
+

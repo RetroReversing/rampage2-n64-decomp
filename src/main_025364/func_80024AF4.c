@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_80071F84 in RALLY CHALLENGE (matched), with its names changed by decompdecomp */
 /* identical to func_801C09C4 in NBA SHOWTIME (matched), with its names changed by decompdecomp */
 /* identical to func_8001C444 in NHL_BREAKAWAY_98 (matched), with its names changed by decompdecomp */

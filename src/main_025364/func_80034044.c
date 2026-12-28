@@ -1,5 +1,5 @@
-#include "common_local_source_1202590844197.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 u16 func_80037DDC(s32, void *);
 extern s32 D_800A0BB4;
 extern void *D_801731C0[];
@@ -24,3 +24,4 @@ void func_80034044(void *arg0) {
         func_80037DDC((s32)&D_800A0BB4, D_801731C0[0]);
     }
 }
+

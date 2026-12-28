@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to osCreateMesgQueue in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800856C0 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osCreateMesgQueue in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -92,3 +92,4 @@ void osCreateMesgQueue(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x10) = arg2;
     M2C_FIELD(arg0, s32 *, 0x14) = arg1;
 }
+

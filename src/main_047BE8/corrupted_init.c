@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to corrupted_init in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80012E8C in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to corrupted_init in Re-Volt (local match library) (matched), with its names changed by decompdecomp */
@@ -97,3 +97,4 @@ s32 corrupted_init(OSPfs* pfs, __OSInodeCache* cache) {
     }
     return 0;
 }
+

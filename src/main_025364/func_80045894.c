@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 extern struct {
     u8 pad0[0x10];
     s32 unk10;
@@ -38,3 +38,4 @@ done:
     *(u16 *)(p + 0x5A) = 2;
     D_801731C0->unk44 = b;
 }
+

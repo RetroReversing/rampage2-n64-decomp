@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_800162C0 in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800A7BA0 in RAZOR FREESTYLE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800A3420 in Mega Man 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -22,3 +22,4 @@ void func_8007DEC0(void *dst, s32 value, s32 size);
 
 /* Fill size bytes at dst with the low byte of value. */
 void func_8007DF60(void *dst, s32 size, s32 value) { func_8007DEC0(dst, value, size); }
+

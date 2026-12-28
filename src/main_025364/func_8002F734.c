@@ -1,5 +1,5 @@
-#include "common_local_source_1202590844063.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 u16 *func_8003DBCC();
 extern char D_80083D50[];
 extern char D_80088840[];
@@ -37,3 +37,4 @@ s32 func_8002F734(void) {
     }
     return 0xB;
 }
+

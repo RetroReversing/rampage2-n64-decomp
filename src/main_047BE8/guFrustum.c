@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to guFrustum in RUGRATS IN PARIS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guFrustum in V-RALLY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guFrustum in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
@@ -36,3 +36,4 @@ void guFrustum(long *m, float left, float right, float bottom, float top, float 
     }
     guMtxF2L(mf, m);
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_1202590844598.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 extern struct { void * value; } D_801731C0;
 s32 func_800306EC(void);
@@ -30,3 +30,4 @@ void func_80042F1C(void) {
     M2C_FIELD(D_801731C0.value, u16 *, 0x22) = (u16) (M2C_FIELD(D_801731C0.value, u16 *, 0x22) | (M2C_FIELD(temp_s1, u16 *, 0x22) & 0x10));
     D_801731C0.value = temp_s1;
 }
+

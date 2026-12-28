@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -29,3 +29,4 @@ typedef struct {
 void func_8003B480(s32 arg0) {
     (((Rec_func_8003B480_D_801731C0 *) D_801731C0)->m8C) = (u16) *((u16 *)((s8 *)&D_80085874 + ((arg0 & 0xFFFF) * 2)));
 }
+

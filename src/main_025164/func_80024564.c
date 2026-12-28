@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((char *)(expr) + (offset)))
 void func_80024394(void);
 extern void *D_80120120;
@@ -50,3 +50,4 @@ void func_80024564(void *arg0) {
         ((__repair_record_arg0*)arg0)->field_4 = temp_v0;
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_8000FF60 in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alFxPull in ROCKETROBOTONWHEELS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8004BCC0 in RUGRATSSCAVENGERHUNT (local match library) (matched), with its names changed by decompdecomp */
@@ -146,3 +146,4 @@ Acmd *alFxPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p)
     aDMEMMove(ptr++, output, 0x6C0, outCount << 1);
     return ptr;
 }
+

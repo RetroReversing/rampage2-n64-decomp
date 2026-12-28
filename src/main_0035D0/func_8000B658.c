@@ -1,5 +1,5 @@
-#include "common_local_source_1202590843204.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 void *func_80023E44(void);
 void *func_800306EC(void);
 void *func_8003DBCC(void *);
@@ -46,3 +46,4 @@ void func_8000B658(void) {
         ptr++;
     } while (--count);
 }
+

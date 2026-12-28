@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to __osResetGlobalIntMask in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008C4D0 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osResetGlobalIntMask in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -48,3 +48,4 @@ void __osResetGlobalIntMask(s32 mask) {
     D_80092280 &= ~mask | 0x401;
     __osRestoreInt(saved);
 }
+

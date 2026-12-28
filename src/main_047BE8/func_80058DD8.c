@@ -1,5 +1,5 @@
-#include "common_local_source_1202590845073.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -26,3 +26,4 @@ void func_80058DD8(void) {
     func_800010CC("THERE IS NO CONTROLLER PAK", 0xC8, 0x5A, 1, (s32) D_80155524, &D_80080F20, 0, 0x400);
     func_800010CC("INSERTED IN CONTROLLER 1", 0xC8, 0x78, 1, (s32) D_80155524, &D_80080F20, 0, 0x400);
 }
+

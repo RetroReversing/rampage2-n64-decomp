@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to __osContDataCrc in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80086C0C in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osContDataCrc in RAZOR FREESTYLE (local match library) (matched), with its names changed by decompdecomp */
@@ -76,3 +76,4 @@ u8 __osContDataCrc(u8 *data)
 
     return crc;
 }
+

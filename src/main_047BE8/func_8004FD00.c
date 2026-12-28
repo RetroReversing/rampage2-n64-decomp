@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 extern s32 func_8004C86C(s32, s32);
 extern s32 func_8004FC9C(void);
 extern s32 func_8004FE30(void);
@@ -68,3 +68,4 @@ after_17:
         }
     }
 }
+

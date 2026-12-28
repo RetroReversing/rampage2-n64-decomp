@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_8001A060 in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80003A90 in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009EF70 in RAZOR FREESTYLE (local match library) (matched), with its names changed by decompdecomp */
@@ -3583,3 +3583,4 @@ int	bits, exponent;
 
 	return ( zero.f );
 }
+

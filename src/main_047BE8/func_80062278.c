@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_80050C28 in OFFROAD (matched), with its names changed by decompdecomp */
 typedef struct ALLink_s { struct ALLink_s *next; struct ALLink_s *prev; } ALLinkX;
 typedef struct { ALLinkX node; u32 startAddr; u32 lastFrame; char *ptr; } DMABufX;
@@ -72,3 +72,4 @@ s32 func_80062278(s32 addr, s32 len, void *state)
     osPiStartDma(&D_800CE840[D_80090BE4++], 1, 0, (u32)addr, foundBuffer, D_80090C80, D_800CE828);
     return osVirtualToPhysical(foundBuffer) + delta;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 s32 func_80015304(void *, u16, s32, s32, s32);
 s32 func_8004C86C(u16, s32);
 extern s32 D_80158BA4;
@@ -36,3 +36,4 @@ exit_set:
     *(u16 *)((s8 *)temp_s0 + 0x2A) = 4;
     *(s16 *)((s8 *)temp_s0 + 0x1C) = 4;
 }
+

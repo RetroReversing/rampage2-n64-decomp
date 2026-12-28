@@ -1,5 +1,5 @@
-#include "common_local_source_1202590843713.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 s32 func_8001D8CC(void *arg0, void *arg1);
 void func_8001D9A0(void *arg0, void *arg1);
 void func_8000CD10(u32 arg0, void *arg1);
@@ -89,3 +89,4 @@ s32 func_8001D744(void *arg0) {
     } while (--(*loop_cnt) != 0);
     return 0;
 }
+

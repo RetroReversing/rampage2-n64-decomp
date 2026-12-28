@@ -1,5 +1,5 @@
-#include "common_local_source_1202590843842.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_80008668 in MK_MYTHOLOGIES (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -25,3 +25,4 @@ extern M2C_UNK D_80120120;
 s32 func_80023AE0(void) {
     return func_80023B30(&D_80120120) & 0xFFFF;
 }
+

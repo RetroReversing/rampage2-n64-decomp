@@ -1,5 +1,5 @@
-#include "common_local_source_1202590842970.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
 s16 func_8003F1F0(s16, s16);
@@ -27,3 +27,4 @@ s32 func_80002F38(void) {
     D_80173218 = 0;
     return 0;
 }
+

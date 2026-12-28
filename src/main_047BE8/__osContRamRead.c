@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* fitted from the matched look-alike __osContRamRead in Asteroids Hyper 64 (92% similar) by autopilot */
 typedef struct {
     u8 dummy;

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 extern void *D_80120120;
 
 s32 func_80054E2C(s32 arg0, s32 arg1) {
@@ -26,3 +26,4 @@ s32 func_80054E2C(s32 arg0, s32 arg1) {
     }
     return found;
 }
+

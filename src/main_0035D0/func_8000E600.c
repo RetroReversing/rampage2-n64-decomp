@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 s32 func_800104B0();
 typedef struct { s16 unk0; s16 unk2; } Entry;
 extern Entry D_80084E10[];
@@ -55,3 +55,4 @@ void func_8000E600(void *arg0) {
     *(u16 *)((s8 *)arg0 + 0x36) = (u16)(temp_s5 + 1);
     D_801731C0 = temp_s6;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 void func_800338F0(void);
 void func_80037DDC(void *, void *);
 extern u8 D_800A0D00[];
@@ -24,3 +24,4 @@ void func_800336E4(u8 *arg0) {
         func_80037DDC(D_800A0D00, D_801731C0[0]);
     }
 }
+

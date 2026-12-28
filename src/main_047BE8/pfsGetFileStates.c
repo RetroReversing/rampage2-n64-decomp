@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to pfsGetFileStates in MK_MYTHOLOGIES (matched), with its names changed by decompdecomp */
 /* identical to pfsGetFileStates in RUGRATS IN PARIS (matched), with its names changed by decompdecomp */
 s32 func_80073F90(void *pfs, s32 fileNo, s32 state);

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_80036E38_program_80000400 in MADDEN NFL 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80089AE0 in extremeg (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800FFC40 in WWF War Zone (local match library) (matched), with its names changed by decompdecomp */
@@ -16,3 +16,4 @@ extern s32 D_800925A0;
 s32 func_80079BC0(void) {
     return D_800925A0;
 }
+

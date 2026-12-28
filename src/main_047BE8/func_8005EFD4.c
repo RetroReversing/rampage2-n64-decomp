@@ -1,5 +1,5 @@
-#include "common_local_source_1202590845193.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 extern u32 D_800D5A30[];
 extern s32 D_8008F940;
 extern u32 D_8011FFE0[];
@@ -50,3 +50,4 @@ u32 *func_8005EFD4(u32 **arg0, u32 arg1) {
     func_8005EAB0(idx);
     return *arg0;
 }
+

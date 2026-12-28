@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 extern s32 sprintf(char *, char *, ...);
 extern s32 strlen(char *);
 extern char D_801201A8[];
@@ -16,3 +16,4 @@ void func_80000D18(void) {
     }
     D_80169764[0] = D_801201A8;
 }
+

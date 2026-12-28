@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_8014905C in NBA JAM 2000 (matched), with its names changed by decompdecomp */
 /* identical to func_8001D8F4 in NBA JAM 99 (matched), with its names changed by decompdecomp */
 /* identical to func_800240A4 in All Star Baseball 99 (local match library) (matched), with its names changed by decompdecomp */
@@ -22,3 +22,4 @@ s32 func_8000F244();
 void func_8000F218(s32 arg0, s32 arg1, s32 arg2) {
     func_8000F244(arg0, 1, arg1, arg2);
 }
+

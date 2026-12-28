@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_8000D6D4 in Virtual Pool 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80004280 in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800EF3C0_code_800EE994 in PAPER MARIO (local match library) (matched), with its names changed by decompdecomp */
@@ -14,3 +14,4 @@ void func_80062960(s32 arg0, s32 arg1) {
     D_80090C20 = arg0;
     D_80090C24 = arg1;
 }
+

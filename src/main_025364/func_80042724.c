@@ -1,5 +1,5 @@
-#include "common_local_source_1202590844590.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 extern void * volatile D_801731C0;
 extern void *D_801731DC;
 extern u8 D_800A10AC[];
@@ -44,3 +44,4 @@ void func_80042724(void) {
     *(s32 *)((u8 *)D_801731C0 + 0x9C) = *(u16 *)s3;
     D_801731C0 = s4;
 }
+

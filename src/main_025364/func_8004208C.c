@@ -1,5 +1,5 @@
-#include "common_local_source_1202590844573.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 s32 func_80001414(s32, s32);
 void func_8003BA80(s32, void *);
 extern void *D_801731C0;
@@ -63,3 +63,4 @@ void func_8004208C(void) {
     FIELD(FIELD(s0, void *, 0x68), s16, 0x18) = 0xE1;
     FIELD(FIELD(s1, void *, 0x68), s16, 0x18) = 0xE1;
 }
+

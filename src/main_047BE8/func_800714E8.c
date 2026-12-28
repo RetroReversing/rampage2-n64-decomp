@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_8008EB48 in ROAD RASH 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80090A48 in Virtual Pool 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800170A8 in NBA IN THE ZONE 2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -37,3 +37,4 @@ void func_800714E8(M2C_UNK *arg0) {
     *arg0 = M2C_FIELD(__repair_link_base, M2C_UNK **, 0x2C);
     M2C_FIELD(__repair_link_base, M2C_UNK **, 0x2C) = arg0;
 }
+

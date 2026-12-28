@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_800A86E0 in RAZOR FREESTYLE (matched), with its names changed by decompdecomp */
 /* identical to func_80086A70 in PPG CHEMICAL X (matched), with its names changed by decompdecomp */
 /* identical to strcpy in NASCAR 2000 (matched), with its names changed by decompdecomp */
@@ -61,3 +61,4 @@ char *strcpy(char *dst, const char *src) {
         }
     }
 }
+

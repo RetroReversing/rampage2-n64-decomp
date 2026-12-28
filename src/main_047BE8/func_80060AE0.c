@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 extern s16 D_800D46A0;
 extern u8 D_800D4DE3[];
 extern s16 D_801203D8;
@@ -33,3 +33,4 @@ void func_80060AE0(void) {
         i -= 4;
     } while (i >= 0);
 }
+

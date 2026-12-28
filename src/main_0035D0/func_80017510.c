@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((char *)(expr) + (offset)))
 void func_80016EA4(void *, void *);
 extern void *D_801731C0[];
@@ -18,3 +18,4 @@ void func_80017510(void *arg0) {
         func_80016EA4(arg0, arg0);
     }
 }
+

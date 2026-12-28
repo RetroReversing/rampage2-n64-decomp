@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_80038FF0 (matched), with its names changed by decompdecomp */
 void func_800425D8(s32, void *);
 void func_80038DF8(void *);

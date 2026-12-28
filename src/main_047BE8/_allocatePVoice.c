@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_800947B8 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _allocatePVoice in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800A04F8 in RAZOR FREESTYLE (local match library) (matched), with its names changed by decompdecomp */
@@ -51,3 +51,4 @@ s32 _allocatePVoice(u8 *pool, void **voiceOut, s16 prio)
     }
     return found;
 }
+

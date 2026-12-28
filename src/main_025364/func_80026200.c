@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* Draft from identical target func_80026188, retargeted and judged independently. */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -37,3 +37,4 @@ void func_80026200(u16 *arg0, s32 arg1) {
         } while (var_s0 != __base_D_80120120);
     }
 }
+

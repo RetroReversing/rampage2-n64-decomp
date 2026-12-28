@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_800991AC in W.G. 3DHOCKEY98 (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -25,3 +25,4 @@ extern M2C_UNK D_800D4760;
 void func_8002328C(void) {
     func_8007DEC0(&D_800D4760, 0, 8);
 }
+

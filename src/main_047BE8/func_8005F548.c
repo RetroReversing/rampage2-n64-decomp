@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* its saved C fitted to the target by autopilot */
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 void func_8005F530(void);
@@ -34,3 +34,4 @@ void func_8005F548(s32 arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(temp_v1, s32 *, 0x2C) = 0;
     func_8005F530();
 }
+

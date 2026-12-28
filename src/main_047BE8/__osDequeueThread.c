@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to __osDequeueThread in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008E2B0 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osDequeueThread in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -38,3 +38,4 @@
 /* adapted from similar verified C in __osDequeueThread in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 /* Remove thread from its queue. */
 void __osDequeueThread(void **queue, void *thread) { void *cur = *queue; while (cur) { if (cur == thread) { *queue = *(void **)cur; return; } queue = cur; cur = *(void **)cur; } }
+

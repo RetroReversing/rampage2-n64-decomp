@@ -1,5 +1,5 @@
-#include "common_local_source_1202590843377.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
 s32 func_800306EC(void);
@@ -64,3 +64,4 @@ s32 func_80013A1C(void *arg0, s16 arg1, void *arg2) {
     *slot = temp_s1;
     return 0;
 }
+

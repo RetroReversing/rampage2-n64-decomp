@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_80094C50 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSynStopVoice in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800A0A90 in RAZOR FREESTYLE (local match library) (matched), with its names changed by decompdecomp */
@@ -82,3 +82,4 @@ void alSynStopVoice(void *synth, void *voice) {
         }
     }
 }
+

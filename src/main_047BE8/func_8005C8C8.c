@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 extern volatile s32 D_80155578;
 extern volatile s32 D_80120094;
 extern s32 D_8016A510[];
@@ -24,3 +24,4 @@ void func_8005C8C8(void) {
         requestGfxPump();
     }
 }
+

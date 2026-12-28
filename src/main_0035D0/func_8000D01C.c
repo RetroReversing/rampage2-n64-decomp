@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 extern u8 D_800A3E98[];
 
 s32 func_8000D01C(s32 arg0, void *arg1) {
@@ -30,3 +30,4 @@ s32 func_8000D01C(s32 arg0, void *arg1) {
     }
     return *(u16 *)(p + 0x76) != 0;
 }
+

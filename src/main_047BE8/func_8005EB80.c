@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 extern u32 D_800D5A30[];
 
 void func_8005EB80(u32 *arg0, u32 arg1, u32 arg2) {
@@ -17,3 +17,4 @@ void func_8005EB80(u32 *arg0, u32 arg1, u32 arg2) {
         arg0 += 2;
     }
 }
+

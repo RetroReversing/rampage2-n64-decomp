@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to osViSwapBuffer in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008EFF0 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osViSwapBuffer in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -64,3 +64,4 @@ extern void *D_800925A4;
     M2C_FIELD(D_800925A4, u16 *, 0) = (u16) (M2C_FIELD(D_800925A4, u16 *, 0) | 0x10);
     __osRestoreInt(int_state);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* fitted from the matched look-alike func_8004FFA4 in OFFROAD (94% similar) by autopilot */
 void alHeapInit(void *, void *, s32);
 void func_80068790(s32);
@@ -66,3 +66,4 @@ D_800DE2C8 = func_8005DFF0(0x186A0);
  func_8005D0E8();
  func_8005E06C(D_800DE2C8);
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_1202590843760.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* draft from the matched look-alike func_8001F250 (100% similar), tried by autopilot */
 /* identical to func_80076F64 in RALLY CHALLENGE (matched), with its names changed by decompdecomp */
 /* identical to func_80064A18 in MK_MYTHOLOGIES (matched), with its names changed by decompdecomp */
@@ -12,3 +12,4 @@ s32 func_80065660();
 void func_8001F0D8(s32 arg0) {
     func_80065660(arg0, 666);
 }
+

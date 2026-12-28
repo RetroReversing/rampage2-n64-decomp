@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_801385C0 in RAMPAGE (matched), with its names changed by decompdecomp */
 /* identical to func_8004B840 in Quake (matched), with its names changed by decompdecomp */
 /* identical to func_8007D9E0 in MK_MYTHOLOGIES (matched), with its names changed by decompdecomp */
@@ -22,3 +22,4 @@ void func_80062600(void) {
     D_800CE880[4] = 0;
     alSynAddPlayer(alGlobals, D_800CE880);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* fitted from the matched look-alike func_8004F7F0 in OFFROAD (100% similar) by autopilot */
 s32 osSpTaskYielded(void *);
 void requestGfxPump();

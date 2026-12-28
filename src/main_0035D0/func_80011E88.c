@@ -1,5 +1,5 @@
-#include "common_local_source_1202590843348.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 extern void *volatile D_801731C0;
 extern void *D_801731DC;
 extern s32 D_80096000;
@@ -23,3 +23,4 @@ void func_80011E88(void) {
     func_80023E44();
     D_801731C0 = temp_s1;
 }
+

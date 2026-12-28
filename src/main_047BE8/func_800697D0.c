@@ -1,5 +1,5 @@
-#include "common_local_source_1202590845445.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* Partial candidate from function #1288490192243 in project #300; rechecked locally. */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
 extern s16 D_800D0D86;
@@ -25,3 +25,4 @@ void func_800697D0(void *arg0) {
     (((Rec_func_8006E030_arg0 *) arg0)->m6) = temp_t0;
     D_800D0D86 = temp_t0;
 }
+

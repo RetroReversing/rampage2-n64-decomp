@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_80052060 in Milos_Astro_Lanes (matched), with its names changed by decompdecomp */
 /* identical to func_8022E938 in HYDRO THUNDER (matched), with its names changed by decompdecomp */
 /* identical to func_80205F88 (matched), with its names changed by decompdecomp */
@@ -26,3 +26,4 @@ void func_8001E088(void) {
         func_8001EE2C();
     }
 }
+

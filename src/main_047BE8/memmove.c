@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_800161B4 in Rayman 2 (matched), with its names changed by decompdecomp */
 /* identical to memmove in MORTAL KOMBAT 4 (matched), with its names changed by decompdecomp */
 /* identical to func_80089494 in monopoly (matched), with its names changed by decompdecomp */
@@ -37,3 +37,4 @@ u32 memmove(u32 arg0, u32 arg1, s32 arg2) {
     }
     return ret;
 }
+

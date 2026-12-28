@@ -1,5 +1,5 @@
-#include "common_local_source_1202590843125.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -84,3 +84,4 @@ void func_80005EEC(s32 arg0, void *arg1) {
         return;
     }
 }
+

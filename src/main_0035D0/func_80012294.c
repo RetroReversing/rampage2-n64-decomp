@@ -1,5 +1,5 @@
-#include "common_local_source_1202590843354.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 extern struct { void *value; } D_801731C0;
 s32 func_80015304(s32, u16, s32, s32, s32);
 s32 func_8004C86C(u16, s32);
@@ -25,3 +25,4 @@ void func_80012294(void) {
     }
     D_801731C0.value = temp_s1;
 }
+

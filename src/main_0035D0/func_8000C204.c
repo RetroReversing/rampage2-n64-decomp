@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 extern void func_8000D6F4(void *);
 extern void func_800249B4(void *, void *);
 extern s32 D_800A4714;
@@ -36,3 +36,4 @@ void func_8000C204(Obj *arg0) {
     arg0->unk30 = 0;
     arg0->unk16 = 0;
 }
+

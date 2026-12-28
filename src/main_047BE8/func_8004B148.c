@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 typedef struct Ent {
     void *obj;          /* 0x00 */
     u8 pad04[2];
@@ -90,3 +90,4 @@ s32 func_8004B148(void *arg0, void *arg1) {
     } while (--n != 0);
     return 0;
 }
+

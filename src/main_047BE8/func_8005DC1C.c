@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 typedef struct Node {
     u32 unk_00;
     struct Node *next;
@@ -30,3 +30,4 @@ void *func_8005DC1C(Node *arg0) {
     }
     return ret;
 }
+

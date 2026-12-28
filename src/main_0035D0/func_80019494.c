@@ -1,5 +1,5 @@
-#include "common_local_source_1202590843493.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 typedef struct { void *value; } PtrBox;
 extern PtrBox D_801731C0;
 extern s32 D_801731EC;
@@ -58,3 +58,4 @@ void func_80019494(int added, void *arg1) {
         }
     }
 }
+

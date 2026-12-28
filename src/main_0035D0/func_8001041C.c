@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 void func_8001041C(s16 arg0, void *arg1) {
     void *p;
     void **pp;
@@ -28,3 +28,4 @@ void func_8001041C(s16 arg0, void *arg1) {
         }
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_80012294 in RAMPAGE2 (matched), with its names changed by decompdecomp */
 extern struct { void *value; } D_801731C0;
 s32 func_80015304(s32, u16, s32, s32, s32);
@@ -26,3 +26,4 @@ void func_8004EB3C(void) {
     }
     D_801731C0.value = temp_s1;
 }
+

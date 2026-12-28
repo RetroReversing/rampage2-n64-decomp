@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 extern unsigned int D_800C6790;
 extern unsigned int D_800C678C;
 extern unsigned int D_800C6794;
@@ -20,3 +20,4 @@ void func_8005DFA0(void) {
         } while (var_v1 != 0);
     }
 }
+

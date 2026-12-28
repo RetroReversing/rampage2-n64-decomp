@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_8007D9B0 in MK_MYTHOLOGIES (matched), with its names changed by decompdecomp */
 /* identical to func_80050F80 in OFFROAD (matched), with its names changed by decompdecomp */
 /* identical to func_8000121C in NBA HANGTIME (matched), with its names changed by decompdecomp */
@@ -32,3 +32,4 @@ void func_800625D0(void) {
     func_80062B08(1);
     alClose(&D_800CE7B4);
 }
+

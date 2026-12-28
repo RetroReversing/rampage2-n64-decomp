@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 extern char D_80080F20[];
 extern char D_800D4928[];
 extern s32 D_800D492C;
@@ -29,3 +29,4 @@ void func_80028494(s32 arg0, s16 arg1, s16 arg2, s32 arg3, s32 arg4, char *arg5)
     strcpy(D_800D4928 + 0x18, arg5);
     func_80000760(D_800D4928);
 }
+

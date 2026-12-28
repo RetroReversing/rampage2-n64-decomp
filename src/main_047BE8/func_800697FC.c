@@ -1,5 +1,5 @@
-#include "common_local_source_1202590845447.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_80236F38 in OLYMPIC HOCKEY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800A84C0 in BEAST WARS US (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8018B448 in NBA IN THE ZONE '99 (local match library) (matched), with its names changed by decompdecomp */
@@ -8,3 +8,4 @@
 void func_800697FC(s32 arg0) {
 
 }
+

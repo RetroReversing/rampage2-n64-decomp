@@ -1,4 +1,5 @@
-#include "common_local_source_1202590843883.h"
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 
 typedef struct { s32 y : 16; s32 x : 16; } Pair;
 typedef struct Node {
@@ -29,3 +30,4 @@ void func_80024EE8(s32 arg0, s32 arg1, s32 arg2, Node *arg3) {
         arg3 = arg3->next;
     } while (arg3 != NULL);
 }
+

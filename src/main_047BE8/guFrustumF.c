@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to guFrustumF in RUGRATS IN PARIS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guFrustumF in V-RALLY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guFrustumF in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
@@ -26,3 +26,4 @@ void guFrustumF(float mf[4][4], float left, float right, float bottom, float top
 	    for (j=0; j<4; j++)
 		mf[i][j] *= scale;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to __osPackReadData in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 extern char D_800D4410[];
 extern u8 __osMaxControllers;
@@ -47,3 +47,4 @@ void __osPackReadData(void)
     }
     *dst = 0xFE;
 }
+

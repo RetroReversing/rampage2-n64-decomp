@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_8013E9E0 in RAMPAGE (matched), with its names changed by decompdecomp */
 /* identical to func_80051C60 in Quake (matched), with its names changed by decompdecomp */
 /* identical to func_80083E00 in MK_MYTHOLOGIES (matched), with its names changed by decompdecomp */
@@ -34,3 +34,4 @@ s32 func_80068A20(s32 arg0, s32 arg1, void *arg2) {
     M2C_FIELD(arg2, s32 *, 4) = (s32) (M2C_FIELD(arg2, s32 *, 4) + arg1);
     return arg1;
 }
+

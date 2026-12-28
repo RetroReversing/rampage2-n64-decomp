@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 s32 func_8001F310();
 extern char D_80153F94[];
 extern s16 D_80173EFA;
@@ -54,3 +54,4 @@ void func_8001FF94(void) {
     }
     D_80173EFA = (s16)s3;
 }
+

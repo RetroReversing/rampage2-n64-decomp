@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 void func_80017468(s32);
 s32 func_80037DDC(void *, void *);
 extern char D_80095D50[];
@@ -16,3 +16,4 @@ void func_8001734C(char *arg0) {
     *(s16 *)(arg0 + 8) = 6;
     func_80037DDC(D_80095D50, D_801731C0);
 }
+

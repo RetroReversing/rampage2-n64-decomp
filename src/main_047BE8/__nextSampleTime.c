@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to __nextSampleTime in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80015138 in ROCKETROBOTONWHEELS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8004D138 in RUGRATSSCAVENGERHUNT (local match library) (matched), with its names changed by decompdecomp */
@@ -54,3 +54,4 @@ s32 __nextSampleTime(void *arg0, void **arg1) {
     }
     return M2C_FIELD(*arg1, s32 *, 0x10);
 }
+

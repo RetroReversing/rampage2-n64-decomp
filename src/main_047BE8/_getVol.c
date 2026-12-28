@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to _getVol in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009687C in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000F744 in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -75,3 +75,4 @@ loop_3:
     }
     return arg0 * var_ft0;
 }
+

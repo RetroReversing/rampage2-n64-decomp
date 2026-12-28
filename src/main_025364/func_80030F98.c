@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 extern s32 D_80169710;
 extern s32 D_8018EFD0[];
 
@@ -22,3 +22,4 @@ s32 func_80030F98(void) {
     } while (i < 3);
     return acc;
 }
+

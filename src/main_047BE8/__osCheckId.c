@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to __osCheckId in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80089164 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osCheckId in RAZOR FREESTYLE (local match library) (matched), with its names changed by decompdecomp */
@@ -71,3 +71,4 @@ s32 __osCheckId(void *pfs)
     }
     return (bcmp((char *) pfs + 0xC, idBuf, 0x20) != 0) * 2;
 }
+

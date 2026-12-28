@@ -1,5 +1,5 @@
-#include "common_local_source_1202590844760.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -24,3 +24,4 @@ M2C_UNK func_800434A0(s32, u16 *);                  /* extern */
 void func_8004704C(s32 arg0, u16 *arg1, s32 arg2) {
     func_800434A0(*(s32 *)func_8005F504(*(s32 *)(arg2 + (((*arg1 - 1) & 0xFFFF) + (((*arg1 - 1) & 0xFFFF) * 3))) + ((arg0 & 0xFFFF) * 4)), arg1);
 }
+

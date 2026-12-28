@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* fitted from the matched look-alike func_80032D84 in Doom64 (100% similar) by autopilot */
 /* identical to func_80054B84 in OFFROAD (matched), with its names changed by decompdecomp */
 s32 func_800629A8(s32);

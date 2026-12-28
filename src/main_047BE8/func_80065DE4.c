@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_8004F024 in Quake (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_80109974 in Cruis'n USA (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, tried by autopilot */
@@ -27,3 +27,4 @@ void func_80065DE4(void) {
     func_800692F4(&sp1C, 4);
     func_80065E24(sp1C, 1, sp18);
 }
+

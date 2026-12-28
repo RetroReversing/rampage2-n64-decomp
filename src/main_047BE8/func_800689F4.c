@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_80061D88 in Virtual Pool 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80003044 in WWF No Mercy (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800B2788 in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -11,3 +11,4 @@ extern s32 D_80090CB4;
 void func_800689F4(void) {
     D_80090CB4 = 0;
 }
+

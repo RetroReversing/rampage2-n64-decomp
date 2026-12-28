@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_8007DE20 in MK_MYTHOLOGIES (matched), with its names changed by decompdecomp */
 /* identical to func_800513F0 in OFFROAD (matched), with its names changed by decompdecomp */
 /* identical to func_80001690 in NBA HANGTIME (matched), with its names changed by decompdecomp */
@@ -31,3 +31,4 @@ void func_80062A40(void) {
         D_80090C0C = 1;
     }
 }
+

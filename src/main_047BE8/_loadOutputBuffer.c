@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to _loadOutputBuffer in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80097E58 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80010514 in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -8291,3 +8291,4 @@ Acmd *_loadOutputBuffer(ALFx *r, ALDelay *d, s32 buff, s32 incount, Acmd *p)
 
     return ptr;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to alResamplePull in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80097630 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000FCB0 in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -7554,3 +7554,4 @@ Acmd *alResamplePull(void *filter, s16 *outp, s32 outCnt, s32 sampleOffset, Acmd
 
     return ptr;
 }
+

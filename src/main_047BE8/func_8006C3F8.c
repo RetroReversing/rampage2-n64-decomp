@@ -1,5 +1,5 @@
-#include "common_local_source_1202590845502.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 void alSynSetVol(void *, void *, s32, s32);
 void func_80071D10(s32, void *, s16);
 extern s32 D_800CE820;

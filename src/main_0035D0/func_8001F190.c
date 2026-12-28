@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 void func_800656A8(s32, s32, s32);
 
 void func_8001F190(s32 arg0, s8 arg1, s8 arg2) {
@@ -15,3 +15,4 @@ void func_8001F190(s32 arg0, s8 arg1, s8 arg2) {
     __repair_frame.f15 = arg2;
     func_800656A8(arg0, 0x29A, (s32) &__repair_frame);
 }
+

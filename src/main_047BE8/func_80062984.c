@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_8007DD88 in MK_MYTHOLOGIES (matched), with its names changed by decompdecomp */
 /* identical to func_80051358 in OFFROAD (matched), with its names changed by decompdecomp */
 /* identical to func_80159E28 in BLADES OF STEEL '99 (matched), with its names changed by decompdecomp */
@@ -33,3 +33,4 @@ s32 func_80062984(void) {
     }
     return 1;
 }
+

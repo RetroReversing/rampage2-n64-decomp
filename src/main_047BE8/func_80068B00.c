@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_800574B0 in OFFROAD (matched), with its names changed by decompdecomp */
 typedef struct { u32 flag : 1; u32 rest : 31; char pad[0x14]; } Elem18;
 typedef struct { char pad[0x18]; Elem18 *list; } Obj18;
@@ -22,3 +22,4 @@ char *func_80068B00(void) {
     }
     return D_800CE960;
 }
+

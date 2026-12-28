@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_8009BC10 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guRandom in Re-Volt (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800A4890 in MarioParty2 (local match library) (matched), with its names changed by decompdecomp */
@@ -25,3 +25,4 @@ s32 guRandom(void) {
     D_80091000 = temp_v0;
     return (s32) temp_v0;
 }
+

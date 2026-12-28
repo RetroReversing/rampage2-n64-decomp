@@ -1,5 +1,5 @@
-#include "common_local_source_1202590845101.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -24,3 +24,4 @@ extern M2C_UNK D_8016AAD0;
 void func_8005C3C0(s32 arg0, void *arg1) {
     osMotorInit(&D_8016AAD0, arg1, arg0);
 }
+

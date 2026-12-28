@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to _getRate in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800965FC in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000F4C4 in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -63,3 +63,4 @@ y=(tab[(s32)(mant*D_800C23B8)-8]+(double)exp2)*D_800C23C0/D_800C23C8;z=D_800C23D
 while(power){if(power&1)z*=y;power>>=1;y*=y;}
 z*=z;z*=z;z*=z;whole=(s16)(s32)z;*fracOut=(s16)(s32)((z-(double)(float)whole)*D_800C23D8);return whole;
 }
+

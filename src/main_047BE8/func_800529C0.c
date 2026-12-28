@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 void func_8004C79C(s32);
 extern u16 D_800813E2;
 extern u16 D_800813E4;
@@ -39,3 +39,4 @@ block_8:
     D_800813E4 = a;
     D_800813E2 = b;
 }
+

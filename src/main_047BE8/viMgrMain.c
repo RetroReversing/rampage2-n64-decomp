@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to viMgrMain in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008EAB0 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to viMgrMain in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -73,3 +73,4 @@ void viMgrMain(void *mgr_arg){
  __osViIntrCount++;if(first){first=0;count=osGetCount();__osCurrentTime=count;}
  count=__osBaseCounter;__osBaseCounter=osGetCount();count=__osBaseCounter-count;__osCurrentTime+=count;break;
  case 14:__osTimerInterrupt();break;}}}
+

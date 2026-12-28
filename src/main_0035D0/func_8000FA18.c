@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 void *func_80023E44(void);
 void *func_800306EC(void);
 extern s32 D_800A4334;
@@ -47,3 +47,4 @@ void func_8000FA18(void *arg0) {
     }
     D_801731C0.ptr = s1;
 }
+

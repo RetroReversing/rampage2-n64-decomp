@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_80017240 in NBA IN THE ZONE 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8002AB60 in WORMS ARMAGEDDON (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800342F0 in WWF No Mercy (local match library) (matched), with its names changed by decompdecomp */
@@ -13,3 +13,4 @@
 void func_800716D0(s32 *arg0) {
     *arg0 = 0;
 }
+

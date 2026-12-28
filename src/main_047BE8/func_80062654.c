@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_80138614 in RAMPAGE (matched), with its names changed by decompdecomp */
 /* identical to func_8004B894 in Quake (matched), with its names changed by decompdecomp */
 /* identical to func_8007DA34 in MK_MYTHOLOGIES (matched), with its names changed by decompdecomp */
@@ -28,3 +28,4 @@ s32 func_80062654(s32 arg0) {
     func_80068958();
     return 0x208D;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to _timeToSamplesNoRound in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80095224 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _timeToSamplesNoRound in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -79,3 +79,4 @@ extern f64 D_800C2168;
 s32 _timeToSamplesNoRound(void *arg0, s32 arg1) {
     return (s32) (f32) (((f64) ((f32) arg1 * (f32) M2C_FIELD(arg0, s32 *, 0x44)) / D_800C2160) + D_800C2168);
 }
+

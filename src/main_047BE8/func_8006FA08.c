@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_801459C8 in RAMPAGE (matched), with its names changed by decompdecomp */
 /* identical to func_8005FB08 in ROBOTRON-64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80074268 in BIOFREAKS (local match library) (matched), with its names changed by decompdecomp */
@@ -28,3 +28,4 @@ void func_8006FA08(s32 arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
     D_800D1204 = 0;
     func_8006F778(arg1, arg2, arg3);
 }
+

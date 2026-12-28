@@ -1,5 +1,5 @@
-#include "common_local_source_1202590845187.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 s32 *func_8005DFF0();
 void func_80060D70();
 s32 func_8005EB80();
@@ -105,3 +105,4 @@ void func_8005EC18(s32 arg0, s32 arg1) {
         func_8005EB80(temp_s0 + *(s32 *)temp_s0, temp_s0, 0x04000000);
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_800502BC in OFFROAD (matched), with its names changed by decompdecomp */
 typedef struct {
     s32 count;
@@ -78,3 +78,4 @@ void func_8006190C(AudioConfig *cfg) {
     func_80062AA4();
     D_80090BF4 = 1;
 }
+

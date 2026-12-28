@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to osPiStartDma in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008B1F0 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osPiStartDma in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -81,3 +81,4 @@ s32 osPiStartDma(u8 *mb, s32 priority, s32 direction, s32 devAddr, s32 dramAddr,
     }
     return osJamMesg(osPiGetCmdQueue(dramAddr), mb, 0);
 }
+

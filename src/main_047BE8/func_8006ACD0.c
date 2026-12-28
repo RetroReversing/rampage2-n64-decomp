@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_80059680 in OFFROAD (matched), with its names changed by decompdecomp */
 /* identical to func_80091110 in MortalKombatTrilogy (matched), with its names changed by decompdecomp */
 /* identical to func_80140C90 in RAMPAGE (matched), with its names changed by decompdecomp */
@@ -45,3 +45,4 @@ void func_8006ACD0(s16 arg0, u8 arg1, s32 arg2) {
         } while (var_s1 < D_800D0EB0);
     }
 }
+

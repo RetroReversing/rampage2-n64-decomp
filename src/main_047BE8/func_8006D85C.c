@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_8011108C in Cruis'n USA (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003A40C in Doom64 (matched), with its names changed by decompdecomp */
 /* identical to func_8005C20C in OFFROAD (matched), with its names changed by decompdecomp */
@@ -25,3 +25,4 @@ s32 func_8006D85C(s32 arg0, s32 arg1) {
     }
     return ret;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_8007DE64 in MK_MYTHOLOGIES (matched), with its names changed by decompdecomp */
 /* identical to func_80029F7C in NASCAR 99 (matched), with its names changed by decompdecomp */
 /* identical to func_80051434 in OFFROAD (matched), with its names changed by decompdecomp */
@@ -12,3 +12,4 @@
 void func_80062A64() {
     func_800689DC();
 }
+

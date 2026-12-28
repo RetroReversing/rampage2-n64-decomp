@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to func_8013F3C0 in RAMPAGE (matched), with its names changed by decompdecomp */
 /* identical to func_800847E0 in MK_MYTHOLOGIES (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008F840 in MortalKombatTrilogy (matched), with its names changed by decompdecomp */
@@ -28,3 +28,4 @@ M2C_UNK func_800629CC(s32);                            /* extern */
 void func_80069400(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
     func_800629CC(arg0);
 }
+

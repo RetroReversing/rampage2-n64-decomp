@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* identical to osMotorInit in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80087B64 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osMotorInit in RAZOR FREESTYLE (local match library) (matched), with its names changed by decompdecomp */
@@ -137,3 +137,4 @@ s32 osMotorInit(OSMesgQueue *mq, OSPfs *pfs, int channel) {
     pfs->status = 0x8;
     return 0;
 }
+

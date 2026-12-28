@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_fee9559256b669303a81.h"
+#line 1 "func.c"
 /* its saved C fitted to the target by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -121,3 +121,4 @@ void func_8001CDF4(void *arg0) {
         func_8003C4C8(arg0, temp_a1, M2C_FIELD(arg0, M2C_UNK **, 0x68));
     }
 }
+
