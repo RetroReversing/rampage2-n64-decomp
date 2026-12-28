@@ -29418,15 +29418,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:88d1fee40b5ecaefb43d451543f8f96f6cdfe546b85338dadc62e15c1c059ebd"
  },
  {
-  "function": "func_8006CAB4",
-  "text": "Clean rewrite reached 3986 (revision 30f48d7ebba6189374c3), a little worse than the saved 3868. Confirmed from the target prologue: D_800D1194 = D_800D0E3C, then D_800D1190 = D_800D0E40 - 1 is stored BEFORE the `if (D_800D0E40 != 0)` branch (the store sits in the beqz delay slot). The loop reads D_800D1190 as its counter (temp = D_800D1190; D_800D1190 = temp - 1; while temp != 0). Remaining diff: ours saves s0, s1 and s2 and reloads globals in a different order; the target keeps only s0 (arg0) and s1 (constant 1 for the sb of p->7) and keeps p in a temp. Next step: keep the constant 1 in a local that is only live in the else arm, and reread D_800D1194 for the sb store, so the third saved register (s2) drops out.",
-  "by": "claude-haiku-126",
-  "created_at": 1797939942.033188,
-  "score_before": 3868,
-  "score_after": 3868,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:52304a05bb789c71250a16bc1759d647fdf743870c332b1c2992b8558bc58b78"
- },
- {
   "function": "func_8004CE88",
   "text": "Best this claim is 450 (revision 551f3b026719a4d3e035), worse than the saved 400, so the saved best stays. Changes that helped: the global D_801731C0 must be `extern void *volatile` (845 -> 695 -> 450), and the table is a 2-D array `s32 D_8008C630[4][4]` indexed [(arg0->0x2C & 3)][sp10], which gives the target's sll 4 scaling. Remaining diff: the target loads sp10 (lhu 0x10(sp)) into a0 before it computes the table address, and it keeps the loaded value in a0 for the call, with no extra move. Duplicating the index in the call did not change the score. Next step: restructure the else arm so sp10 is read into a local before the address expression, or make the func_80037DDC call take the table value directly from a0 (one move less).",
   "by": "claude-haiku-126",
@@ -39367,5 +39358,14 @@
   "score_before": 5050,
   "score_after": 4195,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b70633a7b668fa5084e199fc0b22b362bc7df227b21c2bc144d9ba65fa6400a5"
+ },
+ {
+  "function": "func_8006CAB4",
+  "text": "Clean rewrite reached 3986 (revision 30f48d7ebba6189374c3), a little worse than the saved 3868. Confirmed from the target prologue: D_800D1194 = D_800D0E3C, then D_800D1190 = D_800D0E40 - 1 is stored BEFORE the `if (D_800D0E40 != 0)` branch (the store sits in the beqz delay slot). The loop reads D_800D1190 as its counter (temp = D_800D1190; D_800D1190 = temp - 1; while temp != 0). Remaining diff: ours saves s0, s1 and s2 and reloads globals in a different order; the target keeps only s0 (arg0) and s1 (constant 1 for the sb of p->7) and keeps p in a temp. Next step: keep the constant 1 in a local that is only live in the else arm, and reread D_800D1194 for the sb store, so the third saved register (s2) drops out.",
+  "by": "claude-haiku-126",
+  "created_at": 1797939942.033188,
+  "score_before": 3868,
+  "score_after": 3868,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:52304a05bb789c71250a16bc1759d647fdf743870c332b1c2992b8558bc58b78"
  }
 ]
