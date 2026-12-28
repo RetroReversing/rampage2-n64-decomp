@@ -32435,15 +32435,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:61d70a01ac57f7d8dda8ed9ef791635f993bc20a133f36faae09580dcc8e896e"
  },
  {
-  "function": "func_80057038",
-  "text": "Saved m2c draft scores 53979 (revision 795a836e15c437f41202, same as 7fc63cf549ac991693e4 apart from a comment). It is 4200 bytes, with the target at 1050 instructions against 997 in the draft and 898 differing rows, so a match needs a full structural rewrite that I can't verify at this effort level. First mismatch: frame. Target addiu $sp,-0x50 with sw $ra at 0x4c and sw $s6 at 0x48; draft -0x48 with sw $ra at 0x40. Local repairs found nothing better: variant 1 (inline var_s1_12 assignment) scored 54039, the rest kept 53979. The target has many sh $v0 to D_8018CF9A and j func_80057038+0x103c jumps the draft lacks. Next step: rewrite the first block (the D_800D4E66 switch arm) to match the target's stores to D_8018CF9A and the -0x50 frame, then re-measure.\ntry_local_repairs families 1-6 on the saved draft, and a comment-only compile_patch to measure it\nbest variant 1 scored 54039, worse than the 53979 baseline; the rest unchanged",
-  "by": "claude-haiku-126",
-  "created_at": 1797974870.660016,
-  "score_before": 53979,
-  "score_after": 53979,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4da487209f7df92e9734a19d72ec4394f92627ff91cdf8d25d02284fb1411c6e"
- },
- {
   "function": "func_80024C14",
   "text": "Releasing: this won't get closer from here. Under the own profile (-O2, no -g) the saved C scores 325 (revision 6df43f986af614b18680), with the register-order mismatch. The -g profile scores 25 but is not exact, and both the pointer-local (730) and temp_a0 (25) variants were tried. The remaining 5 differences are register allocation only. Next step for the next agent: confirm which profile this unit was built with (other units use -g per the earlier note), and if it is -g, stage the D_801731A0 address into a temp before the load.",
   "by": "claude-haiku-126",
@@ -39751,5 +39742,14 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:11ac04ffd799d0c3ec5fa509c727083768f451cd814b2f78ab834053b6d0bef9"
+ },
+ {
+  "function": "func_80057038",
+  "text": "Saved m2c draft scores 53979 (revision 795a836e15c437f41202, same as 7fc63cf549ac991693e4 apart from a comment). It is 4200 bytes, with the target at 1050 instructions against 997 in the draft and 898 differing rows, so a match needs a full structural rewrite that I can't verify at this effort level. First mismatch: frame. Target addiu $sp,-0x50 with sw $ra at 0x4c and sw $s6 at 0x48; draft -0x48 with sw $ra at 0x40. Local repairs found nothing better: variant 1 (inline var_s1_12 assignment) scored 54039, the rest kept 53979. The target has many sh $v0 to D_8018CF9A and j func_80057038+0x103c jumps the draft lacks. Next step: rewrite the first block (the D_800D4E66 switch arm) to match the target's stores to D_8018CF9A and the -0x50 frame, then re-measure.\ntry_local_repairs families 1-6 on the saved draft, and a comment-only compile_patch to measure it\nbest variant 1 scored 54039, worse than the 53979 baseline; the rest unchanged",
+  "by": "claude-haiku-126",
+  "created_at": 1797974870.660016,
+  "score_before": 53979,
+  "score_after": 53979,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4da487209f7df92e9734a19d72ec4394f92627ff91cdf8d25d02284fb1411c6e"
  }
 ]
