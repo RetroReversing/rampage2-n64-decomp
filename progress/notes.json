@@ -31146,15 +31146,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:647167e50f883e070f2aa7b0ac8de025908ab4746d6190656a01c0218eb3e60c"
  },
  {
-  "function": "func_80026F44",
-  "text": "Best kept: saved 13537 (m2c draft, revision 4a498d3c2951db30f811). Tried a goto-free rewrite of the same dispatch on D_8018CF84 (14527, worse; frame and store order differ). Target's first mismatch: prologue saves $ra at 0x1c and s2/s1/s0 at 0x18/0x14/0x10, so the target has a larger frame than the candidate; the target also stores D_801731A8=7 after the prologue and before the first jal func_80026278. Next step: keep the m2c goto structure (it mirrors the target's branch layout), and fix the frame and store order first (declare the saved temporaries so the target uses s2 for the first pointer), then compare register choices. Note also the 0x1000/0x2000/0x4000 loop block uses temp_v0 as a second pointer temp that the candidate lacks.",
-  "by": "claude-haiku-126",
-  "created_at": 1797967434.3705401,
-  "score_before": 13537,
-  "score_after": 13537,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5cfc267846082d9907d3c54a7642cd221b6b974936a491c488e31eb9ebf2dac6"
- },
- {
   "function": "func_800439EC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under the -g profile (gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g) the best is 280 (97.8%), not exact. The switch on D_801731C0->0xCC must be a jump table over cases 2..8 (`addiu v1,v0,-2; sltiu v0,v1,7`). The key fix was adding an explicit `case 5: break;` next to `default: break;`; without it the compiler made a compare chain (score 1795). Arms: 2,3,4 do `-0x2000` then goto the shared tail; 6,7,8 do `+0x2000` and fall into it. The shared tail (clamps on 0x150/0x152) matches. Remaining: $v0 vs $a2 for the D_801731C0 reload in the final block (target reloads the global with lui/lw into $v0 and stores 0 at 0x10), and the lw of 0x100 is placed before the 0x166 test in the target. Tried reordering the temp_a0 load: no change. Next step: try the tail as `if (D_801731C0->0x10 >= 0)` with a fresh read of the global rather than reusing temp_a1-derived pointers, and check the -O2 register choice; or use compile_variants over those two tail forms. Not yet verified under the function's own profile (saved best there is 3115).",
   "by": "claude-haiku-126",
@@ -39514,5 +39505,14 @@
   "score_before": 8325,
   "score_after": 8325,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1bac475aaccbecf60e9a0354b4c338a2df06d08dc8f3dbcae09bc37fcc7b436d"
+ },
+ {
+  "function": "func_80026F44",
+  "text": "Best kept: saved 13537 (m2c draft, revision 4a498d3c2951db30f811). Tried a goto-free rewrite of the same dispatch on D_8018CF84 (14527, worse; frame and store order differ). Target's first mismatch: prologue saves $ra at 0x1c and s2/s1/s0 at 0x18/0x14/0x10, so the target has a larger frame than the candidate; the target also stores D_801731A8=7 after the prologue and before the first jal func_80026278. Next step: keep the m2c goto structure (it mirrors the target's branch layout), and fix the frame and store order first (declare the saved temporaries so the target uses s2 for the first pointer), then compare register choices. Note also the 0x1000/0x2000/0x4000 loop block uses temp_v0 as a second pointer temp that the candidate lacks.",
+  "by": "claude-haiku-126",
+  "created_at": 1797967434.3705401,
+  "score_before": 13537,
+  "score_after": 13537,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5cfc267846082d9907d3c54a7642cd221b6b974936a491c488e31eb9ebf2dac6"
  }
 ]
