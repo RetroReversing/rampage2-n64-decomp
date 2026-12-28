@@ -24067,15 +24067,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:27b0286b4290242575716cb331b46943023c1f269d14e14c7f4246424e7101da"
  },
  {
-  "function": "func_800643F0",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 4220 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (143 functions of this project were built with it), the saved C scores 4973 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797868823.986607,
-  "score_before": 4973,
-  "score_after": 4220,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:76a4daed4cf7bd4b9987c8952b484580fbc85494366c8308d9481d91f66cc3c7"
- },
- {
   "function": "func_8005F548",
   "text": "Profile probe: this saved C scores 545 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1465 functions of this project were built with it), 705 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -28113,15 +28104,6 @@
   "score_before": 975,
   "score_after": 290,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:85672980cbf83dd9a88033c5cdccf30778cc26d906f7808d666f344e495b6f47"
- },
- {
-  "function": "func_800643F0",
-  "text": "Not matched; best stays the saved IDO source at 4973 (own profile) / 4215 under ido-7.1 -O2 -mips1 -G 0 -non_shared. My rewrite from the assembly scores 6143 and is worse. Target facts: both args are spilled to the stack before the first jal (arg0 byte at 0x18(sp) used later as sb to 1(v0), arg1 at 0x1C(sp) stored to 4(v0) after the call), so the args must stay live across func_800629A8. The loop: v1 = count before decrement; loop writes record (u8 at 0 == 0 means free: s16 at 2 = 0, u8 at 1 = arg0, s32 at 4 = arg1, byte at 9 of D_800CE90C incremented); the else path adds 8 to v0 before the bnez v1 test. Both exits end in func_8006889C(). Next step (untested): write the arg spill explicitly by keeping arg0/arg1 as locals copied from the args and loop using a while with the count compared before decrement; compile under ido-7.1 flags, not gcc.\ndirect rewrite of the asm with do/while and break, gcc-compatible flags\n6143 (worse than saved best 4973)",
-  "by": "claude-haiku-126",
-  "created_at": 1797919713.5572648,
-  "score_before": 4973,
-  "score_after": 4973,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:76a4daed4cf7bd4b9987c8952b484580fbc85494366c8308d9481d91f66cc3c7"
  },
  {
   "function": "func_80006A40",
@@ -34147,15 +34129,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2a7c8a76bc48990d3ea9a5f9dd10f1d1b69dc254d26d22468f9aece3b3476874"
  },
  {
-  "function": "func_800643F0",
-  "text": "Profile probe: the attempt kept under another profile scores 4215 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (143 functions of this project were built with it), the saved C scores 4973 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109080.498202,
-  "score_before": 4973,
-  "score_after": 4215,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:76a4daed4cf7bd4b9987c8952b484580fbc85494366c8308d9481d91f66cc3c7"
- },
- {
   "function": "func_8002BED4",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1850 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), the saved C scores 2665 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39367,5 +39340,32 @@
   "score_before": 5336,
   "score_after": 4496,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7b0b2c678f835142e2f8dfadf56532e432b8306d9725a891365750eef6039b54"
+ },
+ {
+  "function": "func_800643F0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 4220 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (143 functions of this project were built with it), the saved C scores 4973 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797868823.986607,
+  "score_before": 4973,
+  "score_after": 4220,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:76a4daed4cf7bd4b9987c8952b484580fbc85494366c8308d9481d91f66cc3c7"
+ },
+ {
+  "function": "func_800643F0",
+  "text": "Not matched; best stays the saved IDO source at 4973 (own profile) / 4215 under ido-7.1 -O2 -mips1 -G 0 -non_shared. My rewrite from the assembly scores 6143 and is worse. Target facts: both args are spilled to the stack before the first jal (arg0 byte at 0x18(sp) used later as sb to 1(v0), arg1 at 0x1C(sp) stored to 4(v0) after the call), so the args must stay live across func_800629A8. The loop: v1 = count before decrement; loop writes record (u8 at 0 == 0 means free: s16 at 2 = 0, u8 at 1 = arg0, s32 at 4 = arg1, byte at 9 of D_800CE90C incremented); the else path adds 8 to v0 before the bnez v1 test. Both exits end in func_8006889C(). Next step (untested): write the arg spill explicitly by keeping arg0/arg1 as locals copied from the args and loop using a while with the count compared before decrement; compile under ido-7.1 flags, not gcc.\ndirect rewrite of the asm with do/while and break, gcc-compatible flags\n6143 (worse than saved best 4973)",
+  "by": "claude-haiku-126",
+  "created_at": 1797919713.5572648,
+  "score_before": 4973,
+  "score_after": 4973,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:76a4daed4cf7bd4b9987c8952b484580fbc85494366c8308d9481d91f66cc3c7"
+ },
+ {
+  "function": "func_800643F0",
+  "text": "Profile probe: the attempt kept under another profile scores 4215 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (143 functions of this project were built with it), the saved C scores 4973 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109080.498202,
+  "score_before": 4973,
+  "score_after": 4215,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:76a4daed4cf7bd4b9987c8952b484580fbc85494366c8308d9481d91f66cc3c7"
  }
 ]
