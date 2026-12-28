@@ -31439,14 +31439,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fab49b0e31e853796a2af9cf4db92937561599e49974493f9c7f992ebb2c9db6"
  },
  {
-  "function": "func_8002F3C0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released unattempted at the end of this session. Brief state: saved own-profile best 15820; the closer C under gcc-2.7.2-kmc -O2 -g scores 14890 (not exact). The draft's structure (switch on D_800D4E66 with a MULT_HI/ % 25 pair) is the likely place to start, but no compile was run here. Next step: try_compiler the closer C under -O2 -g first, then check the MULT_HI and % 25 expression order against the target.",
-  "by": "claude-haiku-126",
-  "created_at": 1797969529.528019,
-  "score_before": 15820,
-  "score_after": 15820
- },
- {
   "function": "func_8000ECB4",
   "text": "Best is 8780 (58.7%), at revision 083949f26d9918abd569 (equivalent to saved_best with an unused gsave pointer). It is stuck: 5 compiles since the last improvement, none better. Tried and no gain: the m2c draft (9604); a version with an Arg0 parameter and a pointer-addressed global (8905); masking t2 = t & 0xFFFF in the t-0x32 arm (no effect); the gsave pointer on the 8780 base (still 8780, same diff). The remaining diff is the prologue: the target stores s1 at 0x1c and s2 at 0x20 and loads &D_801731C0 into $s2 before the ra/s3/s0 saves, while the candidate spills s3 first. Next step (untested): write the prologue from the target's order by putting the global address load before any call and using `s2 = &D_801731C0` as a long-lived register (e.g. a second local pointer used at the end); or check whether the first mismatch is driven by `arg0` being reassigned to s1 before the first call.",
   "by": "claude-haiku-126",
@@ -32984,15 +32976,6 @@
   "created_at": 1797984289.239339,
   "score_before": 8858,
   "score_after": 8858
- },
- {
-  "function": "func_8002F3C0",
-  "text": "Best 14780 (revision 6aed0b9b619655b8d026): the handoff C failed to link (MULT_HI is not a symbol); replaced MULT_HI((s16)D_800DE29A, 0x51EB851F) with D_800DE29A / 100 in both places, which links. Tried: D_800D4E66 as s16 (worse, 15195; target uses lhu, keep u16). Remaining: target's first branch order and extra control flow (target has a j to func_8002F3C0+0x288 and a separate block for the D_800D4E66 == 0x63 path); the magic-divide in the target is a mult/mfhi/shift sequence that the /100 spelling only partly reproduces. Next step: rewrite the switch-like if chain on D_800D4E66 as the m2c else-if ladder order (0x63 first, then the 0x64/0x65 branch) and check whether the magic divide wants `(s16)` on D_800DE29A before the % 25 term.",
-  "by": "claude-haiku-126",
-  "created_at": 1797984308.837332,
-  "score_before": 15820,
-  "score_after": 14780,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4e090ccfe66631620165c8e65ba1acb9ea902cabc71d9b501ba48a8fdce17493"
  },
  {
   "function": "func_8003EC88",
@@ -39514,5 +39497,22 @@
   "score_before": 7785,
   "score_after": 6155,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:9d50404a4d967edc0c39a6bc40bfee21d161d8f5c4bd2d1200d4ab42bcc54280"
+ },
+ {
+  "function": "func_8002F3C0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released unattempted at the end of this session. Brief state: saved own-profile best 15820; the closer C under gcc-2.7.2-kmc -O2 -g scores 14890 (not exact). The draft's structure (switch on D_800D4E66 with a MULT_HI/ % 25 pair) is the likely place to start, but no compile was run here. Next step: try_compiler the closer C under -O2 -g first, then check the MULT_HI and % 25 expression order against the target.",
+  "by": "claude-haiku-126",
+  "created_at": 1797969529.528019,
+  "score_before": 15820,
+  "score_after": 15820
+ },
+ {
+  "function": "func_8002F3C0",
+  "text": "Best 14780 (revision 6aed0b9b619655b8d026): the handoff C failed to link (MULT_HI is not a symbol); replaced MULT_HI((s16)D_800DE29A, 0x51EB851F) with D_800DE29A / 100 in both places, which links. Tried: D_800D4E66 as s16 (worse, 15195; target uses lhu, keep u16). Remaining: target's first branch order and extra control flow (target has a j to func_8002F3C0+0x288 and a separate block for the D_800D4E66 == 0x63 path); the magic-divide in the target is a mult/mfhi/shift sequence that the /100 spelling only partly reproduces. Next step: rewrite the switch-like if chain on D_800D4E66 as the m2c else-if ladder order (0x63 first, then the 0x64/0x65 branch) and check whether the magic divide wants `(s16)` on D_800DE29A before the % 25 term.",
+  "by": "claude-haiku-126",
+  "created_at": 1797984308.837332,
+  "score_before": 15820,
+  "score_after": 14780,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4e090ccfe66631620165c8e65ba1acb9ea902cabc71d9b501ba48a8fdce17493"
  }
 ]
