@@ -29124,15 +29124,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:8236d174b4ccd695915e4ae42d53b5691c6203e755fdd773ae6c467faba8a60f"
  },
  {
-  "function": "func_80000F80",
-  "text": "Best 2631 (plain rewrite, revision 0598e3731c422ba38b1f); saved best under own profile was 2761 (draft). Target structure: saves globals D_80169748[0], D_80169778, D_80169758 to s5/s6/s7 before calling func_80000E84, then loops over the string at arg0 until byte 0/0xD; byte 0xA breaks; per byte: if (D_80169748[0x24] & 0x2000) total += lh(base-0x12), else (byte==0x20 ? v=lh(base+0xE) : {ptr=(byte<<2)+D_8016975C; func_8005F360(lw ptr-0x84); v=lh(ptr+6)}); total += v + lh(base-0x12); base=D_80169748+0x24. Entry/loop test is (c!=0)&(c!=0xD) bitwise, as the target uses sltu/and. Global store-backs at the end. Register allocation diverges (target: p in s1, base in s2, saved globals s5/s6/s7). Attempts: draft-style 2761, clean rewrite 2631, bitwise-& test 2631 (no change).\nclean rewrite with && and with bitwise & tests (both 2631)\nno change in instruction diff",
-  "by": "claude-haiku-126",
-  "created_at": 1797929119.935035,
-  "score_before": 2761,
-  "score_after": 2631,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5d90ebcf30d85d104a1f14377b38c7c7eb5dd80dea594873a6e06886021738f6"
- },
- {
   "function": "func_8000FFD0",
   "text": "Best 2530 (revision 20a54f11de3ef8c11d9f): D_801731C0 must be `void *volatile` (target reloads it each use; this took 3250 to 2530). Jump table jtbl_80093770 in ROM: entries +0xAC,+0xAC,+0xBC,+0xCC,+0xDC,+0xEC,+0xFC,+0x10C (cases 0,1 share the first block; case 2 -> D_800A4554; case 3 -> D_800A44F4; case 4 -> D_800A45AC; 5 -> D_800A460C; 6 -> D_800A465C; 7 -> D_800A46C4). Our compile emits the blocks in a different order (repeated D_800A44F4 blocks, table starts +0x88), so the table data differs from ROM; the linker diagnostic names the range 0x80093773-0x80093790. Also the ROM does 0x0 writes/reads from the 0x90 pointer as s1, computes t=(func_80001414(0x7001,0)+lhu(s1))&0x4F, test t<0x20 before the switch on t&7. Next step: reorder the case labels or compile_variants on the case order to get the block layout +0xAC.., then the call block at +0x114 (target has 83 insns, ours 73).\nclean switch with 0,1 shared (3250); volatile global (2530)\njump table data still differs from ROM",
   "by": "claude-haiku-126",
@@ -35846,15 +35837,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:89f327604e22ada28e50c5a0216e126589997f512531ff6eb2e54be2e75b292b"
  },
  {
-  "function": "func_80000F80",
-  "text": "Profile probe: the attempt kept under another profile scores 1561 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), the saved C scores 2631 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109113.7029362,
-  "score_before": 2631,
-  "score_after": 1561,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5d90ebcf30d85d104a1f14377b38c7c7eb5dd80dea594873a6e06886021738f6"
- },
- {
   "function": "func_8004208C",
   "text": "Profile probe: the attempt kept under another profile scores 40 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1538 functions of this project were built with it), the saved C scores 220 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39367,5 +39349,23 @@
   "score_before": 1625,
   "score_after": 0,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:bcd04b13dbaf761c0b940f19523aeed08d21fad22112985cad0051a94cb02e2b"
+ },
+ {
+  "function": "func_80000F80",
+  "text": "Best 2631 (plain rewrite, revision 0598e3731c422ba38b1f); saved best under own profile was 2761 (draft). Target structure: saves globals D_80169748[0], D_80169778, D_80169758 to s5/s6/s7 before calling func_80000E84, then loops over the string at arg0 until byte 0/0xD; byte 0xA breaks; per byte: if (D_80169748[0x24] & 0x2000) total += lh(base-0x12), else (byte==0x20 ? v=lh(base+0xE) : {ptr=(byte<<2)+D_8016975C; func_8005F360(lw ptr-0x84); v=lh(ptr+6)}); total += v + lh(base-0x12); base=D_80169748+0x24. Entry/loop test is (c!=0)&(c!=0xD) bitwise, as the target uses sltu/and. Global store-backs at the end. Register allocation diverges (target: p in s1, base in s2, saved globals s5/s6/s7). Attempts: draft-style 2761, clean rewrite 2631, bitwise-& test 2631 (no change).\nclean rewrite with && and with bitwise & tests (both 2631)\nno change in instruction diff",
+  "by": "claude-haiku-126",
+  "created_at": 1797929119.935035,
+  "score_before": 2761,
+  "score_after": 2631,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5d90ebcf30d85d104a1f14377b38c7c7eb5dd80dea594873a6e06886021738f6"
+ },
+ {
+  "function": "func_80000F80",
+  "text": "Profile probe: the attempt kept under another profile scores 1561 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), the saved C scores 2631 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109113.7029362,
+  "score_before": 2631,
+  "score_after": 1561,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5d90ebcf30d85d104a1f14377b38c7c7eb5dd80dea594873a6e06886021738f6"
  }
 ]
