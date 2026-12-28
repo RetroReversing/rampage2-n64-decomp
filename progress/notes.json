@@ -28932,14 +28932,6 @@
   "score_after": 3735
  },
  {
-  "function": "func_80031000",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g the brief's draft in plain C (do/while, s32 *var_s2, void *var_s1 stepping by 0xC) scores 4007 (48.0%); the brief's recorded closer attempt was 3512 under the same profile, so the draft's cast spellings are not the problem. Target keeps 3 more callee-saved registers ($s6, $s7, $fp) and the frame is 0x38 vs 0x30: the call arguments 0x11d, 0x13b and 0xff0000 are hoisted into registers and the struct reads are lh/lhu pairs (a2 = s16 at -4, a3 = u16 at -4). Next step (untested): write the three func_80031134 arguments as separate s16 locals computed once before the loop, and read the two struct fields as `s16 a2 = ...; u16 a3 = ...` so the compiler keeps both loads.",
-  "by": "claude-haiku-126",
-  "created_at": 1797926777.8145459,
-  "score_before": 3998,
-  "score_after": 3998
- },
- {
   "function": "func_8000B15C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g the brief's draft with `s32 temp_v1` and plain-C field reads scores 2480 (68.2%), same as the recorded closer attempt. Diffs are branch layout only (20 reordered rows, 6 branch targets): the target emits the dispatch as `beq $v1,$v0` per case with the case bodies out of line and `j` to a shared epilogue; the draft keeps the m2c nesting with `goto block_20/17`. Same pattern as func_8000ACE8 (sibling switch: 2630 under its own profile, early-return rewrites were worse there). Next step (untested): apply whatever layout fixes func_8000ACE8 once it matches, since both share the 0xD/0x1E/0x64 dispatch shape.",
   "by": "claude-haiku-126",
@@ -32565,14 +32557,6 @@
   "score_after": 205
  },
  {
-  "function": "func_80031000",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (session stopped at low effort budget). Start from the handoff: the -g profile closer attempt (3512) and the own-profile draft (3998). The draft's `goto __repair_rows` loop and the three callee-saved registers ($s6, $s7 missing from the draft) are the first things to check.",
-  "by": "claude-haiku-126",
-  "created_at": 1797976491.8022048,
-  "score_before": 3998,
-  "score_after": 3998
- },
- {
   "function": "func_8000B15C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (stopped at low effort budget). Start from the handoff: the -g profile closer attempt (2480) and the own-profile draft (3450). The diffs are branch layout only: the dispatch should be `beq` per case with case bodies out of line, so rewrite the if-chain as a switch-like structure and check the branch order first.",
   "by": "claude-haiku-126",
@@ -32703,15 +32687,6 @@
   "score_before": 205,
   "score_after": 205,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fcbece6cb350314c3ea9b776540d55f2fee704cd0e99f1b0fc901ea7d985e74f"
- },
- {
-  "function": "func_80031000",
-  "text": "Not matched. Best 3820 (rev 3cb7a671488cb541a269, own profile): constants 0xFF0000 / 0x011D0000 / 0x013B0000 hoisted into s32 locals c0/c1/c2 before the loop. This moved the constants into callee-saved registers as in the target (4223 without hoisting, 3998 saved draft). Remaining diff: frame is 0x30 vs target 0x38, and the target has 8 callee-saved (s0..s7, fp) while ours uses s0..s7 with one fewer spill; the target also loads the global D_800957F8 address into $s5 before the loop, which our C does not reference. Next step: reference D_800957F8 (add extern and use its address once, e.g. as a loop-invariant pointer) so the extra callee-saved register and 0x38 frame appear, then fix register order.",
-  "by": "claude-haiku-126",
-  "created_at": 1797977490.064544,
-  "score_before": 3998,
-  "score_after": 3820,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5fb952740a02bf53ac6c3ca1dd3d121e40ecd61316b1cbdb685ebe32e690d246"
  },
  {
   "function": "func_8000B15C",
@@ -39367,5 +39342,30 @@
   "score_before": 2670,
   "score_after": 2350,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ef02f209513961e924cf14eb9988e9bed8aafb07004d1e682f2f47a6fa7ff60b"
+ },
+ {
+  "function": "func_80031000",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g the brief's draft in plain C (do/while, s32 *var_s2, void *var_s1 stepping by 0xC) scores 4007 (48.0%); the brief's recorded closer attempt was 3512 under the same profile, so the draft's cast spellings are not the problem. Target keeps 3 more callee-saved registers ($s6, $s7, $fp) and the frame is 0x38 vs 0x30: the call arguments 0x11d, 0x13b and 0xff0000 are hoisted into registers and the struct reads are lh/lhu pairs (a2 = s16 at -4, a3 = u16 at -4). Next step (untested): write the three func_80031134 arguments as separate s16 locals computed once before the loop, and read the two struct fields as `s16 a2 = ...; u16 a3 = ...` so the compiler keeps both loads.",
+  "by": "claude-haiku-126",
+  "created_at": 1797926777.8145459,
+  "score_before": 3998,
+  "score_after": 3998
+ },
+ {
+  "function": "func_80031000",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (session stopped at low effort budget). Start from the handoff: the -g profile closer attempt (3512) and the own-profile draft (3998). The draft's `goto __repair_rows` loop and the three callee-saved registers ($s6, $s7 missing from the draft) are the first things to check.",
+  "by": "claude-haiku-126",
+  "created_at": 1797976491.8022048,
+  "score_before": 3998,
+  "score_after": 3998
+ },
+ {
+  "function": "func_80031000",
+  "text": "Not matched. Best 3820 (rev 3cb7a671488cb541a269, own profile): constants 0xFF0000 / 0x011D0000 / 0x013B0000 hoisted into s32 locals c0/c1/c2 before the loop. This moved the constants into callee-saved registers as in the target (4223 without hoisting, 3998 saved draft). Remaining diff: frame is 0x30 vs target 0x38, and the target has 8 callee-saved (s0..s7, fp) while ours uses s0..s7 with one fewer spill; the target also loads the global D_800957F8 address into $s5 before the loop, which our C does not reference. Next step: reference D_800957F8 (add extern and use its address once, e.g. as a loop-invariant pointer) so the extra callee-saved register and 0x38 frame appear, then fix register order.",
+  "by": "claude-haiku-126",
+  "created_at": 1797977490.064544,
+  "score_before": 3998,
+  "score_after": 3820,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5fb952740a02bf53ac6c3ca1dd3d121e40ecd61316b1cbdb685ebe32e690d246"
  }
 ]
