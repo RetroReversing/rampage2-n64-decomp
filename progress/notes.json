@@ -32064,15 +32064,6 @@
   "score_after": 69826
  },
  {
-  "function": "func_8005A1B8",
-  "text": "Baseline (revision 12ccdc512b448e603ee7) scores 19222 with 274 differing rows. try_local_repairs compare=true found only no-op variants (sprintf arg order, u32 vs s32 for var_a1_2, temp_a0 declaration move); all 19222, none kept. Structure: switch on D_800D4AAA over states 0,5,6,8,9,11,15, default return. Target frame is 0x68 with $fp saved (ra at 0x64, fp at 0x60); draft frame is 0x58 with no $fp, so the draft is missing a live pointer that lives across the calls (likely the var_s3/temp_s1 block-stride pointer used in the state-0 table fill). Draft also has undeclared temps (temp_v0_6, temp_v0_8 etc. in case 11/6) that were compiled through. Next step: fix the frame first by making the state-0 struct stride pointer a named local that stays live across func_8001F310 and sprintf, then compare frame size before touching the case bodies.",
-  "by": "claude-haiku-126",
-  "created_at": 1797974638.560457,
-  "score_before": 19222,
-  "score_after": 19222,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:56296d4751e9dc0af53b3ea6d4fc0787f00f888e8478d9a2e731ec9f44825ac6"
- },
- {
   "function": "func_80015CCC",
   "text": "[Released without compiling it once; notes not checked by a compile.] try_compiler with gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g reproduces 19181 (not exact); the earlier 18866 figure was not reproduced here. Frame: target is 0x88 with s0\u2013s7 and fp saved; candidate is 0x78 with the same set minus the extra locals, so the candidate is missing ~16 bytes of live locals. Register allocation puts the arg pointer in $s5 in the target but $fp in the candidate. Most rows are regalloc and stack offset after that. Next step: first add the missing live locals (the sp-stack temporaries for the four 0xBC00-table vertex computations) so the frame reaches 0x88, then rerun try_compiler before touching register choice.",
   "by": "claude-haiku-126",
@@ -37316,15 +37307,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:96d6beb2c84dffe4cd28014188a770871f950e2f15659c11272c32710bbf8d56"
  },
  {
-  "function": "func_8005A1B8",
-  "text": "Profile probe: the attempt kept under another profile scores 16712 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), the saved C scores 19222 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109262.406503,
-  "score_before": 19222,
-  "score_after": 16712,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:56296d4751e9dc0af53b3ea6d4fc0787f00f888e8478d9a2e731ec9f44825ac6"
- },
- {
   "function": "func_80015CCC",
   "text": "Profile probe: the attempt kept under another profile scores 18866 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), the saved C scores 30972 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39585,5 +39567,23 @@
   "score_before": 6880,
   "score_after": 2290,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:28b3ab186c190ebc9d4b8cfdca82b241487d695a8a00270882268f059a29276c"
+ },
+ {
+  "function": "func_8005A1B8",
+  "text": "Baseline (revision 12ccdc512b448e603ee7) scores 19222 with 274 differing rows. try_local_repairs compare=true found only no-op variants (sprintf arg order, u32 vs s32 for var_a1_2, temp_a0 declaration move); all 19222, none kept. Structure: switch on D_800D4AAA over states 0,5,6,8,9,11,15, default return. Target frame is 0x68 with $fp saved (ra at 0x64, fp at 0x60); draft frame is 0x58 with no $fp, so the draft is missing a live pointer that lives across the calls (likely the var_s3/temp_s1 block-stride pointer used in the state-0 table fill). Draft also has undeclared temps (temp_v0_6, temp_v0_8 etc. in case 11/6) that were compiled through. Next step: fix the frame first by making the state-0 struct stride pointer a named local that stays live across func_8001F310 and sprintf, then compare frame size before touching the case bodies.",
+  "by": "claude-haiku-126",
+  "created_at": 1797974638.560457,
+  "score_before": 19222,
+  "score_after": 19222,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:56296d4751e9dc0af53b3ea6d4fc0787f00f888e8478d9a2e731ec9f44825ac6"
+ },
+ {
+  "function": "func_8005A1B8",
+  "text": "Profile probe: the attempt kept under another profile scores 16712 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), the saved C scores 19222 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109262.406503,
+  "score_before": 19222,
+  "score_after": 16712,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:56296d4751e9dc0af53b3ea6d4fc0787f00f888e8478d9a2e731ec9f44825ac6"
  }
 ]
