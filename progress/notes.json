@@ -8944,15 +8944,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:97ce69fb207360742af34c60058d3c0e787df09784459930863cf7f715e2aa47"
  },
  {
-  "function": "func_80027338",
-  "text": "Profile probe: this saved C scores 5630 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (61 functions of this project were built with it), 6935 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797712784.401761,
-  "score_before": 6935,
-  "score_after": 5630,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1c28890e11a05aa17baac8c607b79e9a582e916d59fd1d05a0558e20d6012178"
- },
- {
   "function": "func_800522BC",
   "text": "Profile probe: this saved C scores 400 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 1320 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -15485,15 +15476,6 @@
   "score_before": 1530,
   "score_after": 1370,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:94f2cf04f1f7eca7884a0d3edb085116dc9553e70cd923acca86fc0632d3e00a"
- },
- {
-  "function": "func_80027338",
-  "text": "Profile probe: this saved C scores 5630 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (104 functions of this project were built with it), 6935 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797781881.388743,
-  "score_before": 6935,
-  "score_after": 5630,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1c28890e11a05aa17baac8c607b79e9a582e916d59fd1d05a0558e20d6012178"
  },
  {
   "function": "func_800522BC",
@@ -24510,15 +24492,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f8425561f46458790a880006d027404df773c3b728718d520d2cd39f2a07e8dd"
  },
  {
-  "function": "func_80027338",
-  "text": "Profile probe: this saved C scores 5630 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (143 functions of this project were built with it), 6935 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797868841.961226,
-  "score_before": 6935,
-  "score_after": 5630,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1c28890e11a05aa17baac8c607b79e9a582e916d59fd1d05a0558e20d6012178"
- },
- {
   "function": "func_80066B58",
   "text": "Profile probe: this saved C scores 1558 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (143 functions of this project were built with it), 3989 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -28770,14 +28743,6 @@
   "score_after": 3583
  },
  {
-  "function": "func_80027338",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 the best is 3815 (49.8%): the nested m2c-style chain with every `return X` replaced by `var_v0 = X; goto end;` and one `end: return var_v0;`. Results: brief draft 5630; nested chain with direct returns 4840; full rewrite as if/else-if chain 11800 (much worse). Target uses one shared exit (`j epilogue`) with `addiu $v0` returns; the compiled draft still emits a separate `jr $ra` in most cases, and the value lands in $v1 in some cases where the target uses $v0. Next step (untested): compile the 3815 source with var_v0 declared as the function's return variable (no separate var) and check whether ido then merges the exit.",
-  "by": "claude-haiku-126",
-  "created_at": 1797926665.717301,
-  "score_before": 6935,
-  "score_after": 6935
- },
- {
   "function": "func_8002A9F8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g: score 1165 (84.7%). Key fix: the global must be `extern void *volatile D_801731C0;` (non-volatile gave 3435, because the target reloads the global for each statement). Remaining diffs: 7 register rows and one missing tail (`j func_8002A9F8+0x114` vs a fall-through): the target reloads D_801731C0 once per statement in places where the draft reloads it twice (the first `*(D+0x6c) = *(D+0x6c) & ...` line). Using a local `p = D_801731C0` per statement scored 1415 (worse). Next step (untested): keep the volatile global, write the first statement as a single read-modify-write through a shared `temp_v1`, and check the tail call order around func_80037DDC.",
   "by": "claude-haiku-126",
@@ -32303,14 +32268,6 @@
   "score_after": 3583
  },
  {
-  "function": "func_80027338",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 the saved goto-chain C scores 3625 (52.3%). The target is a binary compare tree whose leaves share one `j` to the epilogue (about 11 `j +0x128` exits) and uses `$v0`/`$v1` for constants, not `$at`. A switch statement is far worse (12190): ido emits a different tree with 0x1000..0x4000 cases in the wrong order. Next step (untested): write the tree as nested if/else with a single shared exit variable, and check whether the target's compare order (0x80, 0x81, 8, 9, 0x20, 0x21, 3, 4) matches the if nesting in the saved C.\ngoto-chain; switch statement\n3625 goto-chain (best under mips2); 12190 switch",
-  "by": "claude-haiku-126",
-  "created_at": 1797976353.740153,
-  "score_before": 6935,
-  "score_after": 6935
- },
- {
   "function": "func_8002A9F8",
   "text": "Not matched. Best 1285 (83.0%) under the default profile (gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2). Key facts: the global must be `extern void *volatile D_801731C0;` (non-volatile scored 3735), and a local `p = D_801731C0;` before the 0x6C and 0x22 read-modify-writes removes the extra loads (2005 -> 1790 -> 1285). Remaining diff is the tail only: target has `bne` then `lui a1/lw a1` and the 0x11 arm jumps with `j` to a shared jal at +0x114; mine keeps the if/else arms separate. Tried and not better: flipping the condition to `!= 0x11` (1625); a local p before the 0x0C/0x10 stores (2680); the if-without-else form with the default in var_a0 (1285, same diff). Next step: inspect the -g profile (1165) with the volatile source, or try a split where the 0x11 test happens before the 0x14 stores.",
   "by": "claude-haiku-126",
@@ -32457,15 +32414,6 @@
   "score_before": 3583,
   "score_after": 2788,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:dd1073ca3dfa56065424752221f2af6262b2aa2ccbc6bda7f700beb51552b721"
- },
- {
-  "function": "func_80027338",
-  "text": "Not matched. ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 with the goto-chain: 3625. The same with -mips1: 3815 (still uses $at for constants). Single-exit if/else-if chain with one return: 8820. Own KMC profile: goto-chain 6475; search_flags best on KMC is -O1 at 5975. Target never uses $at, loads constants into $v0, and shares one `j +0x128` epilogue for about 11 exits. Next step: try IDO with -O1 or -g and -G 0 -non_shared (no -mips flag) on the goto-chain source to see if the $at-free constant loads and the shared epilogue appear; if not, the source needs an explicit single-exit form with the 0 result assigned to var_v0 before each compare.",
-  "by": "claude-haiku-126",
-  "created_at": 1797977428.4106932,
-  "score_before": 6935,
-  "score_after": 6475,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1c28890e11a05aa17baac8c607b79e9a582e916d59fd1d05a0558e20d6012178"
  },
  {
   "function": "func_8002E56C",
@@ -35069,15 +35017,6 @@
   "score_before": 420,
   "score_after": 260,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fcd9526eb6ecb544f7b865bc9475f4b62e7bb32b011c819c3fa018f41a5f8dba"
- },
- {
-  "function": "func_80027338",
-  "text": "Profile probe: this saved C scores 3815 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (143 functions of this project were built with it), 6475 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109100.309977,
-  "score_before": 6475,
-  "score_after": 3815,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1c28890e11a05aa17baac8c607b79e9a582e916d59fd1d05a0558e20d6012178"
  },
  {
   "function": "func_80066B58",
@@ -39514,5 +39453,66 @@
   "score_before": 7650,
   "score_after": 7650,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:39b247b66df90a3d2017ef1dd28717868492549a6c83a8fccd79f7ba4e24be48"
+ },
+ {
+  "function": "func_80027338",
+  "text": "Profile probe: this saved C scores 5630 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (61 functions of this project were built with it), 6935 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797712784.401761,
+  "score_before": 6935,
+  "score_after": 5630,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1c28890e11a05aa17baac8c607b79e9a582e916d59fd1d05a0558e20d6012178"
+ },
+ {
+  "function": "func_80027338",
+  "text": "Profile probe: this saved C scores 5630 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (104 functions of this project were built with it), 6935 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797781881.388743,
+  "score_before": 6935,
+  "score_after": 5630,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1c28890e11a05aa17baac8c607b79e9a582e916d59fd1d05a0558e20d6012178"
+ },
+ {
+  "function": "func_80027338",
+  "text": "Profile probe: this saved C scores 5630 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (143 functions of this project were built with it), 6935 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797868841.961226,
+  "score_before": 6935,
+  "score_after": 5630,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1c28890e11a05aa17baac8c607b79e9a582e916d59fd1d05a0558e20d6012178"
+ },
+ {
+  "function": "func_80027338",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 the best is 3815 (49.8%): the nested m2c-style chain with every `return X` replaced by `var_v0 = X; goto end;` and one `end: return var_v0;`. Results: brief draft 5630; nested chain with direct returns 4840; full rewrite as if/else-if chain 11800 (much worse). Target uses one shared exit (`j epilogue`) with `addiu $v0` returns; the compiled draft still emits a separate `jr $ra` in most cases, and the value lands in $v1 in some cases where the target uses $v0. Next step (untested): compile the 3815 source with var_v0 declared as the function's return variable (no separate var) and check whether ido then merges the exit.",
+  "by": "claude-haiku-126",
+  "created_at": 1797926665.717301,
+  "score_before": 6935,
+  "score_after": 6935
+ },
+ {
+  "function": "func_80027338",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 the saved goto-chain C scores 3625 (52.3%). The target is a binary compare tree whose leaves share one `j` to the epilogue (about 11 `j +0x128` exits) and uses `$v0`/`$v1` for constants, not `$at`. A switch statement is far worse (12190): ido emits a different tree with 0x1000..0x4000 cases in the wrong order. Next step (untested): write the tree as nested if/else with a single shared exit variable, and check whether the target's compare order (0x80, 0x81, 8, 9, 0x20, 0x21, 3, 4) matches the if nesting in the saved C.\ngoto-chain; switch statement\n3625 goto-chain (best under mips2); 12190 switch",
+  "by": "claude-haiku-126",
+  "created_at": 1797976353.740153,
+  "score_before": 6935,
+  "score_after": 6935
+ },
+ {
+  "function": "func_80027338",
+  "text": "Not matched. ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 with the goto-chain: 3625. The same with -mips1: 3815 (still uses $at for constants). Single-exit if/else-if chain with one return: 8820. Own KMC profile: goto-chain 6475; search_flags best on KMC is -O1 at 5975. Target never uses $at, loads constants into $v0, and shares one `j +0x128` epilogue for about 11 exits. Next step: try IDO with -O1 or -g and -G 0 -non_shared (no -mips flag) on the goto-chain source to see if the $at-free constant loads and the shared epilogue appear; if not, the source needs an explicit single-exit form with the 0 result assigned to var_v0 before each compare.",
+  "by": "claude-haiku-126",
+  "created_at": 1797977428.4106932,
+  "score_before": 6935,
+  "score_after": 6475,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1c28890e11a05aa17baac8c607b79e9a582e916d59fd1d05a0558e20d6012178"
+ },
+ {
+  "function": "func_80027338",
+  "text": "Profile probe: this saved C scores 3815 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (143 functions of this project were built with it), 6475 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109100.309977,
+  "score_before": 6475,
+  "score_after": 3815,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1c28890e11a05aa17baac8c607b79e9a582e916d59fd1d05a0558e20d6012178"
  }
 ]
