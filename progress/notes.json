@@ -31897,15 +31897,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2236162e5b1ae419a19c2ac29d023232a0ea13a15c8474721cb562915650f1e3"
  },
  {
-  "function": "func_80006B90",
-  "text": "Best is 4083 (81.0%) at revision 053d50642b9707daa753 (the m2c candidate plus a typedef s32 M2C_UNK, which was missing and broke the build). Two differences remain. (1) Frame: target is addiu sp,-0x30 with s0 at 0x20, ra at 0x28, s1 at 0x24; ours is -0x28. The target keeps a bigger frame, probably from an extra local or temp live across the func_800306EC / func_80023E44 calls. (2) The switch jump table jtbl_80093498 (0x8009349A-0x800934CC) has the wrong case targets: the first entry is 0x80006BC0 in the ROM and 0x80006C28 in ours, and the default/duplicate-return block shapes differ. Local repair families tried at this revision (jump_table_label_cases, narrow_store_unsigned_operand_cast, byte_row_product_subscript_base_first, m2c_base_array_shift_index, truth_test_zero_compare_drop, and extra case 2 label): none improved; the case-label variant made the table worse (4701). Also tried the extern as an array (4283) and an explicit var_v0 split (4928). Next step (untested): reorder the switch so case 0 and case 2 jump to the same block as in the ROM table, then recheck the frame size. Start by reading last_diff after the table is fixed.",
-  "by": "claude-haiku-126",
-  "created_at": 1797969708.446592,
-  "score_before": 4803,
-  "score_after": 4083,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ac56f58fb78a8c5409ec73b72f03c1bad193bcd06a08848ba2a898fb6ed970be"
- },
- {
   "function": "func_800218A8",
   "text": "Best 7145 (65.8% at candidate revision 2747effb5e9d94953b40). Frame 0x28 now matches. Structure: temp_v0 = func_8002656C(); first four checks then goto a shared func_80021880 exit; flags = D_80120164 (s16 *) loaded after those checks, flags[0] is the old D_80120164 check, flags[1] is D_80120166 (the target's sh $zero,2($s0) is flags[1]=0). sp10/sp14 locals passed to func_80021FD0. Remaining diff: register roles. Target keeps temp_v0 in $s1 and &D_80120164 in $s0; ours has them swapped (declaration order made no difference). The later D_800D46A8 / D_8012016C store block is also still reordered. Next step: rewrite the if/else chain (the D_80159210 < 2 branch and the D_8018EFEC/D_800DE28A tests) as nested ifs without the shared block_xx gotos, and keep temp_v0 live across the func_80021FD0 call so it lands in $s1.",
   "by": "claude-haiku-126",
@@ -39514,5 +39505,14 @@
   "score_before": 7631,
   "score_after": 5266,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:3f1a6a68c98d61c822f881d6fb60d2ffbf7b5f36ec36a4f78a0c03757e34e71e"
+ },
+ {
+  "function": "func_80006B90",
+  "text": "Best is 4083 (81.0%) at revision 053d50642b9707daa753 (the m2c candidate plus a typedef s32 M2C_UNK, which was missing and broke the build). Two differences remain. (1) Frame: target is addiu sp,-0x30 with s0 at 0x20, ra at 0x28, s1 at 0x24; ours is -0x28. The target keeps a bigger frame, probably from an extra local or temp live across the func_800306EC / func_80023E44 calls. (2) The switch jump table jtbl_80093498 (0x8009349A-0x800934CC) has the wrong case targets: the first entry is 0x80006BC0 in the ROM and 0x80006C28 in ours, and the default/duplicate-return block shapes differ. Local repair families tried at this revision (jump_table_label_cases, narrow_store_unsigned_operand_cast, byte_row_product_subscript_base_first, m2c_base_array_shift_index, truth_test_zero_compare_drop, and extra case 2 label): none improved; the case-label variant made the table worse (4701). Also tried the extern as an array (4283) and an explicit var_v0 split (4928). Next step (untested): reorder the switch so case 0 and case 2 jump to the same block as in the ROM table, then recheck the frame size. Start by reading last_diff after the table is fixed.",
+  "by": "claude-haiku-126",
+  "created_at": 1797969708.446592,
+  "score_before": 4803,
+  "score_after": 4083,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ac56f58fb78a8c5409ec73b72f03c1bad193bcd06a08848ba2a898fb6ed970be"
  }
 ]
