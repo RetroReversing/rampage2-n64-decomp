@@ -8989,15 +8989,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:95a7472e5f27313f6c0b137fe23b02bd5538b8fa55d5174aab830852a05f9c3d"
  },
  {
-  "function": "func_8006BFA0",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 5428 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), the saved C scores 7454 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797712790.228225,
-  "score_before": 7454,
-  "score_after": 5428,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:66dff909edd1f6b50c03e6aa8c280390112a2ed399db6e1895684d7ecff7bcd2"
- },
- {
   "function": "func_80066548",
   "text": "Profile probe: this saved C scores 1119 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (61 functions of this project were built with it), 5321 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -15449,15 +15440,6 @@
   "score_before": 5321,
   "score_after": 1119,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b02c5349f365a03b904f84f00b9d40f8658babfe3afaa54f0f69cf21200b41de"
- },
- {
-  "function": "func_8006BFA0",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 5428 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (900 functions of this project were built with it), the saved C scores 7454 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797781888.629586,
-  "score_before": 7454,
-  "score_after": 5428,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:66dff909edd1f6b50c03e6aa8c280390112a2ed399db6e1895684d7ecff7bcd2"
  },
  {
   "function": "func_8006ADA8",
@@ -24328,15 +24310,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7d1933d037b4937bd397b5da8b987e08a7fca67f33eca804cc107d4fb8d81cf3"
  },
  {
-  "function": "func_8006BFA0",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 5428 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1465 functions of this project were built with it), the saved C scores 7454 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797868849.316333,
-  "score_before": 7454,
-  "score_after": 5428,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:66dff909edd1f6b50c03e6aa8c280390112a2ed399db6e1895684d7ecff7bcd2"
- },
- {
   "function": "func_8006ADA8",
   "text": "Profile probe: this saved C scores 1110 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (143 functions of this project were built with it), 4800 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -29507,14 +29480,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:0010200d5e57cbb21cabcc20d1633b788cb5fcb76bcdcffae0586884aef7b28d"
  },
  {
-  "function": "func_8006BFA0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked at the end of this session. No compile was run on this claim, so nothing new is known beyond the handoff.\n\nHandoff: the machine draft scores 5428 under gcc-2.7.2-kmc -O2 -g (the saved C scores 7454 under its own profile). The draft's loop shape is plausible: an early return path, then a loop over 0x14-stride entries at D_800D1144, with the flag test D_800D0E3C and the call func_8006C4BC. Start by trying the draft under the -g profile with try_compiler, then fix types and the loop tail.",
-  "by": "claude-haiku-126",
-  "created_at": 1797943571.182434,
-  "score_before": 7454,
-  "score_after": 7454
- },
- {
   "function": "func_80050658",
   "text": "Best 1765 (77.6%) at revision ff045fe8ad3be922e8c5, which is the same C as 8b229b89573ce960acd0. Source: a do-style loop over a 0x1C-byte entry table with e[] word indexing (e[3],e[4],e[5],e[6],e[34]), clamp to 0xD0000, reset at 0xDC0000, u16 counter n decremented with break on 0 or NULL next entry. Improved from the old m2c draft (3168) by replacing the goto tail with straight-line code.\nStill differs: (1) prologue order and the D_80158B40 address. Gcc folds &D_80158B40+0x10 into the D_80158B50 symbol (lui s1,%hi(D_80158B50)), but the target does lui/addiu on D_80158B40 and then addiu s1,v0,0x10. Tried u8* base, extern u8 scalar, and split pointer adds: all still 1765. (2) The clamp and guard branches use bnel/bnez differently.\nNext step: untested. Try declaring D_80158B40 as a struct whose field gives the 0x10 offset, or access q via a separate helper, so the symbol is not the same as D_80158B50.\nstraight-line body with e[] word indexing; q = (void**)((u8*)&D_80158B40 + 0x10); u8*/scalar variants\nscore 2415 -> 1765; address variants unchanged at 1765",
   "by": "claude-haiku-126",
@@ -32110,15 +32075,6 @@
   "score_after": 4173
  },
  {
-  "function": "func_8006BFA0",
-  "text": "Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 the rewrite of the guarded loop scored 7423 (saved 7454). The first mismatch is the top-level shape: target tests arg0->0x34->[1] and branches to the else (arg0[0] &= 0xFFFE) before any `|= 1`, and the target's return path is a shared epilogue rather than repeated returns. Loop tail: the target tests the OLD value of D_800D1140 (do-while on the pre-decrement value), and the 0x14 advance happens before the counter test. Next step: restructure as if (flag == 0) { ...loop... } else { arg0[0] &= 0xFE; } with a single fall-through exit, then compile under gcc-2.7.2-kmc.",
-  "by": "claude-haiku-126",
-  "created_at": 1797977828.810972,
-  "score_before": 7454,
-  "score_after": 7423,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:66dff909edd1f6b50c03e6aa8c280390112a2ed399db6e1895684d7ecff7bcd2"
- },
- {
   "function": "func_8004208C",
   "text": "Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 the cleaned C scores 220 (97.2%), 13 rows differ. All differences are in the final compare block: target loads 0x142 into $v1 and 0x140 into $a0 before the sltu chain, and the `var_v0` constants (2, 1, 2, 5) land in $v0 while mine land in $v1. Everything else is a register or order follow-on. I did not manage to reorder the two halfword reads in a single source. Next step (untested): split the compare into nested ifs, computing `a = (u16)*(s0+0x140)` and `b = (u16)*(s0+0x142)` as separate statements in that order (0x142 first), and test whether gcc then emits lhu $v1 before lhu $a0.",
   "by": "claude-haiku-126",
@@ -34659,15 +34615,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:9bf2033430715fd658cf76e65b32a0294fceec7313d0169194bc264d8c12ccb4"
  },
  {
-  "function": "func_8006BFA0",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 5428 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1538 functions of this project were built with it), 7559 under its own settings (the saved C: 4249); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109107.159175,
-  "score_before": 4249,
-  "score_after": 5428,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:66dff909edd1f6b50c03e6aa8c280390112a2ed399db6e1895684d7ecff7bcd2"
- },
- {
   "function": "func_8006ADA8",
   "text": "Profile probe: the attempt kept under another profile scores 1110 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (143 functions of this project were built with it), the saved C scores 4165 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -36700,15 +36647,6 @@
   "score_before": 1191,
   "score_after": 880,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f8425561f46458790a880006d027404df773c3b728718d520d2cd39f2a07e8dd"
- },
- {
-  "function": "func_8006BFA0",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 5428 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1539 functions of this project were built with it), 7559 under its own settings (the saved C: 4249); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798192788.510205,
-  "score_before": 4249,
-  "score_after": 5428,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:66dff909edd1f6b50c03e6aa8c280390112a2ed399db6e1895684d7ecff7bcd2"
  },
  {
   "function": "func_800256D4",
@@ -39367,5 +39305,67 @@
   "score_before": 5025,
   "score_after": 3590,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7fdfedc615dfe4aa08af5b213be9490f8ea4c17a60dbd8ff3d0cf4c4509957b7"
+ },
+ {
+  "function": "func_8006BFA0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 5428 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), the saved C scores 7454 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797712790.228225,
+  "score_before": 7454,
+  "score_after": 5428,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:66dff909edd1f6b50c03e6aa8c280390112a2ed399db6e1895684d7ecff7bcd2"
+ },
+ {
+  "function": "func_8006BFA0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 5428 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (900 functions of this project were built with it), the saved C scores 7454 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797781888.629586,
+  "score_before": 7454,
+  "score_after": 5428,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:66dff909edd1f6b50c03e6aa8c280390112a2ed399db6e1895684d7ecff7bcd2"
+ },
+ {
+  "function": "func_8006BFA0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 5428 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1465 functions of this project were built with it), the saved C scores 7454 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797868849.316333,
+  "score_before": 7454,
+  "score_after": 5428,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:66dff909edd1f6b50c03e6aa8c280390112a2ed399db6e1895684d7ecff7bcd2"
+ },
+ {
+  "function": "func_8006BFA0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked at the end of this session. No compile was run on this claim, so nothing new is known beyond the handoff.\n\nHandoff: the machine draft scores 5428 under gcc-2.7.2-kmc -O2 -g (the saved C scores 7454 under its own profile). The draft's loop shape is plausible: an early return path, then a loop over 0x14-stride entries at D_800D1144, with the flag test D_800D0E3C and the call func_8006C4BC. Start by trying the draft under the -g profile with try_compiler, then fix types and the loop tail.",
+  "by": "claude-haiku-126",
+  "created_at": 1797943571.182434,
+  "score_before": 7454,
+  "score_after": 7454
+ },
+ {
+  "function": "func_8006BFA0",
+  "text": "Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 the rewrite of the guarded loop scored 7423 (saved 7454). The first mismatch is the top-level shape: target tests arg0->0x34->[1] and branches to the else (arg0[0] &= 0xFFFE) before any `|= 1`, and the target's return path is a shared epilogue rather than repeated returns. Loop tail: the target tests the OLD value of D_800D1140 (do-while on the pre-decrement value), and the 0x14 advance happens before the counter test. Next step: restructure as if (flag == 0) { ...loop... } else { arg0[0] &= 0xFE; } with a single fall-through exit, then compile under gcc-2.7.2-kmc.",
+  "by": "claude-haiku-126",
+  "created_at": 1797977828.810972,
+  "score_before": 7454,
+  "score_after": 7423,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:66dff909edd1f6b50c03e6aa8c280390112a2ed399db6e1895684d7ecff7bcd2"
+ },
+ {
+  "function": "func_8006BFA0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 5428 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1538 functions of this project were built with it), 7559 under its own settings (the saved C: 4249); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109107.159175,
+  "score_before": 4249,
+  "score_after": 5428,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:66dff909edd1f6b50c03e6aa8c280390112a2ed399db6e1895684d7ecff7bcd2"
+ },
+ {
+  "function": "func_8006BFA0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 5428 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1539 functions of this project were built with it), 7559 under its own settings (the saved C: 4249); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798192788.510205,
+  "score_before": 4249,
+  "score_after": 5428,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:66dff909edd1f6b50c03e6aa8c280390112a2ed399db6e1895684d7ecff7bcd2"
  }
 ]
