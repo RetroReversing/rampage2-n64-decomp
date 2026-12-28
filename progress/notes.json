@@ -32156,15 +32156,6 @@
   "score_after": 14200
  },
  {
-  "function": "func_80055F1C",
-  "text": "Best 12995 (52.0%), revision 8d9cd2c3248c0709c5d4 (restore with get_candidate base=saved_best). Clean state machine: ScriptState struct (vel 0x10, pos 0x18, hi-half s16 at 0x18, flags 0x22, cmd 0x48 u32*, wait 0x4D, dvel 0x64, f74, f80); `if (self != NULL) { ... if (wait == 0) { for-loop switch } else wait-- } return self`. Duplicated case-4 bodies kept frame at 0x38. arg1 as s32 with (s16) only at func_80055898 call was a win; byte-offset row pointers on D_80159218 helped.\nTried and worse: merging type==6 branches (17219); do-while instead of for(;;) (13675, frame 0x40); expression-only changes to row pointers (no effect).\nRemaining: prologue register allocation (target: s0=self via move right after saves, s1 saved at 0x14, s2 at 0x18), target hoists arg1*2 (fp) and arg1*4 (s7) before row pointers, jump table ROM entries 0x80055FFC.. vs ours ~0x34 bytes later (our prelude 13 insns longer).\nNext step: hoist `s32 ix2 = arg1 * 2;` and compute act lazily; check whether the prelude shrinks to match the ROM jtbl addresses.",
-  "by": "claude-haiku-126",
-  "created_at": 1797973306.890887,
-  "score_before": 16920,
-  "score_after": 12995,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:6ad97b8b9085884d981f8e59d67586d803e967cbfed68ec67f9bc96c0dc1e7df"
- },
- {
   "function": "func_80059394",
   "text": "Best score 5065 (82.8%), revision 5fa294ef792daed1dfa8. Started from the saved -O2 C (17770). The branch-order rewrite (test ==1 first, then <2, then ==3, with block_one placed last) was the big win.\n\nWhat still differs:\n- The target keeps the corrupt-pak block out of line, after the fall-through to block_32; the candidate inlines it under if (x==0). The target's branch is beqz v1 (x==0) jumping to a block placed after; the candidate emits bnez.\n- The target re-reads D_800D4720 at the top, then D_80169710. The candidate computes temp_v0 once and uses it for the mask test. Writing ((D_80169710 & 0x3FFFFFFF) & 0x100401) instead gave a worse score, so this needs checking against the target's register use.\n- The string literals' rodata order follows source order of the blocks. Moving the corrupt block to the end of the function (as a goto target after return) gave 19000 and the linker reported .rodata addresses and D_80155524 / D_800D4AAC data mismatches. So the string blocks must stay in the source position that matches the ROM's rodata layout.\n\nTried and rejected: -O1 profile (15680, not exact); moving the corrupt block to the end (19000, rodata mismatch).\n\nNext step: keep the corrupt block in its current source position, and change only the branch polarity: write the x==0 test as an early goto to a label placed right before the corrupt block, so the emitted beqz matches the target.",
   "by": "claude-haiku-126",
@@ -37556,15 +37547,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ca4d39b138a5b4f36c791051c52401bd6f5dc8c3154ce78f376cb7a66afcf080"
  },
  {
-  "function": "func_80055F1C",
-  "text": "Profile probe: the attempt kept under another profile scores 10200 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), the saved C scores 12995 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109251.9269938,
-  "score_before": 12995,
-  "score_after": 10200,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:6ad97b8b9085884d981f8e59d67586d803e967cbfed68ec67f9bc96c0dc1e7df"
- },
- {
   "function": "func_80028034",
   "text": "Profile probe: the attempt kept under another profile scores 8757 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), the saved C scores 12425 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39532,15 +39514,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:8c9c43ef2e684b8dc4bb0ea1ba3155a218f19c7e5c5dc6c910b8a976efd3caec"
  },
  {
-  "function": "func_80055F1C",
-  "text": "Hand-off of func_80055F1C: best 720 (11 differing rows) in /tmp/dd-r2h586/cand9.c.\n\nRemaining rows (marker | target | candidate):\n  r | lui $a3, %hi(D_8008F5F8) | lui $at, %hi(D_8008F5F8)\n  < | addiu $a3, $a3, %lo(D_8008F5F8) | \n  r | addu $v0, $v0, $a3 | addu $at, $at, $v0\n  i | lw $v0, ($v0) | lw $v0, %lo(D_8008F5F8)($at)\n  > |  | j func_80055F1C+0x394\n  < | j func_80055F1C+0x39c | \n  < | nop | \n  | | bnez $v0, 0xb4 [bytes 1440ff3c] | bnez $v0, 0xb4 [bytes 1440ff3e]\n  o |  | jr $ra\n  o | jr $ra | \n  < | nop | \n\nRegister pairs (explain_regs.py):\n  $at where the target has $a3 (1 row):\n  $at where the target has $v0 (1 row):\n  $v0 where the target has $a3 (1 row):\n  why not $a3: block-local: local-alloc gives quantities registers in priority order and $a3 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a3: block-local: local-alloc gives quantities registers in priority order and $a3 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a3: block-local: local-alloc gives quantities registers in priority order and $a3 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n\nTried (approach: score):\n  - Clean rewrite: do { switch(op) ... } while (op < 0xB) with signed s32 op, shared goto rewind for cases 3/4/5, case 10 before case 9, separate epilogue cmd0/cmd1, inline D_80159218[arg1*3+...], D_8008D97A..84 as u16[] indexed [0] (4177->1082), tbl=D_8008F5D8 with tbl[arg1*5+2] (1082->440), act->f14=((arg1-1)*0x78+(0xC8-(s16)(act->f34->f6)/2))<<16 (440->260)\n  - DIAG: extern volatile s32 D_8008F5F8[] -> 60 under -O2 -g (only 12 regalloc diffs in case 4: tbl $a0 vs $a1, tbl[2] $v1 vs $a0, D_8008F5F8 $a3 vs $v1); jtbl_800944F0 matches 100%\n  - prove_chain.py all 1656 children on score 60: no single child improves\n  - Remaining gap: find non-volatile reason target emits lui $a3/addiu $a3/addu $v0,$v0,$a3/lw $v0,($v0) for D_8008F5F8 instead of lui $at/addu $at,$v0/lw %lo($at), and resolve the $a0/$a1/$v1/$a3 cycle in case 4.\n\nFindings:\nDropped 7083 -> 720 (default -O2, rev eac1539dfb73a7cba994) and 260 (-O2 -g, trial ded32c3d9872918fc177). Diagnostic extern volatile s32 D_8008F5F8[] hits 60 (12 regalloc only in case 4, jtbl_800944F0 byte-identical).",
-  "by": "manual-48089f725ca14a7a",
-  "created_at": 1798433980.232578,
-  "score_before": 7083,
-  "score_after": 720,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:6ad97b8b9085884d981f8e59d67586d803e967cbfed68ec67f9bc96c0dc1e7df"
- },
- {
   "function": "func_800682B4",
   "text": "Matched the entire structure of func_800682B4 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul: dropped 13208 -> 9078 -> 8108 -> 3203 -> 2903 -> 2643 -> 2418 (143 regalloc, 24 operand, 6 extra, 4 reordered, 3 stack, 2 missing, 1 different). Confirmed: exact compiler is ido-5.3 -O2 -mips1 (not ido-7.1: 3830, not -g3: 3023, not -mips2: 7838). Key findings: (1) Group (0x18) and Entry (0x50) use 1-bit bitfields at offset 0x0 (b0=0x80..b7=0x01); (2) func_80069480 takes 2 args (entry->unk30, &entry->unk8); (3) c1=0 must come AFTER if (!func_800629A8()) return 0;; (4) in branches 2 and 3, idx = D_80090C34 + c2++ (and + D_80090C38 + c3++) must precede entry->unk3 = 1/2; (5) inner clear loop uses pointer cursor s32 *ptr with entry->unk1A = D_80090C30 placed after ptr = ...; (6) ptr is reused for entry->unk30 = (u8 *)ptr; ((u8 *)ptr)[0] = 0; ((u8 *)ptr)[1] = 0x22;; (7) count is s32, c1/c2/c3/i/j/idx are u8, frame is 0x70, all callee-saved regs ($s0..$s7, $fp) match 100%. Remaining gap (2418): arg1 is assigned to $a3 (causing sw/lw $a3, 0x74($sp) around jal) instead of $t0 (reloaded from 0x74($sp)), plus stack offset permutation (target: 0x40 found, 0x44 count, 0x4C added, 0x54 table, 0x6A c3, 0x6B c2). Tried and ruled out: K&R def, const arg1, u32 arg1/arg2, s32 idx/i/j, s16/u16 m, u8/s32 c1, u8 bitfields, defined globals, do-while loops, direct D_80090C9B, separate u8* p, ternary return, and flag variants (-cckr/-std/-ansi/-G8/-O3).",
   "by": "manual-b2bf497a2c944a79",
@@ -39751,5 +39724,32 @@
   "score_before": 4212,
   "score_after": 1895,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fa33fb2f95bdce8d08ad3275c7c581ffe254a592ed2aefc80710302feb8f1151"
+ },
+ {
+  "function": "func_80055F1C",
+  "text": "Best 12995 (52.0%), revision 8d9cd2c3248c0709c5d4 (restore with get_candidate base=saved_best). Clean state machine: ScriptState struct (vel 0x10, pos 0x18, hi-half s16 at 0x18, flags 0x22, cmd 0x48 u32*, wait 0x4D, dvel 0x64, f74, f80); `if (self != NULL) { ... if (wait == 0) { for-loop switch } else wait-- } return self`. Duplicated case-4 bodies kept frame at 0x38. arg1 as s32 with (s16) only at func_80055898 call was a win; byte-offset row pointers on D_80159218 helped.\nTried and worse: merging type==6 branches (17219); do-while instead of for(;;) (13675, frame 0x40); expression-only changes to row pointers (no effect).\nRemaining: prologue register allocation (target: s0=self via move right after saves, s1 saved at 0x14, s2 at 0x18), target hoists arg1*2 (fp) and arg1*4 (s7) before row pointers, jump table ROM entries 0x80055FFC.. vs ours ~0x34 bytes later (our prelude 13 insns longer).\nNext step: hoist `s32 ix2 = arg1 * 2;` and compute act lazily; check whether the prelude shrinks to match the ROM jtbl addresses.",
+  "by": "claude-haiku-126",
+  "created_at": 1797973306.890887,
+  "score_before": 16920,
+  "score_after": 12995,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:6ad97b8b9085884d981f8e59d67586d803e967cbfed68ec67f9bc96c0dc1e7df"
+ },
+ {
+  "function": "func_80055F1C",
+  "text": "Profile probe: the attempt kept under another profile scores 10200 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), the saved C scores 12995 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109251.9269938,
+  "score_before": 12995,
+  "score_after": 10200,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:6ad97b8b9085884d981f8e59d67586d803e967cbfed68ec67f9bc96c0dc1e7df"
+ },
+ {
+  "function": "func_80055F1C",
+  "text": "Hand-off of func_80055F1C: best 720 (11 differing rows) in /tmp/dd-r2h586/cand9.c.\n\nRemaining rows (marker | target | candidate):\n  r | lui $a3, %hi(D_8008F5F8) | lui $at, %hi(D_8008F5F8)\n  < | addiu $a3, $a3, %lo(D_8008F5F8) | \n  r | addu $v0, $v0, $a3 | addu $at, $at, $v0\n  i | lw $v0, ($v0) | lw $v0, %lo(D_8008F5F8)($at)\n  > |  | j func_80055F1C+0x394\n  < | j func_80055F1C+0x39c | \n  < | nop | \n  | | bnez $v0, 0xb4 [bytes 1440ff3c] | bnez $v0, 0xb4 [bytes 1440ff3e]\n  o |  | jr $ra\n  o | jr $ra | \n  < | nop | \n\nRegister pairs (explain_regs.py):\n  $at where the target has $a3 (1 row):\n  $at where the target has $v0 (1 row):\n  $v0 where the target has $a3 (1 row):\n  why not $a3: block-local: local-alloc gives quantities registers in priority order and $a3 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a3: block-local: local-alloc gives quantities registers in priority order and $a3 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a3: block-local: local-alloc gives quantities registers in priority order and $a3 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n\nTried (approach: score):\n  - Clean rewrite: do { switch(op) ... } while (op < 0xB) with signed s32 op, shared goto rewind for cases 3/4/5, case 10 before case 9, separate epilogue cmd0/cmd1, inline D_80159218[arg1*3+...], D_8008D97A..84 as u16[] indexed [0] (4177->1082), tbl=D_8008F5D8 with tbl[arg1*5+2] (1082->440), act->f14=((arg1-1)*0x78+(0xC8-(s16)(act->f34->f6)/2))<<16 (440->260)\n  - DIAG: extern volatile s32 D_8008F5F8[] -> 60 under -O2 -g (only 12 regalloc diffs in case 4: tbl $a0 vs $a1, tbl[2] $v1 vs $a0, D_8008F5F8 $a3 vs $v1); jtbl_800944F0 matches 100%\n  - prove_chain.py all 1656 children on score 60: no single child improves\n  - Remaining gap: find non-volatile reason target emits lui $a3/addiu $a3/addu $v0,$v0,$a3/lw $v0,($v0) for D_8008F5F8 instead of lui $at/addu $at,$v0/lw %lo($at), and resolve the $a0/$a1/$v1/$a3 cycle in case 4.\n\nFindings:\nDropped 7083 -> 720 (default -O2, rev eac1539dfb73a7cba994) and 260 (-O2 -g, trial ded32c3d9872918fc177). Diagnostic extern volatile s32 D_8008F5F8[] hits 60 (12 regalloc only in case 4, jtbl_800944F0 byte-identical).",
+  "by": "manual-48089f725ca14a7a",
+  "created_at": 1798433980.232578,
+  "score_before": 7083,
+  "score_after": 720,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:6ad97b8b9085884d981f8e59d67586d803e967cbfed68ec67f9bc96c0dc1e7df"
  }
 ]

@@ -46,7 +46,6 @@ extern u32 D_8008F574[];
 extern s32 D_8008F5AC[];
 extern s16 D_8008F5D8[];
 extern s32 D_8008F5F8[];
-extern s32 D_8008F610;
 extern s16 D_800DE2C4;
 extern u8 D_8010F612[];
 extern Actor *D_801697DC[];
@@ -106,7 +105,7 @@ void *func_80055F1C(ScriptState *self, s32 arg1) {
                         act = D_801697DC[arg1];
                         if (tbl[arg1 * 5 + 2] == 6) {
                             if (D_800DE2C4 == 0x688) {
-                                self->f74 = D_8008F610;
+                                self->f74 = D_8008F5F8[tbl[arg1 * 5 + 2]];
                                 D_80159218[arg1 * 3] = D_8008D950[tbl[arg1 * 5 + 2] * 3];
                                 D_80159218[arg1 * 3 + 1] = D_8008D952[tbl[arg1 * 5 + 2] * 3];
                                 D_80159218[arg1 * 3 + 2] = D_8008D954[tbl[arg1 * 5 + 2] * 3];
@@ -176,3 +175,4 @@ void *func_80055F1C(ScriptState *self, s32 arg1) {
     }
     return self;
 }
+
