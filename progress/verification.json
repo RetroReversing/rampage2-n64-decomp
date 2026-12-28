@@ -239041,6 +239041,94 @@
    "vram": 2147664540,
    "unit": "local_source_1202590843997",
    "mode": "rom"
+  },
+  "func_8002D77C": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "36d1b741f6ea896b05ab7ceeac8b78684cbdac6b"
+   },
+   "symbols_sha256": "a8a80ae04e23c485e3c2d04024a7da43f57b4304544ef14d74cb9c5eec9fc759",
+   "recorded_at": 1798431685.955303,
+   "attempt_id": 1202590859500,
+   "source_sha256": "2cd15b33af19336218308d60a6ba4462203f2ebe2754383cc43b3f1f1f417fd9",
+   "header_sha256": "fee9559256b669303a817a40f12aba8a328e26d6421929b41b43cb17619f57fd",
+   "context_version": 1227,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2",
+     "-g"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "43c56b87bd87fb36731c9029f5020b7be904166b739437dce49607151a7299dc",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O2",
+      "-g"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "36d1b741f6ea896b05ab7ceeac8b78684cbdac6b",
+     "game_code": "N2PE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
+     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
+     "-c",
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2",
+     "-g",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
+    "context_unit": "local_source_1202590844024",
+    "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
+    "context_sha256": "fee9559256b669303a817a40f12aba8a328e26d6421929b41b43cb17619f57fd"
+   },
+   "target_sha256": "1d6834a3ac727eb1cc0485e310dbfb890389c2510d5faafe2913f9f968e70499",
+   "relocations_sha256": "54c63f930f60075eb57184d1b4fa342b8b3abb3baf510fbbc277bcfc069a4aa9",
+   "vram": 2147669884,
+   "unit": "local_source_1202590844024",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -241774,7 +241862,8 @@
   "18b06b9cd36fd2f66ed787a66397cc4223af70c1a8eeaa17aaa8c6d26e22c9fb": "extern s32 D_8018CF84;\n\ns32 func_80027338(void) {\n    switch (D_8018CF84) {\n    case 1:\n    case 2:\n    case 4:\n        return 0;\n    case 8:\n    case 0x10:\n    case 0x20:\n        return 1;\n    case 0x40:\n    case 0x80:\n    case 0x100:\n        return 2;\n    case 0x200:\n    case 0x400:\n    case 0x800:\n        return 3;\n    case 0x1000:\n    case 0x2000:\n    case 0x4000:\n        return 4;\n    default:\n        return -1;\n    }\n}\n",
   "a134e237f54b08ffa4f3f838804365c061c8495c4032bca5d1a74735b37a6803": "void func_80020900(void);\nvoid func_8002EB74(void);\nvoid func_8002F104(void);\nvoid func_8002F210(void);\nvoid func_8002F3C0(void);\nvoid func_8002FB5C(void);\nvoid func_8002FBD8(void);\nvoid func_8002FC98(void);\nvoid func_8002FCF4(void);\nvoid func_800304E8(void);\nvoid func_80030F90(s32);\nvoid func_8005EE58(s32);\nextern u16 D_80086AF0;\nextern s16 D_800D4E10;\nextern s16 D_800DE29A;\nextern u16 D_80120090;\nextern s16 D_8012011A;\nextern s16 D_801698D4;\n\nvoid func_8002E7A0(void) {\n    D_8012011A = 0;\n    func_80020900();\n    switch (D_80120090) {\n    case 0x270:\n        func_80030F90(3);\n        D_80120090 = 0x110;\n        break;\n    case 0x110:\n        func_8005EE58(0);\n        func_8002EB74();\n        break;\n    case 0x120:\n        D_801698D4 = 0;\n        D_80086AF0 |= 1;\n        func_8002F104();\n        break;\n    case 0x130:\n        D_801698D4 = 0;\n        func_8002F210();\n        break;\n    case 0x140:\n        D_801698D4 = 0;\n        D_800D4E10 = 1;\n        D_80086AF0 |= 1;\n        if (D_800DE29A == 0) {\n            D_800D4E10 = 3;\n        }\n        D_80120090 = 0x200;\n        break;\n    case 0x200:\n        D_801698D4 = 0;\n        func_8002F3C0();\n        break;\n    case 0x210:\n        func_8005EE58(2);\n        func_8002FB5C();\n        break;\n    case 0x230:\n        func_8005EE58(2);\n        break;\n    case 0x150:\n        func_8002FBD8();\n        break;\n    case 0x160:\n        func_8002FCF4();\n        break;\n    case 0x170:\n        D_801698D4 = 0;\n        func_800304E8();\n        break;\n    case 0x220:\n        func_8002FC98();\n        break;\n    case 0x260:\n        func_8005EE58(3);\n        D_801698D4 = 0;\n        break;\n    case 0x240:\n    case 0x180:\n        break;\n    }\n}\n",
   "1744cc4399cf75f80f96b80e64aeed9e3e029666b088db3e1b9c3f7bc53c4ef4": "typedef struct {\n    u8 pad00[0x6C];\n    u16 f6C;\n} Obj;\n\ntypedef struct {\n    u8 pad00[0x18E];\n    u16 f18E;\n} Player;\n\ntypedef struct {\n    Obj *obj;\n    u16 pad04;\n    u16 type;\n    u16 state;\n    u8 pad0A[0x6E];\n} Entry;\n\nu16 func_8000A168(s16, s16, Obj *);\nu16 func_8000A0FC(s16, s16, Entry *, Obj *);\nu16 func_80009ED8(s16, s16, Player *, Entry *, Obj *);\nu16 func_8000A234(s16, s16, Player *, Entry *);\n\nextern u8 D_800DDFB8[];\nextern u16 D_80158B10;\n\nu16 func_80009C20(s16 arg0, s16 arg1, Player *arg2) {\n    u16 i;\n    Entry *p;\n    Obj *obj;\n\n    i = D_80158B10;\n    p = (Entry *)D_800DDFB8;\n    if (i == 0) {\n        return 0;\n    }\n    do {\n        obj = p->obj;\n        if (!(obj->f6C & 0x80) && (p->state == 0x32 || p->state == 2)) {\n            switch (p->type) {\n            case 0x42:\n                if (arg2->f18E == 1) {\n                    if (func_8000A168(arg0, arg1, obj) == 1) {\n                        return func_8000A234(arg0, arg1, arg2, p);\n                    }\n                } else if (func_8000A0FC(arg0, arg1, p, obj) == 1) {\n                    return func_8000A234(arg0, arg1, arg2, p);\n                }\n                break;\n            case 0x0F:\n            case 0x3E:\n                if (func_8000A168(arg0, arg1, obj) == 1) {\n                    return func_8000A234(arg0, arg1, arg2, p);\n                }\n                break;\n            case 0x12:\n                if (func_80009ED8(arg0, arg1, arg2, p, obj) == 1) {\n                    return func_8000A234(arg0, arg1, arg2, p);\n                }\n                break;\n            }\n        }\n        p++;\n    } while (--i != 0);\n    return 0;\n}\n",
-  "8b5d31b19fbd5bc38157d2b8c5c1668c36aeb814fbe887eeb452c09975b7a892": "typedef struct {\n    u8 pad0[0x6];\n    u16 unk6;\n    u8 pad8[0x2];\n    s16 unkA;\n    u16 unkC;\n    u8 padE[0x22];\n    s32 unk30;\n    u8 pad34[0x6];\n    u16 unk3A;\n} Obj;\n\ntypedef struct {\n    u8 pad0[0xC];\n    s32 unkC;\n    s32 unk10;\n    u8 pad14[0x58];\n    u16 unk6C;\n} GlobalState;\n\nvoid func_8002D230(s32);\nu16 func_8002D0B0(Obj *);\nu16 func_8002DA2C(Obj *);\nvoid func_8002E080(void);\nvoid func_8002E40C(Obj *);\nvoid func_80037DDC(void *, GlobalState *);\n\nextern s32 D_800967AC;\nextern s32 D_80096890;\nextern s32 D_80096BB4;\nextern s32 D_80096BE8;\nextern s32 D_80096EC4;\nextern s32 D_800A2E24;\nextern s32 D_800A2EC0;\nextern s32 D_800A3124;\nextern s32 D_800A3158;\nextern s32 D_800A3434;\nextern u16 D_80159210;\nextern GlobalState * volatile D_801731C0;\n\nvoid func_8002C29C(Obj *arg0) {\n    if (D_801731C0->unk6C & 0x80) {\n        if (D_80159210 == 0) {\n            func_8002E080();\n            return;\n        }\n        func_8002E40C(arg0);\n        func_8002D230(0x36000);\n        arg0->unkC = 0;\n        return;\n    }\n    if (arg0->unkC != 2) {\n        func_8002D230(0x36000);\n        if (func_8002D0B0(arg0) == 1) {\n            *(volatile u16 *)&arg0->unkC = 2;\n            { s32 *p = &D_801731C0->unkC; *p >>= 2; }\n            D_801731C0->unk10 = 0;\n            arg0->unk30 = 0;\n            if (arg0->unk6 == 0x11) {\n                func_80037DDC(&D_800A3434, D_801731C0);\n            } else {\n                func_80037DDC(&D_80096EC4, D_801731C0);\n            }\n            return;\n        }\n        if (arg0->unk3A == 2) {\n            if (arg0->unk6 == 0x11) {\n                func_80037DDC(&D_800A3124, D_801731C0);\n            } else {\n                func_80037DDC(&D_80096BB4, D_801731C0);\n            }\n        } else {\n            if (arg0->unk6 == 0x11) {\n                func_80037DDC(&D_800A2EC0, D_801731C0);\n            } else {\n                func_80037DDC(&D_80096890, D_801731C0);\n            }\n        }\n        if (func_8002DA2C(arg0) == 1) {\n            if (arg0->unk3A == 2) {\n                *(volatile u16 *)&arg0->unkC = 2;\n                { s32 *p = &D_801731C0->unkC; *p >>= 2; }\n                D_801731C0->unk10 = 0;\n                arg0->unk30 = 0;\n                arg0->unk3A = 0;\n                if (arg0->unk6 == 0x11) {\n                    func_80037DDC(&D_800A3158, D_801731C0);\n                } else {\n                    func_80037DDC(&D_80096BE8, D_801731C0);\n                }\n            } else {\n                do { arg0->unk3A = 0; } while (0);\n                *(volatile u16 *)&arg0->unkC = 0;\n                D_801731C0->unk10 = 0;\n                arg0->unk30 = 0;\n                arg0->unkA = 1;\n                func_8002D230(0x36000);\n                if (arg0->unk6 == 0x11) {\n                    func_80037DDC(&D_800A2E24, D_801731C0);\n                } else {\n                    func_80037DDC(&D_800967AC, D_801731C0);\n                }\n            }\n        } else {\n            D_801731C0->unkC = 0;\n            if (arg0->unk6 == 0x11) {\n                func_80037DDC(&D_800A2EC0, D_801731C0);\n            } else {\n                func_80037DDC(&D_80096890, D_801731C0);\n            }\n        }\n    }\n}\n"
+  "8b5d31b19fbd5bc38157d2b8c5c1668c36aeb814fbe887eeb452c09975b7a892": "typedef struct {\n    u8 pad0[0x6];\n    u16 unk6;\n    u8 pad8[0x2];\n    s16 unkA;\n    u16 unkC;\n    u8 padE[0x22];\n    s32 unk30;\n    u8 pad34[0x6];\n    u16 unk3A;\n} Obj;\n\ntypedef struct {\n    u8 pad0[0xC];\n    s32 unkC;\n    s32 unk10;\n    u8 pad14[0x58];\n    u16 unk6C;\n} GlobalState;\n\nvoid func_8002D230(s32);\nu16 func_8002D0B0(Obj *);\nu16 func_8002DA2C(Obj *);\nvoid func_8002E080(void);\nvoid func_8002E40C(Obj *);\nvoid func_80037DDC(void *, GlobalState *);\n\nextern s32 D_800967AC;\nextern s32 D_80096890;\nextern s32 D_80096BB4;\nextern s32 D_80096BE8;\nextern s32 D_80096EC4;\nextern s32 D_800A2E24;\nextern s32 D_800A2EC0;\nextern s32 D_800A3124;\nextern s32 D_800A3158;\nextern s32 D_800A3434;\nextern u16 D_80159210;\nextern GlobalState * volatile D_801731C0;\n\nvoid func_8002C29C(Obj *arg0) {\n    if (D_801731C0->unk6C & 0x80) {\n        if (D_80159210 == 0) {\n            func_8002E080();\n            return;\n        }\n        func_8002E40C(arg0);\n        func_8002D230(0x36000);\n        arg0->unkC = 0;\n        return;\n    }\n    if (arg0->unkC != 2) {\n        func_8002D230(0x36000);\n        if (func_8002D0B0(arg0) == 1) {\n            *(volatile u16 *)&arg0->unkC = 2;\n            { s32 *p = &D_801731C0->unkC; *p >>= 2; }\n            D_801731C0->unk10 = 0;\n            arg0->unk30 = 0;\n            if (arg0->unk6 == 0x11) {\n                func_80037DDC(&D_800A3434, D_801731C0);\n            } else {\n                func_80037DDC(&D_80096EC4, D_801731C0);\n            }\n            return;\n        }\n        if (arg0->unk3A == 2) {\n            if (arg0->unk6 == 0x11) {\n                func_80037DDC(&D_800A3124, D_801731C0);\n            } else {\n                func_80037DDC(&D_80096BB4, D_801731C0);\n            }\n        } else {\n            if (arg0->unk6 == 0x11) {\n                func_80037DDC(&D_800A2EC0, D_801731C0);\n            } else {\n                func_80037DDC(&D_80096890, D_801731C0);\n            }\n        }\n        if (func_8002DA2C(arg0) == 1) {\n            if (arg0->unk3A == 2) {\n                *(volatile u16 *)&arg0->unkC = 2;\n                { s32 *p = &D_801731C0->unkC; *p >>= 2; }\n                D_801731C0->unk10 = 0;\n                arg0->unk30 = 0;\n                arg0->unk3A = 0;\n                if (arg0->unk6 == 0x11) {\n                    func_80037DDC(&D_800A3158, D_801731C0);\n                } else {\n                    func_80037DDC(&D_80096BE8, D_801731C0);\n                }\n            } else {\n                do { arg0->unk3A = 0; } while (0);\n                *(volatile u16 *)&arg0->unkC = 0;\n                D_801731C0->unk10 = 0;\n                arg0->unk30 = 0;\n                arg0->unkA = 1;\n                func_8002D230(0x36000);\n                if (arg0->unk6 == 0x11) {\n                    func_80037DDC(&D_800A2E24, D_801731C0);\n                } else {\n                    func_80037DDC(&D_800967AC, D_801731C0);\n                }\n            }\n        } else {\n            D_801731C0->unkC = 0;\n            if (arg0->unk6 == 0x11) {\n                func_80037DDC(&D_800A2EC0, D_801731C0);\n            } else {\n                func_80037DDC(&D_80096890, D_801731C0);\n            }\n        }\n    }\n}\n",
+  "2cd15b33af19336218308d60a6ba4462203f2ebe2754383cc43b3f1f1f417fd9": "#define ABS(x) (((x) < 0) ? -(x) : (x))\n\nvoid func_8000AA30(void *);\nvoid func_8002D230(s32);\nu16 func_80037DDC(s32, void *);\nextern s32 D_80096EC4;\nextern s32 D_800A3434;\nextern s16 D_80173294;\n\ntypedef struct {\n    u8 pad0[0x6];\n    u16 unk6;\n    u8 pad8[0x4];\n    s16 unkC;\n    u8 padE[0x2];\n    void *unk10;\n} ArgStruct;\n\ntypedef struct {\n    u8 pad0[0xC];\n    s32 unkC;\n    s32 unk10;\n    u16 unk14;\n    u8 pad16[0xC];\n    u16 unk22;\n    u8 pad24[0xE];\n    u16 unk32;\n} TargetStruct;\n\ntypedef struct {\n    u8 pad0[0x68];\n    TargetStruct *unk68;\n} MidStruct;\n\nextern TargetStruct * volatile D_801731C0;\n\ns32 func_8002D77C(ArgStruct *arg0) {\n    MidStruct *temp_v0;\n    TargetStruct *temp_a1;\n    TargetStruct *p;\n    s16 a2;\n    s16 a3;\n\n    temp_v0 = arg0->unk10;\n    if (temp_v0 == NULL) {\n        return 0;\n    }\n    temp_a1 = temp_v0->unk68;\n    if (temp_a1 == NULL) {\n        func_8000AA30(arg0);\n        return 0;\n    }\n\n    if (temp_a1->unk22 & 0x10) {\n        a2 = (temp_a1->unk14 + temp_a1->unk32) - 10;\n    } else {\n        a2 = temp_a1->unk14 + temp_a1->unk32;\n    }\n\n    p = D_801731C0;\n    a3 = p->unk14;\n    if (!(p->unk22 & 0x10)) {\n        a3 += p->unk32;\n    }\n\n    if (ABS(a2 - a3) >= 700) {\n        if (a2 >= D_80173294) {\n            a3 += D_80173294;\n        } else {\n            a2 += D_80173294;\n        }\n    }\n    a2 = a2 - a3;\n\n    if (ABS(a2) < 97) {\n        if (a2 <= 0) {\n            if (D_801731C0->unk22 & 0x10) {\n                arg0->unkC = 2;\n                if (arg0->unk6 == 0x11) {\n                    func_80037DDC((s32)&D_800A3434, D_801731C0);\n                } else {\n                    func_80037DDC((s32)&D_80096EC4, D_801731C0);\n                }\n            }\n        } else {\n            if (!(D_801731C0->unk22 & 0x10)) {\n                arg0->unkC = 2;\n                if (arg0->unk6 == 0x11) {\n                    func_80037DDC((s32)&D_800A3434, D_801731C0);\n                } else {\n                    func_80037DDC((s32)&D_80096EC4, D_801731C0);\n                }\n            }\n        }\n        D_801731C0->unkC = 0;\n        return 1;\n    } else {\n        if (a2 <= 0) {\n            if (!(D_801731C0->unk22 & 0x10)) {\n                arg0->unkC = 2;\n                if (arg0->unk6 == 0x11) {\n                    func_80037DDC((s32)&D_800A3434, D_801731C0);\n                } else {\n                    func_80037DDC((s32)&D_80096EC4, D_801731C0);\n                }\n            }\n        } else {\n            if (D_801731C0->unk22 & 0x10) {\n                arg0->unkC = 2;\n                if (arg0->unk6 == 0x11) {\n                    func_80037DDC((s32)&D_800A3434, D_801731C0);\n                } else {\n                    func_80037DDC((s32)&D_80096EC4, D_801731C0);\n                }\n            }\n        }\n        D_801731C0->unk10 = 0;\n        func_8002D230(0x28000);\n        return 0;\n    }\n}\n"
  },
  "headers": {
   "fee9559256b669303a817a40f12aba8a328e26d6421929b41b43cb17619f57fd": "/* context.h for RAMPAGE2: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",

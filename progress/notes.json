@@ -31072,15 +31072,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f589a5644c62459b57f756ea3fcdafdaf6a2f0632579636261dc9ff3af73d961"
  },
  {
-  "function": "func_8002D77C",
-  "text": "Not matched after 5 non-improving variants. Best kept is the m2c draft at 8325 (revision 3d183acfbcb1). Variants tried: D_801731C0 re-read at each use (8614, revision 1c3646dcf474 and b9bdb615468 with an extra unused local); g local (13203, forces s0 save); int a2/a3 with (s16) casts (9569). The prologue never matches: the target has frame 0x20 with ra at 0x18 and no saved s-regs, while the rewrites give frame 0x18 with an extra move $a3,$a0. try_local_repairs found no applicable repairs. Next step: find out what the target's extra 8 bytes of frame are for, e.g. a local that is address-taken, before editing the body again.",
-  "by": "claude-haiku-126",
-  "created_at": 1797966789.702822,
-  "score_before": 8325,
-  "score_after": 8325,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1bac475aaccbecf60e9a0354b4c338a2df06d08dc8f3dbcae09bc37fcc7b436d"
- },
- {
   "function": "func_80008558",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g the saved m2c-style C scores 5304 (try_compiler), and a variant that loads D_80169790 into one temp at the top scores 5366. The handoff's 5169 figure did not reproduce from the saved source. Target: frame 0x28, saves s0-s4 and ra; the candidate uses frame 0x30. The target reads D_80169790 into s2 only in the else-branch and uses D_80159230 as a separate base. Its D_80158C88 block is laid out before the loop. Next step: restructure the else-branch so the D_80158C88 test comes first and the D_80159230 base is loaded there, then recheck the prologue with the register list s0-s4.",
   "by": "claude-haiku-126",
@@ -39514,5 +39505,14 @@
   "score_before": 10015,
   "score_after": 6025,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:938ab7383361407ef6273fb90bff1a1bae5c07d99c3c6e14eb50724e6eea432d"
+ },
+ {
+  "function": "func_8002D77C",
+  "text": "Not matched after 5 non-improving variants. Best kept is the m2c draft at 8325 (revision 3d183acfbcb1). Variants tried: D_801731C0 re-read at each use (8614, revision 1c3646dcf474 and b9bdb615468 with an extra unused local); g local (13203, forces s0 save); int a2/a3 with (s16) casts (9569). The prologue never matches: the target has frame 0x20 with ra at 0x18 and no saved s-regs, while the rewrites give frame 0x18 with an extra move $a3,$a0. try_local_repairs found no applicable repairs. Next step: find out what the target's extra 8 bytes of frame are for, e.g. a local that is address-taken, before editing the body again.",
+  "by": "claude-haiku-126",
+  "created_at": 1797966789.702822,
+  "score_before": 8325,
+  "score_after": 8325,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1bac475aaccbecf60e9a0354b4c338a2df06d08dc8f3dbcae09bc37fcc7b436d"
  }
 ]
