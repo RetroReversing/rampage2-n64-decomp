@@ -32126,15 +32126,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:aab13e9ebf60309501660e6fdcdee59f58a2d597000a260af3a431e28cf97cf8"
  },
  {
-  "function": "func_800234AC",
-  "text": "Cleaned m2c draft (M2C_FIELD replaced by plain s8* casts) scores 10725 (61.5%), 279 target vs 282 insns. Register assignment is the main mismatch: target keeps arg0 in $s4 and arg1 in $s6 across the first call (func_80027338), while mine puts them in $s3/$s5, and the stack save order is shifted. Locals in the sp14/var_s* chain also get different callee-saved registers. Untested next step: reorder local declarations so the arg-holding and var_s1/var_fp/var_s3 registers come out in the target order, then re-check the two D_801203A0 and D_800D46A8 address ordering rows.\ncleaned m2c draft with plain casts instead of M2C_FIELD macros\nscore 10725 (61.5%), 279 target vs 282 insns; register order differs, arg0 in $s3 not $s4",
-  "by": "claude-haiku-126",
-  "created_at": 1797972556.92783,
-  "score_before": 10725,
-  "score_after": 10725,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f27458ac08239c77e95c20e9d4eb5acd2dc27e5ea32753bafe964e125b707286"
- },
- {
   "function": "func_80028034",
   "text": "Cleaned m2c draft (plain s8/u8 casts instead of M2C_FIELD) scores 12425 (55.6%, 262 insns vs target 280) under the function's own profile. The same source with -g scores 12265 via try_compiler. Neither beats the 9360 attempt recorded in the brief, whose source I did not reproduce. Main mismatch: target frame is 0x40 with arg0 saved in $s0 and a 0x30 stack save of $s6; mine is 0x48 with arg0 in $s1, so I have 8 extra bytes of stack. Target also takes &D_800857E0 into $s2 and reads it through a register (lw $v0,($s2)), which my global access does not produce. Untested next step: start from the 9360 m2c source (M2C macros intact), and try making D_800857E0 accesses go through a pointer local (s32 *p = &D_800857E0) to get the $s2 base register and the smaller frame.",
   "by": "claude-haiku-126",
@@ -39585,5 +39576,14 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b44d36d1cad810a0fac9537522c112aca83a895fd912ddcf2d0b6176b60f6745"
+ },
+ {
+  "function": "func_800234AC",
+  "text": "Cleaned m2c draft (M2C_FIELD replaced by plain s8* casts) scores 10725 (61.5%), 279 target vs 282 insns. Register assignment is the main mismatch: target keeps arg0 in $s4 and arg1 in $s6 across the first call (func_80027338), while mine puts them in $s3/$s5, and the stack save order is shifted. Locals in the sp14/var_s* chain also get different callee-saved registers. Untested next step: reorder local declarations so the arg-holding and var_s1/var_fp/var_s3 registers come out in the target order, then re-check the two D_801203A0 and D_800D46A8 address ordering rows.\ncleaned m2c draft with plain casts instead of M2C_FIELD macros\nscore 10725 (61.5%), 279 target vs 282 insns; register order differs, arg0 in $s3 not $s4",
+  "by": "claude-haiku-126",
+  "created_at": 1797972556.92783,
+  "score_before": 10725,
+  "score_after": 10725,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f27458ac08239c77e95c20e9d4eb5acd2dc27e5ea32753bafe964e125b707286"
  }
 ]
