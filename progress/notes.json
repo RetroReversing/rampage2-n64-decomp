@@ -10456,6 +10456,15 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:76539b979cd0605e2998f5c127ff65d5eb223ef95578dd919c66caf62a1a03b7"
  },
  {
+  "function": "func_8006B2A8",
+  "text": "Profile probe: this saved C scores 6247 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (61 functions of this project were built with it), 19185 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797712890.8910668,
+  "score_before": 19185,
+  "score_after": 6247,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:8f316fe212e9ef0ba576923d91710c182242e8cd5c3a0d42a42f5368731db405"
+ },
+ {
   "function": "func_8002C29C",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 7875 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), the saved C scores 10015 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -10652,6 +10661,15 @@
   "score_before": 19220,
   "score_after": 16450,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ca4d39b138a5b4f36c791051c52401bd6f5dc8c3154ce78f376cb7a66afcf080"
+ },
+ {
+  "function": "func_80049730",
+  "text": "Profile probe: this saved C scores 3707 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 5277 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797712913.571607,
+  "score_before": 5277,
+  "score_after": 3707,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fa33fb2f95bdce8d08ad3275c7c581ffe254a592ed2aefc80710302feb8f1151"
  },
  {
   "function": "func_800565A8",
@@ -16720,6 +16738,15 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f4629b4825eb5f3002f458a36dc811697a1c8e4834a3c331acfbbfa1f53f4d8d"
  },
  {
+  "function": "func_8006B2A8",
+  "text": "Profile probe: this saved C scores 6247 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (8 of its 12 nearest matched neighbours were built with it), 19185 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797781987.007124,
+  "score_before": 19185,
+  "score_after": 6247,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:8f316fe212e9ef0ba576923d91710c182242e8cd5c3a0d42a42f5368731db405"
+ },
+ {
   "function": "func_80053394",
   "text": "Profile probe: this saved C scores 3520 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 3980 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -16880,6 +16907,15 @@
   "score_before": 3985,
   "score_after": 3525,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:aab13e9ebf60309501660e6fdcdee59f58a2d597000a260af3a431e28cf97cf8"
+ },
+ {
+  "function": "func_80049730",
+  "text": "Profile probe: this saved C scores 3707 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 5277 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797782002.296013,
+  "score_before": 5277,
+  "score_after": 3707,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fa33fb2f95bdce8d08ad3275c7c581ffe254a592ed2aefc80710302feb8f1151"
  },
  {
   "function": "func_80062F3C",
@@ -25590,6 +25626,15 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:aab13e9ebf60309501660e6fdcdee59f58a2d597000a260af3a431e28cf97cf8"
  },
  {
+  "function": "func_80049730",
+  "text": "Profile probe: this saved C scores 3642 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 5072 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797868962.212654,
+  "score_before": 5072,
+  "score_after": 3642,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fa33fb2f95bdce8d08ad3275c7c581ffe254a592ed2aefc80710302feb8f1151"
+ },
+ {
   "function": "func_80059394",
   "text": "Profile probe: this saved C scores 15680 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 17770 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -29656,6 +29701,15 @@
   "score_after": 6476
  },
  {
+  "function": "func_800145A4",
+  "text": "func_800145A4: best 5263 (rev 0acb09a3213bd4240fa3). Fixed a compile error (char* + int ordering). Target frame is 0x30 with ra and s0-s3 saved; arg0 is kept in $s2 (move $s2,$a0) across the calls, and D_801731C0 is reloaded per field. Mine has 0x28 frame and no s2 copy. Next step: make arg0 a local `void *self = arg0` used for all arg0 field reads and writes, and check that the 0x30 frame comes from the calls with five args.",
+  "by": "claude-haiku-126",
+  "created_at": 1797937653.9799051,
+  "score_before": 6658,
+  "score_after": 5263,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7e895b02a85323fed23e7f306efc67072f3d5cbface2ea568e1fb06276ed49fc"
+ },
+ {
   "function": "func_8002551C",
   "text": "func_8002551C: best 5050 (rev b3e19ddfb3f6824e3712), down from 6310. Target keeps s0 = &D_801731C0 (the address, not the value) for the stores through it, and the /10 uses magic 0x66666667 in s7. Frame is 0x38 with ra, fp, s0-s7; mine is 0x40 with an extra s5 slot. Next step: use `void **slot = &D_801731C0` in all slot accesses and drop the extra saved local so the frame becomes 0x38.",
   "by": "claude-haiku-126",
@@ -29663,6 +29717,15 @@
   "score_before": 6310,
   "score_after": 5050,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b70633a7b668fa5084e199fc0b22b362bc7df227b21c2bc144d9ba65fa6400a5"
+ },
+ {
+  "function": "func_8000C778",
+  "text": "func_8000C778: saved best 3607 (draft). Routing the D_801731C0 global through a local `s32 *slot = &D_801731C0` matches the target's $s2 base and gives 3690 (67%); not better than 3607. Remaining diffs: target stores with `lui $at; sw` vs slot-based sw, and the compare on the u16 field at 0x14 is `slti` in the target but `sltiu` in mine (signed compare of an lhu value). Next step: find the C type that yields slti on an lhu value (try `(s16)` compare of a u16 field), then recheck the branch targets.",
+  "by": "claude-haiku-126",
+  "created_at": 1797937834.806533,
+  "score_before": 3607,
+  "score_after": 3607,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5fab69e8fa23b6b2052a384366fe64f63f31c7c80d63b872abef1edddb1a6ae9"
  },
  {
   "function": "func_80029D6C",
@@ -29705,6 +29768,15 @@
   "created_at": 1797938156.898514,
   "score_before": 2590,
   "score_after": 2590
+ },
+ {
+  "function": "func_80031D8C",
+  "text": "Best saved score 3235 (down from machine draft 5284). Plain-C rewrite: raw=*(u16*)arg0 loaded first; cnt=raw-1; D_8012039C store; v=2 default; if (2<cnt) {v=func_80001414(cnt,2)+(D_80158CC8&3); fixups}; D_80155570=v; base select; t=D_801553D6^1; loop with i counter, u16 cur[4] checks, break/goto tail writing D_801553D6=cur[4]-1. Tried: (a) v=2 compared as `v < cnt` register form: 3645; (b) raw-first load plus that compare: 4040 (worse). Open mismatch: target keeps constant 2 in a register and uses sltu with cnt (s2) for the first guard; my draft compiles sltiu on cnt. Tail store and return value (NULL vs cur) are not yet verified. Next step (untested): write the loop body as a for-loop without goto tail, with the return path reusing one variable, to see if the prologue regalloc (s3=arg0, s7=arg1) lines up.",
+  "by": "claude-haiku-126",
+  "created_at": 1797938319.780112,
+  "score_before": 5284,
+  "score_after": 3235,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b7afe388b042714955ad4a2f3e0c73695b84c16c7a1b4136bfc24dd91617319b"
  },
  {
   "function": "func_8000C380",
@@ -31255,6 +31327,15 @@
   "score_after": 1923
  },
  {
+  "function": "func_8000D304",
+  "text": "Control flow of the target is now reproduced: I wrote it with gotos (blk13/blk23/blk27/blk28/blk37) mirroring the asm, scoring 8270 (147 insns vs 150). Its remaining differences are register allocation only: the target keeps arg0 in $s5 and temp global in $s6, while mine puts arg0 in $s2 and the global in $s7. Tried: declaration reorder (no change), moving t=arg1 after the arg0 check (no change), try_local_repairs families (none better than 7875). Saved best stays 7875 (the m2c draft). Next step: keep the goto structure, then force arg0 into a register that is live across all the calls (e.g. a second named local copy of arg0 used only at the call sites) and check whether the temp global moves to $s6.",
+  "by": "claude-haiku-126",
+  "created_at": 1797964896.152611,
+  "score_before": 7875,
+  "score_after": 7875,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ee0dc2e24537a0358edb155e5e521661753ad80b10b9f0b955bdd93f5decccf0"
+ },
+ {
   "function": "func_80039B00",
   "text": "Best: 1810 (revision a507e451838b89d23032), my goto-free rewrite of the m2c draft with the loop as do/while over u16 i, next=i-1, done label for the action paths. Remaining diff is register allocation of the loop counter: target keeps i in $s2 and arg0 in $s1 across calls; mine puts i in $v1 at the start. Tried: moving the decrement to the bottom as i=i-1 (2240, worse), typed i as s32 (2145), inlining s0 into the if (2040), try_local_repairs families (none better). Next step: keep the 1810 source and try making i a dedicated 'loop counter' by using it as the index of an explicit pointer walk (p = &D_80153F94[7*0x21C]; p -= 0x21C per step) so it is no longer multiplied each pass.",
   "by": "claude-haiku-126",
@@ -31363,6 +31444,14 @@
   "created_at": 1797966812.530965,
   "score_before": 7044,
   "score_after": 7044
+ },
+ {
+  "function": "func_80027468",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g the saved C scores 6489 via try_compiler, not the 5654 in the handoff; the handoff figure did not reproduce. Target frame is 0x58 with s0-s7, fp and ra saved. The candidate uses 0x50, and the register assignment is different: the target puts arg1 in s5 and arg0 in s3, with a loop-carried s0 for func_800306EC's result. The target also keeps the D_801731DC store after an extra slti of arg1 < 4. Next step: keep arg0 and arg1 in saved registers, and test the loop with the do/while form, comparing 0x58 frame size.",
+  "by": "claude-haiku-126",
+  "created_at": 1797966835.313494,
+  "score_before": 7009,
+  "score_after": 7009
  },
  {
   "function": "func_8001167C",
@@ -31522,6 +31611,14 @@
   "created_at": 1797967611.0615091,
   "score_before": 825,
   "score_after": 825
+ },
+ {
+  "function": "func_8004D8A8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of the session, not worked. Released with no compile attempted. The recorded -g closer attempt scores 4615; the own-profile best is 6600.",
+  "by": "claude-haiku-126",
+  "created_at": 1797967613.4726331,
+  "score_before": 6600,
+  "score_after": 6600
  },
  {
   "function": "func_8004AB24",
@@ -31710,6 +31807,14 @@
   "score_before": 4236,
   "score_after": 4236,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7e509579aac0c2fe1e81cbc763bd038f42ccebb00a3911a7315f24320026b708"
+ },
+ {
+  "function": "func_8006B2A8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 the best C scored 5120 (71.1%); the saved own-profile best (19185) is much worse. That C: D_800D0E30 = arg0 then read back through `p = (u8 *)D_800D0E30` (target reloads it); sets the table globals D_800D0E48/34/38/3C/44/40 and D_800D0E4C; aligns D_800D0E50/54/58/5C with (t+7)&~7 (single stores, no intermediate store); D_800D0E60 = D_800D0E5C + 8; D_800D0E64/68 from p->2 and p->4; then a do/while over i < p->0xC with entry stride 0x18 (e[9]=1; e+0x14 = e+0xC; a2 = e+0x10 selects &D_800D0E70/80 or table pointers; else-branch stores i*0x108 + D_800D0E68 to e+0x10). Still differs in register allocation (target keeps the struct pointer in $a1 and reloads D_800D0E44 each use). Adding intermediate unaligned stores to D_800D0E50/54/58/5C made it worse (6850).",
+  "by": "claude-haiku-126",
+  "created_at": 1797969035.083494,
+  "score_before": 19185,
+  "score_after": 19185
  },
  {
   "function": "func_80062C70",
@@ -31925,6 +32030,15 @@
   "score_after": 9895
  },
  {
+  "function": "func_8001672C",
+  "text": "Best revision 47b2a89bdfab98bac538 scores 17764 (was 18345 at the first measure of the m2c draft). Types fixed: D_801731C0 as u8 * (the target loads it once per block into $a0 then reloads), D_801731C8 as s32 *, func_8005F320 returns a pointer (used as temp_a3). Remaining: (1) frame is -0x20 with ra 0x18, s1 0x14, s0 0x10 in the target; ours is -0x18, i.e. 8 bytes short. This is the same 8-byte gap seen in func_80006F90 (target -0x28 vs ours -0x20), so check whether a common cause (a call with more args, an extra local, or profile) explains it before tuning registers. (2) The draft's temp_v1_2[1] = D_801731C0 store is extra code the target lacks; remove it or express the store as a word at offset 4 only where the target writes it. (3) The D_801731D8 stores (lui $at, D_801731D8 ordering) and the 0x7000 constant are scheduled differently. Tried: type fixes only; try_local_repairs not run on this revision.",
+  "by": "claude-haiku-126",
+  "created_at": 1797970284.6282089,
+  "score_before": 18345,
+  "score_after": 17764,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7f1e9a04658c44e2dc9dfb42d78926887669267cc3a109388957c75857567f79"
+ },
+ {
   "function": "func_80036384",
   "text": "[Released without compiling it once; notes not checked by a compile.] m2c draft (revision de1f91092ef69b1fbd9f) scores 4602 under its own profile; the closer attempt (block with `block_7`, `block_16`, ... labels) scores 4442 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (try_compiler), not exact. Target frame is -0x48 with saves s0..s3, ra; ours is -0x30. The target reads arg0 +0x120 / +0x122 as signed (lh) into $t3/$t2 and keeps them live across the loop (move $t0,$t3; move $a3,$t2), where ours loads them unsigned (lhu) into different temps. Also the target keeps the loop pointer in $s0 (addiu $s0,$t1,0x1c) and holds `D_8016A538` as a base in $t1, which the draft has as var_t1 (a void ** walking by 9 words = 0x24 bytes). Next step: declare temp_t3/temp_t2 as s16 locals loaded at the top (they are already s16 in the draft, so check the -g build for the lh vs lhu choice), then rebuild the loop with an explicit s0 pointer and 0x24 stride before touching the case labels.",
   "by": "claude-haiku-126",
@@ -32076,6 +32190,24 @@
   "created_at": 1797972681.172531,
   "score_before": 14200,
   "score_after": 14200
+ },
+ {
+  "function": "func_80055F1C",
+  "text": "Best 12995 (52.0%), revision 8d9cd2c3248c0709c5d4 (restore with get_candidate base=saved_best). Clean state machine: ScriptState struct (vel 0x10, pos 0x18, hi-half s16 at 0x18, flags 0x22, cmd 0x48 u32*, wait 0x4D, dvel 0x64, f74, f80); `if (self != NULL) { ... if (wait == 0) { for-loop switch } else wait-- } return self`. Duplicated case-4 bodies kept frame at 0x38. arg1 as s32 with (s16) only at func_80055898 call was a win; byte-offset row pointers on D_80159218 helped.\nTried and worse: merging type==6 branches (17219); do-while instead of for(;;) (13675, frame 0x40); expression-only changes to row pointers (no effect).\nRemaining: prologue register allocation (target: s0=self via move right after saves, s1 saved at 0x14, s2 at 0x18), target hoists arg1*2 (fp) and arg1*4 (s7) before row pointers, jump table ROM entries 0x80055FFC.. vs ours ~0x34 bytes later (our prelude 13 insns longer).\nNext step: hoist `s32 ix2 = arg1 * 2;` and compute act lazily; check whether the prelude shrinks to match the ROM jtbl addresses.",
+  "by": "claude-haiku-126",
+  "created_at": 1797973306.890887,
+  "score_before": 16920,
+  "score_after": 12995,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:6ad97b8b9085884d981f8e59d67586d803e967cbfed68ec67f9bc96c0dc1e7df"
+ },
+ {
+  "function": "func_80049730",
+  "text": "Best score 5072 (81.8%), revision aa937e49ea81b6a2d3d6. Full-source resend of the m2c candidate (revision 5ebcf32d91476cf2fa24) also scored 5072 with no gain. The shared context.h lacks the M2C_FIELD macros and prototypes, so the source must include them inline; compiling without them gives parse errors.\n\nWhat still differs: the target frame is 0x38 (saves s0..s6, ra at 0x18..0x34); the candidate frame is 0x40. The target keeps arg1 in $s6 (move $s6,$a1) and stores $s6 at 0x30, but the candidate keeps it in $s4. The target has one extra saved register that the candidate lacks, and the candidate spills s2 and s0 at different offsets. The target also shows lh/lhu of 0x14($s0) twice and lw of 0xc($a0) twice, which the candidate does not reproduce in the same order.\n\nTried: m2c draft as-is (5072); full-source compile of the same draft (5072, no change in mismatch count).\n\nNext step: restructure the arg1 handling so arg1 lives across the calls in a separate variable (e.g. copy arg1 into a local s32 before the first call) to force the s6 save and reduce the frame to 0x38.",
+  "by": "claude-haiku-126",
+  "created_at": 1797973357.391499,
+  "score_before": 5072,
+  "score_after": 5072,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fa33fb2f95bdce8d08ad3275c7c581ffe254a592ed2aefc80710302feb8f1151"
  },
  {
   "function": "func_80059394",
@@ -32301,6 +32433,15 @@
   "score_before": 19753,
   "score_after": 19263,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:61d70a01ac57f7d8dda8ed9ef791635f993bc20a133f36faae09580dcc8e896e"
+ },
+ {
+  "function": "func_80057038",
+  "text": "Saved m2c draft scores 53979 (revision 795a836e15c437f41202, same as 7fc63cf549ac991693e4 apart from a comment). It is 4200 bytes, with the target at 1050 instructions against 997 in the draft and 898 differing rows, so a match needs a full structural rewrite that I can't verify at this effort level. First mismatch: frame. Target addiu $sp,-0x50 with sw $ra at 0x4c and sw $s6 at 0x48; draft -0x48 with sw $ra at 0x40. Local repairs found nothing better: variant 1 (inline var_s1_12 assignment) scored 54039, the rest kept 53979. The target has many sh $v0 to D_8018CF9A and j func_80057038+0x103c jumps the draft lacks. Next step: rewrite the first block (the D_800D4E66 switch arm) to match the target's stores to D_8018CF9A and the -0x50 frame, then re-measure.\ntry_local_repairs families 1-6 on the saved draft, and a comment-only compile_patch to measure it\nbest variant 1 scored 54039, worse than the 53979 baseline; the rest unchanged",
+  "by": "claude-haiku-126",
+  "created_at": 1797974870.660016,
+  "score_before": 53979,
+  "score_after": 53979,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4da487209f7df92e9734a19d72ec4394f92627ff91cdf8d25d02284fb1411c6e"
  },
  {
   "function": "func_80024C14",
@@ -33239,6 +33380,14 @@
   "score_after": 7044
  },
  {
+  "function": "func_80027468",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released at session context limit, no compile by me. Previous notes: saved C scores 6489 (try_compiler, -O2 -g) and 7009 under its own profile; target frame 0x58 (s0-s7, fp, ra) vs candidate 0x50; target puts arg1 in s5 and arg0 in s3. Next step: start from the -g profile, check the sp1C/sp28 spill slots first, and match the frame size before register order.",
+  "by": "claude-haiku-126",
+  "created_at": 1797980334.42088,
+  "score_before": 7009,
+  "score_after": 7009
+ },
+ {
   "function": "func_80008558",
   "text": "Not matched. Best C is revision 4cf19e0430eb982fd5fe, score 4410 (74.5%), default profile. Frame is now 0x28 and matches the target. The s16 to s32 temporary change fixed the stack frame. Since that best, the register-role experiments have not improved it: reordering the top loads (cf58b8393b663c979009) scores 4920; in-place temp_s3 increment scores 4410 with an extra slti; the local repair families guard_forward_jump, branch_orientation and structured_backedge are all worse; scratch_role_reuse, parameter_carriers and dead_copy_source do not apply. -O2 -g compiles to 2880, not a match. Why it can't get closer from here: the remaining mismatches are the allocator's choice of s2/s3 for *arg0 and D_80169790, plus unfilled delay slots after the top beqz and the tail bne, which the source has not controlled. Next step: revisit the top of the true branch with a different shape for the (temp_s3 & 0xF) < 5 test, since that is where the first nop mismatch is.",
   "by": "claude-haiku-126",
@@ -33459,6 +33608,14 @@
   "created_at": 1797983233.526102,
   "score_before": 18578,
   "score_after": 18578
+ },
+ {
+  "function": "func_8006B2A8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a session and released unworked. No compile made by me. Handoff: under ido-7.1 -O2 -mips1 the best C scores 5120 (71.1%), against 19185 under its own profile. Untested next step: keep the struct pointer in a local, reloaded from the D_800D0E44 global at each use, to match the target's $a1 reloads.",
+  "by": "claude-haiku-126",
+  "created_at": 1797983236.142625,
+  "score_before": 19185,
+  "score_after": 19185
  },
  {
   "function": "func_80062C70",
@@ -33810,6 +33967,15 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f4629b4825eb5f3002f458a36dc811697a1c8e4834a3c331acfbbfa1f53f4d8d"
  },
  {
+  "function": "func_80027468",
+  "text": "Rewrote the C from the target asm (4 stores per iteration, D_800857F8 slot pointer, pp = &D_801731C0 spill). Best now 4891 (71.7%), up from the inherited 7009, at revision 7c4a46de2c00d27ac5eb. Tried: plain for-loop with obj/tbl locals (8307, worse); try_local_repairs compare on the best revision (constant_local, explicit_loop_backedge, branch_orientation: 4891/7344/5106, none better). Remaining diff: frame is 0x50, target 0x58. Target spills old D_801731C0 to 0x14, n to 0x1C and the &D_801731C0 pointer to 0x28, and keeps arg0 in s3 and arg1 in s5. Ours has arg1 in s3, arg0 in s4, and the loop counter i on the stack where the target has n. Next step: force n to be the stack local and i the s3 counter, then recheck the 0x58 frame with old spilled at 0x14.\nSlot-pointer loop with pp = &D_801731C0 and old/n as locals (4891); for-loop with obj/tbl locals (8307); local repair families on the best (none better).\nBest 4891, 103 mismatched rows. Frame 0x50 vs target 0x58; arg0/arg1 register assignment swapped; loop counter i and n swapped between stack and register.",
+  "by": "claude-haiku-126",
+  "created_at": 1797989964.4092858,
+  "score_before": 7009,
+  "score_after": 4891,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:93c9a6a8d1d3090fd52c30c3cb67851391c92c918711af4e702664b484f133ca"
+ },
+ {
   "function": "func_80037F20",
   "text": "Compiled the saved m2c C under the own profile: 615 (96.6%) at revision a13d255715fe948d8f8b, the best. Diff: the 0x5A store (temp_v0_2) comes after the lhu of 0x1B0 and before the D_801731A8 store in the target; in the 615 version it comes before the lhu. Tried: moving that store after the D_801731A8 store (865, worse); the swapped order lhu, sh 0x5A, sw D_801731A8 (670, worse, registers swapped on the andi). Remaining mismatch is the tail: the target re-reads arg0->0x168 (lhu $v1, 0x168) and jumps back to the block_41 store, while ours compares var_v0 in a register (a2). Next step: keep the 615 order and rewrite the final block so the 0x168 compare is written as a separate re-read of M2C_FIELD(arg0, u16 *, 0x168) under goto block_41, then recheck.\nMoved the 0x5A store after the D_801731A8 store (865); lhu, sh 0x5A, sw D_801731A8 order (670); compile of the saved m2c C (615, best).\nBest 615 (96.6%); the two reorders are worse (865, 670). The tail re-read of arg0->0x168 and its register allocation still differ.",
   "by": "claude-haiku-126",
@@ -33901,6 +34067,15 @@
   "created_at": 1797992422.90891,
   "score_before": 18578,
   "score_after": 18578
+ },
+ {
+  "function": "func_8006B2A8",
+  "text": "Not matched. Best saved C is still the m2c draft at 19185 (revision e6331437db04cc6e5412). Tried this session: (1) ido-7.1 profile, plain C without intermediate global stores: 5120. (2) ido-7.1 with intermediate stores to D_800D0E50/54/58/5C kept in source: 5355, but ido drops those dead stores; the target keeps them (sw t8 then sw t7 to the same global), so ido is probably the wrong profile for this shape. (3) gcc-2.7.2-kmc profile, globals read directly with intermediate stores: 21020, worse. Its prologue saves only s0..s4 in a different pattern, so the target's loop keeps more values live in s-registers. Target reloads D_800D0E44 from memory through a $t4 = &D_800D0E44 pointer for each use, so the source reads the global at each use. Next step (untested): write the gcc-kmc source so the loop keeps a local pointer per row and a separate count, and check the prologue's save set before tuning expressions.\nido-7.1 plain C and gcc-kmc intermediate-store C\n5120 under ido-7.1, 5355 with intermediate stores, 21020 under gcc-kmc; none exact",
+  "by": "claude-haiku-126",
+  "created_at": 1797992559.2868302,
+  "score_before": 19185,
+  "score_after": 19185,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:8f316fe212e9ef0ba576923d91710c182242e8cd5c3a0d42a42f5368731db405"
  },
  {
   "function": "func_8006352C",
@@ -36427,6 +36602,15 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ba47009d8ba838dae94d3c3d6a3c812c6e72f7d3a22608457b24cf5328d6dd47"
  },
  {
+  "function": "func_8000C778",
+  "text": "Profile probe: the attempt kept under another profile scores 3041 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), the saved C scores 3607 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109172.5121212,
+  "score_before": 3607,
+  "score_after": 3041,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5fab69e8fa23b6b2052a384366fe64f63f31c7c80d63b872abef1edddb1a6ae9"
+ },
+ {
   "function": "func_80029D6C",
   "text": "Profile probe: the attempt kept under another profile scores 1165 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1538 functions of this project were built with it), the saved C scores 1351 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -36479,6 +36663,15 @@
   "score_before": 10552,
   "score_after": 9026,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:92f545a2ab5880caf9e1f61e0563d38dffe900c505f7aa0f04346e9105aac2b3"
+ },
+ {
+  "function": "func_80031D8C",
+  "text": "Profile probe: the attempt kept under another profile scores 2900 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), the saved C scores 3235 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109175.9314501,
+  "score_before": 3235,
+  "score_after": 2900,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b7afe388b042714955ad4a2f3e0c73695b84c16c7a1b4136bfc24dd91617319b"
  },
  {
   "function": "func_8004E514",
@@ -36805,6 +36998,15 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:db4764ed7c19daa7359031efece68ca355adce9fa49ac7c3f8ec7ea48f393d4d"
  },
  {
+  "function": "func_8004D8A8",
+  "text": "Profile probe: the attempt kept under another profile scores 4275 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), the saved C scores 4785 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109195.951522,
+  "score_before": 4785,
+  "score_after": 4275,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:54dc1bee1fc948780a8a011f19e4f6e191863725702850aa434213ad70ad7482"
+ },
+ {
   "function": "func_8004AB24",
   "text": "Profile probe: the attempt kept under another profile scores 4670 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), the saved C scores 5265 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -37048,6 +37250,15 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b9dcde6a1ca97588382648d14ed88ba2ba7f3ac508cde4e7906d71f725b56fc3"
  },
  {
+  "function": "func_8006B2A8",
+  "text": "Profile probe: the attempt kept under another profile scores 5120 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (143 functions of this project were built with it), the saved C scores 18595 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109216.3745768,
+  "score_before": 18595,
+  "score_after": 5120,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:8f316fe212e9ef0ba576923d91710c182242e8cd5c3a0d42a42f5368731db405"
+ },
+ {
   "function": "func_80008558",
   "text": "Profile probe: the attempt kept under another profile scores 985 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), the saved C scores 4410 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -37055,6 +37266,15 @@
   "score_before": 4410,
   "score_after": 985,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f1660015b2b7d06b24f5103bc041a62f1d269688ec9138f54583e67518978b14"
+ },
+ {
+  "function": "func_80027468",
+  "text": "Profile probe: the attempt kept under another profile scores 3661 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), the saved C scores 4891 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109217.843829,
+  "score_before": 4891,
+  "score_after": 3661,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:93c9a6a8d1d3090fd52c30c3cb67851391c92c918711af4e702664b484f133ca"
  },
  {
   "function": "func_80015304",
@@ -37397,6 +37617,24 @@
   "score_before": 5065,
   "score_after": 2515,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ca4d39b138a5b4f36c791051c52401bd6f5dc8c3154ce78f376cb7a66afcf080"
+ },
+ {
+  "function": "func_80055F1C",
+  "text": "Profile probe: the attempt kept under another profile scores 10200 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), the saved C scores 12995 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109251.9269938,
+  "score_before": 12995,
+  "score_after": 10200,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:6ad97b8b9085884d981f8e59d67586d803e967cbfed68ec67f9bc96c0dc1e7df"
+ },
+ {
+  "function": "func_80049730",
+  "text": "Profile probe: the attempt kept under another profile scores 3577 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), the saved C scores 5072 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109252.241001,
+  "score_before": 5072,
+  "score_after": 3577,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fa33fb2f95bdce8d08ad3275c7c581ffe254a592ed2aefc80710302feb8f1151"
  },
  {
   "function": "func_80028034",
@@ -39175,6 +39413,24 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:07ce590ce1d7a9bead6954b4f4c228dad2a95e63c46d5762ece6d7b468cf8685"
  },
  {
+  "function": "func_80031D8C",
+  "text": "Hand-off of func_80031D8C: best 1180 (46 differing rows) in /tmp/dd-r2h447/t14.c.\n\nRemaining rows (marker | target | candidate):\n  i | sw $s3, 0x1c($sp) | sw $s2, 0x18($sp)\n  r | move $s3, $a0 | move $s2, $a0\n  i | sw $s2, 0x18($sp) | sw $s3, 0x1c($sp)\n  i | lhu $v1, ($s3) | lhu $v0, 0x1e($s2)\n  < | lhu $v0, 0x1e($s3) | \n  r | move $s7, $a1 | move $s6, $a1\n  > |  | lhu $v0, ($s2)\n  i | addiu $s2, $v1, -1 | addiu $v1, $zero, 2\n  i | addiu $v1, $zero, 2 | addiu $s3, $v0, -1\n  r | sltu $v0, $v1, $s2 | sltu $v0, $v1, $s3\n  r | move $s5, $zero | move $s4, $zero\n  r | move $a0, $s2 | move $a0, $s3\n  r | sltu $v0, $s2, $v1 | sltu $v0, $s3, $v1\n  r | subu $v1, $v1, $s2 | subu $v1, $v1, $s3\n  i | bne $v1, $v0, 0xa4 | bne $v1, $v0, 0xb0\n  r | addiu $s1, $s3, 0x98 | addiu $s1, $s2, 0x98\n  r | addiu $s1, $s3, 0xec | addiu $s1, $s2, 0xec\n  o |  | lhu $v1, 4($s0)\n  > |  | j func_80031D8C+0x190\n  o |  | move $v0, $zero\n  o |  | addiu $v1, $v1, -1\n  < | addiu $v0, $v0, -0x54 | \n  r | move $a2, $s7 | move $a2, $s6\n  | | beq $v0, $v1, 0x188 [bytes 10430023] | beq $v0, $v1, 0x188 [bytes 10430020]\n  r | addiu $s6, $zero, 2 | addiu $s7, $zero, 2\n  r | addiu $s4, $zero, 1 | addiu $s5, $zero, 1\n  r | addiu $s5, $s5, 1 | addiu $s4, $s4, 1\n  r | andi $v0, $s5, 0xffff | andi $v0, $s4, 0xffff\n  | | bnez $v0, 0x128 | beqz $v0, 0xa4\n  o | move $v0, $zero | nop\n  o | lhu $v1, 4($s0) | \n  < | j func_80031D8C+0x194 | \n  o | addiu $v1, $v1, -1 | \n  r | lhu $v1, 4($s0) | lhu $v0, 4($s0)\n  r | sltiu $v0, $v1, 2 | sltiu $v0, $v0, 2\n  r | sltu $v0, $s2, $v0 | sltu $v0, $s3, $v0\n  r | addiu $s1, $s3, 0xec | addiu $s1, $s2, 0xec\n  r | addiu $s0, $s3, 0xf8 | addiu $s0, $s2, 0xf8\n  r | sh $s4, %lo(D_801553D6)($at) | sh $s5, %lo(D_801553D6)($at)\n  r | sh $s6, %lo(D_80155570)($at) | sh $s7, %lo(D_80155570)($at)\n  ... 6 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $s2 where the target has $s3 (5 rows):\n  why not $s3: $s3 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s3 where the target has $s2 (5 rows):\n  why not $s2: pseudo 72 conflicts with it and was allocated first (priority 0.38 > 0.21) into $s2: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $s4 where the target has $s5 (4 rows):\n  why not $s5: $s5 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s6 where the target has $s7 (3 rows):\n  why not $s7: $s7 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s5 where the target has $s4 (3 rows):\n  why not $s4: pseudo 76 conflicts with it and was allocated first (priority 0.21 > 0.19) into $s4: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $s7 where the target has $s6 (2 rows):\n  why not $s6: pseudo 73 conflicts with it and was allocated first (priority 0.11 > 0.06) into $s6: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n\nTried (approach: score):\n  - clean typed C rewrite (t14.c): removed m2c scaffolding (/*__repair_loop_weight*/, nested do{}while(0), redundant 2<cnt || ((unsigned)2)<((unsigned)cnt)), fixed inverted <2 branch and return-NULL-on-i<4 bug, used u32 cnt/v, base+=(v-1)*0x54, if (*(u16*)(cur+4)<=cnt) branch order, do { i++; ... } while (!=1): 2125 -> 1180 (-O2)\n  - compiler_experiments trial c3ece9c5b9c37236fe43: gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g: 1160\n  - compiler_experiments trial 0b1ae953fcb3c892d963: gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 -g: 1090 (fixes $s2=cnt/$s3=arg0 swap; -fno-expensive-optimizations alone also gives 1295 on u3.c)\n  - u3.c (base += v*0x54 - 0x5",
+  "by": "manual-ae939fc1a32a41c7",
+  "created_at": 1798420131.108977,
+  "score_before": 2125,
+  "score_after": 1180,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b7afe388b042714955ad4a2f3e0c73695b84c16c7a1b4136bfc24dd91617319b"
+ },
+ {
+  "function": "func_8000C778",
+  "text": "Cut 2190 -> 185 (saved best, rev e216eea75d9b96118f9b) on default -O2 and score 25 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (trial c511030f6c0c69c6ee4b). Fixed m2c draft: swapped func_8000C628/func_8000C6DC in cases 5/7, ordered switch cases 5/7/8/4/default with f58 != 3, removed goto/M2C_FIELD scaffolding, used extern s32 D_801731C0[] (or non-volatile PtrBox). Under -O2 -g, all 112 insns match identically except $s1 <-> $s2 swapped on D_801731C0 base vs saved value (lui $s2/addiu $s2/lw $s1,($s2) vs lui $s1/addiu $s1/lw $s2,($s1)). Tested register s32, s32 *ptr = D_801731C0, PtrBox, saved = 0 init, unused u16 local, and duplicated restore in if/else (540). Flag variants -fno-schedule-insns, -fno-strength-reduce, -fcaller-saves all stay 25 under -O2 -g. Next: find the C spelling or pseudo-order change that swaps $s1/$s2 under -O2 -g.",
+  "by": "manual-8f4da0c1593d48fc",
+  "created_at": 1798420479.266461,
+  "score_before": 2190,
+  "score_after": 185,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5fab69e8fa23b6b2052a384366fe64f63f31c7c80d63b872abef1edddb1a6ae9"
+ },
+ {
   "function": "func_8003D3AC",
   "text": "Improved func_8003D3AC from 2345 -> 1310 under own profile (-O2) and 2035 -> 690 (92.1%) under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (recorded via try_compiler). Every instruction matches target in -O2 -g; func_80023E44 takes 0 args (reads D_801731DC). Key wins: (1) p->f30 + p->f18 operand order (1185->1045), (2) *(s32 *)((u8 *)t0 + 0x20) = arg0->f08 prevents sw $v0,0x20($t0) moving into jal func_80023E44 delay slot (1185->890), (3) s0->f00 = v0 after s0->f1E (1185->1125), (4) s0++; D_8018CF9C = s0 (1195->690). Remaining 690 diff is purely a 4-register rotation in the clamp/loop block: target assigns node=$t0, clamp=$a3, y=$a2, a0_copy/i=$a1, a0=$a0; ours assigns node=$a3, clamp=$a2, y=$a1, a0_copy=$t0, a0=$a0 (with lhu $a0,($s1) scheduled before lw $v0,($v0)). Tried: prove_chain (best 640 via dead_backedge_label with wrong branch), flag sweep (-fno-strength-reduce, -fno-schedule-insns/-insns2, -O1/-O3, -fomit-frame-pointer), s16/u16/s32 types on locals/fields, loop forms (while/for/do-while/goto), raw vs struct pointers, decl/stmt orders, volatile D_801731DC, register keyword.",
   "by": "manual-905cc6a632824d00",
@@ -39202,6 +39458,15 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c88ce2340ba370f189ab8d09b493e8e54ab2005d4d79914a224addcf2374fe0a"
  },
  {
+  "function": "func_800145A4",
+  "text": "3313 -> 405 (245 with gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g, trial 3a7afde01c729a1baae4, rev 0bc1a612a1b84d32db9e). Restored missing func_8003BA80(0x58000, r) and D_801731C0->f44 = D_8009D55C, fixed lh 0x14(v0) via *(s16 *)&f14, ternary fC store, and dist = D_80173294 + 1; dist -= D_800D46A8;. All 111 opcodes/operands match under -O2 -g. In 0bc1a612a1b84d32db9e (405/245), only D_801731C0 chooses $v1 instead of $a0 at row 32 (causing a 2-insn reload at row 47). In c4ac57259584463e9516 (515/355, trial 07404678b031e3c10f1a), computing s32 x = f14; s32 dist = x - D_800D46A8; if (x <= D_800D46A8) eliminated the reload (111 vs 111 insns), leaving only subu hoisted before slt and $a0/$a1 swapped. Next step: start from 0bc1a612a1b84d32db9e or c4ac57259584463e9516 under -O2 -g and try moving/typing D_800D46A8 vs x/dist so D_801731C0 gets $a0 and subu lands in the bnez delay slot (likely instant 0).",
+  "by": "manual-bf6ff72cdfd74d59",
+  "created_at": 1798423903.395671,
+  "score_before": 3313,
+  "score_after": 405,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7e895b02a85323fed23e7f306efc67072f3d5cbface2ea568e1fb06276ed49fc"
+ },
+ {
   "function": "func_8006C584",
   "text": "Best measured: score 200 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (0 regalloc, 0 order, 0 opcode, ONLY 2 missing insns: duplicate lui/sw D_800D115C right before jal alSynSetVol). Also reached score 255 (0 missing/extra/order/opcode, just +1 $t ring shift from mflo $t0 instead of $v1) by writing `D_800D115C = (u32)(sub->u13 * vol) >> 7; vol = D_800D115C; if (D_80090CB0 != 0) { D_800D115C = vol; ... }` (NO volatile needed!). Key findings: D_800D115C and D_800D1160 MUST be function-local statics (file-scope static/extern jumped to 2450). Using D_800D1160 directly (no local Obj *obj) aligned every single register in the target. Tested ido-7.1 (1440/2370), ido-5.3 -O1/-O3/-mips2/-g2/-g3 (worse), volatile D_800D115C (445/1615/310), volatile cast (775/785), volatile D_800D1160 (2005), static vol (1345), S bitfield u32 (840), sub->u1 * arg0->u6 on P (245, 49 regalloc). Exact C structure:\nextern void *alGlobals;\nextern u8 *D_800CE820;\nextern s32 D_80090CB0;\nextern u8 D_80090E6C;\nextern u8 D_80090E70;\n\ntypedef struct {\n    u8 pad0[0x1];\n    u8 u1;\n    u8 pad2[0xC];\n    u16 hE;\n    u8 pad10[0x3];\n    u8 u13;\n} Sub;\n\ntypedef struct {\n    u8 b7 : 1;\n    u8 b6 : 1;\n    u8 b5 : 1;\n    u8 rest : 5;\n    u8 pad1;\n    u8 u2;\n    u8 u3;\n    u8 pad4[2];\n    u8 u6;\n    u8 pad7;\n    Sub *p8;\n} S;\n\ntypedef struct {\n    u8 pad0[0x3];\n    u8 u3;\n    u8 pad4[0x9];\n    u8 uD;\n    u8 padE[0x42];\n} Obj;\n\nextern Obj *D_800D0E38;\n\nvoid alSynSetVol(void *synth, void *voice, s32 vol, s32 t);\n\nvoid func_8006C584(S *arg0) {\n    static s32 D_800D115C;\n    static Obj *D_800D1160;\n    Sub *sub;\n    u32 vol;\n\n    D_800D1160 = &D_800D0E38[arg0->u3];\n    if (D_800D1160->u3 == 0) {\n        sub = arg0->p8;\n        vol = (u32)(arg0->u6 * sub->u1 * D_800D1160->uD * D_80090E6C) >> 13;\n    } else {\n        sub = arg0->p8;\n        vol = (u32)(arg0->u6 * sub->u1 * D_800D1160->uD * D_80090E70) >> 13;\n    }\n    vol = (u32)(sub->u13 * vol) >> 7;\n    D_800D115C = vol;\n    if (D_80090CB0 != 0) {\n        D_800D115C = vol;\n        alSynSetVol(alGlobals, &D_800CE820[arg0->u2 * 0x1C], (s16)vol, sub->hE * 1000);\n    }\n    arg0->b5 = 0;\n}",
   "by": "manual-892c4aa5b54a48c3",
@@ -39216,6 +39481,14 @@
   "created_at": 1798425535.192244,
   "score_before": 7415,
   "score_after": 7415
+ },
+ {
+  "function": "func_8006B2A8",
+  "text": "Hand-off of func_8006B2A8: best 23996 (261 differing rows) in /tmp/dd-r2h519/c3.c.\n\nRemaining rows (marker | target | candidate):\n  < | addiu $sp, $sp, -0x18 | \n  o | lui $at, %hi(D_800D0E30) | \n  o | sw $a0, %lo(D_800D0E30)($at) | \n  < | lui $a2, %hi(D_800D0E30) | \n  i | lw $a2, %lo(D_800D0E30)($a2) | lw $t5, ($a0)\n  < | sw $s4, 0x14($sp) | \n  < | sw $s3, 0x10($sp) | \n  < | sw $s2, 0xc($sp) | \n  < | sw $s1, 8($sp) | \n  < | sw $s0, 4($sp) | \n  i | lw $t6, ($a2) | lw $t6, 0x18($a0)\n  < | lui $at, %hi(D_800D0E48) | \n  < | sw $t6, %lo(D_800D0E48)($at) | \n  i | lw $t7, 0x18($a2) | lw $t0, 0x14($a0)\n  o | lui $at, %hi(D_800D0E34) | \n  < | sw $t7, %lo(D_800D0E34)($at) | \n  r | lw $t8, 0x1c($a2) | lw $t3, 0x1c($a0)\n  o | lui $at, %hi(D_800D0E38) | \n  < | sw $t8, %lo(D_800D0E38)($at) | \n  < | lw $t9, 0x20($a2) | \n  o | lui $at, %hi(D_800D0E3C) | \n  < | sw $t9, %lo(D_800D0E3C)($at) | \n  < | lw $t6, 0x14($a2) | \n  < | lui $t4, %hi(D_800D0E44) | \n  < | addiu $t4, $t4, %lo(D_800D0E44) | \n  < | lui $t7, %hi(D_80090C8C) | \n  < | sw $t6, ($t4) | \n  < | lw $t7, %lo(D_80090C8C)($t7) | \n  o | lui $at, %hi(D_800D0E40) | \n  < | sw $t7, %lo(D_800D0E40)($at) | \n  i | lw $a1, ($t4) | lw $t4, 0x20($a0)\n  i | lui $at, %hi(D_800D0E4C) | lui $t2, %hi(D_80090C8C)\n  i | lw $t8, 0x18($a1) | lw $t2, %lo(D_80090C8C)($t2)\n  | | lui $t7, %hi(D_800D0E4C) | addiu $a3, $zero, -8\n  < | sw $t8, %lo(D_800D0E4C)($at) | \n  r | lh $t9, 4($a1) | lh $a2, 4($t0)\n  i | lw $t7, %lo(D_800D0E4C)($t7) | lw $t1, 0x18($t0)\n  > |  | lh $v0, 8($t0)\n  > |  | lh $v1, 0xc($t0)\n  r | sll $t6, $t9, 2 | sll $a2, $a2, 2\n  ... 221 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $v0 where the target has $t8 (5 rows):\n  why not $t8: block-local: local-alloc gives quantities registers in priority order and $t8 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $t8: block-local: local-alloc gives quantities registers in priority order and $t8 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $t8: block-local: local-alloc gives quantities registers in priority order and $t8 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  $v0 where the target has $t9 (5 rows):\n  why not $t9: block-local: local-alloc gives quantities registers in priority order and $t9 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $t9: block-local: local-alloc gives quantities registers in priority order and $t9 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $t9: block-local: local-alloc gives quantities registers in priority order and $t9 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  $a2 where the target has $t9 (4 rows):\n  why not $t9: block-local: local-alloc gives quantities registers in priority order and $t9 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $t9: block-local: local-alloc gives quantities registers in priority order and $t9 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $t9: $t9 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $a2 where the target has $t7 (3 rows):\n  why not $t7: block-local: local-alloc gives quantities registers in priority order and $t7 was taken or tied up in that block (also in $t7: pseudo 73 (0.33)). Move it: change its refs/length against those, or make ",
+  "by": "manual-6322270a4b7a4f31",
+  "created_at": 1798426746.929261,
+  "score_before": 17305,
+  "score_after": 17305
  },
  {
   "function": "func_80066DF0",
@@ -39243,6 +39516,15 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f91ccc4ee8f79be78a54122fe699f9efbc941380eed731a41ee230d8d92f011d"
  },
  {
+  "function": "func_8004D8A8",
+  "text": "Improved saved best 2655 -> 305 (145 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g, trial a205284bfa9419d80dcd). Fixed 2 bugs from autopilot draft: (1) dx=*(u16*)(o+0x20)-*(u16*)(o+0xA), dy=*(u16*)(o+0x22)-*(u16*)(o+0x8) (draft had 0xA-0x22 and 0x20-0x8); (2) switch(arg1) case 3/2/1 -> D_800A1A4C/D_800A1A28/D_800A1A04 (draft had 1 and 2 swapped). Also matched tbl[0] negate via tmp=tbl[0]; if(flag) tmp=-tmp; *(s32*)(...)=tmp; (emits exact bnel), and branch-local D_801731C0[0]=saved; return 0/1; (CSEs &D_801731C0 in $a1). Under -O2 -g only 1 missing insn remains: move $v1,$a0 before andi $v0,$v0,0x10 and reg rotation in rows 20-31/37/50 ($a0/$v1/$a2/$a1 vs $a2/$a0/$a1/$v1). Using s16/u16 for x brings back move $a1,$a3 (score 475 / 315 with -g) but rotates $a3/$t0 -> $a1/$a2 and hoists subu above lhu 0x22($v0). Next: try typed struct fields or alternate dx/dy expressions/casts under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g starting from saved best 37e28032e710d99a9278.",
+  "by": "manual-5bad2654fdbd418d",
+  "created_at": 1798429039.846195,
+  "score_before": 2655,
+  "score_after": 305,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:54dc1bee1fc948780a8a011f19e4f6e191863725702850aa434213ad70ad7482"
+ },
+ {
   "function": "func_80055C28",
   "text": "Hand-off of func_80055C28: best 615 (13 differing rows) in /tmp/dd-r2h544/pc_best.c.\n\nRemaining rows (marker | target | candidate):\n  i | lui $at, %hi(D_801697DC) | lui $a0, %hi(D_8008F5DC)\n  r | addu $at, $at, $s3 | addu $a0, $a0, $s0\n  o | sw $v0, %lo(D_801697DC)($at) | lh $a0, %lo(D_8008F5DC)($a0)\n  i | lui $v0, %hi(D_8008F5DC) | lui $at, %hi(D_801697DC)\n  r | addu $v0, $v0, $s0 | addu $at, $at, $s3\n  o | lh $v0, %lo(D_8008F5DC)($v0) | sw $v0, %lo(D_801697DC)($at)\n  r | sll $v0, $v0, 2 | sll $v0, $a0, 2\n  o |  | jal func_80016BA0\n  o | jal func_80016BA0 | \n  < | nop | \n  o |  | jr $ra\n  o | jr $ra | \n  < | nop | \n\nRegister pairs (explain_regs.py):\n  $a0 where the target has $at (1 row):\n  why not $at: block-local: local-alloc gives quantities registers in priority order and $at was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $at: block-local: local-alloc gives quantities registers in priority order and $at was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $at: block-local: local-alloc gives quantities registers in priority order and $at was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  $s0 where the target has $s3 (1 row):\n  why not $s3: block-local: local-alloc gives quantities registers in priority order and $s3 was taken or tied up in that block (also in $s3: pseudo 81 (0.21), pseudo 189 (0.18)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $s3: block-local: local-alloc gives quantities registers in priority order and $s3 was taken or tied up in that block (also in $s3: pseudo 81 (0.21), pseudo 189 (0.18)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $s3: block-local: local-alloc gives quantities registers in priority order and $s3 was taken or tied up in that block (also in $s3: pseudo 81 (0.21), pseudo 189 (0.18)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $s3 where the target has $s0 (1 row):\n  why not $s0: $s0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $s0.\n  why not $s0: $s0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $s0.\n  $at where the target has $v0 (1 row):\n  $a0 where the target has $v0 (1 row):\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 94 (0.50), pseudo 110 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 94 (0.50), pseudo 110 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 94 (0.50), pseudo 110 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n\nTried (approach: score):\n  - PtrBox non-volatile { Obj *c0; u8 pad[0x18]; SpawnCfg *dc; } + f0 before f4 + f14 = ((0xC8 - f34->f6/2) + (arg0-1)*0x78)<<16 + id = D_8008F5DC[arg0].f0: 3337 -> 615 (-O2, rev 5bda7094b8b33b4968ba) / 295 (-O2 -g, trial 5d99fcde7f45610c9963)\n  - prove_chain.py (1217/1253 children on 295): no single rule improves; volatile on f0 read forces sw first (555) but emits lhu+sll16+sra14; sn-n64-272-0001/0004/0006 worse (415/13005/13730); GCC flags -g1/-g3/-fno-schedule-insns/etc. all wor",
   "by": "manual-2df8a858b3cb4c0c",
@@ -39258,6 +39540,33 @@
   "created_at": 1798430623.908786,
   "score_before": 4375,
   "score_after": 0
+ },
+ {
+  "function": "func_80049730",
+  "text": "Hand-off of func_80049730: best 1895 (33 differing rows) in /tmp/dd-r2h558/cand55.c.\n\nRemaining rows (marker | target | candidate):\n  i | sw $s6, 0x30($sp) | sw $s5, 0x2c($sp)\n  r | move $s6, $a1 | move $s5, $a1\n  r | sll $v0, $s6, 2 | sll $v0, $s5, 2\n  i | sw $s5, 0x2c($sp) | sw $s6, 0x30($sp)\n  r | lui $s5, %hi(D_801731C0) | lui $s6, %hi(D_801731C0)\n  r | addiu $s5, $s5, %lo(D_801731C0) | addiu $s6, $s6, %lo(D_801731C0)\n  > |  | beqz $s0, 0x418\n  r | lw $s4, ($s5) | lw $s4, ($s6)\n  < | beqz $s0, 0x434 | \n  < | nop | \n  o |  | jal func_8004C094\n  o | jal func_8004C094 | \n  < | nop | \n  o |  | jal func_80046EF8\n  o | jal func_80046EF8 | \n  < | nop | \n  r | sw $s4, ($s5) | sw $s4, ($s6)\n  r | sll $v0, $s6, 2 | sll $v0, $s5, 2\n  > |  | j func_80049730+0x408\n  < | j func_80049730+0x424 | \n  < | nop | \n  o |  | jal func_8005F504\n  o | jal func_8005F504 | \n  < | nop | \n  > |  | j func_80049730+0x410\n  < | j func_80049730+0x42c | \n  < | nop | \n  > |  | j func_80049730+0x410\n  < | j func_80049730+0x42c | \n  < | nop | \n  o |  | jr $ra\n  o | jr $ra | \n  < | nop | \n\nRegister pairs (explain_regs.py):\n  $s6 where the target has $s5 (4 rows):\n  why not $s5: pseudo 73 conflicts with it and was allocated first (priority 0.05 > 0.04) into $s5: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $s5 where the target has $s6 (3 rows):\n  why not $s6: $s6 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n\nTried (approach: score):\n  - clean typed C rewrite (union m14/mC for lh/lhu, MainObj* slot = (arg1<<2)+(s32)arg0, flipped m188<limit, removed bogus D_8008B730=0 in mode 3): 4212 -> 1895 (-O2), 3577 -> 917 (-O2 -g)\n  - p_saved = &D_801731C0; saved_s4 = *p_saved; with *p_saved = saved_s4 only at early return (and D_801731C0 = saved_s4 at tail): 917 -> 65 -> 60 (-O2 -g); registers s4=arg1, s5=p_saved, s6=saved_s4\n  - duplicated D_801731C0 = saved_s4 in m60==0 (+return), mode1 &4, mode2, mode3 (trial 02998681c4bcdb8ecd8b): 60 -> 55 (-O2 -g); registers s4=saved_s4, s5=arg1, s6=p_saved\n  - try70.c (dup restore in 3 branches without m60==0 return): 70 (-O2 -g); registers s4=arg1, s5=saved_s4, s6=p_saved\n  - ALL 271/280 instructions, frame (0x38), branches, offsets, delay slots match 100% under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g. Only 1 reg swap remains: s5 (arg1) <-> s6 (p_saved). Target has s4=saved_s4, s5=p_saved, s6=arg1.\n  - Tested: PtrBox, D_801731C0[], volatile, array decay, register hints, decl order, local Child68/TargetObj, -g1/-g2/-g3/-ggdb/-gdwarf (-g2 required), ternary/if/goto variants, return placement in hits/mode1/mode2/m60=0, L996C ptr arith. None swapped s5/s6 without dropping back to 60/70/605.",
+  "by": "manual-b63df776202d43a6",
+  "created_at": 1798430843.645224,
+  "score_before": 4212,
+  "score_after": 1895,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fa33fb2f95bdce8d08ad3275c7c581ffe254a592ed2aefc80710302feb8f1151"
+ },
+ {
+  "function": "func_8000D304",
+  "text": "Dropped 4930 -> 635 (95.7% match, -O2) and 475 under -G0 -mips3 -mgp32 -mfp32 -O2 -g (trial_id=b0fea424ac8d7b4e6616, rev bf3c413ae199363c1471). Exact Rec layout (sizeof 0x54, Item fC[3] stride 0x18) and exact control flow recovered (fixed m2c swapped func_8000F648/func_8000F218, f2E polarity, f6==2 vs 60, and arg1->f6 vs arg1->f2). Instructions match 100% (150/150 under -O2 -g); $s0, $s1, $s6, $s7, $a0, $a1, $a2 all match. Remaining diff is pure regalloc: s2($s5->s2), s3($s4->s3), prev($s2->s4), arg0($s3->s5), arg1($a3->t0). Tested ~70 variants (volatile/non-vol D_801731C0 ptr, param casts/copies, struct vs u8*/s32/u16* ptrs, compound +=/-=, decl reorders, register kw, inline returns, flag tweaks). Inline D_801731C0=saved; return; on func_8000D55C dropped 745->505, f6_next&f6_prev 505->495, early returns on f70/f14 locked $s6/$s7 (495->475).",
+  "by": "manual-d656656150464399",
+  "created_at": 1798431313.930967,
+  "score_before": 4930,
+  "score_after": 635,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ee0dc2e24537a0358edb155e5e521661753ad80b10b9f0b955bdd93f5decccf0"
+ },
+ {
+  "function": "func_8000D304",
+  "text": "Recovered exact structs/control flow (4930 -> 635 at -O2, 475 at -O2 -g trial b0fea424ac8d7b4e6616). Only regalloc remains (s2/s3/prev/arg0 + arg1 $a3->$t0).",
+  "by": "manual-d656656150464399",
+  "created_at": 1798431314.796109,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ee0dc2e24537a0358edb155e5e521661753ad80b10b9f0b955bdd93f5decccf0"
  },
  {
   "function": "func_80023B30",
@@ -39296,6 +39605,14 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fa219db2bbfd91551847810045d5ffdf01bf26a8e082c48a7d341d6dcc16c836"
  },
  {
+  "function": "func_8001672C",
+  "text": "Dropped func_8001672C from saved 6518 to 230 (241/242 instructions exact, 1 single sw $a0, 4($v1) scheduling diff left at 0x8001683C) under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (matches 10/11 nearest neighbours).\nKey fixes verified locally:\n1. Compiler flags: gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (note: saved profile is -O3; best.c itself dropped 6518->6168 under -O2 -g).\n2. Typed Point16 bitfield struct { s32 y : 16; s32 x : 16; } for offsets 0x7C, 0x28, frame+8 (matches the entire 0x8000 block bitfield neg/add/sub with 0 structural diffs; fixed autopilot typo frame+40 -> frame+8).\n3. Fixed missing D_801731B8 = flags; at 0x800167E0 and missing 2nd arg D_801731C0[0] to func_8005F320(val, D_801731C0[0]).\n4. extern u8 *D_801731C0[]; (matches all reloads), s32 *b8_1 = &D_801731B8; / s32 *b8_2 = &D_801731B8; (gives $s1/$v1 and exact -0x20 frame), merged val and frame into one local ($a3).\n5. In if (flags & 0x1000): extern s32 *volatile D_801731C8; extern volatile s32 D_801731D8; extern volatile s32 D_801731A8; with _a8/_a8b cached reads (eliminates fake join_0/once_0 labels).\nRemaining diff (230): in if (flags & 0x1000), sw $a0, 4($a2) sinks below ori $a1, $a1, 3 causing _p to take $a2 instead of $v1. Making *(volatile s32 *)(_p + 1) fixes sw placement and registers (405) but pulls addiu $s0, $s0, 4 out of the beqz delay slot.",
+  "by": "manual-d6cbb38d47494f47",
+  "created_at": 1798433420.706824,
+  "score_before": 6518,
+  "score_after": 6518
+ },
+ {
   "function": "func_800373F8",
   "text": "Dropped func_800373F8 from 7370 -> 495 (-O2, saved best rev 263587c99650aef62988) and 175 (-O2 -g, trial_id=3a8c05a5eefd2a33904b). All 235 insns match in opcode, order, stack frame (0x58), and branches (0 extra, 0 missing, 0 reordered, 0 stack, 0 opcode diffs). Remaining 175 is pure global.c regalloc permutation: (1) arg0 in $s7 vs target $s6, var_s7 in $s6 vs target $s7 (prio 0.02 vs 0.04); (2) var_s5 in $s3 vs target $s5, var_s3 in $s2 vs target $s3, temp_s4 in $s5 vs target $s4, temp_s4 copy in $s4 vs target $s2; (3) lhu $v1, ($s1) vs target lhu $s2, ($s1). Key semantic fixes applied: D_801203E4 != 0, D_800D475A = *(u16*)(s1+0x1E), func_800377A4(s3,s0,s1), bounds check on f0 < 0x10 and f0-3 >= 0, *(s16*) lookup in D_8008740C, var_a0 >= D_801203E4 wrap order, var_s1 = &D_80159390, merged s16 var_s5, int pad[3], temp_s2 = *(u16*)&D_801203E4, f0u = *(volatile u16*)var_s1, if(0) reset_s0 block placement, do{row=...}while(0), plus prove_chain s16 var_a0 / temp_v0_5_ptr / var_v1 = var_a1.",
   "by": "manual-2ebbe06bc8c5440a",
@@ -39303,6 +39620,15 @@
   "score_before": 7370,
   "score_after": 495,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:8c9c43ef2e684b8dc4bb0ea1ba3155a218f19c7e5c5dc6c910b8a976efd3caec"
+ },
+ {
+  "function": "func_80055F1C",
+  "text": "Hand-off of func_80055F1C: best 720 (11 differing rows) in /tmp/dd-r2h586/cand9.c.\n\nRemaining rows (marker | target | candidate):\n  r | lui $a3, %hi(D_8008F5F8) | lui $at, %hi(D_8008F5F8)\n  < | addiu $a3, $a3, %lo(D_8008F5F8) | \n  r | addu $v0, $v0, $a3 | addu $at, $at, $v0\n  i | lw $v0, ($v0) | lw $v0, %lo(D_8008F5F8)($at)\n  > |  | j func_80055F1C+0x394\n  < | j func_80055F1C+0x39c | \n  < | nop | \n  | | bnez $v0, 0xb4 [bytes 1440ff3c] | bnez $v0, 0xb4 [bytes 1440ff3e]\n  o |  | jr $ra\n  o | jr $ra | \n  < | nop | \n\nRegister pairs (explain_regs.py):\n  $at where the target has $a3 (1 row):\n  $at where the target has $v0 (1 row):\n  $v0 where the target has $a3 (1 row):\n  why not $a3: block-local: local-alloc gives quantities registers in priority order and $a3 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a3: block-local: local-alloc gives quantities registers in priority order and $a3 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a3: block-local: local-alloc gives quantities registers in priority order and $a3 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n\nTried (approach: score):\n  - Clean rewrite: do { switch(op) ... } while (op < 0xB) with signed s32 op, shared goto rewind for cases 3/4/5, case 10 before case 9, separate epilogue cmd0/cmd1, inline D_80159218[arg1*3+...], D_8008D97A..84 as u16[] indexed [0] (4177->1082), tbl=D_8008F5D8 with tbl[arg1*5+2] (1082->440), act->f14=((arg1-1)*0x78+(0xC8-(s16)(act->f34->f6)/2))<<16 (440->260)\n  - DIAG: extern volatile s32 D_8008F5F8[] -> 60 under -O2 -g (only 12 regalloc diffs in case 4: tbl $a0 vs $a1, tbl[2] $v1 vs $a0, D_8008F5F8 $a3 vs $v1); jtbl_800944F0 matches 100%\n  - prove_chain.py all 1656 children on score 60: no single child improves\n  - Remaining gap: find non-volatile reason target emits lui $a3/addiu $a3/addu $v0,$v0,$a3/lw $v0,($v0) for D_8008F5F8 instead of lui $at/addu $at,$v0/lw %lo($at), and resolve the $a0/$a1/$v1/$a3 cycle in case 4.\n\nFindings:\nDropped 7083 -> 720 (default -O2, rev eac1539dfb73a7cba994) and 260 (-O2 -g, trial ded32c3d9872918fc177). Diagnostic extern volatile s32 D_8008F5F8[] hits 60 (12 regalloc only in case 4, jtbl_800944F0 byte-identical).",
+  "by": "manual-48089f725ca14a7a",
+  "created_at": 1798433980.232578,
+  "score_before": 7083,
+  "score_after": 720,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:6ad97b8b9085884d981f8e59d67586d803e967cbfed68ec67f9bc96c0dc1e7df"
  },
  {
   "function": "func_800682B4",
@@ -39427,225 +39753,102 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:11ac04ffd799d0c3ec5fa509c727083768f451cd814b2f78ab834053b6d0bef9"
  },
  {
-  "function": "func_80057038",
-  "text": "Saved m2c draft scores 53979 (revision 795a836e15c437f41202, same as 7fc63cf549ac991693e4 apart from a comment). It is 4200 bytes, with the target at 1050 instructions against 997 in the draft and 898 differing rows, so a match needs a full structural rewrite that I can't verify at this effort level. First mismatch: frame. Target addiu $sp,-0x50 with sw $ra at 0x4c and sw $s6 at 0x48; draft -0x48 with sw $ra at 0x40. Local repairs found nothing better: variant 1 (inline var_s1_12 assignment) scored 54039, the rest kept 53979. The target has many sh $v0 to D_8018CF9A and j func_80057038+0x103c jumps the draft lacks. Next step: rewrite the first block (the D_800D4E66 switch arm) to match the target's stores to D_8018CF9A and the -0x50 frame, then re-measure.\ntry_local_repairs families 1-6 on the saved draft, and a comment-only compile_patch to measure it\nbest variant 1 scored 54039, worse than the 53979 baseline; the rest unchanged",
-  "by": "claude-haiku-126",
-  "created_at": 1797974870.660016,
-  "score_before": 53979,
-  "score_after": 53979,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4da487209f7df92e9734a19d72ec4394f92627ff91cdf8d25d02284fb1411c6e"
+  "function": "func_8004A0FC",
+  "text": "Reduced from 8063 -> 2315 (default flags, rev ebc37b62decba3087daf) and 300 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (trial_id e9a8b2dbac1ab6fe894d; 602/620 insns exact, jtbl_800942B0 exact, frame 0x48 exact). Key fixes: (1) extern s32 D_8018EFCC[] (was char[], fixed 3 lw vs lb); (2) removed sentinel_const0 = 55; (3) u16 func_80044D2C(), u16 temp_v0_16; (4) case 6 else branch is D_800AD540, not D_800B4328 (m2c bug, -300 pts); (5) clean s16 var_s0 for-loops for both 0..12 bit scans, for(var_s2=1; var_s2<4; var_s2++) for all 3 entity loops; (6) case 6 loop 2 reuses temp_s0_2 ($s0), uses (temp_a0_2 < 2U) || (temp_a0_2 == c12) with s16 c12 = 12; (7) case 4 duplicates m10 = 0 in both arms + data_800B0BE0 alias (from prove_chain address_second_name). Note: scaffolding in saved best is data_800B0BE0 alias, s16 c12 = 12, and do{} around case 6 m10=0. Only 3 tiny diffs remain under -g: (a) case 2 beql vs beqz at 0x620 (1 op; swapping m10/m5A in else turned it into beql but aimed at 0x5bc); (b) case 5 guard loads D_800B4218 in $a0 instead of $v0, swapping m1B0/mCC ($a1/$a0) and aiming bnez at 0x978 instead of 0x764; (c) case 6 loop 2 swaps $s3/$s4 (0xf has 5 refs/88 live=0.114 -> $s3 vs target $s4; c12 has 3 refs/84 live=0.036 -> $s4 vs target $s3). sn-n64-272-0001 -O2 -g also scores 300.",
+  "by": "manual-4e911f728b224e15",
+  "created_at": 1798437095.970785,
+  "score_before": 8063,
+  "score_after": 2315,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:61d70a01ac57f7d8dda8ed9ef791635f993bc20a133f36faae09580dcc8e896e"
  },
  {
-  "function": "func_8000C778",
-  "text": "func_8000C778: saved best 3607 (draft). Routing the D_801731C0 global through a local `s32 *slot = &D_801731C0` matches the target's $s2 base and gives 3690 (67%); not better than 3607. Remaining diffs: target stores with `lui $at; sw` vs slot-based sw, and the compare on the u16 field at 0x14 is `slti` in the target but `sltiu` in mine (signed compare of an lhu value). Next step: find the C type that yields slti on an lhu value (try `(s16)` compare of a u16 field), then recheck the branch targets.",
-  "by": "claude-haiku-126",
-  "created_at": 1797937834.806533,
-  "score_before": 3607,
-  "score_after": 3607,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5fab69e8fa23b6b2052a384366fe64f63f31c7c80d63b872abef1edddb1a6ae9"
+  "function": "func_8004A0FC",
+  "text": "Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-4e911f728b224e15",
+  "created_at": 1798437105.238809,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:61d70a01ac57f7d8dda8ed9ef791635f993bc20a133f36faae09580dcc8e896e"
  },
  {
-  "function": "func_8000C778",
-  "text": "Profile probe: the attempt kept under another profile scores 3041 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), the saved C scores 3607 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109172.5121212,
-  "score_before": 3607,
-  "score_after": 3041,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5fab69e8fa23b6b2052a384366fe64f63f31c7c80d63b872abef1edddb1a6ae9"
+  "function": "func_80025ABC",
+  "text": "r2h619 hand-off (stalled at best 25, 105/105 exact): Remaining 5 rows are solely a $v0<->$v1 swap on rows 32-36 (lui/lhu D_8012015C, lw 0x78($a0), sll, andi). Analysis of gcc-2.7.2-kmc local-alloc.c + lreg/sched/combine dumps shows why: in best.c, insn 91 (D_8012015C) is scheduled before insn 95 (lw 0x78($a0)), and qty(98,99,100) (n_refs=6, len=4, pri=12) always beats qty(101) (n_refs=2, len=3, pri=2.67) in qty_compare_1, assigning $v0 to D_8012015C and $v1 to 0x78($a0). Flipping the OR (flip_or.c) gives 345 because global var (reg 82) takes $v1 and breaks bnel delay slot (lui $v0, 0xFF). In l11.c (var = *(s32*)(d+0x78) & 0xFF00FF), score is 70 and is an exact 14-row $v0<->$v1 mirror swap across the entire ==0x44 block (keeps bnel!). Tried: prove_chain --families all --max-judged 0 on best.c (947/957 judged, all >=25); prove_chain --families all on l11.c (70 -> 65 via live_range_retarget); -g/-g1/-g2/-g3 on best/flip_or/l11 (unchanged: 25/345/70); sn-n64-272-0001 (25), -0004 (955), -0006 (1480); 3-arg prototype from caller func_80022C44 (25); array externs (D_8012015C[] / D_801731C0[]), PtrBox/U16Box wrappers, volatile/register qualifiers, static inline helpers, goto crossjumps, do{}while(0) fences, switch, bit-mask/shift/mul1024 spellings, s16/u16/s32/u32 casts, inner blocks (all >=25). Also checked func_80001ABC (matched with extern u16 D_8012015C;). Note: `var = D_8012015C; var = *(s32*)(d+0x78) | ((var<<10)&0xE000);` scored 30 (only flips `or` operand order relative to 25). Next idea: investigate how gcc-2.7.2-kmc could assign $v0 to lw 0x78($a0) and $v1 to D_8012015C (e.g. a different prior-block register pressure/global-alloc interaction or different RTL ordering in sched before lreg, or another compiler/version not yet tested).",
+  "by": "manual-7b490e63d6d04e16",
+  "created_at": 1798437190.136172,
+  "score_before": 25,
+  "score_after": 25
  },
  {
-  "function": "func_8000C778",
-  "text": "Cut 2190 -> 185 (saved best, rev e216eea75d9b96118f9b) on default -O2 and score 25 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (trial c511030f6c0c69c6ee4b). Fixed m2c draft: swapped func_8000C628/func_8000C6DC in cases 5/7, ordered switch cases 5/7/8/4/default with f58 != 3, removed goto/M2C_FIELD scaffolding, used extern s32 D_801731C0[] (or non-volatile PtrBox). Under -O2 -g, all 112 insns match identically except $s1 <-> $s2 swapped on D_801731C0 base vs saved value (lui $s2/addiu $s2/lw $s1,($s2) vs lui $s1/addiu $s1/lw $s2,($s1)). Tested register s32, s32 *ptr = D_801731C0, PtrBox, saved = 0 init, unused u16 local, and duplicated restore in if/else (540). Flag variants -fno-schedule-insns, -fno-strength-reduce, -fcaller-saves all stay 25 under -O2 -g. Next: find the C spelling or pseudo-order change that swaps $s1/$s2 under -O2 -g.",
-  "by": "manual-8f4da0c1593d48fc",
-  "created_at": 1798420479.266461,
-  "score_before": 2190,
-  "score_after": 185,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5fab69e8fa23b6b2052a384366fe64f63f31c7c80d63b872abef1edddb1a6ae9"
+  "function": "func_80025ABC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] r2h619: exhausted fresh C/flag/toolchain/prove_chain probes at best 25 (5 regalloc diffs). See add_note for local-alloc.c qty_compare_1 diagnosis.",
+  "by": "manual-7b490e63d6d04e16",
+  "created_at": 1798437190.338889,
+  "score_before": 25,
+  "score_after": 25
  },
  {
-  "function": "func_80049730",
-  "text": "Profile probe: this saved C scores 3707 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 5277 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797712913.571607,
-  "score_before": 5277,
-  "score_after": 3707,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fa33fb2f95bdce8d08ad3275c7c581ffe254a592ed2aefc80710302feb8f1151"
+  "function": "func_8006CD0C",
+  "text": "Handoff from r2h617: brought func_8006CD0C from 13612 (gcc-2.7.2-kmc m2c draft) to **49** under BOTH ido-5.3 and ido-7.1 (-O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul).\nDiff at score 49: **261/261 instructions exact** (0 opcode, 0 regalloc, 0 missing, 0 extra, 0 reordered!).\nONLY remaining diffs: 39 stack-offset rows (-0x50 frame vs target -0x48) and 1 operand (sw $v0, 0x28($sp) vs target sw $t1, 0x40($sp)).\nKey steps that moved the score:\n- Clean typed rewrite under ido-5.3 -O2 -mips1: 13612 -> 4594\n- Alignment as arg1 += (u32)arg1 & 1; arg1 += (u32)arg1 & 2; arg1 += (u32)arg1 & 4; + u8 *start = arg1;: 4594 -> 3643\n- Use arg1 directly instead of copy local p: 3643 -> 1678\n- Compute romOff = rec->offset + D_800D11DC; before count = rec->count;: 1678 -> 1033\n- Local u16 count (NOT s32): 1033 -> 698\n- Block-local s32 sz = rec->size; for func_80068A20(base, sz, D_800D11D8): 698 -> 54 (all 261 insns exact!)\n- Local s32 got = func_80068A20(...); if (sz != got): 54 -> 49 (fixes beq operand order!)\nTarget vs ours stack slots:\n- target (-0x48): 0x28=rec, 0x2c=romOff, 0x30=base, 0x34=start, 0x38=gap, 0x3c=sz, 0x40=count, 0x44=gap\n- ours   (-0x50): 0x28=count, 0x2c=gap, 0x30=gap, 0x34=sz, 0x38=romOff, 0x3c=gap, 0x40=gap, 0x44=rec, 0x48=base, 0x4c=start\nTried without shrinking -0x50 -> -0x48: local decl orders, register qualifiers, u32/s16/u8/s32 count, u16/u32 i, arg1 u32/s32/s8*, extern order, branch polarity, swapped if/else, do{}while(0) on each stmt, same-TU func_8006CC48/CCB8, local renaming, -signed, -O1/-O3/-G8/-mips2/-g3. Note: c_rom_u16.c (no sz local) HAS frame -0x48 (score 698); h_local_s32_count.c HAS frame -0x48 (score 371, misses move $t1, $v0).\nFull score-49 C source (also at /tmp/r2h617/r_d_func_8a20_ret_check.c):\n```c\ntypedef struct SubEntry {\n    u8 pad0[0xE];\n    s16 unkE;\n    s32 unk10;\n} SubEntry;\n\ntypedef struct Entry {\n    SubEntry *unk0;\n    s32 unk4;\n    s32 unk8;\n} Entry;\n\ntypedef struct Record {\n    u16 count;\n    u8 flag;\n    u8 pad3;\n    s32 size;\n    s32 offset;\n    Entry *ents;\n} Record;\n\ntypedef struct Outer1 {\n    u8 pad0[0x20];\n    Record *recs;\n} Outer1;\n\ntypedef struct Outer0 {\n    u8 pad0[0xC];\n    Outer1 *unkC;\n} Outer0;\n\nextern Outer0 *D_800D11C0;\nextern s32 D_800D11C4;\nextern s32 D_800D11D8;\nextern s32 D_800D11DC;\nextern s32 D_800D11E0;\nextern u32 D_80090CA8;\n\ns32 func_8006CC1C(void);\ns32 func_8006CC48(void);\nvoid func_8006CCB8(void);\nvoid func_8006CBC0(s32);\ns32 func_80068A74(s32, s32, s32);\ns32 func_80068A20(u8 *, s32, s32);\ns32 func_800687D4(u8, s32, s32, u8 *, s32);\n\ns32 func_8006CD0C(s32 arg0, u8 *arg1) {\n    u8 *start = arg1;\n    u8 *base;\n    Record *rec;\n    u16 count;\n    s32 i;\n    s32 romOff;\n\n    if (D_800D11E0 != 0) {\n        if (func_8006CC1C() == 0) {\n            return 0;\n        }\n        rec = &D_800D11C0->unkC->recs[arg0];\n        count = rec->count;\n        if ((u32)count > D_80090CA8) {\n            return 0;\n        }\n        romOff = rec->offset + D_800D11DC;\n        rec->ents = (Entry *)arg1;\n        arg1 += count * sizeof(Entry);\n        arg1 += (u32)arg1 & 1;\n        arg1 += (u32)arg1 & 2;\n        arg1 += (u32)arg1 & 4;\n        base = arg1;\n        arg1 += rec->size;\n        if (rec->flag == 0) {\n            if (func_8006CC48() == 0) {\n                func_8006CBC0(1);\n                return 0;\n            }\n            if (func_80068A74(D_800D11D8, romOff, 0) != 0) {\n                func_8006CBC0(3);\n                return 0;\n            }\n            {\n                s32 sz = rec->size;\n                s32 got = func_80068A20(base, sz, D_800D11D8);\n                if (sz != got) {\n                    func_8006CBC0(2);\n                    return 0;\n                }\n            }\n            func_8006CCB8();\n        } else {\n            if (func_800687D4(rec->flag, D_800D11C4, romOff, base, rec->size) < 0) {\n                return 0;\n            }\n        }\n        for (i = 0; i < count; i++) {\n            rec->ents[i].unk0 = (SubEntry *)base;\n            base",
+  "by": "manual-d0a2ca95c142403b",
+  "created_at": 1798437336.443569,
+  "score_before": 13612,
+  "score_after": 13612
  },
  {
-  "function": "func_80049730",
-  "text": "Profile probe: this saved C scores 3707 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 5277 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797782002.296013,
-  "score_before": 5277,
-  "score_after": 3707,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fa33fb2f95bdce8d08ad3275c7c581ffe254a592ed2aefc80710302feb8f1151"
+  "function": "func_8006CD0C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-d0a2ca95c142403b",
+  "created_at": 1798437337.648183,
+  "score_before": 13612,
+  "score_after": 13612
  },
  {
-  "function": "func_80049730",
-  "text": "Profile probe: this saved C scores 3642 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 5072 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797868962.212654,
-  "score_before": 5072,
-  "score_after": 3642,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fa33fb2f95bdce8d08ad3275c7c581ffe254a592ed2aefc80710302feb8f1151"
+  "function": "func_8003CD74",
+  "text": "Hand-off of func_8003CD74: best 930 (15 differing rows) in /tmp/r2h618/score10.c.\n\nRemaining rows (marker | target | candidate):\n  o |  | jal func_80023E44\n  o | jal func_80023E44 | \n  < | nop | \n  | | bnez $a0, 0x78 [bytes 1480ffdc] | bnez $a0, 0x78 [bytes 1480ffdd]\n  < | nop | \n  < | nop | \n  < | nop | \n  < | nop | \n  < | nop | \n  < | nop | \n  r | sra $v1, $v0, 0x10 | sra $v0, $v0, 0x10\n  r | sh $v1, 0x12($s1) | sh $v0, 0x12($s1)\n  o |  | jr $ra\n  o | jr $ra | \n  < | nop | \n\nRegister pairs (explain_regs.py):\n  $v0 where the target has $v1 (2 rows):\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 81 (3.25), pseudo 103 (0.33)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 81 (3.25), pseudo 103 (0.33)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 81 (3.25), pseudo 103 (0.33)). Move it: change its refs/length against those, or make it global (a use in another block).\n\nTried (approach: score):\n  - gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g on closer attempt: 10 (131/133 exact; only sra $v1,$v0,16 + sh $v1,0x12($s1) vs $v0)\n  - flags: -O3 -g=10, -O2 -g3=770, -O2 -g1=930, -O2 (no -g)=930\n  - prove_chain --families all (400 judged), targeted 16 families (311 judged), expression_or_near_repair (32 judged): all 10\n  - single/split expressions, block_s32_r (40, swaps entire mflo..subu chain to $v1 so sra still matches subu dst), s16/u16/s32/u32 casts/types, fn-level locals, register/volatile, inline helpers, array externs [1]: 10-2055\n  - all 8 line-break subsets of the 4-statement tail block under -O2 -g: 10/110/210 (mask 000 and 100 are 10)\n  - do{}while(0) fences (10-885), outer local reuse (use_tmp_as_r=60, use_ptr_as_r=75, reuse_item_for_r=125), early return / D_801731B4 / i-- / func_8003D1FC reorders (10-260)\n\nFindings:\nIn GCC 2.7.2 lreg/greg dumps under -O2 -g, pseudo 116 (_p) is skipped by local-alloc (dies in 2 places: mult and sra 16) and allocated in greg to $v0 (2). Pseudo 128 (_p >> 16) is born at insn 258 and dies at 260 in local-alloc; since pseudo 126/127 die at insn 257 and 116 is not in local-alloc, $v0 (2) is the first free hard reg. Need a way to keep $v0 occupied or move pseudo 128 into greg/tie it to $v1 without changing mflo..subu (which all stayed $v1/$v0/$v0/$v1 in score10.c).",
+  "by": "manual-cd80b67d2df04f68",
+  "created_at": 1798437372.607066,
+  "score_before": 930,
+  "score_after": 930
  },
  {
-  "function": "func_80049730",
-  "text": "Best score 5072 (81.8%), revision aa937e49ea81b6a2d3d6. Full-source resend of the m2c candidate (revision 5ebcf32d91476cf2fa24) also scored 5072 with no gain. The shared context.h lacks the M2C_FIELD macros and prototypes, so the source must include them inline; compiling without them gives parse errors.\n\nWhat still differs: the target frame is 0x38 (saves s0..s6, ra at 0x18..0x34); the candidate frame is 0x40. The target keeps arg1 in $s6 (move $s6,$a1) and stores $s6 at 0x30, but the candidate keeps it in $s4. The target has one extra saved register that the candidate lacks, and the candidate spills s2 and s0 at different offsets. The target also shows lh/lhu of 0x14($s0) twice and lw of 0xc($a0) twice, which the candidate does not reproduce in the same order.\n\nTried: m2c draft as-is (5072); full-source compile of the same draft (5072, no change in mismatch count).\n\nNext step: restructure the arg1 handling so arg1 lives across the calls in a separate variable (e.g. copy arg1 into a local s32 before the first call) to force the s6 save and reduce the frame to 0x38.",
-  "by": "claude-haiku-126",
-  "created_at": 1797973357.391499,
-  "score_before": 5072,
-  "score_after": 5072,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fa33fb2f95bdce8d08ad3275c7c581ffe254a592ed2aefc80710302feb8f1151"
+  "function": "func_8002B6B8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Stalled at 160 under -O2 -g; root cause is sched2 launching move $a0,$s0 into lw->sw stall + reorg.c refusing to cross mem/v:SI.",
+  "by": "manual-728a918b90474b77",
+  "created_at": 1798438076.386477,
+  "score_before": 1980,
+  "score_after": 1980
  },
  {
-  "function": "func_80049730",
-  "text": "Profile probe: the attempt kept under another profile scores 3577 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), the saved C scores 5072 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109252.241001,
-  "score_before": 5072,
-  "score_after": 3577,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fa33fb2f95bdce8d08ad3275c7c581ffe254a592ed2aefc80710302feb8f1151"
+  "function": "func_80041A44",
+  "text": "Hand-off of func_80041A44: best 225 (16 differing rows) in /tmp/r2h624/cand65.c.\n\nRemaining rows (marker | target | candidate):\n  r | lh $a3, 0x122($t3) | lh $t0, 0x122($t3)\n  r | slt $v0, $v0, $a3 | slt $v0, $v0, $t0\n  r | addiu $t0, $zero, 1 | addiu $t2, $zero, 1\n  r | lw $t2, 0x98($a1) | lw $a3, 0x98($a1)\n  r | lh $v0, 0x18($t2) | lh $v0, 0x18($a3)\n  r | slt $v0, $a3, $v0 | slt $v0, $t0, $v0\n  r | move $v1, $a3 | move $v1, $t0\n  r | addiu $t0, $t0, 1 | addiu $t2, $t2, 1\n  r | lw $t2, ($t1) | lw $a3, ($t1)\n  r | lh $v0, 0x18($t2) | lh $v0, 0x18($a3)\n  r | addiu $t0, $t0, 1 | addiu $t2, $t2, 1\n  r | sll $v0, $t0, 0x10 | sll $v0, $t2, 0x10\n  r | lhu $v0, 0x32($t2) | lhu $v0, 0x32($a3)\n  o |  | jr $ra\n  o | jr $ra | \n  < | nop | \n\nRegister pairs (explain_regs.py):\n  $a3 where the target has $t2 (5 rows):\n  why not $t2: $t2 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $t2: $t2 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $t0 where the target has $a3 (4 rows):\n  why not $a3: pseudo 77 conflicts with it and was allocated first (priority 0.71 > 0.70) into $a3: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  why not $a3: pseudo 77 conflicts with it and was allocated first (priority 0.71 > 0.50) into $a3: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $t2 where the target has $t0 (4 rows):\n  why not $t0: pseudo 84 conflicts with it and was allocated first (priority 0.50 > 0.44) into $t0: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n\nTried (approach: score):\n  - prove_chain.py --families all on cand.c (90): loop_ref_weight_fence -> 65; then all 623 children at 65 exhausted with no improvement\n  - explain_regs.py on cand.c (90) & cand65.c (65): exact global.c priority trace (target needs y>w>t1>t2 so y->, w->, t1->, a3->, idx->, t2->)\n  - array externs D_800D46A8[]/D_80173294[], single/pair do{}while(0) fences on inits/loop/wy/*arg2=t1, decl/init/loop orders, register qualifiers, s16/u16/s32 types: best stayed 65\n  - structural variants: hoisted *arg2=t1 (1480), ret local (2220), goto ret_t1_1/0 (465/490), inline a3 (1340), inline y (2455/2835), y after D_800D46A8 (1245/1050), fenced y (815/660, breaks move ,)\n  - 21 GCC 2.7.2 -O2 -g flag variants (-g1/-g2/-g3, -fregmove, -fno-expensive-optimizations, -fno-rerun-cse-after-loop, -fno-caller-saves, -fforce-mem/-addr, -funroll-loops, -fno-cse-skip-blocks, etc.) and 30 C spellings: none beat 65/90\n  - checked matched neighbours func_80041894 and func_80041BA0: clean standard KMC C, no PtrBox/array-extern idioms",
+  "by": "manual-ed490d0914c74992",
+  "created_at": 1798438209.149143,
+  "score_before": 250,
+  "score_after": 250
  },
  {
-  "function": "func_80049730",
-  "text": "Hand-off of func_80049730: best 1895 (33 differing rows) in /tmp/dd-r2h558/cand55.c.\n\nRemaining rows (marker | target | candidate):\n  i | sw $s6, 0x30($sp) | sw $s5, 0x2c($sp)\n  r | move $s6, $a1 | move $s5, $a1\n  r | sll $v0, $s6, 2 | sll $v0, $s5, 2\n  i | sw $s5, 0x2c($sp) | sw $s6, 0x30($sp)\n  r | lui $s5, %hi(D_801731C0) | lui $s6, %hi(D_801731C0)\n  r | addiu $s5, $s5, %lo(D_801731C0) | addiu $s6, $s6, %lo(D_801731C0)\n  > |  | beqz $s0, 0x418\n  r | lw $s4, ($s5) | lw $s4, ($s6)\n  < | beqz $s0, 0x434 | \n  < | nop | \n  o |  | jal func_8004C094\n  o | jal func_8004C094 | \n  < | nop | \n  o |  | jal func_80046EF8\n  o | jal func_80046EF8 | \n  < | nop | \n  r | sw $s4, ($s5) | sw $s4, ($s6)\n  r | sll $v0, $s6, 2 | sll $v0, $s5, 2\n  > |  | j func_80049730+0x408\n  < | j func_80049730+0x424 | \n  < | nop | \n  o |  | jal func_8005F504\n  o | jal func_8005F504 | \n  < | nop | \n  > |  | j func_80049730+0x410\n  < | j func_80049730+0x42c | \n  < | nop | \n  > |  | j func_80049730+0x410\n  < | j func_80049730+0x42c | \n  < | nop | \n  o |  | jr $ra\n  o | jr $ra | \n  < | nop | \n\nRegister pairs (explain_regs.py):\n  $s6 where the target has $s5 (4 rows):\n  why not $s5: pseudo 73 conflicts with it and was allocated first (priority 0.05 > 0.04) into $s5: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $s5 where the target has $s6 (3 rows):\n  why not $s6: $s6 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n\nTried (approach: score):\n  - clean typed C rewrite (union m14/mC for lh/lhu, MainObj* slot = (arg1<<2)+(s32)arg0, flipped m188<limit, removed bogus D_8008B730=0 in mode 3): 4212 -> 1895 (-O2), 3577 -> 917 (-O2 -g)\n  - p_saved = &D_801731C0; saved_s4 = *p_saved; with *p_saved = saved_s4 only at early return (and D_801731C0 = saved_s4 at tail): 917 -> 65 -> 60 (-O2 -g); registers s4=arg1, s5=p_saved, s6=saved_s4\n  - duplicated D_801731C0 = saved_s4 in m60==0 (+return), mode1 &4, mode2, mode3 (trial 02998681c4bcdb8ecd8b): 60 -> 55 (-O2 -g); registers s4=saved_s4, s5=arg1, s6=p_saved\n  - try70.c (dup restore in 3 branches without m60==0 return): 70 (-O2 -g); registers s4=arg1, s5=saved_s4, s6=p_saved\n  - ALL 271/280 instructions, frame (0x38), branches, offsets, delay slots match 100% under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g. Only 1 reg swap remains: s5 (arg1) <-> s6 (p_saved). Target has s4=saved_s4, s5=p_saved, s6=arg1.\n  - Tested: PtrBox, D_801731C0[], volatile, array decay, register hints, decl order, local Child68/TargetObj, -g1/-g2/-g3/-ggdb/-gdwarf (-g2 required), ternary/if/goto variants, return placement in hits/mode1/mode2/m60=0, L996C ptr arith. None swapped s5/s6 without dropping back to 60/70/605.",
-  "by": "manual-b63df776202d43a6",
-  "created_at": 1798430843.645224,
-  "score_before": 4212,
-  "score_after": 1895,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fa33fb2f95bdce8d08ad3275c7c581ffe254a592ed2aefc80710302feb8f1151"
+  "function": "func_80041A44",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-ed490d0914c74992",
+  "created_at": 1798438214.048766,
+  "score_before": 250,
+  "score_after": 250
  },
  {
-  "function": "func_80055F1C",
-  "text": "Best 12995 (52.0%), revision 8d9cd2c3248c0709c5d4 (restore with get_candidate base=saved_best). Clean state machine: ScriptState struct (vel 0x10, pos 0x18, hi-half s16 at 0x18, flags 0x22, cmd 0x48 u32*, wait 0x4D, dvel 0x64, f74, f80); `if (self != NULL) { ... if (wait == 0) { for-loop switch } else wait-- } return self`. Duplicated case-4 bodies kept frame at 0x38. arg1 as s32 with (s16) only at func_80055898 call was a win; byte-offset row pointers on D_80159218 helped.\nTried and worse: merging type==6 branches (17219); do-while instead of for(;;) (13675, frame 0x40); expression-only changes to row pointers (no effect).\nRemaining: prologue register allocation (target: s0=self via move right after saves, s1 saved at 0x14, s2 at 0x18), target hoists arg1*2 (fp) and arg1*4 (s7) before row pointers, jump table ROM entries 0x80055FFC.. vs ours ~0x34 bytes later (our prelude 13 insns longer).\nNext step: hoist `s32 ix2 = arg1 * 2;` and compute act lazily; check whether the prelude shrinks to match the ROM jtbl addresses.",
-  "by": "claude-haiku-126",
-  "created_at": 1797973306.890887,
-  "score_before": 16920,
-  "score_after": 12995,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:6ad97b8b9085884d981f8e59d67586d803e967cbfed68ec67f9bc96c0dc1e7df"
+  "function": "func_800008BC",
+  "text": "Reduced func_800008BC from score 128 to score 3 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (saved via try_compiler; 100% identical opcodes, registers, branches, and delay slots \u2014 ONLY 3 stack-offset rows left). Two fixes closed 128 -> 18 -> 3: (1) 128->18: reuse __repair_phase_storage.value for temp_s1 and copy temp_s3 = __repair_phase_storage.value before __repair_phase_storage.pointer = func_8005F360(__repair_phase_storage.value), storing temp_s3 to D_801731C0+0x38 \u2014 emits exact lw $s1,-0x84($v0); jal func_8005F360; move $a0,$s1; move $s3,$s1; move $s1,$v0. (2) 18->3: change loop tail from __repair_phase_storage.value to temp_v0 = *(u8 *)D_80169764; D_80169782 = temp_v0; } while (temp_v0 != 0); (direct assign and while global also give 3) \u2014 puts loop tail in $v0 instead of $s1. Remaining 3 diffs: target has sw $t0, 0x1c($sp) and lw $t0, 0x1c($sp) x2 with frame 0x58; ours has 0x24($sp) with frame 0x58. Exhaustive stack probe under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g: locals <= 9 bytes (u16 sp10[4], u16 sp10[4]+u8[1]) => frame 0x50, spill 0x1c($sp) outer / 0x24($sp) inner if/do; locals >= 10 bytes (u16 sp10[5..8], u16 sp10[4]+vol u8/u16/f64/u64) => frame 0x58, spill 0x24($sp) outer / 0x2c($sp) inner if/do. Removing sp1C local jumped to 1882; volatile sp1C jumped to 2425; if(0) &sp1C puts sp1C at 0x18($sp) (frame 0x50, score 2162). Flags (-g1/-g3/-O3/-G8/-mips2/-mabi=32/-mno-abicalls/-msoft-float/-mfp64/-f*) and sn-n64-272-0001 give same 3 (0x24/0x58) or 22 (0x1c/0x50). prove_chain.py --families all (400 cap) found no improvement on either score 128 (1581 left) or score 3 (1555 left). Note: clean removal of __repair_phase_storage jumps 128->268. Next step: discover how gcc-2.7.2-kmc emits frame 0x58 with spill $t0 at 0x1c($sp).",
+  "by": "manual-d39de44a81444984",
+  "created_at": 1798438301.098624,
+  "score_before": 1373,
+  "score_after": 1373
  },
  {
-  "function": "func_80055F1C",
-  "text": "Profile probe: the attempt kept under another profile scores 10200 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), the saved C scores 12995 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109251.9269938,
-  "score_before": 12995,
-  "score_after": 10200,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:6ad97b8b9085884d981f8e59d67586d803e967cbfed68ec67f9bc96c0dc1e7df"
- },
- {
-  "function": "func_80055F1C",
-  "text": "Hand-off of func_80055F1C: best 720 (11 differing rows) in /tmp/dd-r2h586/cand9.c.\n\nRemaining rows (marker | target | candidate):\n  r | lui $a3, %hi(D_8008F5F8) | lui $at, %hi(D_8008F5F8)\n  < | addiu $a3, $a3, %lo(D_8008F5F8) | \n  r | addu $v0, $v0, $a3 | addu $at, $at, $v0\n  i | lw $v0, ($v0) | lw $v0, %lo(D_8008F5F8)($at)\n  > |  | j func_80055F1C+0x394\n  < | j func_80055F1C+0x39c | \n  < | nop | \n  | | bnez $v0, 0xb4 [bytes 1440ff3c] | bnez $v0, 0xb4 [bytes 1440ff3e]\n  o |  | jr $ra\n  o | jr $ra | \n  < | nop | \n\nRegister pairs (explain_regs.py):\n  $at where the target has $a3 (1 row):\n  $at where the target has $v0 (1 row):\n  $v0 where the target has $a3 (1 row):\n  why not $a3: block-local: local-alloc gives quantities registers in priority order and $a3 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a3: block-local: local-alloc gives quantities registers in priority order and $a3 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a3: block-local: local-alloc gives quantities registers in priority order and $a3 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n\nTried (approach: score):\n  - Clean rewrite: do { switch(op) ... } while (op < 0xB) with signed s32 op, shared goto rewind for cases 3/4/5, case 10 before case 9, separate epilogue cmd0/cmd1, inline D_80159218[arg1*3+...], D_8008D97A..84 as u16[] indexed [0] (4177->1082), tbl=D_8008F5D8 with tbl[arg1*5+2] (1082->440), act->f14=((arg1-1)*0x78+(0xC8-(s16)(act->f34->f6)/2))<<16 (440->260)\n  - DIAG: extern volatile s32 D_8008F5F8[] -> 60 under -O2 -g (only 12 regalloc diffs in case 4: tbl $a0 vs $a1, tbl[2] $v1 vs $a0, D_8008F5F8 $a3 vs $v1); jtbl_800944F0 matches 100%\n  - prove_chain.py all 1656 children on score 60: no single child improves\n  - Remaining gap: find non-volatile reason target emits lui $a3/addiu $a3/addu $v0,$v0,$a3/lw $v0,($v0) for D_8008F5F8 instead of lui $at/addu $at,$v0/lw %lo($at), and resolve the $a0/$a1/$v1/$a3 cycle in case 4.\n\nFindings:\nDropped 7083 -> 720 (default -O2, rev eac1539dfb73a7cba994) and 260 (-O2 -g, trial ded32c3d9872918fc177). Diagnostic extern volatile s32 D_8008F5F8[] hits 60 (12 regalloc only in case 4, jtbl_800944F0 byte-identical).",
-  "by": "manual-48089f725ca14a7a",
-  "created_at": 1798433980.232578,
-  "score_before": 7083,
-  "score_after": 720,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:6ad97b8b9085884d981f8e59d67586d803e967cbfed68ec67f9bc96c0dc1e7df"
- },
- {
-  "function": "func_8004D8A8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of the session, not worked. Released with no compile attempted. The recorded -g closer attempt scores 4615; the own-profile best is 6600.",
-  "by": "claude-haiku-126",
-  "created_at": 1797967613.4726331,
-  "score_before": 6600,
-  "score_after": 6600
- },
- {
-  "function": "func_8004D8A8",
-  "text": "Profile probe: the attempt kept under another profile scores 4275 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), the saved C scores 4785 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109195.951522,
-  "score_before": 4785,
-  "score_after": 4275,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:54dc1bee1fc948780a8a011f19e4f6e191863725702850aa434213ad70ad7482"
- },
- {
-  "function": "func_8004D8A8",
-  "text": "Improved saved best 2655 -> 305 (145 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g, trial a205284bfa9419d80dcd). Fixed 2 bugs from autopilot draft: (1) dx=*(u16*)(o+0x20)-*(u16*)(o+0xA), dy=*(u16*)(o+0x22)-*(u16*)(o+0x8) (draft had 0xA-0x22 and 0x20-0x8); (2) switch(arg1) case 3/2/1 -> D_800A1A4C/D_800A1A28/D_800A1A04 (draft had 1 and 2 swapped). Also matched tbl[0] negate via tmp=tbl[0]; if(flag) tmp=-tmp; *(s32*)(...)=tmp; (emits exact bnel), and branch-local D_801731C0[0]=saved; return 0/1; (CSEs &D_801731C0 in $a1). Under -O2 -g only 1 missing insn remains: move $v1,$a0 before andi $v0,$v0,0x10 and reg rotation in rows 20-31/37/50 ($a0/$v1/$a2/$a1 vs $a2/$a0/$a1/$v1). Using s16/u16 for x brings back move $a1,$a3 (score 475 / 315 with -g) but rotates $a3/$t0 -> $a1/$a2 and hoists subu above lhu 0x22($v0). Next: try typed struct fields or alternate dx/dy expressions/casts under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g starting from saved best 37e28032e710d99a9278.",
-  "by": "manual-5bad2654fdbd418d",
-  "created_at": 1798429039.846195,
-  "score_before": 2655,
-  "score_after": 305,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:54dc1bee1fc948780a8a011f19e4f6e191863725702850aa434213ad70ad7482"
- },
- {
-  "function": "func_8006B2A8",
-  "text": "Profile probe: this saved C scores 6247 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (61 functions of this project were built with it), 19185 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797712890.8910668,
-  "score_before": 19185,
-  "score_after": 6247,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:8f316fe212e9ef0ba576923d91710c182242e8cd5c3a0d42a42f5368731db405"
- },
- {
-  "function": "func_8006B2A8",
-  "text": "Profile probe: this saved C scores 6247 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (8 of its 12 nearest matched neighbours were built with it), 19185 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797781987.007124,
-  "score_before": 19185,
-  "score_after": 6247,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:8f316fe212e9ef0ba576923d91710c182242e8cd5c3a0d42a42f5368731db405"
- },
- {
-  "function": "func_8006B2A8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 the best C scored 5120 (71.1%); the saved own-profile best (19185) is much worse. That C: D_800D0E30 = arg0 then read back through `p = (u8 *)D_800D0E30` (target reloads it); sets the table globals D_800D0E48/34/38/3C/44/40 and D_800D0E4C; aligns D_800D0E50/54/58/5C with (t+7)&~7 (single stores, no intermediate store); D_800D0E60 = D_800D0E5C + 8; D_800D0E64/68 from p->2 and p->4; then a do/while over i < p->0xC with entry stride 0x18 (e[9]=1; e+0x14 = e+0xC; a2 = e+0x10 selects &D_800D0E70/80 or table pointers; else-branch stores i*0x108 + D_800D0E68 to e+0x10). Still differs in register allocation (target keeps the struct pointer in $a1 and reloads D_800D0E44 each use). Adding intermediate unaligned stores to D_800D0E50/54/58/5C made it worse (6850).",
-  "by": "claude-haiku-126",
-  "created_at": 1797969035.083494,
-  "score_before": 19185,
-  "score_after": 19185
- },
- {
-  "function": "func_8006B2A8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a session and released unworked. No compile made by me. Handoff: under ido-7.1 -O2 -mips1 the best C scores 5120 (71.1%), against 19185 under its own profile. Untested next step: keep the struct pointer in a local, reloaded from the D_800D0E44 global at each use, to match the target's $a1 reloads.",
-  "by": "claude-haiku-126",
-  "created_at": 1797983236.142625,
-  "score_before": 19185,
-  "score_after": 19185
- },
- {
-  "function": "func_8006B2A8",
-  "text": "Not matched. Best saved C is still the m2c draft at 19185 (revision e6331437db04cc6e5412). Tried this session: (1) ido-7.1 profile, plain C without intermediate global stores: 5120. (2) ido-7.1 with intermediate stores to D_800D0E50/54/58/5C kept in source: 5355, but ido drops those dead stores; the target keeps them (sw t8 then sw t7 to the same global), so ido is probably the wrong profile for this shape. (3) gcc-2.7.2-kmc profile, globals read directly with intermediate stores: 21020, worse. Its prologue saves only s0..s4 in a different pattern, so the target's loop keeps more values live in s-registers. Target reloads D_800D0E44 from memory through a $t4 = &D_800D0E44 pointer for each use, so the source reads the global at each use. Next step (untested): write the gcc-kmc source so the loop keeps a local pointer per row and a separate count, and check the prologue's save set before tuning expressions.\nido-7.1 plain C and gcc-kmc intermediate-store C\n5120 under ido-7.1, 5355 with intermediate stores, 21020 under gcc-kmc; none exact",
-  "by": "claude-haiku-126",
-  "created_at": 1797992559.2868302,
-  "score_before": 19185,
-  "score_after": 19185,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:8f316fe212e9ef0ba576923d91710c182242e8cd5c3a0d42a42f5368731db405"
- },
- {
-  "function": "func_8006B2A8",
-  "text": "Profile probe: the attempt kept under another profile scores 5120 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (143 functions of this project were built with it), the saved C scores 18595 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109216.3745768,
-  "score_before": 18595,
-  "score_after": 5120,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:8f316fe212e9ef0ba576923d91710c182242e8cd5c3a0d42a42f5368731db405"
- },
- {
-  "function": "func_8006B2A8",
-  "text": "Hand-off of func_8006B2A8: best 23996 (261 differing rows) in /tmp/dd-r2h519/c3.c.\n\nRemaining rows (marker | target | candidate):\n  < | addiu $sp, $sp, -0x18 | \n  o | lui $at, %hi(D_800D0E30) | \n  o | sw $a0, %lo(D_800D0E30)($at) | \n  < | lui $a2, %hi(D_800D0E30) | \n  i | lw $a2, %lo(D_800D0E30)($a2) | lw $t5, ($a0)\n  < | sw $s4, 0x14($sp) | \n  < | sw $s3, 0x10($sp) | \n  < | sw $s2, 0xc($sp) | \n  < | sw $s1, 8($sp) | \n  < | sw $s0, 4($sp) | \n  i | lw $t6, ($a2) | lw $t6, 0x18($a0)\n  < | lui $at, %hi(D_800D0E48) | \n  < | sw $t6, %lo(D_800D0E48)($at) | \n  i | lw $t7, 0x18($a2) | lw $t0, 0x14($a0)\n  o | lui $at, %hi(D_800D0E34) | \n  < | sw $t7, %lo(D_800D0E34)($at) | \n  r | lw $t8, 0x1c($a2) | lw $t3, 0x1c($a0)\n  o | lui $at, %hi(D_800D0E38) | \n  < | sw $t8, %lo(D_800D0E38)($at) | \n  < | lw $t9, 0x20($a2) | \n  o | lui $at, %hi(D_800D0E3C) | \n  < | sw $t9, %lo(D_800D0E3C)($at) | \n  < | lw $t6, 0x14($a2) | \n  < | lui $t4, %hi(D_800D0E44) | \n  < | addiu $t4, $t4, %lo(D_800D0E44) | \n  < | lui $t7, %hi(D_80090C8C) | \n  < | sw $t6, ($t4) | \n  < | lw $t7, %lo(D_80090C8C)($t7) | \n  o | lui $at, %hi(D_800D0E40) | \n  < | sw $t7, %lo(D_800D0E40)($at) | \n  i | lw $a1, ($t4) | lw $t4, 0x20($a0)\n  i | lui $at, %hi(D_800D0E4C) | lui $t2, %hi(D_80090C8C)\n  i | lw $t8, 0x18($a1) | lw $t2, %lo(D_80090C8C)($t2)\n  | | lui $t7, %hi(D_800D0E4C) | addiu $a3, $zero, -8\n  < | sw $t8, %lo(D_800D0E4C)($at) | \n  r | lh $t9, 4($a1) | lh $a2, 4($t0)\n  i | lw $t7, %lo(D_800D0E4C)($t7) | lw $t1, 0x18($t0)\n  > |  | lh $v0, 8($t0)\n  > |  | lh $v1, 0xc($t0)\n  r | sll $t6, $t9, 2 | sll $a2, $a2, 2\n  ... 221 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $v0 where the target has $t8 (5 rows):\n  why not $t8: block-local: local-alloc gives quantities registers in priority order and $t8 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $t8: block-local: local-alloc gives quantities registers in priority order and $t8 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $t8: block-local: local-alloc gives quantities registers in priority order and $t8 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  $v0 where the target has $t9 (5 rows):\n  why not $t9: block-local: local-alloc gives quantities registers in priority order and $t9 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $t9: block-local: local-alloc gives quantities registers in priority order and $t9 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $t9: block-local: local-alloc gives quantities registers in priority order and $t9 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  $a2 where the target has $t9 (4 rows):\n  why not $t9: block-local: local-alloc gives quantities registers in priority order and $t9 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $t9: block-local: local-alloc gives quantities registers in priority order and $t9 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $t9: $t9 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $a2 where the target has $t7 (3 rows):\n  why not $t7: block-local: local-alloc gives quantities registers in priority order and $t7 was taken or tied up in that block (also in $t7: pseudo 73 (0.33)). Move it: change its refs/length against those, or make ",
-  "by": "manual-6322270a4b7a4f31",
-  "created_at": 1798426746.929261,
-  "score_before": 17305,
-  "score_after": 17305
- },
- {
-  "function": "func_800145A4",
-  "text": "func_800145A4: best 5263 (rev 0acb09a3213bd4240fa3). Fixed a compile error (char* + int ordering). Target frame is 0x30 with ra and s0-s3 saved; arg0 is kept in $s2 (move $s2,$a0) across the calls, and D_801731C0 is reloaded per field. Mine has 0x28 frame and no s2 copy. Next step: make arg0 a local `void *self = arg0` used for all arg0 field reads and writes, and check that the 0x30 frame comes from the calls with five args.",
-  "by": "claude-haiku-126",
-  "created_at": 1797937653.9799051,
-  "score_before": 6658,
-  "score_after": 5263,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7e895b02a85323fed23e7f306efc67072f3d5cbface2ea568e1fb06276ed49fc"
- },
- {
-  "function": "func_800145A4",
-  "text": "3313 -> 405 (245 with gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g, trial 3a7afde01c729a1baae4, rev 0bc1a612a1b84d32db9e). Restored missing func_8003BA80(0x58000, r) and D_801731C0->f44 = D_8009D55C, fixed lh 0x14(v0) via *(s16 *)&f14, ternary fC store, and dist = D_80173294 + 1; dist -= D_800D46A8;. All 111 opcodes/operands match under -O2 -g. In 0bc1a612a1b84d32db9e (405/245), only D_801731C0 chooses $v1 instead of $a0 at row 32 (causing a 2-insn reload at row 47). In c4ac57259584463e9516 (515/355, trial 07404678b031e3c10f1a), computing s32 x = f14; s32 dist = x - D_800D46A8; if (x <= D_800D46A8) eliminated the reload (111 vs 111 insns), leaving only subu hoisted before slt and $a0/$a1 swapped. Next step: start from 0bc1a612a1b84d32db9e or c4ac57259584463e9516 under -O2 -g and try moving/typing D_800D46A8 vs x/dist so D_801731C0 gets $a0 and subu lands in the bnez delay slot (likely instant 0).",
-  "by": "manual-bf6ff72cdfd74d59",
-  "created_at": 1798423903.395671,
-  "score_before": 3313,
-  "score_after": 405,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7e895b02a85323fed23e7f306efc67072f3d5cbface2ea568e1fb06276ed49fc"
+  "function": "func_800008BC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Reduced func_800008BC from score 128 to score 3 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (saved via try_compiler; 100% identical opcodes, registers, branches, and delay slots \u2014 ONLY 3 stack-offset rows left). Two fixes closed 128 -> 18 -> 3: (1) 128->18: reuse __repair_phase_storage.value for temp_s1 and copy temp_s3 = __repair_phase_storage.value before __repair_phase_storage.pointer = func_8005F360(__repair_phase_storage.value), storing temp_s3 to D_801731C0+0x38 \u2014 emits exact lw $s",
+  "by": "manual-d39de44a81444984",
+  "created_at": 1798438301.194334,
+  "score_before": 1373,
+  "score_after": 1373
  },
  {
   "function": "func_800145A4",
@@ -39656,108 +39859,171 @@
   "score_after": 0
  },
  {
-  "function": "func_8001672C",
-  "text": "Best revision 47b2a89bdfab98bac538 scores 17764 (was 18345 at the first measure of the m2c draft). Types fixed: D_801731C0 as u8 * (the target loads it once per block into $a0 then reloads), D_801731C8 as s32 *, func_8005F320 returns a pointer (used as temp_a3). Remaining: (1) frame is -0x20 with ra 0x18, s1 0x14, s0 0x10 in the target; ours is -0x18, i.e. 8 bytes short. This is the same 8-byte gap seen in func_80006F90 (target -0x28 vs ours -0x20), so check whether a common cause (a call with more args, an extra local, or profile) explains it before tuning registers. (2) The draft's temp_v1_2[1] = D_801731C0 store is extra code the target lacks; remove it or express the store as a word at offset 4 only where the target writes it. (3) The D_801731D8 stores (lui $at, D_801731D8 ordering) and the 0x7000 constant are scheduled differently. Tried: type fixes only; try_local_repairs not run on this revision.",
-  "by": "claude-haiku-126",
-  "created_at": 1797970284.6282089,
-  "score_before": 18345,
-  "score_after": 17764,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7f1e9a04658c44e2dc9dfb42d78926887669267cc3a109388957c75857567f79"
+  "function": "func_800373F8",
+  "text": "Hand-off of func_800373F8: best 495 (45 differing rows) in /tmp/dd-r2h629/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  i | sw $s6, 0x48($sp) | sw $s7, 0x4c($sp)\n  r | move $s6, $a0 | move $s7, $a0\n  i | sw $s7, 0x4c($sp) | sw $s6, 0x48($sp)\n  r | move $s5, $zero | move $s3, $zero\n  r | sll $v0, $s5, 0x10 | sll $v0, $s3, 0x10\n  r | sll $v0, $s5, 0x10 | sll $v0, $s3, 0x10\n  r | sll $v0, $s5, 0x10 | sll $v0, $s3, 0x10\n  r | move $s5, $zero | move $s3, $zero\n  r | sw $zero, ($s6) | sw $zero, ($s7)\n  r | addiu $s5, $s5, 1 | addiu $s3, $s3, 1\n  o |  | j func_800373F8+0xdc\n  o | j func_800373F8+0xdc | \n  < | nop | \n  r | sll $v0, $s5, 0x10 | sll $v0, $s3, 0x10\n  | | beqz $v0, 0x158 [bytes 1040ffe8] | beqz $v0, 0x158 [bytes 1040ffe9]\n  r | addiu $s5, $s5, 1 | addiu $s3, $s3, 1\n  | | bne $v1, $v0, 0x15c [bytes 1462ffca] | bne $v1, $v0, 0x15c [bytes 1462ffcb]\n  r | move $s7, $a1 | move $s6, $a1\n  r | lhu $s2, ($s1) | lhu $v1, ($s1)\n  | | beqz $v0, 0x158 [bytes 1040ffbf] | beqz $v0, 0x158 [bytes 1040ffc0]\n  r | addiu $v0, $s2, -3 | addiu $v0, $v1, -3\n  | | bltz $v0, 0x158 [bytes 0440ffbb] | bltz $v0, 0x158 [bytes 0440ffbc]\n  | | beqz $v0, 0x158 [bytes 1040ffaf] | beqz $v0, 0x158 [bytes 1040ffb0]\n  r | move $s5, $zero | move $s3, $zero\n  r | sll $v0, $s5, 0x10 | sll $v0, $s3, 0x10\n  r | move $s5, $zero | move $s3, $zero\n  r | move $v1, $s7 | move $v1, $s6\n  r | addiu $s3, $s0, 0xc | addiu $s2, $s0, 0xc\n  r | addiu $s3, $s0, 0x3c | addiu $s2, $s0, 0x3c\n  r | addiu $s3, $s0, 0x24 | addiu $s2, $s0, 0x24\n  r | lh $s4, 4($s0) | lh $s5, 4($s0)\n  r | slt $v0, $s4, $v0 | slt $v0, $s5, $v0\n  r | move $s2, $s4 | move $s4, $s5\n  r | move $a0, $s3 | move $a0, $s2\n  r | addiu $v0, $s5, 1 | addiu $v0, $s3, 1\n  r | move $s5, $v0 | move $s3, $v0\n  | | beqz $v0, 0x15c [bytes 1040ff84] | beqz $v0, 0x15c [bytes 1040ff85]\n  r | slt $v0, $s4, $v0 | slt $v0, $s5, $v0\n  r | addiu $s3, $s3, 0x54 | addiu $s2, $s2, 0x54\n  r | sh $s2, %lo(D_800DE296)($at) | sh $s4, %lo(D_800DE296)($at)\n  ... 5 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $s3 where the target has $s5 (13 rows):\n  why not $s5: $s5 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s2 where the target has $s3 (6 rows):\n  why not $s3: $s3 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $s3: pseudo 90 conflicts with it and was allocated first (priority 0.31 > 0.04) into $s3: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $s5 where the target has $s4 (4 rows):\n  why not $s4: pseudo 75 conflicts with it and was allocated first (priority 0.27 > 0.14) into $s4: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $s7 where the target has $s6 (3 rows):\n  why not $s6: pseudo 84 conflicts with it and was allocated first (priority 0.04 > 0.02) into $s6: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $s6 where the target has $s7 (3 rows):\n  why not $s7: $s7 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $v1 where the target has $s2 (2 rows):\n  why not $s2: $s2 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $s2: block-local: local-alloc gives quantities registers in priority order and $s2 was taken or tied up in that block (also in $s2: pseudo 94 (0.04), pseudo 98 (0.41)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $s2: block-local: local-alloc gives quantities regis",
+  "by": "manual-d5e2dfc68aaa41b5",
+  "created_at": 1798438649.005863,
+  "score_before": 495,
+  "score_after": 495
  },
  {
-  "function": "func_8001672C",
-  "text": "Dropped func_8001672C from saved 6518 to 230 (241/242 instructions exact, 1 single sw $a0, 4($v1) scheduling diff left at 0x8001683C) under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (matches 10/11 nearest neighbours).\nKey fixes verified locally:\n1. Compiler flags: gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (note: saved profile is -O3; best.c itself dropped 6518->6168 under -O2 -g).\n2. Typed Point16 bitfield struct { s32 y : 16; s32 x : 16; } for offsets 0x7C, 0x28, frame+8 (matches the entire 0x8000 block bitfield neg/add/sub with 0 structural diffs; fixed autopilot typo frame+40 -> frame+8).\n3. Fixed missing D_801731B8 = flags; at 0x800167E0 and missing 2nd arg D_801731C0[0] to func_8005F320(val, D_801731C0[0]).\n4. extern u8 *D_801731C0[]; (matches all reloads), s32 *b8_1 = &D_801731B8; / s32 *b8_2 = &D_801731B8; (gives $s1/$v1 and exact -0x20 frame), merged val and frame into one local ($a3).\n5. In if (flags & 0x1000): extern s32 *volatile D_801731C8; extern volatile s32 D_801731D8; extern volatile s32 D_801731A8; with _a8/_a8b cached reads (eliminates fake join_0/once_0 labels).\nRemaining diff (230): in if (flags & 0x1000), sw $a0, 4($a2) sinks below ori $a1, $a1, 3 causing _p to take $a2 instead of $v1. Making *(volatile s32 *)(_p + 1) fixes sw placement and registers (405) but pulls addiu $s0, $s0, 4 out of the beqz delay slot.",
-  "by": "manual-d6cbb38d47494f47",
-  "created_at": 1798433420.706824,
-  "score_before": 6518,
-  "score_after": 6518
+  "function": "func_800373F8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-d5e2dfc68aaa41b5",
+  "created_at": 1798438663.080587,
+  "score_before": 495,
+  "score_after": 495
  },
  {
-  "function": "func_8000D304",
-  "text": "Control flow of the target is now reproduced: I wrote it with gotos (blk13/blk23/blk27/blk28/blk37) mirroring the asm, scoring 8270 (147 insns vs 150). Its remaining differences are register allocation only: the target keeps arg0 in $s5 and temp global in $s6, while mine puts arg0 in $s2 and the global in $s7. Tried: declaration reorder (no change), moving t=arg1 after the arg0 check (no change), try_local_repairs families (none better than 7875). Saved best stays 7875 (the m2c draft). Next step: keep the goto structure, then force arg0 into a register that is live across all the calls (e.g. a second named local copy of arg0 used only at the call sites) and check whether the temp global moves to $s6.",
-  "by": "claude-haiku-126",
-  "created_at": 1797964896.152611,
-  "score_before": 7875,
-  "score_after": 7875,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ee0dc2e24537a0358edb155e5e521661753ad80b10b9f0b955bdd93f5decccf0"
+  "function": "func_8006C584",
+  "text": "Reduced handoff 200 -> 195 -> 190 -> 155 -> 115 -> 35 (and 65 without do-while) under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712. Key breakthrough: *(u32 *)&D_800D115C = vol; (cast mismatch on static s32 D_800D115C) makes IDO 5.3 emit BOTH sw $t5, %lo(D_800D115C)($at) stores without volatile or duplicate statics. Two 0-missing/0-extra/0-order/0-operand near-matches:\n1) Score 35 (7 regalloc: only $t0<->$t1 between sra (s16)vol and hE*1000 shifts):\nvoid func_8006C584(S *arg0) { static s32 D_800D115C; static Obj *D_800D1160; Sub *sub; u32 vol; D_800D1160 = &D_800D0E38[arg0->u3]; if (D_800D1160->u3 == 0) { sub = arg0->p8; vol = (u32)(arg0->u6 * sub->u1 * D_800D1160->uD * D_80090E6C) >> 13; } else { sub = arg0->p8; vol = (u32)(arg0->u6 * sub->u1 * D_800D1160->uD * D_80090E70) >> 13; } vol = (u32)(sub->u13 * vol) >> 7; D_800D115C = vol; if (D_80090CB0 != 0) { void *g = alGlobals; void *v = &D_800CE820[arg0->u2 * 0x1C]; s32 v2 = (s16)vol; s32 t = sub->hE * 1000; do { *(u32 *)&D_800D115C = vol; } while (0); alSynSetVol(g, v, v2, t); } arg0->b5 = 0; }\n2) Score 65 (NO do-while; if-block is 100% exact incl $t0/$t1 & lui order; 13 regalloc: obj $v1 vs $a1, vol $a0 vs $v1): same but with `u32 vol_new;` + `vol_new = (u32)(sub->u13 * vol) >> 7; D_800D115C = vol_new;` and `s32 v2 = (s16)D_800D115C; *(u32 *)&D_800D115C = vol_new; alSynSetVol(g, v, v2, t);` on one line inside if.\nDead ends tested: prove_chain (all families) from 190->115 (fence_store_before_call), 155->35 (ido_same_line_block_collapse), 75->65 (self_update_local_split); stopped on 115 (605 judged), 35 (210 judged), 65 (400 judged). Also tested: -g3 (460), ido-7.1 (2245), volatile D_800D115C (445/615/785/1375), union (200), proto s16 (540), local Obj *obj (395/515/715/910), register locals, line-break positions (95/230), multiplication commutations (55/595).",
+  "by": "manual-15acf168fd454688",
+  "created_at": 1798438837.125098,
+  "score_before": 7415,
+  "score_after": 7415
  },
  {
-  "function": "func_8000D304",
-  "text": "Dropped 4930 -> 635 (95.7% match, -O2) and 475 under -G0 -mips3 -mgp32 -mfp32 -O2 -g (trial_id=b0fea424ac8d7b4e6616, rev bf3c413ae199363c1471). Exact Rec layout (sizeof 0x54, Item fC[3] stride 0x18) and exact control flow recovered (fixed m2c swapped func_8000F648/func_8000F218, f2E polarity, f6==2 vs 60, and arg1->f6 vs arg1->f2). Instructions match 100% (150/150 under -O2 -g); $s0, $s1, $s6, $s7, $a0, $a1, $a2 all match. Remaining diff is pure regalloc: s2($s5->s2), s3($s4->s3), prev($s2->s4), arg0($s3->s5), arg1($a3->t0). Tested ~70 variants (volatile/non-vol D_801731C0 ptr, param casts/copies, struct vs u8*/s32/u16* ptrs, compound +=/-=, decl reorders, register kw, inline returns, flag tweaks). Inline D_801731C0=saved; return; on func_8000D55C dropped 745->505, f6_next&f6_prev 505->495, early returns on f70/f14 locked $s6/$s7 (495->475).",
-  "by": "manual-d656656150464399",
-  "created_at": 1798431313.930967,
-  "score_before": 4930,
-  "score_after": 635,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ee0dc2e24537a0358edb155e5e521661753ad80b10b9f0b955bdd93f5decccf0"
+  "function": "func_8006C584",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-15acf168fd454688",
+  "created_at": 1798438840.930184,
+  "score_before": 7415,
+  "score_after": 7415
  },
  {
-  "function": "func_8000D304",
-  "text": "Recovered exact structs/control flow (4930 -> 635 at -O2, 475 at -O2 -g trial b0fea424ac8d7b4e6616). Only regalloc remains (s2/s3/prev/arg0 + arg1 $a3->$t0).",
-  "by": "manual-d656656150464399",
-  "created_at": 1798431314.796109,
+  "function": "func_80056358",
+  "text": "Diagnosed exact loop.c cause behind the remaining 345 diff under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (148/148 insns). Neighbour func_800569C8 confirms the original C uses plain for (i = 0; i < 3; i++) with D_801697E8[i], [i+6], [i+3], [i-6] (and i in loop 2, no key local). In passes.py, loop2_i_nokey_plain.c (score 875) has Loop from 281 to 473 = 53 real insns, and loop.c threshold = (loop_has_call ? 1 : 2) * (1 + n_non_fixed_regs) = 55, so insn 320 (&D_801697E8 + 0xC, savings 1, life 1) IS hoisted (55 >= 53). With address_second_name (data_8016980C on the ->unk48 read, score 465), insn 379 raises the outer loop to 56 real insns, so insn 320 becomes \"not desirable\" (55 < 56). That single flip produces exact $s0-$s7/$fp allocation, exact addu $v0, $fp, $s3; lw $a0, 0xc($v0), exact move $s1, $zero, and rematerializes D_8016980C as lui $t6; addiu $t6 inside .L800564B8. Only diffs in that 465 are the 4 extra data_8016980C reload insns and move $s7, $zero ordered 2 rows early before lui $fp. Next step for whoever resumes: find the faithful C shape that adds >=3 real insns in Loop 281..473 at loop.c time (eliminated by cse2/combine/jump2) without renaming D_8016980C. Tried and ruled out: Obj *o inner local (875), 2D/byte-offset/cast/deref/volatile spellings for [i+3] (all 875 identical), struct/row_ptr/while/dowhile/continue/ifelse/k_eq_i/proto_void/u8_ff/reg_ij (875-3060), s16/u32 counters (1275-12227), -O2/-O3/-fexpensive-optimizations/-fno-strength-reduce/etc. (875-7715).",
+  "by": "manual-1be45a4125644de6",
+  "created_at": 1798439092.909298,
+  "score_before": 345,
+  "score_after": 345
+ },
+ {
+  "function": "func_80056358",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best remains 345 (148/148 insns) under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g. Identified exact loop.c cause: loop2_i_nokey_plain.c (matching func_800569C8) has outer loop 281..473 = 53 real insns <= threshold 55, so &D_801697E8+0xC is hoisted; adding 3 insns (56 > 55) via address_second_name (data_8016980C, score 465) makes it not desirable and yields exact $s0-$s7/$fp + addu $v0, $fp, $s3; lw $a0, 0xc($v0). See full note added on func_80056358. Releasing after ruling out clean spelling, loop shape, counter type, local/pointer, and flag variants.",
+  "by": "manual-1be45a4125644de6",
+  "created_at": 1798439106.239872,
+  "score_before": 345,
+  "score_after": 345
+ },
+ {
+  "function": "func_80055C28",
+  "text": "Stalled at 295 (182/189 exact) under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g after testing 80+ C variants, 21 GCC flags, and prove_chain.py --families all --combine 15. Root cause proven via -da RTL dumps and gcc-2.7.2-kmc-source/sched.c:\n- In .cse and .flow, order is already correct: insn 337 (&D_801731C0), 341 (sw D_801731C0.c0), 343 (sw D_801697DC[arg0]), 360 (lh D_8008F5DC[arg0].f0).\n- Both 343 and 360 have priority=5 and depend on 341 (reg base), NOT on each other (memrefs_conflict_p lines 700-708 return 0 for distinct SYMBOL_REFs in PLUS(reg, sym)).\n- sched1 backwards pass puts 360 (lh->sll 2-cycle load delay) at T-37 (launching 360 before 343 with no stalls) and 343 (sw->lw 1-cycle) at T-36. All 7 differing rows follow from this one swap (keeps $v0 live across lh -> lh $a0 + sll $v0,$a0,2).\n- Variants tested with no improvement: inline/sep/chained/local/cached_ptr assigns; PtrBox vs array/void*; D_8008F5DC as 2D/flat/struct/char*/volatile/u16; D_801697DC as void*/s32/s16*/u8*/volatile/struct; single-if f74; id/f5ac/proto/ret/arg type changes; static inline spawn; 21 GCC flags (-fno-schedule-insns/-2, -mcpu=*, -fno-strength-reduce, etc.).\n- Next angle: compare matched neighbour/project KMC-2.7.2 compiler build or check if D_8008F5DC / D_801697DC alias or avoid PLUS(reg,sym) under a different compiler build/flag or global-section layout.",
+  "by": "manual-b8afc45c78194a0b",
+  "created_at": 1798439252.087109,
+  "score_before": 615,
+  "score_after": 615
+ },
+ {
+  "function": "func_80055C28",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Stalled at 295 (182/189 exact) under -O2 -g; root cause is sched1 launching insn 360 (lh D_8008F5DC) before 343 (sw D_801697DC) due to memrefs_conflict_p returning 0 for distinct SYMBOL_REFs in PLUS(reg,sym). See add_note for full RTL details.",
+  "by": "manual-b8afc45c78194a0b",
+  "created_at": 1798439252.234746,
+  "score_before": 615,
+  "score_after": 615
+ },
+ {
+  "function": "func_80042B08",
+  "text": "Hand-off of func_80042B08: best 195 (10 differing rows) in /tmp/r2h632/s3_base.c.\n\nRemaining rows (marker | target | candidate):\n  r | addu $a0, $a0, $v0 | addu $v1, $a0, $v0\n  r | sll $v0, $a0, 0x10 | sll $v0, $v1, 0x10\n  r | subu $v0, $a0, $a3 | subu $v0, $v1, $a3\n  r | subu $v0, $a3, $a0 | subu $v0, $a3, $v1\n  r | subu $a0, $v1, $t1 | subu $v0, $v1, $t1\n  r | subu $a0, $t1, $v1 | subu $v0, $t1, $v1\n  r | sll $v0, $a0, 0x10 | sll $v0, $v0, 0x10\n  o |  | jr $ra\n  o | jr $ra | \n  < | nop | \n\nRegister pairs (explain_regs.py):\n  $v1 where the target has $a0 (4 rows):\n  why not $a0: $a0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 86 (0.50), pseudo 107 (4.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 86 (0.50), pseudo 107 (4.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $v0 where the target has $a0 (3 rows):\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 86 (0.50), pseudo 107 (4.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 86 (0.50), pseudo 107 (4.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 86 (0.50), pseudo 107 (4.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n\nTried (approach: score):\n  - prove_chain.py --families all --max-judged 0 on cand.c (255): local_weight_ladder (245) -> temporary_hoist (55) -> compare_sides_locals (35); recorded score 35 (99.6%) via try_compiler under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g\n  - Cleaned score-35 base: single do { x = *(s16 *)(p + 0x14); } while (0); + temp = D_800D46A8[0]; + do { src = *(char **)(q + 0x68); } while (0); (triple fence, x += fence, and volatile on D_801731C0 are unnecessary)\n  - explain_regs.py --dumps: 89/89 exact insns, ONLY 7 r rows left (sx else addu target  vs ; dy subu target  vs ); pseudo 79 (sy, prio 4.80) conflicts with  -> , pseudo 107 (sx, prio 4.00) conflicts with / -> \n  - Compiler flag check: -O2 -> 195, -O2 -g1 -> 195, -O2 -g / -g2 -> 35, -fno-schedule-insns -> 795, -fno-schedule-insns2 -> 255, -fno-expensive-optimizations -> 40\n  - Sweeps 1-7 (~110 variants): single-if sx (325, adds extra lhu ), if/else flips (465), ternaries (35), register hints (35), s16/u16/s32 types (worse), PtrBox/Obj*/Rec[] structs (590), continue/while/for loops (35), fences on each stmt, store orders (95). Next idea: test alternative register-lifetime/local-alloc splits for sx/sy/dy (or full prove_chain --combine with --max-judged 0)",
+  "by": "manual-4b48485eaa86490d",
+  "created_at": 1798439293.977712,
+  "score_before": 415,
+  "score_after": 415
+ },
+ {
+  "function": "func_8000E298",
+  "text": "Hand-off of func_8000E298: improved saved best 550 -> 170 under -O2 (attempt 1202590859578) and 390 -> 10 under -O2 -g (try_compiler recorded, 99.9%, 2 regalloc, 0 reorders).\n\nDecisive edits (clean10.c, clean faithful C):\n1) Declaring D_801731C0 and D_801731DC as extern arrays (`D_801731C0[0]`, `D_801731DC[0]`) (or reading arg1->m8 via `*(SubB **)((u8 *)arg1 + 8)`) defeats GCC 2.7.2's `fixed_scalar_and_varying_struct_p`, stopping `lw $v1, 8($s2)` from hoisting past both global stores (390 -> 85 under -O2 -g).\n2) Writing `D_801731DC[0] = func_800306EC(); sp = D_801731DC[0];` instead of `sp = func_800306EC(); D_801731DC = sp;` keeps `$v0` live through the first `lw; lw` and matches the first half byte-for-byte (85 -> 10 under -O2 -g).\n\nRemaining diff under -O2 -g (score 10, 2 regalloc only):\n  TARGET: lw $v1, 8($s2); lhu $v1, 0x14($v1); addiu $v0, $zero, 9; beq $v1, $v0, 0x1ac\n  YOURS:  lw $v0, 8($s2); lhu $v1, 0x14($v0); addiu $v0, $zero, 9; beq $v1, $v0, 0x1ac\n\nRoot cause in .lreg: `reg 122` (lw 8($s2)), `reg 124` (lhu 0x14), and `reg 125` (const 9) all have 2 refs / 2 live (priority 1.00) in the same basic block, so local-alloc allocates by birth order: 122->$v0, 124->$v1, 125->$v0. To get 0 regalloc, const 9 needs `$v0` before `lw 8($s2)` is allocated (proven with `do { tmp = m14; } while (0); do{do{do{k9=9;}while(0);}while(0);}while(0); if (tmp != k9)` -> 0 regalloc, score 60, only `addiu $v0, $zero, 9` sitting between `lw` and `lhu`).\n\nExhausted: uncapped prove_chain.py --families all (1254/1257 scored, none < 10), bitfields, unions, static inline helpers, stmt-exprs, u8*/void*/SubB* pointer forms, switch/goto/while/if-else inversions, k9 locals/do-while depths 1-5 (s32/u32/u16 tmp), declaration orders, register/const qualifiers, and gcc-2.7.2-kmc/sn-n64-272 flag sweeps (-mips2/-mips3/-O2/-O3/-fschedule-insns/-fno-strength-reduce/-fforce-mem/etc.).",
+  "by": "manual-e22ddc8bdcf34161",
+  "created_at": 1798439479.135406,
+  "score_before": 550,
+  "score_after": 170,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c88ce2340ba370f189ab8d09b493e8e54ab2005d4d79914a224addcf2374fe0a"
+ },
+ {
+  "function": "func_8000E298",
+  "text": "Improved 550->170 (-O2) and 390->10 (-O2 -g). Only 2 regalloc left at lw/lhu vs addiu 9; see add_note for .lreg analysis.",
+  "by": "manual-e22ddc8bdcf34161",
+  "created_at": 1798439479.39429,
   "score_before": null,
   "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ee0dc2e24537a0358edb155e5e521661753ad80b10b9f0b955bdd93f5decccf0"
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c88ce2340ba370f189ab8d09b493e8e54ab2005d4d79914a224addcf2374fe0a"
  },
  {
-  "function": "func_80027468",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g the saved C scores 6489 via try_compiler, not the 5654 in the handoff; the handoff figure did not reproduce. Target frame is 0x58 with s0-s7, fp and ra saved. The candidate uses 0x50, and the register assignment is different: the target puts arg1 in s5 and arg0 in s3, with a loop-carried s0 for func_800306EC's result. The target also keeps the D_801731DC store after an extra slti of arg1 < 4. Next step: keep arg0 and arg1 in saved registers, and test the loop with the do/while form, comparing 0x58 frame size.",
-  "by": "claude-haiku-126",
-  "created_at": 1797966835.313494,
-  "score_before": 7009,
-  "score_after": 7009
+  "function": "func_800565A8",
+  "text": "Progress: 4285 -> 4160 (default -O2, rev 271867b6e59eca1cb6ae), and 405 -> 280 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g -fno-strength-reduce (trial_id=487b341a45aa2afccbed). Only 13 rendered prologue lines differ out of 264 (0 missing, 0 extra, 0 regalloc, body 100% exact!). Decisive edits: (1) u32 btn2 -> u16 btn2 + move btn2 = btn before if (obj != NULL) (drops do-while fence): 405 -> 360 -> 300, fixes srlv $a0 / beqz $s1 / move $a1, $a0 delay slot completely; (2) in 2nd & 3rd inner loops, { s32 cur = next; for (off = 0; j < 3; j++, off += 0xA) { ... == cur ... } } puts move $a3, $v1 before move $a0, $zero: 300 -> 280. Remaining single diff: prologue BB0 emits s0=&D_8008F5E0, s4=D_8010F612 before hoisted loop invariants s6=0x708, fp=0xb, s7=&D_8018CF8C, whereas target emits s6, fp, s7 before s0, s4 (still after s2=0). dumps.py --sched-verbose shows all 9 BB0 insns have priority=1, ref_count=0 so sched1 emits strictly in ascending LUID order (13, 16, 19, 801, 803, 805, 807, 809, 811). Ruled out: prove_chain --families all (400 cap from 405 & 280), for/while/goto loops, decl-init, comma/one-line init, do-while fences before/around p/flag, if(1), struct S10, explicit k708/kb/kcf8c locals (1330), s16/u32/u16 i, dropping -g (1010), -fno-schedule-insns (530), -fno-schedule-insns2 (2130). Lead for next worker: check GCC 2.7.2 loop.c/sched.c for what places s0,s4 at higher LUID than move_movables (801..811) under -fno-strength-reduce.",
+  "by": "manual-0675627560634ae3",
+  "created_at": 1798439581.720895,
+  "score_before": 4285,
+  "score_after": 4160,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fa219db2bbfd91551847810045d5ffdf01bf26a8e082c48a7d341d6dcc16c836"
  },
  {
-  "function": "func_80027468",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released at session context limit, no compile by me. Previous notes: saved C scores 6489 (try_compiler, -O2 -g) and 7009 under its own profile; target frame 0x58 (s0-s7, fp, ra) vs candidate 0x50; target puts arg1 in s5 and arg0 in s3. Next step: start from the -g profile, check the sp1C/sp28 spill slots first, and match the frame size before register order.",
-  "by": "claude-haiku-126",
-  "created_at": 1797980334.42088,
-  "score_before": 7009,
-  "score_after": 7009
+  "function": "func_800565A8",
+  "text": "Improved 4285 -> 4160 (default -O2, rev 271867b6e59eca1cb6ae) and 405 -> 280 under -O2 -g -fno-strength-reduce (trial_id=487b341a45aa2afccbed). Body is 100% exact (251/264 insns); only prologue order of s6,fp,s7 vs s0,s4 remains. See note.",
+  "by": "manual-0675627560634ae3",
+  "created_at": 1798439581.860402,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fa219db2bbfd91551847810045d5ffdf01bf26a8e082c48a7d341d6dcc16c836"
  },
  {
-  "function": "func_80027468",
-  "text": "Rewrote the C from the target asm (4 stores per iteration, D_800857F8 slot pointer, pp = &D_801731C0 spill). Best now 4891 (71.7%), up from the inherited 7009, at revision 7c4a46de2c00d27ac5eb. Tried: plain for-loop with obj/tbl locals (8307, worse); try_local_repairs compare on the best revision (constant_local, explicit_loop_backedge, branch_orientation: 4891/7344/5106, none better). Remaining diff: frame is 0x50, target 0x58. Target spills old D_801731C0 to 0x14, n to 0x1C and the &D_801731C0 pointer to 0x28, and keeps arg0 in s3 and arg1 in s5. Ours has arg1 in s3, arg0 in s4, and the loop counter i on the stack where the target has n. Next step: force n to be the stack local and i the s3 counter, then recheck the 0x58 frame with old spilled at 0x14.\nSlot-pointer loop with pp = &D_801731C0 and old/n as locals (4891); for-loop with obj/tbl locals (8307); local repair families on the best (none better).\nBest 4891, 103 mismatched rows. Frame 0x50 vs target 0x58; arg0/arg1 register assignment swapped; loop counter i and n swapped between stack and register.",
-  "by": "claude-haiku-126",
-  "created_at": 1797989964.4092858,
-  "score_before": 7009,
-  "score_after": 4891,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:93c9a6a8d1d3090fd52c30c3cb67851391c92c918711af4e702664b484f133ca"
+  "function": "func_80016528",
+  "text": "Hand-off of func_80016528: best 820 (23 differing rows) in /tmp/dd-r2h639/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  i | lui $a3, %hi(D_800D4E70) | lui $v1, 0x800\n  < | addiu $a3, $a3, %lo(D_800D4E70) | \n  o |  | ori $v1, $v1, 0x800\n  > |  | addiu $v0, $zero, 0x10\n  i | lui $v1, 0x800 | lui $s0, %hi(D_800D4E70)\n  o | ori $v1, $v1, 0x800 | \n  i | addiu $v0, $zero, 0x10 | addiu $s0, $s0, %lo(D_800D4E70)\n  i | lui $at, %hi(D_801731CC) | lui $at, %hi(D_801731C4)\n  i | sw $v0, %lo(D_801731CC)($at) | sw $v1, %lo(D_801731C4)($at)\n  r | sw $a3, %lo(D_801731C8)($at) | sw $s0, %lo(D_801731C8)($at)\n  i | lui $at, %hi(D_801731C4) | lui $at, %hi(D_801731CC)\n  i | sw $v1, %lo(D_801731C4)($at) | sw $v0, %lo(D_801731CC)($at)\n  > |  | beqz $a2, 0x90\n  < | beqz $a2, 0x94 | \n  < | move $s0, $a3 | \n  r | lui $a3, %hi(D_801731C8) | lui $v1, %hi(D_801731C8)\n  r | lw $a3, %lo(D_801731C8)($a3) | lw $v1, %lo(D_801731C8)($v1)\n  r | sw $zero, ($a3) | sw $zero, ($v1)\n  r | addiu $a3, $a3, 4 | addiu $v1, $v1, 4\n  r | sw $a3, %lo(D_801731C8)($at) | sw $v1, %lo(D_801731C8)($at)\n  o |  | jr $ra\n  o | jr $ra | \n  < | nop | \n\nRegister pairs (explain_regs.py):\n  $v1 where the target has $a3 (5 rows):\n  why not $a3: block-local: local-alloc gives quantities registers in priority order and $a3 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a3: block-local: local-alloc gives quantities registers in priority order and $a3 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a3: block-local: local-alloc gives quantities registers in priority order and $a3 was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  $s0 where the target has $a3 (1 row):\n  why not $a3: $a3 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $a3: $a3 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n\nTried (approach: score):\n  - best.c under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g: 560 (everything from sh D_801698F0=1 onward is exact)\n  - f24/f28/f2C permutations: 24_28_2C=560, 28_24_2C=575, 2C_24_28=675, 2C_28_24=690 (exact prologue store order but regs shifted), 24_2C_28=695, 28_2C_24=740\n  - plain_globals without State struct: 3769 (loses $s1=&D_801731D8 CSE)\n  - if/else duplicate op factoring (ptr=ptr0 in both arms): 2493/2698\n  - PtrBox, two ptr0 locals, reg ptr0/ptr, void* f28, goto_skip, if(!D_800D4708), block_pro, addr_of_0, f28 readback, same_p_func_scope: all 560-690\n  - volatile f28: 560; volatile f38: 690; volatile f38+f28: 2273; volatile D_80158B0C: 1290\n  - do{}while(0) fences (prologue, before if, ptr0=ptr0): 1080-3055; line joins oneline_24_28_2C=560, u32_f24_f2C=560, assign_expr_f28=560\n  - prove_chain.py under -O2 -g: first 400 of expression_or_near_repair (no improvement), 27 sched/store families (220 judged, no improvement), 35 weight/struct/alias families (148 judged, no improvement)\n  - compiler flags on best.c: -O2=820, -O2 -g=560, -O3=820, -O3 -g=560\n\nFindings:\nTarget differs only in prologue before beqz $a2: target loads &D_800D4E70 into $a3 at top, stores f2C/f28/f24, emits move $s0,$a3 in beqz delay slot, and reuses $a3 (not $v1) for D_801731C8 load in BB2. Investigate GCC 2.7.2 local-alloc/global-alloc/sched2 triggers that keep &D_800D4E70 in $a3 across prologue stores and emit move $s0,$a3 at beqz.",
+  "by": "manual-ac37c6bacd01454d",
+  "created_at": 1798439926.000103,
+  "score_before": 820,
+  "score_after": 820
  },
  {
-  "function": "func_80027468",
-  "text": "Profile probe: the attempt kept under another profile scores 3661 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), the saved C scores 4891 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109217.843829,
-  "score_before": 4891,
-  "score_after": 3661,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:93c9a6a8d1d3090fd52c30c3cb67851391c92c918711af4e702664b484f133ca"
+  "function": "func_8003D3AC",
+  "text": "Fresh effort under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (confirmed by full flag sweep: -G8=690, -g3=850, -g1=1310, -mips2=690, -mips3=1892, -fno-delayed-branch=1820, all other -f flags=690). Key structural finding (a0i.c): target merges a0_hi (move $a1,$a0 in beqz delay slot) and loop counter i (addiu $v0,$a1,-1; move $a1,$v0) into a single HI-mode pseudo in $a1. Reusing a0 as the loop counter (a0 = a0 - a3; while (a0 != 0) { a2 += 0x18; a0--; }) reproduces that exact pseudo (1125 alone -> 675 with do { a0 = arg0->f00 - 1; a2 = p->f30 + p->f18; } while (0);). In a0i_dw24.c (675: 15 regalloc, 3 missing, 3 extra), $t0/$s0/$s1/$v0/$a1(a0_hi+i) all match target; only y ($a0 vs $a2), clamp ($a2 vs $a3), a0_si ($a3 vs $a0) are rotated and lh $v0,0x8a($s1) moves past addu $a0,$a0,$v0. On BASE (690): local_weight_ladder drops 690->650 (do { do { a3 = a0; } while (0); } while (0); + do { i = a0 - a3; } while (0);) putting node in $t0; else-if clamp drops 690->640 and matches exact load order (lw,lh,lw,lhu,move,lhu,lhu,addiu) but drops sll/sra on a3 (proving two separate ifs). Also tested: prove_chain --families all on BASE/a0i/a0i_dw24, readback D_801731DC = func_800306EC() (1030), extern array D[] (conflicts with void* decls), all 4-stmt permutations + do-while slices/pairs, line-joining under -g, decl orders, register hints, inline/macro clamp helpers, loop forms, raw offsets, s16/u16/s32 types. None beat 650 (lwl) / 675 (a0i_dw24) / 690 (clean BASE).",
+  "by": "manual-75f31aa35f674a2f",
+  "created_at": 1798440116.162437,
+  "score_before": 1310,
+  "score_after": 1310
  },
  {
-  "function": "func_80031D8C",
-  "text": "Best saved score 3235 (down from machine draft 5284). Plain-C rewrite: raw=*(u16*)arg0 loaded first; cnt=raw-1; D_8012039C store; v=2 default; if (2<cnt) {v=func_80001414(cnt,2)+(D_80158CC8&3); fixups}; D_80155570=v; base select; t=D_801553D6^1; loop with i counter, u16 cur[4] checks, break/goto tail writing D_801553D6=cur[4]-1. Tried: (a) v=2 compared as `v < cnt` register form: 3645; (b) raw-first load plus that compare: 4040 (worse). Open mismatch: target keeps constant 2 in a register and uses sltu with cnt (s2) for the first guard; my draft compiles sltiu on cnt. Tail store and return value (NULL vs cur) are not yet verified. Next step (untested): write the loop body as a for-loop without goto tail, with the return path reusing one variable, to see if the prologue regalloc (s3=arg0, s7=arg1) lines up.",
-  "by": "claude-haiku-126",
-  "created_at": 1797938319.780112,
-  "score_before": 5284,
-  "score_after": 3235,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b7afe388b042714955ad4a2f3e0c73695b84c16c7a1b4136bfc24dd91617319b"
+  "function": "func_8003D3AC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Stalled under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g after thorough fresh effort (best clean BASE 690, a0i_dw24 675 with merged $a1 a0_hi+i and $t0 node, local_weight_ladder 650 with $t0 node). Detailed findings recorded via add_note.",
+  "by": "manual-75f31aa35f674a2f",
+  "created_at": 1798440121.292866,
+  "score_before": 1310,
+  "score_after": 1310
  },
  {
-  "function": "func_80031D8C",
-  "text": "Profile probe: the attempt kept under another profile scores 2900 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), the saved C scores 3235 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109175.9314501,
-  "score_before": 3235,
-  "score_after": 2900,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b7afe388b042714955ad4a2f3e0c73695b84c16c7a1b4136bfc24dd91617319b"
+  "function": "func_800588EC",
+  "text": "Hand-off of func_800588EC: best 4695 (120 differing rows) in /tmp/dd-r2h643/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  > |  | lui $t7, %hi(D_801541B0)\n  > |  | addiu $t7, $t7, %lo(D_801541B0)\n  > |  | lui $v1, %hi(D_800D57AE)\n  > |  | addiu $v1, $v1, %lo(D_800D57AE)\n  > |  | addu $t9, $v0, $v1\n  > |  | addiu $v1, $v1, -0xf\n  > |  | addu $t8, $v0, $v1\n  i | sw $ra, 0x3c($sp) | sw $s2, 0x20($sp)\n  > |  | lui $s2, %hi(D_8018CF8C)\n  > |  | addiu $s2, $s2, %lo(D_8018CF8C)\n  i | sw $fp, 0x38($sp) | sw $s0, 0x18($sp)\n  o |  | lui $s0, %hi(D_8018EFD0)\n  o |  | addiu $s0, $s0, %lo(D_8018EFD0)\n  i | sw $s7, 0x34($sp) | sw $ra, 0x3c($sp)\n  i | sw $s6, 0x30($sp) | sw $fp, 0x38($sp)\n  i | sw $s5, 0x2c($sp) | sw $s7, 0x34($sp)\n  i | sw $s3, 0x24($sp) | sw $s6, 0x30($sp)\n  i | sw $s2, 0x20($sp) | sw $s5, 0x2c($sp)\n  i | sw $s1, 0x1c($sp) | sw $s3, 0x24($sp)\n  i | sw $s0, 0x18($sp) | sw $s1, 0x1c($sp)\n  r | lui $a2, %hi(D_800D5758) | lui $a0, %hi(D_800D5758)\n  r | addu $a2, $a2, $v0 | addu $a0, $a0, $v0\n  r | lhu $a2, %lo(D_800D5758)($a2) | lhu $a0, %lo(D_800D5758)($a0)\n  r | lui $a3, %hi(D_800D575A) | lui $a1, %hi(D_800D575A)\n  r | addu $a3, $a3, $v0 | addu $a1, $a1, $v0\n  r | lhu $a3, %lo(D_800D575A)($a3) | lhu $a1, %lo(D_800D575A)($a1)\n  r | lui $t0, %hi(D_800D575C) | lui $a2, %hi(D_800D575C)\n  r | addu $t0, $t0, $v0 | addu $a2, $a2, $v0\n  r | lhu $t0, %lo(D_800D575C)($t0) | lhu $a2, %lo(D_800D575C)($a2)\n  r | lui $t1, %hi(D_800D575E) | lui $a3, %hi(D_800D575E)\n  r | addu $t1, $t1, $v0 | addu $a3, $a3, $v0\n  r | lhu $t1, %lo(D_800D575E)($t1) | lhu $a3, %lo(D_800D575E)($a3)\n  r | lui $t2, %hi(D_800D5760) | lui $t0, %hi(D_800D5760)\n  r | addu $t2, $t2, $v0 | addu $t0, $t0, $v0\n  r | lhu $t2, %lo(D_800D5760)($t2) | lhu $t0, %lo(D_800D5760)($t0)\n  r | lui $t3, %hi(D_800D5762) | lui $t1, %hi(D_800D5762)\n  r | addu $t3, $t3, $v0 | addu $t1, $t1, $v0\n  r | lh $t3, %lo(D_800D5762)($t3) | lh $t1, %lo(D_800D5762)($t1)\n  r | lui $t4, %hi(D_800D5794) | lui $t2, %hi(D_800D5794)\n  r | addu $t4, $t4, $v0 | addu $t2, $t2, $v0\n  ... 80 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $t7 where the target has $v1 (7 rows):\n  why not $v1: $v1 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v1.\n  $t4 where the target has $t8 (5 rows):\n  why not $t8: block-local: local-alloc gives quantities registers in priority order and $t8 was taken or tied up in that block (also in $t8: pseudo 77 (0.30)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $v1 where the target has $a0 (5 rows):\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 93 (0.13), pseudo 197 (1.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 93 (0.13), pseudo 197 (1.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 93 (0.13), pseudo 197 (1.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $a0 where the target has $a2 (4 rows):\n  why not $a2: block-local: local-alloc gives quantities registers in priority order and $a2 was taken or tied up in that block (also in $a2: pseudo 107 (0.13), pseudo 278 (0.17)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a2: block-local: local-alloc gives quantities registers in priority order and $a2 was taken or tied up in that block (also in $a2: pseudo 107 (0.13), pseudo 278 (0.17)). Move it: ch",
+  "by": "manual-1a271667eac94435",
+  "created_at": 1798440641.040289,
+  "score_before": 4695,
+  "score_after": 3525,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5c636af3bd12ada796d64ec48f4fb52244c114baa93bf73311d5ff73b9a6b9ef"
  },
  {
-  "function": "func_80031D8C",
-  "text": "Hand-off of func_80031D8C: best 1180 (46 differing rows) in /tmp/dd-r2h447/t14.c.\n\nRemaining rows (marker | target | candidate):\n  i | sw $s3, 0x1c($sp) | sw $s2, 0x18($sp)\n  r | move $s3, $a0 | move $s2, $a0\n  i | sw $s2, 0x18($sp) | sw $s3, 0x1c($sp)\n  i | lhu $v1, ($s3) | lhu $v0, 0x1e($s2)\n  < | lhu $v0, 0x1e($s3) | \n  r | move $s7, $a1 | move $s6, $a1\n  > |  | lhu $v0, ($s2)\n  i | addiu $s2, $v1, -1 | addiu $v1, $zero, 2\n  i | addiu $v1, $zero, 2 | addiu $s3, $v0, -1\n  r | sltu $v0, $v1, $s2 | sltu $v0, $v1, $s3\n  r | move $s5, $zero | move $s4, $zero\n  r | move $a0, $s2 | move $a0, $s3\n  r | sltu $v0, $s2, $v1 | sltu $v0, $s3, $v1\n  r | subu $v1, $v1, $s2 | subu $v1, $v1, $s3\n  i | bne $v1, $v0, 0xa4 | bne $v1, $v0, 0xb0\n  r | addiu $s1, $s3, 0x98 | addiu $s1, $s2, 0x98\n  r | addiu $s1, $s3, 0xec | addiu $s1, $s2, 0xec\n  o |  | lhu $v1, 4($s0)\n  > |  | j func_80031D8C+0x190\n  o |  | move $v0, $zero\n  o |  | addiu $v1, $v1, -1\n  < | addiu $v0, $v0, -0x54 | \n  r | move $a2, $s7 | move $a2, $s6\n  | | beq $v0, $v1, 0x188 [bytes 10430023] | beq $v0, $v1, 0x188 [bytes 10430020]\n  r | addiu $s6, $zero, 2 | addiu $s7, $zero, 2\n  r | addiu $s4, $zero, 1 | addiu $s5, $zero, 1\n  r | addiu $s5, $s5, 1 | addiu $s4, $s4, 1\n  r | andi $v0, $s5, 0xffff | andi $v0, $s4, 0xffff\n  | | bnez $v0, 0x128 | beqz $v0, 0xa4\n  o | move $v0, $zero | nop\n  o | lhu $v1, 4($s0) | \n  < | j func_80031D8C+0x194 | \n  o | addiu $v1, $v1, -1 | \n  r | lhu $v1, 4($s0) | lhu $v0, 4($s0)\n  r | sltiu $v0, $v1, 2 | sltiu $v0, $v0, 2\n  r | sltu $v0, $s2, $v0 | sltu $v0, $s3, $v0\n  r | addiu $s1, $s3, 0xec | addiu $s1, $s2, 0xec\n  r | addiu $s0, $s3, 0xf8 | addiu $s0, $s2, 0xf8\n  r | sh $s4, %lo(D_801553D6)($at) | sh $s5, %lo(D_801553D6)($at)\n  r | sh $s6, %lo(D_80155570)($at) | sh $s7, %lo(D_80155570)($at)\n  ... 6 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $s2 where the target has $s3 (5 rows):\n  why not $s3: $s3 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s3 where the target has $s2 (5 rows):\n  why not $s2: pseudo 72 conflicts with it and was allocated first (priority 0.38 > 0.21) into $s2: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $s4 where the target has $s5 (4 rows):\n  why not $s5: $s5 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s6 where the target has $s7 (3 rows):\n  why not $s7: $s7 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s5 where the target has $s4 (3 rows):\n  why not $s4: pseudo 76 conflicts with it and was allocated first (priority 0.21 > 0.19) into $s4: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $s7 where the target has $s6 (2 rows):\n  why not $s6: pseudo 73 conflicts with it and was allocated first (priority 0.11 > 0.06) into $s6: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n\nTried (approach: score):\n  - clean typed C rewrite (t14.c): removed m2c scaffolding (/*__repair_loop_weight*/, nested do{}while(0), redundant 2<cnt || ((unsigned)2)<((unsigned)cnt)), fixed inverted <2 branch and return-NULL-on-i<4 bug, used u32 cnt/v, base+=(v-1)*0x54, if (*(u16*)(cur+4)<=cnt) branch order, do { i++; ... } while (!=1): 2125 -> 1180 (-O2)\n  - compiler_experiments trial c3ece9c5b9c37236fe43: gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g: 1160\n  - compiler_experiments trial 0b1ae953fcb3c892d963: gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fschedule-insns -fschedule-insns2 -g: 1090 (fixes $s2=cnt/$s3=arg0 swap; -fno-expensive-optimizations alone also gives 1295 on u3.c)\n  - u3.c (base += v*0x54 - 0x5",
-  "by": "manual-ae939fc1a32a41c7",
-  "created_at": 1798420131.108977,
-  "score_before": 2125,
-  "score_after": 1180,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b7afe388b042714955ad4a2f3e0c73695b84c16c7a1b4136bfc24dd91617319b"
+  "function": "func_800588EC",
+  "text": "Stalled after thorough fresh effort: saved 4695 -> 3525 (default -O2) and 3230 -> 2250 (-O2 -g -fno-strength-reduce, 229/229 exact insns, Loop 2 + tail + epilogue 100% byte-exact). Remaining diff is prologue/Loop 1 scheduling & regalloc: target delays f50/f52/f54 loads past sh D_800D4716/4718/471A and puts ps0 (D_8018EFD0) in s0 before sh D_800D4716; sched1 always hoists those loads in ours despite fences, order perms, volatile diagnostics, header temps, and separate array externs.",
+  "by": "manual-1a271667eac94435",
+  "created_at": 1798440651.374219,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5c636af3bd12ada796d64ec48f4fb52244c114baa93bf73311d5ff73b9a6b9ef"
+ },
+ {
+  "function": "func_80023B30",
+  "text": "Hand-off of func_80023B30: best 2234 (109 differing rows) in /tmp/dd-r2h642/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  s | addiu $sp, $sp, -0x48 | addiu $sp, $sp, -0x38\n  s | sw $s0, 0x28($sp) | sw $s0, 0x10($sp)\n  i | sw $s5, 0x3c($sp) | sw $s7, 0x2c($sp)\n  r | move $s5, $s0 | move $s7, $s0\n  i | sw $s2, 0x30($sp) | sw $s4, 0x20($sp)\n  r | move $s2, $zero | move $s4, $zero\n  i | sw $s1, 0x2c($sp) | sw $s2, 0x18($sp)\n  r | lui $s1, 0xffff | lui $s2, 0xffff\n  i | sw $s4, 0x38($sp) | sw $s6, 0x28($sp)\n  r | lui $s4, %hi(D_800D4E0A) | lui $s6, %hi(D_800D4E0A)\n  r | addiu $s4, $s4, %lo(D_800D4E0A) | addiu $s6, $s6, %lo(D_800D4E0A)\n  i | sw $s3, 0x34($sp) | sw $s5, 0x24($sp)\n  r | lui $s3, %hi(D_80152580) | lui $s5, %hi(D_80152580)\n  r | addiu $s3, $s3, %lo(D_80152580) | addiu $s5, $s5, %lo(D_80152580)\n  > |  | sw $ra, 0x30($sp)\n  > |  | sw $s3, 0x1c($sp)\n  i | sw $ra, 0x40($sp) | sw $s1, 0x14($sp)\n  | | bnez $v1, 0x2ec [bytes 146000a4] | bnez $v1, 0x2ec [bytes 146000a2]\n  r | andi $v0, $s2, 0xffff | andi $v0, $s4, 0xffff\n  r | beq $s0, $s5, 0x2ec | beq $s0, $s7, 0x2ec\n  r | lhu $a2, 0x6c($s0) | lhu $a0, 0x6c($s0)\n  r | move $a0, $v1 | move $t1, $v1\n  r | and $a0, $a0, $s1 | and $t1, $t1, $s2\n  r | or $a0, $a0, $v0 | or $t1, $t1, $v0\n  r | andi $v0, $a2, 0x8000 | andi $v0, $a0, 0x8000\n  r | lw $a3, 0x14($s0) | lw $v1, 0x14($s0)\n  r | lw $t1, 0x7c($s0) | lw $t0, 0x7c($s0)\n  r | andi $v0, $a2, 0x20 | andi $v0, $a0, 0x20\n  r | move $t4, $a0 | move $s3, $zero\n  r | andi $v0, $a2, 0x10 | andi $v0, $a0, 0x10\n  r | subu $a3, $a3, $v0 | subu $v1, $v1, $v0\n  r | srl $v1, $a3, 0x10 | srl $s1, $v1, 0x10\n  r | or $a3, $v1, $v0 | or $s1, $s1, $v0\n  < | move $a2, $a0 | \n  r | and $a0, $a2, $s1 | and $a0, $t1, $s2\n  r | subu $v0, $a2, $t1 | subu $v0, $t1, $t0\n  r | sra $v0, $t1, 0x10 | sra $v0, $t0, 0x10\n  r | move $a1, $zero | move $a3, $s3\n  r | and $t1, $t1, $s1 | and $t0, $t0, $s2\n  r | or $t1, $t1, $v0 | or $t0, $t0, $v0\n  ... 69 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $t0 where the target has $t1 (8 rows):\n  why not $t1: $t1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s2 where the target has $s1 (7 rows):\n  why not $s1: pseudo 97 conflicts with it and was allocated first (priority 1.13 > 0.30) into $s1: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $s1 where the target has $a0 (6 rows):\n  why not $a0: $a0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $a0.\n  cause: loop copy: insn 407 copies pseudo 98 (in $a0) into it inside a loop (a tie: the two share or swap registers), C 66: pos.x = wx >> 16;.\n  $s6 where the target has $s4 (5 rows):\n  why not $s4: pseudo 75 conflicts with it and was allocated first (priority 0.08 > 0.04) into $s4: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $s5 where the target has $s3 (5 rows):\n  why not $s3: pseudo 101 conflicts with it and was allocated first (priority 0.18 > 0.04) into $s3: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $t1 where the target has $a2 (5 rows):\n  why not $a2: pseudo 173 conflicts with it and was allocated first (priority 1.09 > 0.70) into $a2: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n\nTried (approach: score):\n  - goto hit -> structured if/else (t1_gfe.c): 2074 -> 1609 (-O2 -g), killed 2 opcode diffs\n  - Pt pos = {0,0}; Pt flip = {0,0}; (v4_posinit_flip0.c): 1609 -> 1571 (-O2 -g), killed RMW backedge liveness so all 6 saved regs match target ($s0,$s5,$s2,$s1,$s4,$s3,$ra)\n  - br = flip; p = pos; (identical_statement_comove): 1571 -> 1496 (-O2 -g)\n  - flip.y = 0; inside if (obj->flags22 & 0x10) (r1_nodbg.c): 14",
+  "by": "manual-1184c0059462454c",
+  "created_at": 1798440672.318277,
+  "score_before": 2234,
+  "score_after": 1246,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b44d36d1cad810a0fac9537522c112aca83a895fd912ddcf2d0b6176b60f6745"
+ },
+ {
+  "function": "func_80023B30",
+  "text": "Saved best improved 2234 -> 1246 (-O2, 93.6% match, rev 6c039a24002cde2480ee) and 2074 -> 1086 (-O2 -g, trial 62eb11d829ecc2acd249); 1070 with DebugPrintf frame -0x48. All 6 saved regs and 0 opcode diffs match; stalled on final 40 regalloc rows / 5 missing moves (size1 in $t2 vs $a0->$t4->$a2; flip in $a3 vs $a1->$t3; move $a3,$zero in flags&0x20 slot). Full step-by-step notes already posted.",
+  "by": "manual-1184c0059462454c",
+  "created_at": 1798440681.591156,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b44d36d1cad810a0fac9537522c112aca83a895fd912ddcf2d0b6176b60f6745"
  }
 ]

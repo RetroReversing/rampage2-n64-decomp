@@ -21,7 +21,7 @@ void func_800565A8(s32 arg0, s32 *arg1) {
     u8 *flag;
     s32 prev;
     u32 btn;
-    u32 btn2;
+    u16 btn2;
     u8 *obj;
     s32 j;
     s32 off;
@@ -35,8 +35,8 @@ void func_800565A8(s32 arg0, s32 *arg1) {
         prev = p[-2];
         btn = ((u32)func_800060F0()) >> D_80085BAC[i];
         obj = D_801697C4[i];
+        btn2 = btn;
         if (obj != NULL) {
-            do { btn2 = btn; } while (0);
             if (p[0] != 0) {
                 p[0] = p[0] - 1;
             } else if (p[-1] != 0) {
@@ -84,13 +84,14 @@ void func_800565A8(s32 arg0, s32 *arg1) {
                             found = 1;
                         }
                         j = 0;
+                        { s32 cur = next;
                         for (off = 0; j < 3; j++, off += 0xA) {
-                            if ((*((s16 *)((s8 *)&D_8008F5DC + off)) == next) &&
+                            if ((*((s16 *)((s8 *)&D_8008F5DC + off)) == cur) &&
                                 ((*((s16 *)((s8 *)&D_8008F5DE + off)) == 1) & (j != i))) {
                                 found = 1;
                                 break;
                             }
-                        }
+                        } }
                     } while (found != 0);
                     func_8004C79C(0x38);
                     p[0] = 0xB;
@@ -111,13 +112,14 @@ void func_800565A8(s32 arg0, s32 *arg1) {
                             found = 1;
                         }
                         j = 0;
+                        { s32 cur = next;
                         for (off = 0; j < 3; j++, off += 0xA) {
-                            if ((*((s16 *)((s8 *)&D_8008F5DC + off)) == next) &&
+                            if ((*((s16 *)((s8 *)&D_8008F5DC + off)) == cur) &&
                                 ((*((s16 *)((s8 *)&D_8008F5DE + off)) == 1) & (j != i))) {
                                 found = 1;
                                 break;
                             }
-                        }
+                        } }
                     } while (found != 0);
                     func_8004C79C(0x38);
                     p[0] = 0xB;

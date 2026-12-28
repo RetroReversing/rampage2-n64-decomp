@@ -54,8 +54,7 @@ u16 func_80023B30(Obj *head) {
                 s32 wx = obj->x;
                 s32 wy = obj->y;
                 Pt hot = obj->hot7C;
-                Pt pos, p, flip, br;
-                Pt zero; zero.x = 0; zero.y = 0;
+                Pt pos, p, flip = {0, 0}, br;
 
                 if (!(flags & 0x20)) {
                     if (!(flags & 0x10)) {
@@ -63,20 +62,21 @@ u16 func_80023B30(Obj *head) {
                     }
                     wy -= D_801203A0;
                 }
+                pos = size1;
                 pos.x = wx >> 16;
                 pos.y = wy >> 16;
                 p = size1;
                 p.x -= hot.x;
                 p.y -= hot.y;
-                flip = zero;
-                if (obj->flags22 & 0x10) {
+                do { if (obj->flags22 & 0x10) {
                     hot.x = p.x;
                     flip.x = size1.x;
-                }
+                    flip.y = 0;
+                } } while (0);
+                br = flip;
                 p = pos;
                 p.x -= hot.x;
                 p.y -= hot.y;
-                br = flip;
                 br.x += p.x;
                 br.y += p.y;
                 obj->pos28 = br;
@@ -85,24 +85,25 @@ u16 func_80023B30(Obj *head) {
                     (br = size1, br.x += p.x, br.y += p.y,
                      br.y > D_80152580.y - 0x20)) {
                     if (br.x > D_80152580.x - 0x80) {
-                        goto hit;
-                    }
-                    { s32 w = (u16)(D_80173294 + 1); pos.x += w; }
-                    pos.y = pos.y;
-                    p = pos;
-                    p.x -= hot.x;
-                    p.y -= hot.y;
-                    br = flip;
-                    br.x += p.x;
-                    br.y += p.y;
-                    obj->pos28 = br;
-                    if (p.x < D_800D4E0A[0] + 0x40 &&
-                        (s16)(size1.x + p.x) > D_80152580.x - 0x80) {
-                    hit:
                         count++;
                         func_8005E784(obj);
                     } else {
-                        func_8005E750(obj);
+                        { s32 w = (u16)(D_80173294 + 1); pos.x += w; }
+                        pos.y = pos.y;
+                        br = flip;
+                        p = pos;
+                        p.x -= hot.x;
+                        p.y -= hot.y;
+                        br.x += p.x;
+                        br.y += p.y;
+                        obj->pos28 = br;
+                        if (p.x < D_800D4E0A[0] + 0x40 &&
+                            (s16)(size1.x + p.x) > D_80152580.x - 0x80) {
+                            count++;
+                            func_8005E784(obj);
+                        } else {
+                            func_8005E750(obj);
+                        }
                     }
                 } else {
                     func_8005E750(obj);
@@ -111,3 +112,4 @@ u16 func_80023B30(Obj *head) {
         }
     }
 }
+

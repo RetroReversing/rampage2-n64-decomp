@@ -1,4 +1,3 @@
-
 s32 func_80001414(s32, s32);
 s32 func_80023E44(void);
 void *func_800306EC(void);
@@ -6,8 +5,8 @@ void *func_800306EC(void);
 extern s32 D_800A403C;
 extern s32 D_800A41DC;
 extern u32 D_801731A0;
-extern s32 D_801731C0;
-extern void *D_801731DC;
+extern s32 D_801731C0[];
+extern void *D_801731DC[];
 
 typedef struct {
     s32 m0;
@@ -74,9 +73,9 @@ s32 func_8000E298(u16 arg0, Obj *arg1) {
     u16 y;
     s32 *p;
 
-    saved = D_801731C0;
-    sp = func_800306EC();
-    D_801731DC = sp;
+    saved = D_801731C0[0];
+    D_801731DC[0] = func_800306EC();
+    sp = D_801731DC[0];
     sp->m24 = arg1->m8->m6C;
     p = &D_800A403C;
     sp->m28 = p;
@@ -101,13 +100,13 @@ s32 func_8000E298(u16 arg0, Obj *arg1) {
             ret = arg1->m48;
             break;
         default:
-            D_801731C0 = saved;
+            D_801731C0[0] = saved;
             return 0;
     }
     sp->m10 = x;
     sp->m14 = y;
     sp->m20 = arg1->m0->m80 + 0x80;
-    D_801731C0 = func_80023E44();
+    D_801731C0[0] = func_80023E44();
     if (arg1->m8->m14 != 9) {
         D_801731A0 = func_80001414(0x8000, 0) & 0x3F;
         if (D_801731A0 >= 0x20U) {
@@ -120,6 +119,6 @@ s32 func_8000E298(u16 arg0, Obj *arg1) {
             func_80023E44();
         }
     }
-    D_801731C0 = saved;
+    D_801731C0[0] = saved;
     return ret;
 }
