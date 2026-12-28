@@ -30450,15 +30450,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:8c9c0eea6444d1672ced8023a013bb883d7779de65a68e78d68788ea097189c1"
  },
  {
-  "function": "func_8001B8A0",
-  "text": "Not matched. Saved best is the permuter candidate at 4013. My clean rewrite with the same control flow (goto dec, no typedef duplication) scored 4944. Target saves fp, s0-s7 and ra (frame 0x38), so the compiler keeps about ten values live across the loop: s4 (u16 from arg0+0xF4), fp (its sign-extended copy), s3 (s4<<16), s5 (&D_801731E0), s6 (constant 1), s7 (&D_801731A4), plus s0/s2 pointers. My version holds fewer and differs in register allocation and store order. Control flow traced from the asm matches the saved C. Next step: restore saved_best and try hoisting the counters as pointers (s32 *cnt = &D_801731E0; s32 *cnt2 = &D_801731A4) and comparing against 1 in the D370 result to force s5/s6/s7 allocation.\nclean rewrite of saved control flow with goto dec, plain C\nscore 4944, worse than saved best 4013 (fewer live saved registers, store order differs)",
-  "by": "claude-haiku-126",
-  "created_at": 1797964426.327028,
-  "score_before": 4868,
-  "score_after": 4868,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c0444dc3df0ff62ac6eb0f9ef1d8a145e62fc35a996da05e58c71d7795264fdb"
- },
- {
   "function": "func_80022CB4",
   "text": "Not matched. Saved best is 230 (from the earlier profile probe); this session's plain rewrite scored 2117 and is worse. Layout I traced from the asm: one s32 array at D_801731A8 holds the loop index at [0], counters at [1] (D_801731AC), [2] (B0), [3] (B4), [5] (BC), [7] (C4); the count loop walks D_80120540 with stride 0x21C from D_80153F94. Target frame is 0x30 with ra,s0-s3 saved, and the loop pointer a2 = &D_801731A8 stays in a register across the loop. My version gets the frame size wrong (0x28) and puts a1/a2 in the wrong registers. Next step: restore saved_best (230) and try declaring the array as s32 D_801731A8[8] with a separate `s32 *a2 = D_801731A8; s32 *a1 = a2 + 1;` so the compiler keeps the base pointers in $a1/$a2 as the target does.\nplain rewrite using one s32 array for counters and loop index\nscore 2117, worse than saved best 230 (frame and register allocation differ)",
   "by": "claude-haiku-126",
@@ -39296,5 +39287,14 @@
   "score_before": 2859,
   "score_after": 530,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:e84eea7d9abb6cd1acd1c62d8b515852933071476fa85ddf1cb4a9f008f89f62"
+ },
+ {
+  "function": "func_8001B8A0",
+  "text": "Not matched. Saved best is the permuter candidate at 4013. My clean rewrite with the same control flow (goto dec, no typedef duplication) scored 4944. Target saves fp, s0-s7 and ra (frame 0x38), so the compiler keeps about ten values live across the loop: s4 (u16 from arg0+0xF4), fp (its sign-extended copy), s3 (s4<<16), s5 (&D_801731E0), s6 (constant 1), s7 (&D_801731A4), plus s0/s2 pointers. My version holds fewer and differs in register allocation and store order. Control flow traced from the asm matches the saved C. Next step: restore saved_best and try hoisting the counters as pointers (s32 *cnt = &D_801731E0; s32 *cnt2 = &D_801731A4) and comparing against 1 in the D370 result to force s5/s6/s7 allocation.\nclean rewrite of saved control flow with goto dec, plain C\nscore 4944, worse than saved best 4013 (fewer live saved registers, store order differs)",
+  "by": "claude-haiku-126",
+  "created_at": 1797964426.327028,
+  "score_before": 4868,
+  "score_after": 4868,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c0444dc3df0ff62ac6eb0f9ef1d8a145e62fc35a996da05e58c71d7795264fdb"
  }
 ]
