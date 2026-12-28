@@ -9484,15 +9484,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:0b056e2c9a9837e01c80d02c93f2178153ffc41f43ff4c03e47e90417b47fca6"
  },
  {
-  "function": "func_8006C934",
-  "text": "Profile probe: this saved C scores 6223 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (61 functions of this project were built with it), 7122 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797712820.022068,
-  "score_before": 7122,
-  "score_after": 6223,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:442317b20511320596ff6c89bd2e84c51710cc98a760ad8d5409e027ebc837d8"
- },
- {
   "function": "func_80014290",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 6644 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 7728 under its own settings (the saved C: 6208); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -15746,15 +15737,6 @@
   "score_before": 2185,
   "score_after": 1520,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ce668b59536509bce09cb0e5875228f29a3280cede4d9895b2ff9ef7f5b25a75"
- },
- {
-  "function": "func_8006C934",
-  "text": "Profile probe: this saved C scores 6223 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (8 of its 12 nearest matched neighbours were built with it), 7122 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797781933.9374652,
-  "score_before": 7122,
-  "score_after": 6223,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:442317b20511320596ff6c89bd2e84c51710cc98a760ad8d5409e027ebc837d8"
  },
  {
   "function": "func_80059834",
@@ -29667,15 +29649,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:da595511f44edd5250a859507991777a5ad0b9712f8b8fd1d20d90a7688b7d99"
  },
  {
-  "function": "func_8006C934",
-  "text": "Not matched. Best saved is 7122 (the handoff C under its own profile). Two rewrites tried: (a) D_800D1180 as u8[3] with the loop written with temp_t1/temp_a1 and the (u8)(... -1) decrements: 8103 (15.5%); (b) same plus the loop-invariant bases D_800D0E50/D_800D0E54 held in locals: 10199 (0%), worse. Facts from the target: frame is 0x38 and saves s0..s4 plus ra; s4 holds arg0 across the loop (passed as $a0 to func_8006C6F8); the bytes D_800D1180/+1/+2 are accessed with lbu/sb at fixed offsets, and D_800D1182 is the loop counter (= +2). The 0x14 and 0x18 element sizes are multiplied by hoisted constants held in s0/s2, which the compiler only produces when those bases are loop-invariant locals. Next step (untested): keep the draft's separate globals (D_800D1180, D_800D1181, D_800D1182 as unsigned char), not an array, and check whether the frame size 0x38 comes back; then try the constants 0x14/0x18 as locals.",
-  "by": "claude-haiku-126",
-  "created_at": 1797955975.9004989,
-  "score_before": 7122,
-  "score_after": 7122,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:442317b20511320596ff6c89bd2e84c51710cc98a760ad8d5409e027ebc837d8"
- },
- {
   "function": "func_800659E8",
   "text": "Not matched. Baseline (handoff C under its own profile): 7486 (22.8%), revision 1332a4ff54195eeb6908. Compiled and confirmed. Differences: target frame is 0x48 and saves ra, fp, s1-s7 (more live values than the draft); the draft's frame is 0x38 with fewer saves, and the draft keeps arg0 in fp where the target keeps arg1 in s3. The byte at 0x46(sp) (sp46) is stored with sb in the target, which matches the draft's sp46 local, but its slot differs. Next step (untested): split the arg1 use into its own local kept across the inner loop (so arg1 lives in s3), and add a local for the loop counter so the frame grows to 0x48; then fix the register order. The ido-7.1 profile probe (3080) is not a match.",
   "by": "claude-haiku-126",
@@ -34691,15 +34664,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:0b056e2c9a9837e01c80d02c93f2178153ffc41f43ff4c03e47e90417b47fca6"
  },
  {
-  "function": "func_8006C934",
-  "text": "Profile probe: the attempt kept under another profile scores 6103 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (8 of its 12 nearest matched neighbours were built with it), the saved C scores 7122 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109141.5038872,
-  "score_before": 7122,
-  "score_after": 6103,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:442317b20511320596ff6c89bd2e84c51710cc98a760ad8d5409e027ebc837d8"
- },
- {
   "function": "func_80049B90",
   "text": "Profile probe: this saved C scores 935 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 1095 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39367,5 +39331,41 @@
   "score_before": 4850,
   "score_after": 4850,
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4259162637cf3052d3032ba58fdf44720cf9326fb52da944af2505dac9cfbb78"
+ },
+ {
+  "function": "func_8006C934",
+  "text": "Profile probe: this saved C scores 6223 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (61 functions of this project were built with it), 7122 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797712820.022068,
+  "score_before": 7122,
+  "score_after": 6223,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:442317b20511320596ff6c89bd2e84c51710cc98a760ad8d5409e027ebc837d8"
+ },
+ {
+  "function": "func_8006C934",
+  "text": "Profile probe: this saved C scores 6223 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (8 of its 12 nearest matched neighbours were built with it), 7122 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797781933.9374652,
+  "score_before": 7122,
+  "score_after": 6223,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:442317b20511320596ff6c89bd2e84c51710cc98a760ad8d5409e027ebc837d8"
+ },
+ {
+  "function": "func_8006C934",
+  "text": "Not matched. Best saved is 7122 (the handoff C under its own profile). Two rewrites tried: (a) D_800D1180 as u8[3] with the loop written with temp_t1/temp_a1 and the (u8)(... -1) decrements: 8103 (15.5%); (b) same plus the loop-invariant bases D_800D0E50/D_800D0E54 held in locals: 10199 (0%), worse. Facts from the target: frame is 0x38 and saves s0..s4 plus ra; s4 holds arg0 across the loop (passed as $a0 to func_8006C6F8); the bytes D_800D1180/+1/+2 are accessed with lbu/sb at fixed offsets, and D_800D1182 is the loop counter (= +2). The 0x14 and 0x18 element sizes are multiplied by hoisted constants held in s0/s2, which the compiler only produces when those bases are loop-invariant locals. Next step (untested): keep the draft's separate globals (D_800D1180, D_800D1181, D_800D1182 as unsigned char), not an array, and check whether the frame size 0x38 comes back; then try the constants 0x14/0x18 as locals.",
+  "by": "claude-haiku-126",
+  "created_at": 1797955975.9004989,
+  "score_before": 7122,
+  "score_after": 7122,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:442317b20511320596ff6c89bd2e84c51710cc98a760ad8d5409e027ebc837d8"
+ },
+ {
+  "function": "func_8006C934",
+  "text": "Profile probe: the attempt kept under another profile scores 6103 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (8 of its 12 nearest matched neighbours were built with it), the saved C scores 7122 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109141.5038872,
+  "score_before": 7122,
+  "score_after": 6103,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:442317b20511320596ff6c89bd2e84c51710cc98a760ad8d5409e027ebc837d8"
  }
 ]
