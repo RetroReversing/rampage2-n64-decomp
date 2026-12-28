@@ -29647,14 +29647,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f6569c16f661339a74f6024bf663aa8510a83bc112a368d59bc74bdcd159ae06"
  },
  {
-  "function": "func_80011288",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Auto-assigned at the end of a session and released without work; no compiles were run on it. The saved draft (score 2590 under its own profile, 2550 under -g) is the starting point.",
-  "by": "claude-haiku-126",
-  "created_at": 1797938156.898514,
-  "score_before": 2590,
-  "score_after": 2590
- },
- {
   "function": "func_80031D8C",
   "text": "Best saved score 3235 (down from machine draft 5284). Plain-C rewrite: raw=*(u16*)arg0 loaded first; cnt=raw-1; D_8012039C store; v=2 default; if (2<cnt) {v=func_80001414(cnt,2)+(D_80158CC8&3); fixups}; D_80155570=v; base select; t=D_801553D6^1; loop with i counter, u16 cur[4] checks, break/goto tail writing D_801553D6=cur[4]-1. Tried: (a) v=2 compared as `v < cnt` register form: 3645; (b) raw-first load plus that compare: 4040 (worse). Open mismatch: target keeps constant 2 in a register and uses sltu with cnt (s2) for the first guard; my draft compiles sltiu on cnt. Tail store and return value (NULL vs cur) are not yet verified. Next step (untested): write the loop body as a for-loop without goto tail, with the return path reusing one variable, to see if the prologue regalloc (s3=arg0, s7=arg1) lines up.",
   "by": "claude-haiku-126",
@@ -32816,15 +32808,6 @@
   "score_before": 2728,
   "score_after": 705,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ade51cbe364282b64b1087853d4ac4990f30671a77b630c58589d5c1a92a16ad"
- },
- {
-  "function": "func_80011288",
-  "text": "My rewrite (for loop i=7..1 with u16 index, rec = D_80153F94 + i*0x21C, a0==1/3/2 gate, a in {0x4E,2,0x2C}, obj->m10 > 0x17FFF, abs(func_8003F1F0) < 0x29, abs-diff vs (s16)(u32 v0>>1) gate, then 5A=2, func_80047540, negate m10, arg A=2 / 1E=1 / C=0) scored 4275 at best and was worse than the saved m2c draft (2590). Target frame is 0x30 with s0-s4 saved and s4 holding constant 2 across the loop; my version saves s0-s3 plus s5 and a 0x38 frame. The fall-through branch layout (beql/bnel to the loop tail with the decremented index) differs. Next step: start from the saved 2590 draft, not my rewrite; keep the constant 2 in a local held across the loop (s4) and test the loop tail as `i = i - 1; if (i & 0xFFFF) continue` to match the andi/bnez shape.",
-  "by": "claude-haiku-126",
-  "created_at": 1797977725.36524,
-  "score_before": 3590,
-  "score_after": 3590,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7226dbfe4aa38113d73fc66a820624133e0bca8d3c0f816307d9e82d76e0f835"
  },
  {
   "function": "func_8003B270",
@@ -39367,5 +39350,22 @@
   "score_before": 6948,
   "score_after": 5567,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:32fff6f31ea3147ec9765d5e0bb0367fffec2340be8bf35972d2a90512d81bab"
+ },
+ {
+  "function": "func_80011288",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Auto-assigned at the end of a session and released without work; no compiles were run on it. The saved draft (score 2590 under its own profile, 2550 under -g) is the starting point.",
+  "by": "claude-haiku-126",
+  "created_at": 1797938156.898514,
+  "score_before": 2590,
+  "score_after": 2590
+ },
+ {
+  "function": "func_80011288",
+  "text": "My rewrite (for loop i=7..1 with u16 index, rec = D_80153F94 + i*0x21C, a0==1/3/2 gate, a in {0x4E,2,0x2C}, obj->m10 > 0x17FFF, abs(func_8003F1F0) < 0x29, abs-diff vs (s16)(u32 v0>>1) gate, then 5A=2, func_80047540, negate m10, arg A=2 / 1E=1 / C=0) scored 4275 at best and was worse than the saved m2c draft (2590). Target frame is 0x30 with s0-s4 saved and s4 holding constant 2 across the loop; my version saves s0-s3 plus s5 and a 0x38 frame. The fall-through branch layout (beql/bnel to the loop tail with the decremented index) differs. Next step: start from the saved 2590 draft, not my rewrite; keep the constant 2 in a local held across the loop (s4) and test the loop tail as `i = i - 1; if (i & 0xFFFF) continue` to match the andi/bnez shape.",
+  "by": "claude-haiku-126",
+  "created_at": 1797977725.36524,
+  "score_before": 3590,
+  "score_after": 3590,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7226dbfe4aa38113d73fc66a820624133e0bca8d3c0f816307d9e82d76e0f835"
  }
 ]
