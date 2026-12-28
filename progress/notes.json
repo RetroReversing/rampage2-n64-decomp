@@ -10708,15 +10708,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:61d70a01ac57f7d8dda8ed9ef791635f993bc20a133f36faae09580dcc8e896e"
  },
  {
-  "function": "func_80001FA0",
-  "text": "Profile probe: this saved C scores 35115 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 39250 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797712929.6256168,
-  "score_before": 39250,
-  "score_after": 35115,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:96a9e81e40157e867011e8d3f126ad922f484ad0c9f040d8e53fcd7fe0ae7b25"
- },
- {
   "function": "func_800266C0",
   "text": "Profile probe: this saved C scores 16498 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 20778 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -16889,15 +16880,6 @@
   "score_before": 33442,
   "score_after": 19181,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7f8ef77e9b557beb16ae66f44a283ebf3fb39ccb3e89c6ff61d02b6083404e7c"
- },
- {
-  "function": "func_80001FA0",
-  "text": "Profile probe: this saved C scores 35115 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 39250 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797782012.342613,
-  "score_before": 39250,
-  "score_after": 35115,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:96a9e81e40157e867011e8d3f126ad922f484ad0c9f040d8e53fcd7fe0ae7b25"
  },
  {
   "function": "func_8004A0FC",
@@ -32053,14 +32035,6 @@
   "score_after": 20778
  },
  {
-  "function": "func_80001FA0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Saved draft scores 39250 under project flags (-G0 -mips3 -mgp32 -mfp32 -O2); search_flags finds no better variant (-G0/-O2 order only). try_compiler with -g scores 35115 (40%), not exact; its diff is structural: target uses addiu-of-%lo address forms for D_801201A2 (lui+addiu+lhu) and loads D_800958BC/D_800958E0 before func_80000760 calls, which the draft lacks; frame target 0x28 vs 0x20. Nothing else was changed. Next step: rewrite the goto-heavy draft as structured C with the D_800958BC/E0 calls restored, under -g, then compile once to re-check.",
-  "by": "claude-haiku-126",
-  "created_at": 1797974708.845875,
-  "score_before": 39250,
-  "score_after": 39250
- },
- {
   "function": "func_8005FAA0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: claimed and released unchanged to end the session. Saved C is an m2c draft with a goto/label-based row loop (__repair_rows) and display-list (F3D) word packing; it has not been compiled by me. Next step: rewrite the display-list emit as structured C with the same packing and compile under the project flags before changing anything else.",
   "by": "claude-haiku-126",
@@ -33477,14 +33451,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d83f48b79fce7b4bd3caf5621d7b7c4af215d71bd50f865d45e6c05d3562bdb4"
  },
  {
-  "function": "func_80001FA0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Saved draft (revision 76791535dfeadfedf6e7) scores 39250 under project flags. Target frame is 0x28 (ra at 0x24, s2 at 0x20); candidate frame is 0x20 (ra at 0x18). The candidate's frame and register set differ, so the structure is wrong, not just registers. Target is 619 asm rows against about 463 in the draft; 623 rows differ. Next step: rewrite the state machine as a single switch on (D_801201A2 & 3) with separate loops, and force an s2 live range (e.g. hold &D_801201A2 in s2). Then compile and check the frame size before fixing branch targets.",
-  "by": "claude-haiku-126",
-  "created_at": 1797987572.490298,
-  "score_before": 39250,
-  "score_after": 39250
- },
- {
   "function": "func_8005FAA0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked by me; released unchanged to end the session. Saved draft (revision 41cb9355423eafcc9388) has not been compiled by this agent. It uses a goto/label row loop (__repair_rows) and F3D display-list word packing. Next step: rewrite the display-list emit as structured C with the same packing and compile under the project flags before changing anything else.",
   "by": "claude-haiku-126",
@@ -33758,15 +33724,6 @@
   "created_at": 1797993512.7255511,
   "score_before": 6793,
   "score_after": 6793
- },
- {
-  "function": "func_80001FA0",
-  "text": "Not matched. Best measured candidate is revision 6cfa847bb6a30fd3b704 (score 39010, from local repair variant 3: cast of (var_s0_3 + 1) to unsigned short in the func_80001BBC call). That is a small gain over the saved draft's 39250. The structure is still wrong: target frame is 0x28 (ra at 0x24, s2 at 0x20, s1 at 0x1C, s0 at 0x18); candidate frame is 0x20 with ra at 0x18. Target is 619 asm rows against about 463 in the candidate. The draft also has many unresolved goto/block labels, so it is a control-flow reconstruction, not a usable base. Tried: local repairs families signedness, declaration_order, narrowing, local_widening, merge_integer_lifetimes, goto_leaf (6 variants, best 39010). Next step: rewrite from the assembly, starting with the top-level dispatch on D_801201A2 & 3, then fix the frame to 0x28 with ra/s2/s1/s0 saved.",
-  "by": "claude-haiku-126",
-  "created_at": 1797993596.221632,
-  "score_before": 39250,
-  "score_after": 39010,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:96a9e81e40157e867011e8d3f126ad922f484ad0c9f040d8e53fcd7fe0ae7b25"
  },
  {
   "function": "func_8005FAA0",
@@ -37272,15 +37229,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7f8ef77e9b557beb16ae66f44a283ebf3fb39ccb3e89c6ff61d02b6083404e7c"
  },
  {
-  "function": "func_80001FA0",
-  "text": "Profile probe: the attempt kept under another profile scores 33625 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), the saved C scores 39010 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109265.9974341,
-  "score_before": 39010,
-  "score_after": 33625,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:96a9e81e40157e867011e8d3f126ad922f484ad0c9f040d8e53fcd7fe0ae7b25"
- },
- {
   "function": "func_8004A0FC",
   "text": "Profile probe: this saved C scores 16224 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 19263 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39585,5 +39533,57 @@
   "score_before": 12305,
   "score_after": 8386,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a6fac8f1f0b64fdf99407477ea3a1e492beabc8d3897bfa8567c99deed99318e"
+ },
+ {
+  "function": "func_80001FA0",
+  "text": "Profile probe: this saved C scores 35115 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 39250 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797712929.6256168,
+  "score_before": 39250,
+  "score_after": 35115,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:96a9e81e40157e867011e8d3f126ad922f484ad0c9f040d8e53fcd7fe0ae7b25"
+ },
+ {
+  "function": "func_80001FA0",
+  "text": "Profile probe: this saved C scores 35115 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), 39250 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797782012.342613,
+  "score_before": 39250,
+  "score_after": 35115,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:96a9e81e40157e867011e8d3f126ad922f484ad0c9f040d8e53fcd7fe0ae7b25"
+ },
+ {
+  "function": "func_80001FA0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Saved draft scores 39250 under project flags (-G0 -mips3 -mgp32 -mfp32 -O2); search_flags finds no better variant (-G0/-O2 order only). try_compiler with -g scores 35115 (40%), not exact; its diff is structural: target uses addiu-of-%lo address forms for D_801201A2 (lui+addiu+lhu) and loads D_800958BC/D_800958E0 before func_80000760 calls, which the draft lacks; frame target 0x28 vs 0x20. Nothing else was changed. Next step: rewrite the goto-heavy draft as structured C with the D_800958BC/E0 calls restored, under -g, then compile once to re-check.",
+  "by": "claude-haiku-126",
+  "created_at": 1797974708.845875,
+  "score_before": 39250,
+  "score_after": 39250
+ },
+ {
+  "function": "func_80001FA0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Saved draft (revision 76791535dfeadfedf6e7) scores 39250 under project flags. Target frame is 0x28 (ra at 0x24, s2 at 0x20); candidate frame is 0x20 (ra at 0x18). The candidate's frame and register set differ, so the structure is wrong, not just registers. Target is 619 asm rows against about 463 in the draft; 623 rows differ. Next step: rewrite the state machine as a single switch on (D_801201A2 & 3) with separate loops, and force an s2 live range (e.g. hold &D_801201A2 in s2). Then compile and check the frame size before fixing branch targets.",
+  "by": "claude-haiku-126",
+  "created_at": 1797987572.490298,
+  "score_before": 39250,
+  "score_after": 39250
+ },
+ {
+  "function": "func_80001FA0",
+  "text": "Not matched. Best measured candidate is revision 6cfa847bb6a30fd3b704 (score 39010, from local repair variant 3: cast of (var_s0_3 + 1) to unsigned short in the func_80001BBC call). That is a small gain over the saved draft's 39250. The structure is still wrong: target frame is 0x28 (ra at 0x24, s2 at 0x20, s1 at 0x1C, s0 at 0x18); candidate frame is 0x20 with ra at 0x18. Target is 619 asm rows against about 463 in the candidate. The draft also has many unresolved goto/block labels, so it is a control-flow reconstruction, not a usable base. Tried: local repairs families signedness, declaration_order, narrowing, local_widening, merge_integer_lifetimes, goto_leaf (6 variants, best 39010). Next step: rewrite from the assembly, starting with the top-level dispatch on D_801201A2 & 3, then fix the frame to 0x28 with ra/s2/s1/s0 saved.",
+  "by": "claude-haiku-126",
+  "created_at": 1797993596.221632,
+  "score_before": 39250,
+  "score_after": 39010,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:96a9e81e40157e867011e8d3f126ad922f484ad0c9f040d8e53fcd7fe0ae7b25"
+ },
+ {
+  "function": "func_80001FA0",
+  "text": "Profile probe: the attempt kept under another profile scores 33625 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), the saved C scores 39010 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109265.9974341,
+  "score_before": 39010,
+  "score_after": 33625,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:96a9e81e40157e867011e8d3f126ad922f484ad0c9f040d8e53fcd7fe0ae7b25"
  }
 ]
