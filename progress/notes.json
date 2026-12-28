@@ -10096,15 +10096,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1875965c203bf6c6f9081dba720771e333dc1918175d52f28c5cd038052cc9e2"
  },
  {
-  "function": "func_8006C6F8",
-  "text": "Profile probe: this saved C scores 8947 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (61 functions of this project were built with it), 10321 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797712880.6234932,
-  "score_before": 10321,
-  "score_after": 8947,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2c0b0f4128052721826ef6e2c27aac2277550dce3463e86d96d0df95a62a94db"
- },
- {
   "function": "func_80022CB4",
   "text": "Profile probe: this saved C scores 2650 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 2998 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -16259,15 +16250,6 @@
   "score_before": 2998,
   "score_after": 2650,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ab3deb0df096f581d7eea4b2821d54b58ee3a9a1700c1bd32c4b871087245bf9"
- },
- {
-  "function": "func_8006C6F8",
-  "text": "Profile probe: this saved C scores 8947 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (8 of its 12 nearest matched neighbours were built with it), 10321 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797781978.2929332,
-  "score_before": 10321,
-  "score_after": 8947,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2c0b0f4128052721826ef6e2c27aac2277550dce3463e86d96d0df95a62a94db"
  },
  {
   "function": "func_800656FC",
@@ -30540,14 +30522,6 @@
   "score_after": 9142
  },
  {
-  "function": "func_8006C6F8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Candidate re-checked under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712: 8947 (37.4%), not exact. Largest gap: target frame is 0x30 (args stay in registers), ours 0x68 with a0..a3 spilled; target stores D_800D1178 = -1 and D_800D1174 = 0x100 first, then reads D_800D0E40 once into $t3. Not tried: any rewrite of the record loop itself.",
-  "by": "claude-haiku-126",
-  "created_at": 1797968348.014359,
-  "score_before": 10321,
-  "score_after": 10321
- },
- {
   "function": "func_8005EC18",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g the candidate (with unset_v0 removed) scores 5 (100%): one regalloc diff. Declaring var_s1 as s32 instead of u32 and reordering the declarations did not change it. Own-profile best is 165.",
   "by": "claude-haiku-126",
@@ -32239,14 +32213,6 @@
   "score_after": 1495
  },
  {
-  "function": "func_8006C6F8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, via try_compiler (no attempt recorded). Tried the handoff's step: D_800D1178 = -1 and D_800D1174 = 0x100 stored first, with D_800D0E40 read once into var_v0 and var_t3 = var_v0 - 1. Score unchanged at 8947 (37.4%). The frame is still 0x68 (target 0x30), and arg0..arg3 spill to the frame in the candidate while the target keeps them in registers. Also 52 regalloc rows and 26 extra instructions. The jal to func_8006C234 is a six-argument call (5th and 6th via stack at 0x10/0x14), so the outgoing-argument area is in the frame. Next step: check whether the target's frame of 0x30 means the call arguments are passed from the saved a0..a3 only at the call sites, and whether the loop body keeps less live state (fewer block-scoped temporaries).",
-  "by": "claude-haiku-126",
-  "created_at": 1797983186.293954,
-  "score_before": 10321,
-  "score_after": 10321
- },
- {
   "function": "func_8005EC18",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g, via try_compiler (no attempt recorded), with unset_v0 removed: score 5 (100%). One regalloc row remains. The target passes arg0 to func_8005DFF0 from $s1 (move $a0,$s1), and our build keeps arg0 in $s2 (move $a0,$s2). Declaring var_s1 before var_s0 gave the same 5. Next step: swap which of arg0 or var_s1 gets $s1 by changing the order of uses (for example, compute var_s1 in the switch after the arg0 store), or check try_local_repairs on the candidate under this profile. Not exact yet.",
   "by": "claude-haiku-126",
@@ -32678,15 +32644,6 @@
   "created_at": 1797992177.863113,
   "score_before": 1495,
   "score_after": 1495
- },
- {
-  "function": "func_8006C6F8",
-  "text": "claude-haiku-126: Own-profile compile of the handoff's ordering edit (D_800D1178 = -1 and D_800D1174 = 0x100 stored first, D_800D0E40 read once) scored 10686, worse than the saved 10321. The frame is 0x30 in the target, but mine saves s0,s2,s4 and spills args, so the source shape is wrong, not just the store order. Under the ido-7.1 profile, the handoff's 8947 is the prior measured result. Not exact. Next step: rebuild the loop around the target's 0x30 frame (args stay in a0..a3, only s0/s1 are saved) before tuning the stores; the first differing row is the prologue.",
-  "by": "claude-haiku-126",
-  "created_at": 1797992198.3999622,
-  "score_before": 10321,
-  "score_after": 10321,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2c0b0f4128052721826ef6e2c27aac2277550dce3463e86d96d0df95a62a94db"
  },
  {
   "function": "func_8005EC18",
@@ -35382,15 +35339,6 @@
   "score_before": 1245,
   "score_after": 1085,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4b433247baf1ed0154eafdd855b19e04c665b7b9bcf6883b7e0160a0a9c29a33"
- },
- {
-  "function": "func_8006C6F8",
-  "text": "Profile probe: the attempt kept under another profile scores 7349 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (8 of its 12 nearest matched neighbours were built with it), the saved C scores 10321 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109201.123965,
-  "score_before": 10321,
-  "score_after": 7349,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2c0b0f4128052721826ef6e2c27aac2277550dce3463e86d96d0df95a62a94db"
  },
  {
   "function": "func_8003888C",
@@ -39367,5 +39315,57 @@
   "score_before": 7122,
   "score_after": 6103,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:442317b20511320596ff6c89bd2e84c51710cc98a760ad8d5409e027ebc837d8"
+ },
+ {
+  "function": "func_8006C6F8",
+  "text": "Profile probe: this saved C scores 8947 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (61 functions of this project were built with it), 10321 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797712880.6234932,
+  "score_before": 10321,
+  "score_after": 8947,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2c0b0f4128052721826ef6e2c27aac2277550dce3463e86d96d0df95a62a94db"
+ },
+ {
+  "function": "func_8006C6F8",
+  "text": "Profile probe: this saved C scores 8947 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (8 of its 12 nearest matched neighbours were built with it), 10321 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797781978.2929332,
+  "score_before": 10321,
+  "score_after": 8947,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2c0b0f4128052721826ef6e2c27aac2277550dce3463e86d96d0df95a62a94db"
+ },
+ {
+  "function": "func_8006C6F8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Candidate re-checked under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712: 8947 (37.4%), not exact. Largest gap: target frame is 0x30 (args stay in registers), ours 0x68 with a0..a3 spilled; target stores D_800D1178 = -1 and D_800D1174 = 0x100 first, then reads D_800D0E40 once into $t3. Not tried: any rewrite of the record loop itself.",
+  "by": "claude-haiku-126",
+  "created_at": 1797968348.014359,
+  "score_before": 10321,
+  "score_after": 10321
+ },
+ {
+  "function": "func_8006C6F8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712, via try_compiler (no attempt recorded). Tried the handoff's step: D_800D1178 = -1 and D_800D1174 = 0x100 stored first, with D_800D0E40 read once into var_v0 and var_t3 = var_v0 - 1. Score unchanged at 8947 (37.4%). The frame is still 0x68 (target 0x30), and arg0..arg3 spill to the frame in the candidate while the target keeps them in registers. Also 52 regalloc rows and 26 extra instructions. The jal to func_8006C234 is a six-argument call (5th and 6th via stack at 0x10/0x14), so the outgoing-argument area is in the frame. Next step: check whether the target's frame of 0x30 means the call arguments are passed from the saved a0..a3 only at the call sites, and whether the loop body keeps less live state (fewer block-scoped temporaries).",
+  "by": "claude-haiku-126",
+  "created_at": 1797983186.293954,
+  "score_before": 10321,
+  "score_after": 10321
+ },
+ {
+  "function": "func_8006C6F8",
+  "text": "claude-haiku-126: Own-profile compile of the handoff's ordering edit (D_800D1178 = -1 and D_800D1174 = 0x100 stored first, D_800D0E40 read once) scored 10686, worse than the saved 10321. The frame is 0x30 in the target, but mine saves s0,s2,s4 and spills args, so the source shape is wrong, not just the store order. Under the ido-7.1 profile, the handoff's 8947 is the prior measured result. Not exact. Next step: rebuild the loop around the target's 0x30 frame (args stay in a0..a3, only s0/s1 are saved) before tuning the stores; the first differing row is the prologue.",
+  "by": "claude-haiku-126",
+  "created_at": 1797992198.3999622,
+  "score_before": 10321,
+  "score_after": 10321,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2c0b0f4128052721826ef6e2c27aac2277550dce3463e86d96d0df95a62a94db"
+ },
+ {
+  "function": "func_8006C6F8",
+  "text": "Profile probe: the attempt kept under another profile scores 7349 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (8 of its 12 nearest matched neighbours were built with it), the saved C scores 10321 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109201.123965,
+  "score_before": 10321,
+  "score_after": 7349,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2c0b0f4128052721826ef6e2c27aac2277550dce3463e86d96d0df95a62a94db"
  }
 ]
