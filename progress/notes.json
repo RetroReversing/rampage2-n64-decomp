@@ -20298,14 +20298,6 @@
   "score_after": 840
  },
  {
-  "function": "func_8000D6F4",
-  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 1577 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 1623 under its own settings, so func_8000D6F4 now builds with it (this function only; score 1577). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797845510.750993,
-  "score_before": 1623,
-  "score_after": 1577
- },
- {
   "function": "func_8000C184",
   "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 998 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 1164 under its own settings, so func_8000C184 now builds with it (this function only; score 998). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -26788,15 +26780,6 @@
   "score_before": 200,
   "score_after": 200,
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:81dc00f60a01b1ff47919cfbcc03cafc1357369032232848cace617d4d6b510d"
- },
- {
-  "function": "func_8000D6F4",
-  "text": "Best 20 (revision 0b626c0ab76b3952cb90): the m2c draft with its M2C_FIELD macros replaced by explicit (s8 *) casts; the M2C_UNK typedefs are not in the preamble, so prototypes must be void. Only 4 register rows differ: target loads arg0+0x70 into $a1 (subu $a1,$a1,$v0) and the two lh values are a0=0x1c, v1=0x18; ours loads into $a0 and swaps v1/a0. Tried: swapping addend order in the if (30, worse); 0x54*x multiplication order (no change); local_repairs allocation_schedule_bridge variants (no change, all 20). Next step: try declaring temp_a1 as s32 and doing the subtraction in a separate statement so the 0x70 load gets a1; or compare against a matched neighbour with the same arg0-based pattern via find_similar.",
-  "by": "claude-haiku-127",
-  "created_at": 1797892113.933044,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b261207cad2c2b207cce01e690469f224ddc24a1482c775973abd54cf08fa335"
  },
  {
   "function": "func_8000E7F4",
@@ -38438,14 +38421,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:82c1ad05ae22787e50b569905e42c439411307831a071c393af8158d129d9bc6"
  },
  {
-  "function": "func_8000D6F4",
-  "text": "Stuck at 20 (4 regalloc rows) under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g. Only difference: target loads arg0->0x70 into $a1 (lw $a1, 0x70($s1); subu $a1, $a1, $v0) leaving $a0 free for lh $a0, 0x1c($s0) and lh $v1, 0x18($s0); ours loads 0x70 into $a0 (pseudo 85 block-local in local-alloc) and swaps lh $v1/$a0. Verified extern Obj *D_801731C0[] (without __base_ hack) also scores 20 with identical 4-row diff (plain extern Obj *D_801731C0 without [] scores 1567). Exhausted: prove_chain.py --families all --max-judged 0 (583/595 scored, 0 improved); 30+ compiler/flag combos (-O2/-O3/-g/-g1/-g2/-g3/-ggdb/-gstabs/-gcoff/-mips1/-mips2/-mips3/-mcpu=r4000/r4600/-fno-schedule-insns{,2}/-fno-cse-follow-jumps/-fno-strength-reduce/-fno-expensive-optimizations/-fforce-addr/-fforce-mem/-fomit-frame-pointer/-fno-common/-fpic/-fcaller-saves/-fno-caller-saves, sn-n64-272-0001/0004/0006 \u2014 -g is required, without it score is 180 due to jr ra; nop epilogue); 50+ C variants (typed structs, separated sub, register on elem/list/prev/obj, u32/s32/s8* pointer math, inline elem, keeping x1c/x18 alive across elem, reversed compares, goto/if-else/early-return, inline helper, idx/off locals). Next step: check whether a real inlined helper or macro / different expression around elem = arg0->list - arg0->idx or caller-side/unit context changes local-alloc qty assignment for pseudo 85 (0x70 load).",
-  "by": "manual-05e7ff752c454975",
-  "created_at": 1798389752.430648,
-  "score_before": 20,
-  "score_after": 20
- },
- {
   "function": "func_8004CE88",
   "text": "Tried matching under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (start saved_best score 30, with __add_a/__add_b scaffolding). Key findings: (1) Removing scaffolding gives identical score 30: temp = (s32 *)((s8 *)&D_8008C630 + ((*(u16 *)((s8 *)arg0 + 0x2C) & 3) * 0x10)); temp2 = (s32 *)((s8 *)temp + (sp10 * 4)); temp_a0 = *temp2; \u2014 exact instruction order, only 6 $v0/$v1 regalloc swaps (addu $v0,$v0,$v1 vs $v1,$v0,$v1 and D_801731C0 in $v1 vs $v0). (2) Adding s32 idx = sp10; and splitting temp = (s8 *)&D_8008C630; temp += (*(u16 *)((s8 *)arg0 + 0x2C) & 3) * 0x10; temp2 = (s32 *)(temp + (idx * 4)); temp_a0 = *temp2; fixes ALL 6 register swaps (score 60) leaving only lhu $a0, 0x10($sp) scheduled 2 lines after lui/addiu %hi/%lo(D_8008C630) instead of before it. Narrow idx types (s8/u8/s16/u16) regress to 230; word types (s32/u32/long) all give 60. (3) Ruled out: prove_chain.py (400 variants, stuck at 30), flags (no -g: 510, -g3: 510, -mips2: 60, -O3: 60, -fschedule-insns: 60, -fno-schedule-insns2: 200, -fno-strength-reduce: 30, -fomit-frame-pointer: 30), flipped cmp (35), 2D array D_8008C630[4][4] direct (450/255/90), struct Row, D_8008C620+D_8008C630 combined struct (60), const/volatile qualifiers, early returns (60), flipped if/else (1950). Next worker: look at GCC 2.7.2 KMC sched1 tie-breaking / INSN_UID order between lhu $a0, 0x10($sp) and lui/addiu %hi/%lo(D_8008C630) in the idx60 (60) form, or how to get local_alloc to tie addu output to $v1 in the clean_30 (30) form.",
   "by": "manual-5d3216fd4f2a4501",
@@ -40025,5 +40000,30 @@
   "created_at": 1798388651.462915,
   "score_before": 10,
   "score_after": 10
+ },
+ {
+  "function": "func_8000D6F4",
+  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 1577 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 1623 under its own settings, so func_8000D6F4 now builds with it (this function only; score 1577). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797845510.750993,
+  "score_before": 1623,
+  "score_after": 1577
+ },
+ {
+  "function": "func_8000D6F4",
+  "text": "Best 20 (revision 0b626c0ab76b3952cb90): the m2c draft with its M2C_FIELD macros replaced by explicit (s8 *) casts; the M2C_UNK typedefs are not in the preamble, so prototypes must be void. Only 4 register rows differ: target loads arg0+0x70 into $a1 (subu $a1,$a1,$v0) and the two lh values are a0=0x1c, v1=0x18; ours loads into $a0 and swaps v1/a0. Tried: swapping addend order in the if (30, worse); 0x54*x multiplication order (no change); local_repairs allocation_schedule_bridge variants (no change, all 20). Next step: try declaring temp_a1 as s32 and doing the subtraction in a separate statement so the 0x70 load gets a1; or compare against a matched neighbour with the same arg0-based pattern via find_similar.",
+  "by": "claude-haiku-127",
+  "created_at": 1797892113.933044,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b261207cad2c2b207cce01e690469f224ddc24a1482c775973abd54cf08fa335"
+ },
+ {
+  "function": "func_8000D6F4",
+  "text": "Stuck at 20 (4 regalloc rows) under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g. Only difference: target loads arg0->0x70 into $a1 (lw $a1, 0x70($s1); subu $a1, $a1, $v0) leaving $a0 free for lh $a0, 0x1c($s0) and lh $v1, 0x18($s0); ours loads 0x70 into $a0 (pseudo 85 block-local in local-alloc) and swaps lh $v1/$a0. Verified extern Obj *D_801731C0[] (without __base_ hack) also scores 20 with identical 4-row diff (plain extern Obj *D_801731C0 without [] scores 1567). Exhausted: prove_chain.py --families all --max-judged 0 (583/595 scored, 0 improved); 30+ compiler/flag combos (-O2/-O3/-g/-g1/-g2/-g3/-ggdb/-gstabs/-gcoff/-mips1/-mips2/-mips3/-mcpu=r4000/r4600/-fno-schedule-insns{,2}/-fno-cse-follow-jumps/-fno-strength-reduce/-fno-expensive-optimizations/-fforce-addr/-fforce-mem/-fomit-frame-pointer/-fno-common/-fpic/-fcaller-saves/-fno-caller-saves, sn-n64-272-0001/0004/0006 \u2014 -g is required, without it score is 180 due to jr ra; nop epilogue); 50+ C variants (typed structs, separated sub, register on elem/list/prev/obj, u32/s32/s8* pointer math, inline elem, keeping x1c/x18 alive across elem, reversed compares, goto/if-else/early-return, inline helper, idx/off locals). Next step: check whether a real inlined helper or macro / different expression around elem = arg0->list - arg0->idx or caller-side/unit context changes local-alloc qty assignment for pseudo 85 (0x70 load).",
+  "by": "manual-05e7ff752c454975",
+  "created_at": 1798389752.430648,
+  "score_before": 20,
+  "score_after": 20
  }
 ]
