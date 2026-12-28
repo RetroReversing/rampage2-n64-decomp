@@ -30957,15 +30957,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d066ea818b9f37d8e1a154fcd2cf5d709c53fa461e80c453495abada3b6eecd6"
  },
  {
-  "function": "func_80018E30",
-  "text": "Not matched. Saved best 6935 (m2c draft). My hand-written version (the asm's branch tree, gotos to the default block, same callees and arguments) scored 9525: it saves arg1 in $s0 and arg0 in $s1, but the target saves arg0 in $s0 and arg1 in $s1 (`addu $s0,$a0` in the delay slot of the first beqz), and it reads `lhu $v1,8($s1)` through the saved copy. The compiler also emits sltiu/andi on the u16 compare where the target uses slti on the loaded halfword. The control-flow tree from the asm: v1<0x38 -> (v1<0x36 -> (0x1E: arg0==&D_80085598 ? 197A8 : 19434; v1<0x1F -> (0xA: 8001903C, 0xB: 19148, else default); 0x32/0x33: 191D8; else default) | 193F8); else 0x46: 19494; 0x47 check: 0x3B<=v1<0x3D: 19298, else default; 0xF2: 19648; default: v=func_80036E70(arg1), v!=0 ? 8001917C(v,arg0,arg1) : by arg1->8 (0x15/0x16/0x17 -> 19094/800190D0/8001910C) else 80036DAC(arg1). Next step (untested): take the draft's shape and force arg0 into $s0 by using it after the first compare (e.g. `if (arg0 == &D_80085598)` moved up), then check the slti vs sltiu on temp_v1.\nhand-written branch tree with gotos to the default block\n9525 (worse than saved 6935): arg0/arg1 saved registers swapped, sltiu for slti",
-  "by": "claude-haiku-126",
-  "created_at": 1797963390.3787572,
-  "score_before": 6935,
-  "score_after": 6935,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b189394dccf4abb44dff3ce4ab9e0b10857805fad71f91b21ec05ba9b9909ecf"
- },
- {
   "function": "func_800147D4",
   "text": "Not matched. Saved best 6948 (m2c draft, goto loop_12). A do-while rewrite of the same logic scores 7128. Target frame is 0x30 with s0..s6 + ra; gcc hoists three invariants into callee-saved regs: s3 = &D_80153F94, s4 = 0x12 (compared with arg0->0x8), s5 = 0x10 (stored to arg0->0xA). Ours keeps none of them, so the frame is 0x28. Target also keeps temp_s6 = D_801731C0 across the whole function and reloads D_801731C0 per field access. Asm facts: loop index starts at 7 (s1) and each failed test sets s1 = s1-1 in the delay slot; success path does the 0x1C000/0x18000 call (0x12 check) then sets arg0->0xA = 0x10 and D_801731C0->0x44 = &D_80098204, then exits. Next step (untested): write the constants as locals (u16 mA_val = 0x10; s32 base = (s32)&D_80153F94) so gcc keeps them in s3..s5 before the loop, and use the draft's goto form for the loop exit.\ndo-while rewrite with break on success\n7128 (saved best 6948); frame 0x28 vs 0x30, no constant hoisting",
   "by": "claude-haiku-126",
@@ -36463,15 +36454,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:32fff6f31ea3147ec9765d5e0bb0367fffec2340be8bf35972d2a90512d81bab"
  },
  {
-  "function": "func_80018E30",
-  "text": "Profile probe: the attempt kept under another profile scores 5610 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), the saved C scores 6935 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109192.817834,
-  "score_before": 6935,
-  "score_after": 5610,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b189394dccf4abb44dff3ce4ab9e0b10857805fad71f91b21ec05ba9b9909ecf"
- },
- {
   "function": "func_8005A9CC",
   "text": "Profile probe: the attempt kept under another profile scores 4505 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), the saved C scores 5125 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39514,5 +39496,23 @@
   "score_before": 19340,
   "score_after": 8405,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b6aa2dea87c3ebee33e4c7a4a0d1f89f33cce947e3d71ae1efe4116dd3ce62b7"
+ },
+ {
+  "function": "func_80018E30",
+  "text": "Not matched. Saved best 6935 (m2c draft). My hand-written version (the asm's branch tree, gotos to the default block, same callees and arguments) scored 9525: it saves arg1 in $s0 and arg0 in $s1, but the target saves arg0 in $s0 and arg1 in $s1 (`addu $s0,$a0` in the delay slot of the first beqz), and it reads `lhu $v1,8($s1)` through the saved copy. The compiler also emits sltiu/andi on the u16 compare where the target uses slti on the loaded halfword. The control-flow tree from the asm: v1<0x38 -> (v1<0x36 -> (0x1E: arg0==&D_80085598 ? 197A8 : 19434; v1<0x1F -> (0xA: 8001903C, 0xB: 19148, else default); 0x32/0x33: 191D8; else default) | 193F8); else 0x46: 19494; 0x47 check: 0x3B<=v1<0x3D: 19298, else default; 0xF2: 19648; default: v=func_80036E70(arg1), v!=0 ? 8001917C(v,arg0,arg1) : by arg1->8 (0x15/0x16/0x17 -> 19094/800190D0/8001910C) else 80036DAC(arg1). Next step (untested): take the draft's shape and force arg0 into $s0 by using it after the first compare (e.g. `if (arg0 == &D_80085598)` moved up), then check the slti vs sltiu on temp_v1.\nhand-written branch tree with gotos to the default block\n9525 (worse than saved 6935): arg0/arg1 saved registers swapped, sltiu for slti",
+  "by": "claude-haiku-126",
+  "created_at": 1797963390.3787572,
+  "score_before": 6935,
+  "score_after": 6935,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b189394dccf4abb44dff3ce4ab9e0b10857805fad71f91b21ec05ba9b9909ecf"
+ },
+ {
+  "function": "func_80018E30",
+  "text": "Profile probe: the attempt kept under another profile scores 5610 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), the saved C scores 6935 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109192.817834,
+  "score_before": 6935,
+  "score_after": 5610,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b189394dccf4abb44dff3ce4ab9e0b10857805fad71f91b21ec05ba9b9909ecf"
  }
 ]
