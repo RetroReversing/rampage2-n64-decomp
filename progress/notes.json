@@ -9871,15 +9871,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7ecbac9fd0fd6effd402ea1277abce7cf8fcd63daa83ebd4377cd7aa4a8203e8"
  },
  {
-  "function": "func_80013610",
-  "text": "Profile probe: this saved C scores 5053 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 5638 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797712863.046942,
-  "score_before": 5638,
-  "score_after": 5053,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fac6791d8da94dcbc969b5aa219abacae0c91f3eafb75cc1f77af8b3fd85d00f"
- },
- {
   "function": "func_8003E060",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 3610 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), the saved C scores 4583 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -16169,15 +16160,6 @@
   "score_before": 10228,
   "score_after": 3724,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7ecbac9fd0fd6effd402ea1277abce7cf8fcd63daa83ebd4377cd7aa4a8203e8"
- },
- {
-  "function": "func_80013610",
-  "text": "Profile probe: this saved C scores 5053 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (900 functions of this project were built with it), 5638 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797781965.1854742,
-  "score_before": 5638,
-  "score_after": 5053,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fac6791d8da94dcbc969b5aa219abacae0c91f3eafb75cc1f77af8b3fd85d00f"
  },
  {
   "function": "func_8002096C",
@@ -24876,15 +24858,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4db092cb5dfdb07257f493bab483a83f9aa74fee84de63a3307a3f6cc117942e"
  },
  {
-  "function": "func_80013610",
-  "text": "Profile probe: this saved C scores 5053 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1465 functions of this project were built with it), 5638 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797868903.25778,
-  "score_before": 5638,
-  "score_after": 5053,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fac6791d8da94dcbc969b5aa219abacae0c91f3eafb75cc1f77af8b3fd85d00f"
- },
- {
   "function": "func_800180A8",
   "text": "Profile probe: this saved C scores 8820 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 9910 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -29273,15 +29246,6 @@
   "score_before": 865,
   "score_after": 865,
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a10fd367007280e188ed609723efe86345dd8516828ca3080dded1a32dc62900"
- },
- {
-  "function": "func_80013610",
-  "text": "Not matched. Best 5040 at revision db40c3c73d6a61ac1896 (plain-C rewrite; keeps pp = &D_801731C0 and s1 = old P). Frame mismatch: target frame is 0x28 and saves s0..s3 + ra (s0 = arg1, s3 = arg0 via move, s2 = &D_801731C0, s1 = old P); mine is 0x30 and also spills s4 (the pp pointer lands in s4), so one callee-saved value too many. Asm facts: P->0x34 = q; a1 = (q.u16 0x10 - q.u16 0xA) - 5, a2 = (q.u16 0x12 - q.u16 8) - 5, negate a1 when P.u16 0x22 & 0x10; r->0x10 = P.u16 0x14 + a1; r->0x14 = P.u16 0x18 + a2; the null return restores P and returns 1; the 0x8000 test on func_8003F1F0's result picks a negated second call, then v = ((v>>5)<<15)+0x4000 negated when s2 < s3. try_local_repairs (spill_normalization, stack_padding) had no applicable variants. Next step (untested): drop pp and write the stores as D_801731C0 = ... with the old P value held in s1 only, so the function keeps 4 callee-saved values (arg0, arg1, old P, address) and frame 0x28.",
-  "by": "claude-haiku-126",
-  "created_at": 1797939405.018954,
-  "score_before": 5638,
-  "score_after": 5040,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fac6791d8da94dcbc969b5aa219abacae0c91f3eafb75cc1f77af8b3fd85d00f"
  },
  {
   "function": "func_800180A8",
@@ -35701,15 +35665,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:862c94a0911b5b952ed8a3cbad94c0acf15c0c61622c5cd1b230122e5e0bff18"
  },
  {
-  "function": "func_80013610",
-  "text": "Profile probe: the attempt kept under another profile scores 4083 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1538 functions of this project were built with it), the saved C scores 5040 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109183.9642591,
-  "score_before": 5040,
-  "score_after": 4083,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fac6791d8da94dcbc969b5aa219abacae0c91f3eafb75cc1f77af8b3fd85d00f"
- },
- {
   "function": "func_80009C20",
   "text": "Profile probe: the attempt kept under another profile scores 8133 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), the saved C scores 9582 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -37103,15 +37058,6 @@
   "score_before": 3060,
   "score_after": 2385,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4e6f01a3bf7d8ca0579f48b45dee331bbd0c3abec4dda7b103612a1f31ecb1ae"
- },
- {
-  "function": "func_80013610",
-  "text": "Profile probe: the attempt kept under another profile scores 4083 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1539 functions of this project were built with it), the saved C scores 5040 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798192838.123494,
-  "score_before": 5040,
-  "score_after": 4083,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fac6791d8da94dcbc969b5aa219abacae0c91f3eafb75cc1f77af8b3fd85d00f"
  },
  {
   "function": "func_800258BC",
@@ -39367,5 +39313,59 @@
   "score_before": 4886,
   "score_after": 955,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:713dc1a50041c274a852608cbd91f805b25c5fd06e2765e1212944f7f23efc1b"
+ },
+ {
+  "function": "func_80013610",
+  "text": "Profile probe: this saved C scores 5053 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 5638 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797712863.046942,
+  "score_before": 5638,
+  "score_after": 5053,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fac6791d8da94dcbc969b5aa219abacae0c91f3eafb75cc1f77af8b3fd85d00f"
+ },
+ {
+  "function": "func_80013610",
+  "text": "Profile probe: this saved C scores 5053 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (900 functions of this project were built with it), 5638 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797781965.1854742,
+  "score_before": 5638,
+  "score_after": 5053,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fac6791d8da94dcbc969b5aa219abacae0c91f3eafb75cc1f77af8b3fd85d00f"
+ },
+ {
+  "function": "func_80013610",
+  "text": "Profile probe: this saved C scores 5053 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1465 functions of this project were built with it), 5638 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797868903.25778,
+  "score_before": 5638,
+  "score_after": 5053,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fac6791d8da94dcbc969b5aa219abacae0c91f3eafb75cc1f77af8b3fd85d00f"
+ },
+ {
+  "function": "func_80013610",
+  "text": "Not matched. Best 5040 at revision db40c3c73d6a61ac1896 (plain-C rewrite; keeps pp = &D_801731C0 and s1 = old P). Frame mismatch: target frame is 0x28 and saves s0..s3 + ra (s0 = arg1, s3 = arg0 via move, s2 = &D_801731C0, s1 = old P); mine is 0x30 and also spills s4 (the pp pointer lands in s4), so one callee-saved value too many. Asm facts: P->0x34 = q; a1 = (q.u16 0x10 - q.u16 0xA) - 5, a2 = (q.u16 0x12 - q.u16 8) - 5, negate a1 when P.u16 0x22 & 0x10; r->0x10 = P.u16 0x14 + a1; r->0x14 = P.u16 0x18 + a2; the null return restores P and returns 1; the 0x8000 test on func_8003F1F0's result picks a negated second call, then v = ((v>>5)<<15)+0x4000 negated when s2 < s3. try_local_repairs (spill_normalization, stack_padding) had no applicable variants. Next step (untested): drop pp and write the stores as D_801731C0 = ... with the old P value held in s1 only, so the function keeps 4 callee-saved values (arg0, arg1, old P, address) and frame 0x28.",
+  "by": "claude-haiku-126",
+  "created_at": 1797939405.018954,
+  "score_before": 5638,
+  "score_after": 5040,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fac6791d8da94dcbc969b5aa219abacae0c91f3eafb75cc1f77af8b3fd85d00f"
+ },
+ {
+  "function": "func_80013610",
+  "text": "Profile probe: the attempt kept under another profile scores 4083 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1538 functions of this project were built with it), the saved C scores 5040 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109183.9642591,
+  "score_before": 5040,
+  "score_after": 4083,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fac6791d8da94dcbc969b5aa219abacae0c91f3eafb75cc1f77af8b3fd85d00f"
+ },
+ {
+  "function": "func_80013610",
+  "text": "Profile probe: the attempt kept under another profile scores 4083 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1539 functions of this project were built with it), the saved C scores 5040 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798192838.123494,
+  "score_before": 5040,
+  "score_after": 4083,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fac6791d8da94dcbc969b5aa219abacae0c91f3eafb75cc1f77af8b3fd85d00f"
  }
 ]
