@@ -1,3 +1,4 @@
+/* its saved C fitted to the target by autopilot */
 static __inline__ int __repair_inline(s32 a, s32 b) { return a < b; }
 typedef s32 M2C_UNK;
 void deleteMemCardFile(s32, void *);
@@ -68,6 +69,7 @@ block_12:
                     D_801698D2 = 0xB;
                     pfsGetFileStates(&D_801540E0, (s32) &D_8016A7A8, sp20, &sp60);
                     D_800D46E2 = func_8005B22C(&D_8016A7A8, sp20, sp60);
+
                     func_80000760();
                     D_8018CF88 = 0;
 block_31:
@@ -120,7 +122,9 @@ block_28:
         }
 block_30:
         {
-                    func_800550BC(0x6AC, 0x6AD, D_800D46E2);return 2;}
+                    func_800550BC(0x6AC, 0x6AD, D_800D46E2);
+return 2;
+}
     case 3:
         D_801698D2 = 0xB;
         func_800010CC("ARE YOU SURE?", 0x55, 0xC3, 1, 0x6AE, &D_80081220, 0, 0x414);
@@ -158,7 +162,8 @@ block_46:
         if (D_8012008E == 0) {
             func_8000163C(0x415, 0x6AC);
             func_8000163C(0x416, 0x6AD);
-        } else {
+        }
+ else {
             func_8000163C(0x415, 0x6AD);
             func_8000163C(0x416, 0x6AC);
         }
@@ -167,11 +172,7 @@ block_46:
         func_80059394();
         if (D_800D4E66 != 8) {
             var_v0 = 0xA;
-            if (D_800D5A28 == 5) {
-                func_80024E5C(0x400, -0x100);
-                var_a0_2 = 0x550;
-                goto block_28;
-            }
+
             return var_v0;
         }
         func_80024E5C(0x400, -0x100);

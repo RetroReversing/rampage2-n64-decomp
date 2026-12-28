@@ -1,3 +1,4 @@
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -134,6 +135,7 @@ void func_8001F378(void) {
     D_801553D4 = 0;
     M2C_FIELD(&D_80173EFC, u16 *, 2) = 0U;
     D_8016A604 += 1;
+func_8001FDE8();
     func_8001FDE8();
     func_8001FF94();
     if (D_80120166 != 0)
@@ -198,6 +200,7 @@ block_25:
 block_24:
                     func_8003BC08(temp_s0);
                     func_800216F0(temp_s0, var_s3 & 0xFFFF);
+*(s16 *) ((u8 *) temp_s0 + 0xc8) = 0;
                 }
                 func_8003E760(temp_s0);
                 func_8002017C(temp_s0);
@@ -210,7 +213,8 @@ block_24:
                     if ((temp_v0_2 != 0x37) & (temp_v0_2 != 0x26))
                     {
                         M2C_FIELD(temp_s0, s32 *, 0x40) = (s32) (M2C_FIELD(temp_s0, s32 *, 0x40) + 1);
-                    } else {
+                    }
+ else {
                         dead_count_0++;
                     }
                     func_800201C0(temp_s0);
@@ -243,7 +247,8 @@ block_33:
         if (((temp_v0_3 == 0x26) | (temp_v0_3 == 0x37)) != 0 && M2C_FIELD(temp_s0, u16 *, 0x1CC) != 4) {
             D_8015416C = 1;
             var_v0 = var_s3 - 1;
-        } else {
+        }
+ else {
             var_v0 = var_s3 - 1;
         }
         var_s3 = var_v0;
@@ -377,7 +382,7 @@ block_63:
                 goto block_78;
             }
 block_103:
-            D_800DE2F6 = 0x679;
+
             func_80050988(0);
             if (D_800D46C4 == 0x64)
             {

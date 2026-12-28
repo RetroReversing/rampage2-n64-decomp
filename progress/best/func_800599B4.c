@@ -1,3 +1,4 @@
+/* its saved C fitted to the target by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -76,6 +77,7 @@ void func_800599B4(void) {
         if ((D_80169720 << 0x10) < 0) {
             func_800246DC(0x400);
             D_800D4758 = 3;
+
             D_800D46E2 = func_80058724();
             D_800DE2F6 = D_800D4AAC;
             func_800010CC("DELETE GAMES", 0xC8, 0x20, 0, (s32) D_80173EE0, &D_80080F20, 0, 0x400);
@@ -89,7 +91,7 @@ void func_800599B4(void) {
         }
         func_80060AE0();
         temp_v0_2 = 0x3FFFFFFF;
-        temp_v0_2 &= D_80169710;
+        temp_v0_2 &= D_800D4720;
         D_800D4720 = temp_v0_2;
         D_80152588 = D_800D4720;
         if ((temp_v0_2 & 0x100401) && (D_801698D2 == 0)) {
@@ -151,19 +153,21 @@ block_24:
         D_80152588 = temp_v1_2;
         kc_ = 0;
         temp_v0_5 = D_80169710 & 0x3FFFFFFF;
-        D_800D4720 = temp_v0_5;
+
         if (((temp_v0_5 & 0x100401) && (D_801698D2 == kc_)) || ((D_800D4720 & 0x200802) && (D_801698D2 == 0))) {
             D_801698D2 = 0xB;
             D_8012008E = (u16) D_8012008E ^ 1;
             D_80120082 = (u16) ((s16) D_80120082 / 2);
             func_8004C79C(0x28);
-        } else if ((D_800D4720 & 0x01C0701C) && (D_801698D2 == 0)) {
+        }
+ else if ((D_800D4720 & 0x01C0701C) && (D_801698D2 == 0)) {
             if (D_8012008E == 0) {
                 D_800D4AAA = 0;
                 D_800D570A = 1;
                 D_800D5A28 = 2;
                 D_800D571C[*(&D_8011FFD2 + ((s16) D_8018CF88 * 2))] = 1;
-            } else {
+            }
+ else {
                 func_80024E5C(0x400, -0x100);
                 D_800D4E66 -= 2;
             }
@@ -173,7 +177,8 @@ block_24:
         if (D_8012008E == 0) {
             func_8000163C(0x415, (s16) D_800D4AAC);
             var_a1 = D_80155524;
-        } else {
+        }
+ else {
             func_8000163C(0x415, D_80155524);
             var_a1 = (s16) D_800D4AAC;
         }

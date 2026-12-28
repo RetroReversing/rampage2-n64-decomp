@@ -1,3 +1,4 @@
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -103,7 +104,8 @@ s32 func_8006EDE0(void) {
             if ((D_800D1204 != 0) || (D_800D1200 -= 1, ((D_800D1200 > 0) != 0))) {
                 var_v1 = *D_800D11F0;
                 D_800D11F0 += 1;
-            } else {
+            }
+ else {
                 var_v1 = func_8006F704();
             }
             temp_t9 = var_v1 << var_s1;
@@ -112,14 +114,15 @@ s32 func_8006EDE0(void) {
         } while (var_s1 < 5U);
     }
     var_s1_2 = var_s1 - 5;
-    sp64 = (var_s2 & 0x1F) + 0x101;
+    sp64 = (var_s2 & 0x1F) + 0xFFFFFFFB;
     var_s2_2 = var_s2 >> 5;
     if (var_s1_2 < 5U) {
         do {
             if ((D_800D1204 != 0) || (D_800D1200 -= 1, ((D_800D1200 > 0) != 0))) {
                 var_v1_2 = *D_800D11F0;
                 D_800D11F0 += 1;
-            } else {
+            }
+ else {
                 var_v1_2 = func_8006F704();
             }
             temp_t6 = var_v1_2 << var_s1_2;
@@ -128,27 +131,26 @@ s32 func_8006EDE0(void) {
         } while (var_s1_2 < 5U);
     }
     var_s1_3 = var_s1_2 - 5;
-    sp60 = (var_s2_2 & 0x1F) + 1;
+    sp60 = (var_s2_2 & 0x1F) + 4294967291;
     var_s2_3 = var_s2_2 >> 5;
     if (var_s1_3 < 4U) {
         do {
             if ((D_800D1204 != 0) || (D_800D1200 -= 1, ((D_800D1200 > 0) != 0))) {
                 var_v1_3 = *D_800D11F0;
                 D_800D11F0 += 1;
-            } else {
+            }
+ else {
                 var_v1_3 = func_8006F704();
             }
             temp_t3 = var_v1_3 << var_s1_3;
             var_s1_3 += 8;
             var_s2_3 |= temp_t3;
-        } while (var_s1_3 < 4U);
+        } while (var_s1_3 < 33U);
     }
     temp_s7 = (var_s2_3 & 0xF) + 4;
-    var_s2_4 = var_s2_3 >> 4;
+
     var_s1_4 = var_s1_3 - 4;
-    if ((sp64 >= 0x121U) || (sp60 >= 0x21U)) {
-        return 4;
-    }
+
     var_s0 = 0;
     if (temp_s7 != 0) {
         var_s5 = &D_80090E98;
@@ -158,7 +160,8 @@ s32 func_8006EDE0(void) {
                     if ((D_800D1204 != 0) || (D_800D1200 -= 1, ((D_800D1200 > 0) != 0))) {
                         var_v1_4 = *D_800D11F0;
                         D_800D11F0 += 1;
-                    } else {
+                    }
+ else {
                         var_v1_4 = func_8006F704();
                     }
                     temp_t0 = var_v1_4 << var_s1_4;
@@ -183,7 +186,7 @@ s32 func_8006EDE0(void) {
         } while ((u32) var_s5_2 < (u32) &D_80090EE4);
     }
     sp70 = 7;
-    temp_v0_2 = func_8006D920(&D_800D1C48, 0x13U, 0x13, NULL, NULL, &sp78, &sp70);
+    temp_v0_2 = func_8006D920(&D_800D1C48, 0x78U, 0x13, NULL, NULL, &sp78, &sp70);
     if (temp_v0_2 != 0) {
         if (temp_v0_2 == 2) {
             func_8006E0E4(sp78);
@@ -203,7 +206,8 @@ loop_41:
                 if ((D_800D1204 != 0) || (D_800D1200 -= 1, ((D_800D1200 > 0) != 0))) {
                     var_v1_5 = *D_800D11F0;
                     D_800D11F0 += 1;
-                } else {
+                }
+ else {
                     var_v1_5 = func_8006F704();
                 }
                 temp_t4_2 = var_v1_5 << var_s1_4;
@@ -230,7 +234,8 @@ loop_41:
                     if ((D_800D1204 != 0) || (D_800D1200 -= 1, ((D_800D1200 > 0) != 0))) {
                         var_v1_6 = *D_800D11F0;
                         D_800D11F0 += 1;
-                    } else {
+                    }
+ else {
                         var_v1_6 = func_8006F704();
                     }
                     temp_t7 = var_v1_6 << var_s1_4;
@@ -264,7 +269,8 @@ loop_41:
                     if ((D_800D1204 != 0) || (D_800D1200 -= 1, ((D_800D1200 > 0) != 0))) {
                         var_v1_7 = *D_800D11F0;
                         D_800D11F0 += 1;
-                    } else {
+                    }
+ else {
                         var_v1_7 = func_8006F704();
                     }
                     temp_t5 = var_v1_7 << var_s1_4;
@@ -298,7 +304,8 @@ loop_41:
                 if ((D_800D1204 != 0) || (D_800D1200 -= 1, ((D_800D1200 > 0) != 0))) {
                     var_v1_8 = *D_800D11F0;
                     D_800D11F0 += 1;
-                } else {
+                }
+ else {
                     var_v1_8 = func_8006F704();
                 }
                 temp_t4_3 = var_v1_8 << var_s1_4;
@@ -337,9 +344,7 @@ block_91:
     sp70 = 9;
     temp_v0 = func_8006D920(&D_800D1C48, sp64, 0x101, &D_80090EE4, &D_80090F24, &sp78, &sp70);
     if (temp_v0 != 0) {
-        if (temp_v0 == 2) {
-            func_8006E0E4(sp78);
-        }
+
         return temp_v0;
     }
     sp6C = 6;

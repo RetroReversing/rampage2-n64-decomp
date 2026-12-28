@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -119,7 +120,7 @@ void func_8002F800(void) {
 
         var_a3 += 4;
     }
- if (var_a2 != (&D_80093BA8 + 0x30)) {
+ if (var_a2 == (&D_80093BA8 + 0x30)) {
  goto loop_0;
  }
     (((Rec_func_8002F800_var_a3 *) var_a3)->m0) = (s32) (((Rec_func_8002F800_var_a2 *) var_a2)->m0);
@@ -143,6 +144,7 @@ void func_8002F800(void) {
     func_80024AB0();
     func_8004C760();
     D_800813F0 = 0;
+func_8005E844();
     func_8005E844();
     func_8003C8C0();
     func_8003055C();

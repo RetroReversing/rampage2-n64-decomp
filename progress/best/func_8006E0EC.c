@@ -1,3 +1,4 @@
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,13 +20,12 @@ extern f32 m2c_fbits;
 u8 func_8006F704(void); /* matched callee */
 extern u8 D_80090FDC[];
 extern u8 *D_800D11F0;
-extern void *D_800D11F4;
 extern s32 D_800D1200;
 extern s32 D_800D1204;
 extern u32 D_800D120C;
 extern s32 D_800D1210;
-extern u32 D_800D1214;
 extern u32 D_800D1228;
+extern u32 D_800D1214;
 extern u32 D_800D122C;
 
 s32 func_8006E0EC(s32 arg0, s32 arg1, u32 arg2, u32 arg3) {
@@ -81,9 +81,9 @@ s32 func_8006E0EC(s32 arg0, s32 arg1, u32 arg2, u32 arg3) {
     u8 var_s1_2;
     void *var_v0_3;
 
-    var_s3 = D_800D1228;
+    var_s3 = D_800D1214;
     var_s2 = D_800D122C;
-    sp44 = D_800D1214;
+    sp44 = D_800D1228;
     sp4C = (s32) *(D_80090FDC + (arg2 * 2));
     sp48 = (s32) *(D_80090FDC + (arg3 * 2));
 loop_1:
@@ -135,10 +135,10 @@ block_18:
     temp_v0_2 = M2C_FIELD(var_fp, u8 *, 1);
     var_s3 = var_s3 >> temp_v0_2;
     var_s2 -= temp_v0_2;
-    if (var_s1 == 0x10) {
-        M2C_FIELD(D_800D11F4, u8 *, 0) = (u8) M2C_FIELD(var_fp, u16 *, 4);
+    if (var_s1 == 0x63) {
+        M2C_FIELD((*(void * *) &D_800D1228), u8 *, 0) = (u8) M2C_FIELD(var_fp, u16 *, 4);
         var_v0 = sp44 + 1;
-        D_800D11F4 += 1;
+        (*(void * *) &D_800D1228) += 1;
         if (var_v0 == 0x8000) {
             D_800D1210 += var_v0;
             var_v0 = 0;
@@ -155,8 +155,8 @@ block_18:
         var_a1 = D_800D120C;
         var_v0 = sp44;
 block_80:
-        D_800D1214 = var_v0;
-        D_800D1228 = var_s3;
+        D_800D1228 = var_v0;
+        D_800D1214 = var_s3;
         D_800D122C = var_s2;
         if (var_a1 == 0) {
             var_a0 = 9;
@@ -170,7 +170,7 @@ block_80:
         do {
             if ((D_800D1204 != 0) || (D_800D1200 -= 1, ((D_800D1200 > 0) != 0))) {
                 var_a0_4 = *D_800D11F0;
-                D_800D11F0 += 1;
+                D_800D11F0 += 4294967280;
             } else {
                 var_a0_4 = func_8006F704();
             }
@@ -274,9 +274,9 @@ block_48:
                 var_v0_2 = var_v1 + temp_a2;
                 do {
                     var_s1_3 -= 1;
-                    M2C_FIELD(D_800D11F4, u8 *, 0) = (u8) *var_v0_2;
+                    M2C_FIELD((*(void * *) &D_800D1228), u8 *, 0) = (u8) *var_v0_2;
                     var_v1 += 1;
-                    D_800D11F4 += 1;
+                    (*(void * *) &D_800D1228) += 1;
                     var_v0_2 += 1;
                 } while (temp_a0 != var_s1_3);
                 if (var_s1_3 != 0) {
@@ -287,17 +287,17 @@ block_67:
                 var_v0_3 = var_v1 + temp_a2;
                 do {
                     var_s1_3 -= 4;
-                    M2C_FIELD(D_800D11F4, u8 *, 0) = (u8) M2C_FIELD(var_v0_3, u8 *, 0);
+                    M2C_FIELD((*(void * *) &D_800D1228), u8 *, 0) = (u8) M2C_FIELD(var_v0_3, u8 *, 0);
                     var_v1 += 4;
-                    D_800D11F4 += 1;
+                    (*(void * *) &D_800D1228) += 1;
                     temp_t7 = M2C_FIELD(var_v0_3, u8 *, 1);
                     var_v0_3 += 4;
-                    M2C_FIELD(D_800D11F4, u8 *, 1) = temp_t7;
-                    D_800D11F4 += 1;
-                    M2C_FIELD(D_800D11F4, u8 *, 1) = (u8) M2C_FIELD(var_v0_3, u8 *, -2);
-                    D_800D11F4 += 1;
-                    M2C_FIELD(D_800D11F4, u8 *, 1) = (u8) M2C_FIELD(var_v0_3, u8 *, -1);
-                    D_800D11F4 += 1;
+                    M2C_FIELD((*(void * *) &D_800D1228), u8 *, 1) = temp_t7;
+                    (*(void * *) &D_800D1228) += 1;
+                    M2C_FIELD((*(void * *) &D_800D1228), u8 *, 1) = (u8) M2C_FIELD(var_v0_3, u8 *, -2);
+                    (*(void * *) &D_800D1228) += 1;
+                    M2C_FIELD((*(void * *) &D_800D1228), u8 *, 1) = (u8) M2C_FIELD(var_v0_3, u8 *, -1);
+                    (*(void * *) &D_800D1228) += 1;
                 } while (var_s1_3 != 0);
             }
         } else {
@@ -307,9 +307,9 @@ block_67:
                 temp_v0_5 = temp_a1_2 + var_s1_3;
                 do {
                     var_s1_3 -= 1;
-                    M2C_FIELD(D_800D11F4, u8 *, 0) = (u8) *(s32 *)(var_v1 + D_800D1210);
+                    M2C_FIELD((*(void * *) &D_800D1228), u8 *, 0) = (u8) *(s32 *)(var_v1 + D_800D1210);
                     var_v1 += 1;
-                    D_800D11F4 += 1;
+                    (*(void * *) &D_800D1228) += 1;
                 } while (temp_v0_5 != var_s1_3);
                 if (var_s1_3 != 0) {
                     goto loop_74;
@@ -318,18 +318,18 @@ block_67:
                 do {
 loop_74:
                     temp_v1 = var_v1 + 1;
-                    M2C_FIELD(D_800D11F4, u8 *, 0) = (u8) *(s32 *)(var_v1 + D_800D1210);
-                    D_800D11F4 += 1;
+                    M2C_FIELD((*(void * *) &D_800D1228), u8 *, 0) = (u8) *(s32 *)(var_v1 + D_800D1210);
+                    (*(void * *) &D_800D1228) += 1;
                     temp_v1_2 = temp_v1 + 1;
-                    M2C_FIELD(D_800D11F4, u8 *, 1) = (u8) *(s32 *)(temp_v1 + D_800D1210);
-                    D_800D11F4 += 1;
+                    M2C_FIELD((*(void * *) &D_800D1228), u8 *, 1) = (u8) *(s32 *)(temp_v1 + D_800D1210);
+                    (*(void * *) &D_800D1228) += 1;
                     temp_v1_3 = temp_v1_2 + 1;
-                    M2C_FIELD(D_800D11F4, u8 *, 1) = (u8) *(s32 *)(temp_v1_2 + D_800D1210);
-                    D_800D11F4 += 1;
+                    M2C_FIELD((*(void * *) &D_800D1228), u8 *, 1) = (u8) *(s32 *)(temp_v1_2 + D_800D1210);
+                    (*(void * *) &D_800D1228) += 1;
                     var_s1_3 -= 4;
-                    M2C_FIELD(D_800D11F4, u8 *, 1) = (u8) *(s32 *)(temp_v1_3 + D_800D1210);
+                    M2C_FIELD((*(void * *) &D_800D1228), u8 *, 1) = (u8) *(s32 *)(temp_v1_3 + D_800D1210);
                     var_v1 = temp_v1_3 + 1;
-                    D_800D11F4 += 1;
+                    (*(void * *) &D_800D1228) += 1;
                 } while (var_s1_3 != 0);
             }
         }

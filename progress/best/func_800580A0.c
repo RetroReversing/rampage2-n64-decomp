@@ -1,3 +1,4 @@
+/* its saved C fitted to the target by autopilot */
 s32 func_800010CC();
 s32 func_800028FC();
 s32 func_800246DC();
@@ -21,7 +22,7 @@ extern s16 D_800D570A;
 extern char D_800D5718[];
 extern s16 D_800D5A28;
 extern u16 D_800DE2F8;
-extern u16 D_8011FFD2[];
+extern s16 D_8011FFD2[];
 extern u16 D_80120082;
 extern void *D_80120130;
 extern s16 D_80155524;
@@ -63,6 +64,7 @@ void func_800580A0(void) {
         if (var_v1 == 1) {
             D_80169720 = 0x96;
             D_80173242 = 1;
+func_80058DD8();
             func_80058DD8();
             return;
         }
@@ -72,12 +74,14 @@ void func_800580A0(void) {
             func_800010CC("CHECK THE CONNECTION OF THE", 0xC8, 0x5A, 1, (s32) D_80155524, D_80080F20, 0, 0x400);
             func_800010CC("CONTROLLER PAK IN", 0xC8, 0x78, 1, (s32) D_80155524, D_80080F20, 0, 0x400);
             func_800010CC("CONTROLLER 1", 0xC8, 0x96, 1, (s32) D_80155524, D_80080F20, 0, 0x400);
-        } else if (var_v1 == 6) {
+        }
+ else if (var_v1 == 6) {
             D_80173242 = 1;
             D_80169720 = 0x96;
             func_800010CC("THE DATA RETRIEVED", 0xC8, 0x5A, 1, (s32) D_80155524, D_80080F20, 0, 0x400);
             func_800010CC("HAS BEEN CORRUPTED", 0xC8, 0x78, 1, (s32) D_80155524, D_80080F20, 0, 0x400);
-        } else {
+        }
+ else {
             if (var_v1 == 7) {
                 D_80173242 = 0xF;
                 D_80169720 = 0x96;
@@ -105,6 +109,7 @@ block_38:
         }
         D_80173242 = 0xC;
         func_8005D8DC(ctx);
+func_8005D8DC();
         return;
     case 2:
         temp_v0 = (u16) D_80169720 << 0x10;
@@ -152,7 +157,9 @@ block_34:
         if ((D_800D4720 & 0x01004010) && (D_801698D2 == 0)) {
             if ((s16) D_8018CF88 == (s16) D_800D46E2) {
                 {
-            func_80054970(ctx);return;}
+            func_80054970(ctx);
+return;
+}
             }
             D_8016A638 = 0x1E;
             D_80169838 = 1;

@@ -43,17 +43,17 @@ The game's own code for sound and music, and why each function is listed. A reas
 | `0x8005D158` | [func\_8005D158](../src/main_047BE8/func_8005D158.c "[[func_8005D158]]") |  | Calls alHeapDBAlloc, alHeapInit | Not matched yet |
 | `0x8006190C` | [func\_8006190C](../src/main_047BE8/func_8006190C.c "[[func_8006190C]]") |  | Calls osAiSetFrequency | Not matched yet |
 | `0x80061B00` | `func_80061B00` |  | Calls alHeapDBAlloc, alInit, alLink | Not matched yet |
-| `0x800620C8` | `func_800620C8` |  | Calls alAudioFrame | Not matched yet |
+| `0x800620C8` | [func\_800620C8](../progress/src/func_800620C8.c "[[func_800620C8]]") |  | Calls alAudioFrame | Not matched yet |
 | `0x80062278` | [func\_80062278](../src/main_047BE8/func_80062278.c "[[func_80062278]]") |  | Calls alLink, alUnlink | Not matched yet |
 | `0x80062480` | [func\_80062480](../src/main_047BE8/func_80062480.c "[[func_80062480]]") |  | Calls alLink, alUnlink | Not matched yet |
 | `0x800625D0` | [func\_800625D0](../src/main_047BE8/func_800625D0.c "[[func_800625D0]]") |  | Calls alClose | Matched C |
 | `0x80062600` | [func\_80062600](../src/main_047BE8/func_80062600.c "[[func_80062600]]") |  | Calls alSynAddPlayer | Matched C |
 | `0x8006418C` | [AudioHeap\_ApplySampleBankCache](../src/main_047BE8/AudioHeap_ApplySampleBankCache.c "[[AudioHeap_ApplySampleBankCache]]") |  | Its name | Matched C |
-| `0x8006AF64` | `func_8006AF64` |  | Calls alSynAllocVoice, alSynStartVoiceParams | Not matched yet |
-| `0x8006B924` | `func_8006B924` |  | Calls alSynSetPitch | Not matched yet |
-| `0x8006BBD8` | `func_8006BBD8` |  | Calls alSynSetVol | Not matched yet |
+| `0x8006AF64` | [func\_8006AF64](../progress/src/func_8006AF64.c "[[func_8006AF64]]") |  | Calls alSynAllocVoice, alSynStartVoiceParams | Not matched yet |
+| `0x8006B924` | [func\_8006B924](../progress/src/func_8006B924.c "[[func_8006B924]]") |  | Calls alSynSetPitch | Not matched yet |
+| `0x8006BBD8` | [func\_8006BBD8](../progress/src/func_8006BBD8.c "[[func_8006BBD8]]") |  | Calls alSynSetVol | Not matched yet |
 | `0x8006BDFC` | [func\_8006BDFC](../src/main_047BE8/func_8006BDFC.c "[[func_8006BDFC]]") |  | Calls alSynSetPan | Not matched yet |
-| `0x8006C0D8` | `func_8006C0D8` |  | Calls alSynSetPan | Not matched yet |
+| `0x8006C0D8` | [func\_8006C0D8](../progress/src/func_8006C0D8.c "[[func_8006C0D8]]") |  | Calls alSynSetPan | Not matched yet |
 | `0x8006C2E4` | [func\_8006C2E4](../progress/src/func_8006C2E4.c "[[func_8006C2E4]]") |  | Calls alSynFreeVoice, alSynStopVoice | Not matched yet |
 | `0x8006C3F8` | [func\_8006C3F8](../src/main_047BE8/func_8006C3F8.c "[[func_8006C3F8]]") |  | Calls alSynSetVol | Not matched yet |
 | `0x8006C4BC` | [func\_8006C4BC](../src/main_047BE8/func_8006C4BC.c "[[func_8006C4BC]]") |  | Calls alSynSetVol | Not matched yet |

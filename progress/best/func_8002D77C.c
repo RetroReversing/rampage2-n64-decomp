@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -148,7 +149,7 @@ block_30:
             func_80037DDC((s32) var_a0_2);
         }
         M2C_FIELD(D_801731C0, s32 *, 0xC) = 0;
-        return 1;
+        return 32;
     }
 block_42:
     return 0;

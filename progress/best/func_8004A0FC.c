@@ -1,3 +1,4 @@
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -44,7 +45,7 @@ s32 func_8004C79C();
 extern s16 D_800813E6;
 extern s16 D_8008B730;
 extern char D_800AD48C[];
-extern char D_800AD540[];
+extern char D_800B4328[];
 extern char D_800B0BE0[];
 extern char D_800B4218[];
 extern char D_800B4270[];
@@ -246,7 +247,9 @@ block_45:
                 func_80009474(arg0);
                 func_800296B4(arg0);
                 func_8003E500(arg0);
-                /*__repair_loop_weight*/do { var_s2 = 1; } while (0);
+                /*__repair_loop_weight*/do {
+
+ } while (0);
                 if ((func_80044D2C(arg0, &sp18) & 0xFFFF) == 1) {
                     func_8004C79C(0x66);
                     func_8002614C(arg0);
@@ -259,19 +262,25 @@ block_45:
                     temp_s0 = (-((u16) (((Rec_func_8004A0FC_sp18 *) sp18)->m8) >= 0x1EU) & 0xF5) | 0xF0;
                     func_8003BB8C(0x30000, arg0);
                     (((Rec_func_8004A0FC_sp18 *) sp18)->m8) = temp_s0;
-                    do { var_s2 = 1; } while (0);
+                    do {
+ var_s2 = 1;
+ } while (0);
                 }
                 do {
                     if ((var_s2 != (*(((((Rec_func_8004A0FC_arg0 *) arg0)->m0) * 4) + D_8018EFCC))) && ((*(((((Rec_func_8004A0FC_arg0 *) arg0)->m0) * 4) + D_8018EFCC)) != 0) && (temp_s0_2 = (func_8001F310(var_s2) * 0x21C) + D_80153F94, ((func_8003B5B4(arg0, temp_s0_2) & 0xFFFF) != 0))) {
                         if ((((Rec_func_8004A0FC_temp_s0_2 *) temp_s0_2)->m5A) == sentinel_const0) {
                             func_80045060((((Rec_func_8004A0FC_temp_s0_2 *) temp_s0_2)->m68), arg0, temp_s0_2);
-                            do { var_s2 += 1; } while (0);
-                        } else {
+                            do {
+ var_s2 += 1;
+ } while (0);
+                        }
+ else {
                             if ((((Rec_func_8004A0FC_D_801731C0 *) D_801731C0)->m22) & 0x10) {
                                 temp_v0_4 = (((Rec_func_8004A0FC_temp_s0_2 *) temp_s0_2)->m68);
                                 (((Rec_func_8004A0FC_temp_v0_4 *) temp_v0_4)->m22) &= 0xFFEF;
                                 (((Rec_func_8004A0FC_temp_s0_2 *) temp_s0_2)->m168) = 3;
-                            } else {
+                            }
+ else {
                                 temp_v0_5 = (((Rec_func_8004A0FC_temp_s0_2 *) temp_s0_2)->m68);
                                 (((Rec_func_8004A0FC_temp_v0_5 *) temp_v0_5)->m22) |= 0x10;
                                 (((Rec_func_8004A0FC_temp_s0_2 *) temp_s0_2)->m168) = 7;
@@ -284,7 +293,8 @@ block_45:
                             func_800453C0((((Rec_func_8004A0FC_temp_s0_2 *) temp_s0_2)->m68), arg0, temp_s0_2);
                             goto block_25;
                         }
-                    } else {
+                    }
+ else {
 block_25:
                         var_s2 += 1;
                     }
@@ -303,7 +313,8 @@ do {
                                     (((Rec_func_8004A0FC_arg0 *) arg0)->m188) = 0U;
                                     func_8004AD44(arg0, 1, 0x78, temp_a3);
                                     var_v0_3 = var_s0 + 1;
-                                } else {
+                                }
+ else {
                                     func_8000CD10(arg0, temp_a3);
                                     var_v0_3 = var_s0 + 1;
                                 }
@@ -334,17 +345,24 @@ do {
                 func_8003AD80(arg0);
                 var_a0 = D_800B79D8;
                 {
-                func_800434E8(var_a0, arg0);return;}
+                func_800434E8(var_a0, arg0);
+return;
+}
             }
             temp_v0_9 = (((Rec_func_8004A0FC_arg0 *) arg0)->m124) - 1;
             (((Rec_func_8004A0FC_arg0 *) arg0)->m124) = temp_v0_9;
             if (temp_v0_9 & 0xFFFF) {
-                do { var_s2_2 = 1; } while (0);
+*(s16 *) ((u8 *) arg0 + 0x5a) = 0;
+                do {
+ var_s2_2 = 1;
+ } while (0);
                 if ((func_80048DE0(arg0) << 0x10) != 0) {
                     func_8003AD80(arg0);
                     func_800434E8(D_800B7A10, arg0);
                     (((Rec_func_8004A0FC_arg0 *) arg0)->m10) = 0;
-                    do { var_s2_2 = 1; } while (0);
+                    do {
+ var_s2_2 = 1;
+ } while (0);
                 }
                 do {
                     if ((var_s2_2 != (*(((((Rec_func_8004A0FC_arg0 *) arg0)->m0) * 4) + D_8018EFCC))) && ((*(((((Rec_func_8004A0FC_arg0 *) arg0)->m0) * 4) + D_8018EFCC)) != 0)) {
@@ -354,7 +372,8 @@ do {
                                 temp_v0_11 = (((Rec_func_8004A0FC_temp_s0_3 *) temp_s0_3)->m68);
                                 (((Rec_func_8004A0FC_temp_v0_11 *) temp_v0_11)->m22) &= 0xFFEF;
                                 (((Rec_func_8004A0FC_temp_s0_3 *) temp_s0_3)->m168) = 3;
-                            } else {
+                            }
+ else {
                                 temp_v0_12 = (((Rec_func_8004A0FC_temp_s0_3 *) temp_s0_3)->m68);
                                 (((Rec_func_8004A0FC_temp_v0_12 *) temp_v0_12)->m22) |= 0x10;
                                 (((Rec_func_8004A0FC_temp_s0_3 *) temp_s0_3)->m168) = 7;
@@ -370,12 +389,17 @@ do {
                             func_800453C0((((Rec_func_8004A0FC_temp_s0_3 *) temp_s0_3)->m68), arg0, temp_s0_3);
                         }
                     }
-                    do { var_s2_2 += 1; } while (0);
+                    do {
+ var_s2_2 += 1;
+ } while (0);
                 } while (var_s2_2 < 4);
-            } else {
-                { (((Rec_func_8004A0FC_arg0 *) arg0)->m5A) = 0;
+            }
+ else {
+                {
+ (((Rec_func_8004A0FC_arg0 *) arg0)->m5A) = 0;
             (((Rec_func_8004A0FC_arg0 *) arg0)->m10) = 0;
-            return; }
+            return;
+ }
             }
         }
         break;
@@ -388,9 +412,11 @@ do {
         (((Rec_func_8004A0FC_arg0 *) arg0)->m124) = temp_v0_13;
         if (!(temp_v0_13 & 0xFFFF)) {
             if (((((Rec_func_8004A0FC_arg0 *) arg0)->m1B0) == 3) || (M2C_FIELD((((Rec_func_8004A0FC_arg0 *) arg0)->m68), s16 *, 0x18) == 0xE1)) {
-                { (((Rec_func_8004A0FC_arg0 *) arg0)->m5A) = 0;
+                {
+ (((Rec_func_8004A0FC_arg0 *) arg0)->m5A) = 0;
             (((Rec_func_8004A0FC_arg0 *) arg0)->m10) = 0;
-            return; }
+            return;
+ }
             }
             (((Rec_func_8004A0FC_arg0 *) arg0)->m124) = 1U;
             return;
@@ -411,14 +437,17 @@ do {
                 temp_a1 = (((Rec_func_8004A0FC_arg0 *) arg0)->mCC);
                 if (((temp_a1 == 3) && ((temp_a0 & 0xFFFF) == 2)) || ((temp_a1 == 7) && ((temp_a0 & 0xFFFF) == 1))) {
                     var_a0_3 = D_800B42D0;
-                } else {
+                }
+ else {
                     var_a0_3 = D_800B4270;
                 }
-            } else {
+            }
+ else {
                 temp_v0_14 = (((Rec_func_8004A0FC_arg0 *) arg0)->m5C);
                 if ((((temp_v0_14 == 2) | (temp_v0_14 == 0x19)) != 0) && (M2C_FIELD((((Rec_func_8004A0FC_arg0 *) arg0)->m68), s16 *, 0x18) < 0xE1) && (temp_a0 == 0)) {
                     var_a0_3 = D_800B4328;
-                } else {
+                }
+ else {
                     var_a0_3 = D_800B4218;
                 }
             }
@@ -427,11 +456,13 @@ block_116:
         }
         break;
     case 6:
-        var_a0_4 = D_800AD540;
+        var_a0_4 = D_800B4328;
         if ((u32) ((((Rec_func_8004A0FC_arg0 *) arg0)->m1B0) - 1) < 2U) {
             var_a0_4 = D_800AD48C;
         }
-        do { func_800434A0(var_a0_4, arg0); } while (0);
+        do {
+ func_800434A0(var_a0_4, arg0);
+ } while (0);
         (((Rec_func_8004A0FC_arg0 *) arg0)->m10) = 0;
         if ((u16) (((Rec_func_8004A0FC_arg0 *) arg0)->m188) < 5U) {
             func_80048C18(arg0, 5, 4);
@@ -450,7 +481,8 @@ block_116:
                     if ((((Rec_func_8004A0FC_temp_a3_2 *) temp_a3_2)->m58) == 0) {
                         func_8004AD44(arg0, 1, 0x78, temp_a3_2);
                         var_v0_6 = var_s0_2 + 1;
-                    } else {
+                    }
+ else {
                         func_8000CD10(arg0, temp_a3_2);
                         var_v0_6 = var_s0_2 + 1;
                     }
@@ -459,7 +491,9 @@ block_116:
                 var_v0_5 = var_s0_2 << 0x10;
             } while (var_v0_6 < 0xD);
         }
-        do { var_s0_2 = 1; } while (0);
+        do {
+ var_s0_2 = 1;
+ } while (0);
         do {
             if ((var_s0_2 != (*(((((Rec_func_8004A0FC_arg0 *) arg0)->m0) * 4) + D_8018EFCC))) && ((*(((((Rec_func_8004A0FC_arg0 *) arg0)->m0) * 4) + D_8018EFCC)) != 0)) {
                 temp_s0_4 = (func_8001F310(var_s0_2) * 0x21C) + D_80153F94;
@@ -467,22 +501,29 @@ block_116:
                 if (((temp_a0_2 != 0x64) & (temp_a0_2 != sentinel_const0)) && ((((Rec_func_8004A0FC_temp_s0_4 *) temp_s0_4)->mDC) != 0)) {
                     if ((u32) ((((Rec_func_8004A0FC_temp_s0_4 *) temp_s0_4)->m1B0) - 1) < 2U) {
                         (((Rec_func_8004A0FC_temp_s0_4 *) temp_s0_4)->m5A) = 0xFU;
-                    } else if (temp_a0_2 == 2) {
+                    }
+ else if (temp_a0_2 == 2) {
                         (((Rec_func_8004A0FC_temp_s0_4 *) temp_s0_4)->m5A) = 0xFU;
-                    } else if (temp_a0_2 < 2U) {
+                    }
+ else if (temp_a0_2 < 2U) {
                         (((Rec_func_8004A0FC_temp_s0_4 *) temp_s0_4)->m5A) = 0x64U;
-                    } else if (temp_a0_2 == 0xC) {
+                    }
+ else if (temp_a0_2 == 0xC) {
                         (((Rec_func_8004A0FC_temp_s0_4 *) temp_s0_4)->m5A) = 0x64U;
                     }
                 }
             }
-            do { var_s0_2 += 1; } while (0);
+            do {
+ var_s0_2 += 1;
+ } while (0);
         } while (var_s0_2 < 4);
         break;
     case 7:
         (((Rec_func_8004A0FC_arg0 *) arg0)->m10) = 0;
         var_a0_3 = D_800C1CF0;
         {
-            func_800434A0(var_a0_3, arg0);break;}
+            func_800434A0(var_a0_3, arg0);
+break;
+}
     }
 }

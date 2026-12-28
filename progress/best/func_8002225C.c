@@ -1,3 +1,4 @@
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -87,7 +88,7 @@ void func_8002225C(void) {
     var_a1 = &D_8016A790;
     var_v1 = 0;
     temp_s4 = D_80173294 - 0x18F;
-    temp_fp = temp_s4;
+
     temp_s5 = D_80173294 + 1;
     sp16 = temp_s5;
     do {
@@ -111,7 +112,8 @@ void func_8002225C(void) {
             var_s2 = temp_s0;
             if ((((temp_v1 == 0x37) | (temp_v1 == 0x26)) != 0) || (M2C_FIELD(temp_a0_3, u16 *, 0x1C8) != 0) || !(M2C_FIELD(temp_a0_3, u16 *, 0x58) & 1)) {
                 D_8016A798 = var_s2;
-            } else {
+            }
+ else {
                 temp_a0_4 = M2C_FIELD(M2C_FIELD(temp_a0_3, s32 **, 0x68), s16 *, 0x14);
                 var_s1 = temp_a0_4;
                 if (((s16) temp_s3 >= temp_fp) & (temp_a0_4 < temp_fp)) {
@@ -125,7 +127,8 @@ void func_8002225C(void) {
                 var_s2 = temp_s0;
                 if ((var_s1_2 - temp_s0) >= 0) {
                     var_v0 = var_s1_2 - temp_s0;
-                } else {
+                }
+ else {
                     var_v0 = temp_s0 - var_s1_2;
                 }
                 D_8016A790 = var_v0;
@@ -134,7 +137,8 @@ void func_8002225C(void) {
             temp_v0_2 = M2C_FIELD(temp_a0_5, u16 *, 0x5A);
             if ((((temp_v0_2 == 0x37) | (temp_v0_2 == 0x26)) != 0) || (M2C_FIELD(temp_a0_5, u16 *, 0x1C8) != 0) || !(M2C_FIELD(temp_a0_5, u16 *, 0x58) & 1)) {
                 D_8016A79A = var_s2;
-            } else {
+            }
+ else {
                 temp_a0_6 = M2C_FIELD(M2C_FIELD(temp_a0_5, s32 **, 0x68), s16 *, 0x14);
                 var_s1_3 = temp_a0_6;
                 if (((s16) temp_s3 >= temp_fp) & (temp_a0_6 < temp_fp)) {
@@ -145,7 +149,12 @@ void func_8002225C(void) {
                 D_8016A79A = func_8002220C(var_s1_4, var_s2);
                 var_s2 = abs(var_s2);
                 var_s1_4 = abs(var_s1_4);
-                if ((var_s1_4 - var_s2) < 0) { D_8016A792 = (s16) (var_s2 - var_s1_4); } else { D_8016A792 = (s16) (var_s1_4 - var_s2); }
+                if ((var_s1_4 - var_s2) < 0) {
+ D_8016A792 = (s16) (var_s2 - var_s1_4);
+ }
+ else {
+ D_8016A792 = (s16) (var_s1_4 - var_s2);
+ }
             }
         }
     }
@@ -161,7 +170,8 @@ void func_8002225C(void) {
         var_s2 = var_s2 + temp_s3;
         if ((((temp_v1_2 == 0x37) | (temp_v1_2 == 0x26)) != 0) || (M2C_FIELD(temp_a0_9, u16 *, 0x1C8) != 0) || !(M2C_FIELD(temp_a0_9, u16 *, 0x58) & 1)) {
             D_8016A79C = var_s2;
-        } else {
+        }
+ else {
             temp_a0_10 = M2C_FIELD(M2C_FIELD(temp_a0_9, s32 **, 0x68), s16 *, 0x14);
             var_s1_5 = temp_a0_10;
             if (((s16) temp_s3 >= temp_fp) & (temp_a0_10 < temp_fp)) {
@@ -174,11 +184,13 @@ void func_8002225C(void) {
             temp_fp = abs(temp_fp);
             if ((temp_fp - temp_s0_2) >= 0) {
                 D_8016A794 = temp_fp - temp_s0_2;
-            } else {
+            }
+ else {
                 D_8016A794 = temp_s0_2 - temp_fp;
             }
         }
-    } else {
+    }
+ else {
         temp_a0_11 = (func_8001F310(3) * 0x21C) + D_80153F94;
         if (M2C_FIELD(temp_a0_11, u16 *, 0x58) & 1) {
             temp_v0_4 = M2C_FIELD(temp_a0_11, u16 *, 0x5A);
@@ -193,7 +205,7 @@ void func_8002225C(void) {
         }
     }
     D_801731A0 = 4;
-    var_a1_2 = &D_8016A790;
+    var_a1_2 = &D_801731A0;
     var_a2 = *var_a1_2;
     var_a2 += 8;
     var_s5 = -1;
@@ -204,9 +216,10 @@ void func_8002225C(void) {
         if (((s16) sp16 >= var_s5) & (*(u16 *)var_a2 != 0)) {
             temp_v1_3 = D_801731A0 - 4;
             var_s5 = (s16) sp16;
-            if (!(temp_v1_3 & 0x8000)) {
+            if (!(temp_v1_3 << 0x8000)) {
                 var_v0_3 = D_801731A0 - 3;
-            } else {
+            }
+ else {
                 var_v0_3 = -temp_v1_3 + 1;
             }
             D_801698D0 = var_v0_3;

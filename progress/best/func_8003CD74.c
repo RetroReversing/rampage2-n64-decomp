@@ -1,96 +1,139 @@
-/* its saved C fitted to the target by autopilot */
-void *func_800306EC();
-void *func_8005F320();
-void *func_80023E44(void *);
-void func_8003DB84(void *);
-void func_8003D3A4(void *);
-void func_8003D1FC(void *);
-void func_8003D3AC(void *);
+typedef struct {
+    u8 pad_00[0x18];
+    u16 unk18;
+    u8 pad_1A[0x16];
+    u16 unk30;
+    u8 pad_32[0x4E];
+    u16 unk80;
+    u8 pad_82[0xE];
+    void *unk90;
+} SubObj;
+
+typedef struct {
+    SubObj *obj;
+    s16 unk04;
+    u8 pad_06[2];
+    void *unk08;
+    u8 pad_0C[4];
+    s16 unk10;
+    u8 pad_12[0x16];
+    s16 unk28;
+    u8 pad_2A[0x16];
+    s16 unk40;
+    u8 pad_42[0x12];
+} Entry;
+
+typedef struct {
+    u8 pad_00[0x20];
+    s32 items[1];
+} ListObj;
+
+typedef struct {
+    s16 count;
+    u16 unk02;
+    u16 unk04;
+    u16 unk06;
+    u16 unk08;
+    u8 pad_0A[8];
+    s16 unk12;
+    s16 unk14;
+    u8 pad_16[2];
+    void *unk18;
+    u8 pad_1C[4];
+    ListObj *unk20;
+    u8 pad_24[0x4C];
+    Entry *last;
+    s16 unk74;
+    u8 pad_76[0x22];
+    Entry entries[1];
+} Arg0;
+
+typedef struct {
+    s32 unk00;
+    u8 pad_04[8];
+    s32 unk0C;
+    u16 unk10;
+    u8 pad_12[2];
+    s16 unk14;
+} TmpObj;
+
+typedef struct {
+    u8 pad_00[4];
+    u16 unk04;
+} ItemData;
+
+TmpObj *func_800306EC(void);
+ItemData *func_8005F320(s32, s32);
+SubObj *func_80023E44(ItemData *);
+void func_8003DB84(Arg0 *);
+void func_8003D3A4(Arg0 *);
+void func_8003D1FC(Arg0 *);
+void func_8003D3AC(Arg0 *);
+
 extern s16 D_800813E2;
 extern s32 D_801731B4;
-extern void *D_801731DC;
+extern TmpObj *D_801731DC;
 
-typedef struct { unsigned char pad_0[2]; unsigned short field_2; unsigned short field_4; unsigned short field_6; unsigned short field_8; unsigned char pad_A[8]; short field_12; short field_14; unsigned char pad_16[2]; void * field_18; unsigned char pad_1C[88]; short field_74; } __repair_record_arg0;
-void func_8003CD74(void *arg0) {
-  s32 sentinel_const0 = 1;
-    u8 *temp_v0;
-    u8 *temp_v0_2;
-    u8 *temp_v0_3;
-    u8 *temp_a0;
-    u8 *temp_s3;
-    u8 *temp_v1;
-    u8 *var_s3;
-    u8 *var_s0;
-    u8 *var_s7;
-    s32 var_a0;
-    s16 var_s4;
-    s16 s2v;
-    s32 var_s5;
-    s32 t;
-    s16 s0v;
-    u16 sp16;
+void func_8003CD74(Arg0 *arg0) {
+    TmpObj *tmp;
+    Entry *entry;
+    s16 i;
+    s16 y;
+    u16 unk08;
+    s32 *ptr;
+    s32 item;
+    ItemData *data;
+    SubObj *sub;
+    s16 count;
 
-    temp_v0 = func_800306EC();
-    *(s32 *)(temp_v0 + 0xC) = 0x710;
-    var_s5 = ((__repair_record_arg0*)arg0)->field_6;
-    *(u16 *)(temp_v0 + 0x10) = ((__repair_record_arg0*)arg0)->field_4;
-    var_s3 = (u8 *)arg0 + 0x98;
-    var_s4 = 1;
-    temp_v0_2 = *(u8 **)((u8 *)arg0 + 0x20);
-    sp16 = ((__repair_record_arg0*)arg0)->field_8;
-    var_a0 = *(s32 *)(temp_v0_2 + 0x20);
-    var_s5 -= 0x1D;
-    if (var_a0 != 0) {
-        var_s7 = temp_v0_2 + 0x20;
-        var_s0 = (u8 *)arg0 + 0xD8;
-        loop_1: {
- do {
-            *(s32 *)temp_v0 = var_a0;
-            temp_a0 = func_8005F320(var_a0, 0);
-            s2v = var_s4;
-            if (s2v != sentinel_const0) {
-                var_s5 -= *(u16 *)(temp_a0 + 4);
-            }
-            *(s16 *)(temp_v0 + 0x14) = var_s5;
-            D_801731DC = temp_v0;
-            temp_v0_3 = func_80023E44(temp_a0);
-            *(u8 **)var_s3 = temp_v0_3;
-            *(u8 **)(temp_v0_3 + 0x90) = var_s3;
-            *(u16 *)(temp_v0_3 + 0x80) = sp16;
-            *(s16 *)(var_s0 - 0x3C) = var_s4;
-            if (s2v != sentinel_const0) {
-                *(u16 *)(temp_v0_3 + 0x80) = ((__repair_record_arg0*)arg0)->field_8 - 9;
-            }
-            *(s16 *)(var_s0 - 0x18) = 2;
-            *(void **)(var_s0 - 0x38) = arg0;
-            *(s16 *)(var_s0 - 0x30) = 3;
-            *(s16 *)var_s0 = 3;
-            var_s0 += 0x54;
-            var_s7 += 4;
-            var_a0 = *(s32 *)var_s7;
-            var_s3 += 0x54;
-            var_s4 += 1;
-        } while (0);
- }
- if (var_a0 != 0) goto loop_1;
-    }
-    temp_s3 = var_s3 - 0x54;
-    *(u8 **)((u8 *)arg0 + 0x70) = temp_s3;
-    temp_v1 = *(u8 **)temp_s3;
-    s0v = (unsigned short)var_s4 + (unsigned short)-1;
-    ((__repair_record_arg0*)arg0)->field_14 = 0;
-    *(s16 *)arg0 = s0v;
-    ((__repair_record_arg0*)arg0)->field_74 = (s16)((*(u16 *)(temp_v1 + 0x18) + *(u16 *)(temp_v1 + 0x30)) - 0xC);
+    tmp = func_800306EC();
+    tmp->unk0C = 0x710;
+    y = arg0->unk06;
+    tmp->unk10 = arg0->unk04;
+    entry = arg0->entries;
+    i = 1;
+    ptr = arg0->unk20->items;
+    unk08 = arg0->unk08;
+    item = *ptr;
+    y -= 0x1D;
+    if (item != 0) do {
+        tmp->unk00 = item;
+        data = func_8005F320(item, 0);
+        if (i != 1) {
+            y -= data->unk04;
+        }
+        tmp->unk14 = y;
+        D_801731DC = tmp;
+        sub = func_80023E44(data);
+        entry->obj = sub;
+        sub->unk90 = entry;
+        sub->unk80 = unk08;
+        entry->unk04 = i;
+        if (i != 1) {
+            sub->unk80 = arg0->unk08 - 9;
+        }
+        entry->unk28 = 2;
+        entry->unk08 = arg0;
+        entry->unk10 = 1;
+        entry->unk40 = 3;
+        entry++;
+        i++;
+        item = *++ptr;
+    } while (item != 0);
+    entry--;
+    arg0->last = entry;
+    sub = entry->obj;
+    i -= 1;
+    arg0->unk74 = (sub->unk18 + sub->unk30) - 0xC;
+    arg0->unk14 = 0;
+    arg0->count = i;
     func_8003DB84(arg0);
-    do {
- func_8003D3A4(arg0);
- } while (0);
+    func_8003D3A4(arg0);
     func_8003D1FC(arg0);
-    D_801731B4 = ((__repair_record_arg0*)arg0)->field_2;
-    var_a0 = (((__repair_record_arg0*)arg0)->field_2 * (((s16)(s0v - 1) - 1) * 3) + 2);
- t = var_a0 * (D_800813E2 << 16);
-    ((__repair_record_arg0*)arg0)->field_12 = (s16)((t / 100) >> 16);
-    if (((__repair_record_arg0*)arg0)->field_18 != 0) {
+    i -= 1;
+    D_801731B4 = arg0->unk02;
+    { s32 _n = (i - 1) * 3; s32 _p = (D_801731B4 * _n + 2); _p = (_p * (D_800813E2 << 16)) / 100; arg0->unk12 = _p >> 16; }
+    if (arg0->unk18 != 0) {
         func_8003D3AC(arg0);
     }
 }

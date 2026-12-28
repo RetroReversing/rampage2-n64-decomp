@@ -1,3 +1,4 @@
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -122,7 +123,8 @@ s32 func_8006D920(s32 *arg0, u32 arg1, u32 arg2, s32 arg3, s32 arg4, s32 *arg5, 
     sp8C = &D_800D127C;
     if (arg1 >= 0x101U) {
         var_t1 = M2C_FIELD(arg0, u32 *, 0x400);
-    } else {
+    }
+ else {
         var_t1 = 0x10;
     }
     var_v0 = &D_800D1230;
@@ -144,7 +146,8 @@ s32 func_8006D920(s32 *arg0, u32 arg1, u32 arg2, s32 arg3, s32 arg4, s32 *arg5, 
         if (var_s6 != 0) {
             goto block_9;
         }
-    } else {
+    }
+ else {
 block_9:
         do {
             var_s6 -= 4;
@@ -169,11 +172,12 @@ block_9:
     var_a0 = &D_800D1234;
 loop_14:
     if (*(s32 *)var_a0 == 0) {
-        var_s0 += 1;
+
         var_a0 += 4;
         if (var_s0 == 0x11) {
 
-        } else {
+        }
+ else {
             goto loop_14;
         }
     }
@@ -181,8 +185,8 @@ loop_14:
     var_v1_2 = *arg6;
     var_s6_2 = 0x10;
     if (var_v1_2 < var_s0) {
-        *arg6 = var_s0;
-        var_v1_2 = var_s0;
+
+
     }
     var_v0_2 = &D_800D1270;
 loop_20:
@@ -192,7 +196,8 @@ loop_20:
         var_v0_2 -= 4;
         if (var_s6_2 == 0) {
             var_at = var_s6_2 < var_v1_2;
-        } else {
+        }
+ else {
             goto loop_20;
         }
     }
@@ -205,7 +210,7 @@ loop_20:
 loop_26:
         var_s0 += 1;
         temp_a1 = var_a1 - *(s32 *)var_a0;
-        var_a0 += 4;
+        var_a0 += 6;
         if (temp_a1 < 0) {
             return 6;
         }
@@ -241,7 +246,8 @@ block_29:
             if (var_v0_3 != &D_800D1230) {
                 goto block_36;
             }
-        } else {
+        }
+ else {
 block_36:
             do {
                 var_v0_3 -= 0x10;
@@ -332,7 +338,8 @@ loop_51:
                         var_s0_3 = var_t1 - var_s2;
                         goto block_56;
                     }
-                } else {
+                }
+ else {
 block_56:
                     var_v0_5 = 1 << var_s0_3;
                 }
@@ -378,19 +385,22 @@ block_65:
             var_v1_3 = D_800D1780 + var_s4;
             if ((u32) var_t5_4 >= (u32) ((arg1 * 4) + &D_800D1300)) {
                 sp7C = 0x63;
-            } else {
+            }
+ else {
                 temp_a0_2 = *(u32 *)var_t5_4;
                 temp_t8_3 = arg2 * 2;
                 if (temp_a0_2 < arg2) {
                     if (temp_a0_2 < 0x100U) {
                         sp7C = 0x10;
-                    } else {
+                    }
+ else {
                         sp7C = 0xF;
                     }
                     temp_t6 = *(u32 *)var_t5_4;
                     var_t5_4 += 4;
                     sp80 = (s16) temp_t6;
-                } else {
+                }
+ else {
                     sp7C = (s8) *(s32 *)(arg4 + (temp_a0_2 * 2) + -temp_t8_3);
                     temp_t8_4 = *(u32 *)var_t5_4;
                     var_t5_4 += 4;
