@@ -9619,15 +9619,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ff3064198f1c9b5a77602b3a8e7e8b7c8c27938c2696c2e461913cb60f924d3f"
  },
  {
-  "function": "func_80069D2C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 8127 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (61 functions of this project were built with it), the saved C scores 10094 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797712832.043205,
-  "score_before": 10094,
-  "score_after": 8127,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b924f69ddb3463988defd10c4ffaadabfe848fbc529f6123a749beb1d747567a"
- },
- {
   "function": "func_8003FE30",
   "text": "Profile probe: this saved C scores 1625 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 1945 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -15854,15 +15845,6 @@
   "score_before": 720,
   "score_after": 560,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:bdf4e2db2998e1b83e1d2b26460c4b5a74b1582f72b33b84afcc43f6d8ffa63c"
- },
- {
-  "function": "func_80069D2C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 8127 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (12 of its 12 nearest matched neighbours were built with it), the saved C scores 10094 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797781944.041127,
-  "score_before": 10094,
-  "score_after": 8127,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b924f69ddb3463988defd10c4ffaadabfe848fbc529f6123a749beb1d747567a"
  },
  {
   "function": "func_8002CE4C",
@@ -24509,15 +24491,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:6924c4604d30448a9234ed83ef5b2dfd18f5a8a13f233c30f3011e66581c9d58"
  },
  {
-  "function": "func_80069D2C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 8127 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 10094 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797868883.86037,
-  "score_before": 10094,
-  "score_after": 8127,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b924f69ddb3463988defd10c4ffaadabfe848fbc529f6123a749beb1d747567a"
- },
- {
   "function": "func_80051E90",
   "text": "Profile probe: this saved C scores 2383 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 3018 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -29747,14 +29720,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:e6e93dad6fe4ebe734c6cc77a4122536e3b4a1a02ae747e8824bc1c656d97e84"
  },
  {
-  "function": "func_80069D2C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No match. Under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the profile most neighbours use), a raw-pointer rewrite of the machine draft scores 6643 (35.5%). That is better than the gcc-kmc saved best 10094 but not exact. Its frame is wrong: it saves s0-s7 + fp (0x38-0x40 frame), while the target saves s0-s4 + ra in a 0x30 frame. Two simplified rewrites were worse: a stub without the loop (10090, meaningless) and a do-while with inline branches (9557). Tried ido-5.3 profile recorded at 6353 (not re-run). Next step: keep the 6643 control flow, but cut live temporaries so only s0-s4 are needed. Start by collapsing ent/dst into one pointer, and recompute D_80090E10 chains in place instead of holding them across the call to func_800688DC.",
-  "by": "claude-haiku-126",
-  "created_at": 1797958153.031942,
-  "score_before": 10094,
-  "score_after": 10094
- },
- {
   "function": "func_8005D158",
   "text": "Best 582 (94.4%) at revision 00e06484364cb2269fba: struct Setup {f32 f; s32 a,b; void *c,*d; s32 e,g;} passed as &s.f to func_8006190C; func_8005DFF0 takes one arg (0x186A0, which the target sets in the delay slot after alHeapInit). Remaining diffs: (1) frame 0x50 vs target 0x90, so the target has about 0x48 extra bytes of stack between the struct (0x18-0x30) and the saved regs (0x78-0x88); no unused local or try_local_repairs stack_padding/spill_normalization option applied. (2) s-register assignment: target keeps &D_80173ED0 in $s2 and &D_76D2D0 in $s1, ours uses $s1 and $s0. (3) target evaluates the func_8006D120 result before the func_80062974 call for the second alHeapDBAlloc argument; ours emits the extra jal and move $s3,$v0 in a different order. Next step: find what occupies the extra 0x48 bytes, e.g. a second local struct or array that the draft dropped, then re-check the s-register order.",
   "by": "claude-haiku-126",
@@ -31822,15 +31787,6 @@
   "score_before": 3160,
   "score_after": 3160,
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:699b4c2975bc13ee910cca32ee3036f4fa3da6ecd58e6c069ef51f59d6c7641a"
- },
- {
-  "function": "func_80069D2C",
-  "text": "Rebuilt C from the assembly (candidate revision 188a78ba3e8d2f404691). Scores: gcc-2.7.2-kmc (function's default profile): 9974 (3.1%), frame -0x18 vs target -0x30 with s0..s4 saved, so gcc is not the right shape. ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712: 6838 (33.6%), better. The target's code is IDO-like: globals are stored via `lui $at,%hi(X)` followed by `sw/sb ...,%lo(X)($at)`, and the table walk is `lui $t9,%hi(D_80090E10)` / `lw $t9,%lo(...)`. Our ido build reloads the globals through `addiu $s0,$s0,%lo(...)`, which is the mismatch. Logic in the target (verified by reading): count = lh(table[ a1->2 * 16 ]) where table = (D_80090E10->0xC)->0x20 and a1 = arg0->2 * 24 + D_80090E0C; D_800D0DBC = count-1 before the loop; loop: v=*D_800D0DC0; if v!=0xFF {s0 = v*0x50 + D_80090E08; s0->0x16 = (arg0->0x34)[1] | ([2]<<8); D_800D0DC4 = s0; s0->0x1C = func_800688E4((s16)func_800688DC(), s0->0x14, s0->0x16); D_800D0DBE--; if zero return;} D_800D0DC0++; c = D_800D0DBC; D_800D0DBC = c-1; loop while c != 0. Next step: under ido-7.1, write the global stores as direct assignments through D_800D0DBE/D_800D0DC0 without the temp pointer to match the %lo($at) form, and try to get the s0..s4 save set (ido saves s0..s4 with the loop constants 0x50, 0xFF, &D_80090E08 hoisted).",
-  "by": "claude-haiku-126",
-  "created_at": 1797978069.801761,
-  "score_before": 10094,
-  "score_after": 9974,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b924f69ddb3463988defd10c4ffaadabfe848fbc529f6123a749beb1d747567a"
  },
  {
   "function": "func_8004D184",
@@ -34781,15 +34737,6 @@
   "score_before": 445,
   "score_after": 285,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:e2515810f21e71935d4278f8c440c551aee564b2e1fb81a1008f914ba2b2d040"
- },
- {
-  "function": "func_80069D2C",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 9844 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 11584 under its own settings (the saved C: 7515); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109155.2621062,
-  "score_before": 7515,
-  "score_after": 9844,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b924f69ddb3463988defd10c4ffaadabfe848fbc529f6123a749beb1d747567a"
  },
  {
   "function": "func_80051E90",
@@ -39367,5 +39314,58 @@
   "score_before": 10321,
   "score_after": 7349,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2c0b0f4128052721826ef6e2c27aac2277550dce3463e86d96d0df95a62a94db"
+ },
+ {
+  "function": "func_80069D2C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 8127 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (61 functions of this project were built with it), the saved C scores 10094 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797712832.043205,
+  "score_before": 10094,
+  "score_after": 8127,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b924f69ddb3463988defd10c4ffaadabfe848fbc529f6123a749beb1d747567a"
+ },
+ {
+  "function": "func_80069D2C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 8127 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (12 of its 12 nearest matched neighbours were built with it), the saved C scores 10094 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797781944.041127,
+  "score_before": 10094,
+  "score_after": 8127,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b924f69ddb3463988defd10c4ffaadabfe848fbc529f6123a749beb1d747567a"
+ },
+ {
+  "function": "func_80069D2C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 8127 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 10094 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797868883.86037,
+  "score_before": 10094,
+  "score_after": 8127,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b924f69ddb3463988defd10c4ffaadabfe848fbc529f6123a749beb1d747567a"
+ },
+ {
+  "function": "func_80069D2C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No match. Under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (the profile most neighbours use), a raw-pointer rewrite of the machine draft scores 6643 (35.5%). That is better than the gcc-kmc saved best 10094 but not exact. Its frame is wrong: it saves s0-s7 + fp (0x38-0x40 frame), while the target saves s0-s4 + ra in a 0x30 frame. Two simplified rewrites were worse: a stub without the loop (10090, meaningless) and a do-while with inline branches (9557). Tried ido-5.3 profile recorded at 6353 (not re-run). Next step: keep the 6643 control flow, but cut live temporaries so only s0-s4 are needed. Start by collapsing ent/dst into one pointer, and recompute D_80090E10 chains in place instead of holding them across the call to func_800688DC.",
+  "by": "claude-haiku-126",
+  "created_at": 1797958153.031942,
+  "score_before": 10094,
+  "score_after": 10094
+ },
+ {
+  "function": "func_80069D2C",
+  "text": "Rebuilt C from the assembly (candidate revision 188a78ba3e8d2f404691). Scores: gcc-2.7.2-kmc (function's default profile): 9974 (3.1%), frame -0x18 vs target -0x30 with s0..s4 saved, so gcc is not the right shape. ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712: 6838 (33.6%), better. The target's code is IDO-like: globals are stored via `lui $at,%hi(X)` followed by `sw/sb ...,%lo(X)($at)`, and the table walk is `lui $t9,%hi(D_80090E10)` / `lw $t9,%lo(...)`. Our ido build reloads the globals through `addiu $s0,$s0,%lo(...)`, which is the mismatch. Logic in the target (verified by reading): count = lh(table[ a1->2 * 16 ]) where table = (D_80090E10->0xC)->0x20 and a1 = arg0->2 * 24 + D_80090E0C; D_800D0DBC = count-1 before the loop; loop: v=*D_800D0DC0; if v!=0xFF {s0 = v*0x50 + D_80090E08; s0->0x16 = (arg0->0x34)[1] | ([2]<<8); D_800D0DC4 = s0; s0->0x1C = func_800688E4((s16)func_800688DC(), s0->0x14, s0->0x16); D_800D0DBE--; if zero return;} D_800D0DC0++; c = D_800D0DBC; D_800D0DBC = c-1; loop while c != 0. Next step: under ido-7.1, write the global stores as direct assignments through D_800D0DBE/D_800D0DC0 without the temp pointer to match the %lo($at) form, and try to get the s0..s4 save set (ido saves s0..s4 with the loop constants 0x50, 0xFF, &D_80090E08 hoisted).",
+  "by": "claude-haiku-126",
+  "created_at": 1797978069.801761,
+  "score_before": 10094,
+  "score_after": 9974,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b924f69ddb3463988defd10c4ffaadabfe848fbc529f6123a749beb1d747567a"
+ },
+ {
+  "function": "func_80069D2C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 9844 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 11584 under its own settings (the saved C: 7515); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109155.2621062,
+  "score_before": 7515,
+  "score_after": 9844,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b924f69ddb3463988defd10c4ffaadabfe848fbc529f6123a749beb1d747567a"
  }
 ]
