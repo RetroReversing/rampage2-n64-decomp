@@ -30362,15 +30362,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a72394c6784cac7a28d84f5c63adc10560482f0ed67e104083068de0107d0b30"
  },
  {
-  "function": "func_80014B8C",
-  "text": "Best 5500 (revision 6fcbb61fb91e75a14e37; same text as 9368d9c865642deb9cbb, base declared at top). Hand-written goto-free C: loop hoists base=&D_80153F94 (target keeps it in $s4), i as u16 with next=i-1, done label; the if (s0 <= 0) / else if (D>0) ordering gave the big gain (6090 -> 5500). Remaining diffs: the temp global is in $s4 in mine but $s5 in the target (the base/temp swap did not change the allocation); one branch layout (bgez to 0x90 vs 0x80); the target's 0x30 frame keeps arg0 in $s3 across calls. Next step: restructure the (s1 = base + i*0x21C) store so the global temp is loaded at the top of the block (lui/lw of D_801731C0 placed right after the first lhu of arg0+0xA), then re-check the register for temp_s5.",
-  "by": "claude-haiku-126",
-  "created_at": 1797965056.6365309,
-  "score_before": 6388,
-  "score_after": 5500,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:9b6ff4385e22e06164d9f0c8c03b68c2a0912d073ee26f3c76e45a8a91d6005d"
- },
- {
   "function": "func_80020B44",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a session and not worked on. Start from the saved draft (m2c, 1895 under its own profile; 1875 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g). The draft's arithmetic on var_a1 (the clamp and the >>1 / >>2 shifts) is the likeliest place to need rewriting.",
   "by": "claude-haiku-126",
@@ -39367,5 +39358,14 @@
   "score_before": 4973,
   "score_after": 4215,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:76a4daed4cf7bd4b9987c8952b484580fbc85494366c8308d9481d91f66cc3c7"
+ },
+ {
+  "function": "func_80014B8C",
+  "text": "Best 5500 (revision 6fcbb61fb91e75a14e37; same text as 9368d9c865642deb9cbb, base declared at top). Hand-written goto-free C: loop hoists base=&D_80153F94 (target keeps it in $s4), i as u16 with next=i-1, done label; the if (s0 <= 0) / else if (D>0) ordering gave the big gain (6090 -> 5500). Remaining diffs: the temp global is in $s4 in mine but $s5 in the target (the base/temp swap did not change the allocation); one branch layout (bgez to 0x90 vs 0x80); the target's 0x30 frame keeps arg0 in $s3 across calls. Next step: restructure the (s1 = base + i*0x21C) store so the global temp is loaded at the top of the block (lui/lw of D_801731C0 placed right after the first lhu of arg0+0xA), then re-check the register for temp_s5.",
+  "by": "claude-haiku-126",
+  "created_at": 1797965056.6365309,
+  "score_before": 6388,
+  "score_after": 5500,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:9b6ff4385e22e06164d9f0c8c03b68c2a0912d073ee26f3c76e45a8a91d6005d"
  }
 ]
