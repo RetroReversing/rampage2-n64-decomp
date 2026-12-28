@@ -52,13 +52,13 @@ void func_80025C60(void *arg0) {
             FLD(cur, s16, 0x14) = s2 + ((s16)FLD(cur, u16, 0x32) / 2);
             switch (FLD(arg0, u16, 0x56)) {
                 case 1:
-                    FLD(D_801731C0, void *, 0x68) = (u8 *)arg0 + 0x140;
+                    FLD(*(void **)&D_801731C0, void *, 0x68) = (u8 *)arg0 + 0x140;
                     break;
                 case 2:
-                    FLD(D_801731C0, void *, 0x68) = (u8 *)arg0 + 0x142;
+                    FLD(*(void **)&D_801731C0, void *, 0x68) = (u8 *)arg0 + 0x142;
                     break;
                 default:
-                    FLD(D_801731C0, void *, 0x68) = (u8 *)arg0 + 0x144;
+                    FLD(*(void **)&D_801731C0, void *, 0x68) = (u8 *)arg0 + 0x144;
                     break;
             }
             break;
@@ -66,3 +66,4 @@ void func_80025C60(void *arg0) {
     }
     D_801731C0 = s5;
 }
+

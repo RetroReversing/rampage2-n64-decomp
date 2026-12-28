@@ -29528,15 +29528,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:eca0d4fed365ed37d161bac0f248daf7d25f8320d5a8a42cee91c9fa2a6235ed"
  },
  {
-  "function": "func_80025C60",
-  "text": "Not matched. Best 3060 at revision 3a7bcf749dafbe74cd27 (plain-C rewrite: loop1 over 3 slots at arg0+0x98 with a2 pointer stepping 4, return when slot's 0x64 == arg0->0x56; loop2 creates a record at first null slot and restores D_801731C0 at the end). Tried and worse: continue-based null path (3330, rev 3c7e15b34b9adbc1c834); for-loop with sl=(void**)arg0+38 (3790, rev 6c093474f9307f37c2e0). try_local_repairs on 3a7bcf7 gave no change. Structure facts: the ROM uses branch-likely beql on the null slot (a1++ in delay slot) and the second loop keeps s1=arg0 with the +0x98 displacement on loads/stores (no strength-reduced 0x98 pointer); D_801731DC-0x1C == D_801731C0, so the store at -0x1C(s3) writes the global via s3=&D_801731DC. Next step (untested): keep loop2 pointer as u8 *s1 = arg0 and advance it only at the loop tail with no preloaded +0x98 (e.g. index FLD(s1,void*,0x98) in a do/while whose condition is a1<3), and for loop1 write the null case as a1 += 1 before the if so gcc emits the branch-likely form.",
-  "by": "claude-haiku-126",
-  "created_at": 1797939042.094831,
-  "score_before": 4548,
-  "score_after": 3060,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4e6f01a3bf7d8ca0579f48b45dee331bbd0c3abec4dda7b103612a1f31ecb1ae"
- },
- {
   "function": "func_8003E060",
   "text": "Not matched. Saved best 4583 (draft) is still best. My plain-C rewrite is 4671 at revision abbd1814560e24c57aba (s2 = u16* cursor, s3 = &D_800D4AB0 stride 0x40, s1 = s3+0x34, s5 = &D_801731DC with s5[-7] == D_801731C0 for the func_80023E44 result, s0 = &D_8008A9C8 + idx*20). Tried worse: u16 cnt with repeated *s5 loads (5161, rev 2f637d9453bd013f5afd). Asm facts: the first call is func_8003DFE8, then func_8003DBCC(&D_80088840) returns a u16* cursor; cnt is tested masked (andi 0xFFFF) and clamped to 12 when >= 13; the loop body advances the cursor by 2 bytes four times (reads at +0, +2, +4, +6), so one entry consumes 8 bytes. The target frame saves only s0..s5 and ra (no s6); my version pulls in s6, so reduce live callee-saved values across the calls (keep r and t as local temporaries consumed before the call). Next step (untested): write the cursor reads in the asm order, with the cnt test on (u16)cnt, and drop the extra pointer variables so only s0..s5 are live.",
   "by": "claude-haiku-126",
@@ -36318,15 +36309,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7ecbac9fd0fd6effd402ea1277abce7cf8fcd63daa83ebd4377cd7aa4a8203e8"
  },
  {
-  "function": "func_80025C60",
-  "text": "Profile probe: the attempt kept under another profile scores 2385 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1538 functions of this project were built with it), the saved C scores 3060 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109181.884786,
-  "score_before": 3060,
-  "score_after": 2385,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4e6f01a3bf7d8ca0579f48b45dee331bbd0c3abec4dda7b103612a1f31ecb1ae"
- },
- {
   "function": "func_8003E060",
   "text": "Profile probe: the attempt kept under another profile scores 3523 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), the saved C scores 4583 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -37776,15 +37758,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4db092cb5dfdb07257f493bab483a83f9aa74fee84de63a3307a3f6cc117942e"
  },
  {
-  "function": "func_80025C60",
-  "text": "Profile probe: the attempt kept under another profile scores 2385 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1539 functions of this project were built with it), the saved C scores 3060 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798192836.436223,
-  "score_before": 3060,
-  "score_after": 2385,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4e6f01a3bf7d8ca0579f48b45dee331bbd0c3abec4dda7b103612a1f31ecb1ae"
- },
- {
   "function": "func_80013610",
   "text": "Profile probe: the attempt kept under another profile scores 4083 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1539 functions of this project were built with it), the saved C scores 5040 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -38652,15 +38625,6 @@
   "score_before": 655,
   "score_after": 0,
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:69a8402c2206e382ee75416833226fb4503313611e0d257d207cb3c4b1232f46"
- },
- {
-  "function": "func_80025C60",
-  "text": "705 -> 340 (320 with gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g). Two edits: (1) local cur = D_801731C0 before FLD(cur, s16, 0x14) = s2 + ((s16)FLD(cur, u16, 0x32) / 2); removes the extra lui/lw reload; (2) switch (FLD(arg0, u16, 0x56)) with case 1 (0x140), case 2 (0x142), default (0x144) matches exact beq/j CFG and 117/119 instructions and registers. ONLY remaining diff under -O2 -g: reorg puts nop instead of addiu $v0, $s0, 0x142 (in beq 2 slot) and addiu $v0, $s0, 0x144 (in j default slot) because D_801731C0 is volatile and GCC 2.7.2 reorg.c:716 resource_conflicts_p blocks moving across MEM_VOLATILE_P lw. Without volatile (v1.c, 1065), both delay slots fill verbatim. Tried and ruled out: volatile field only (w1 2425, w2 2371, w3 2121), inline set_p68/stmt-expr/block-local RHS (z1/z5/m1/q1 1553: hoists s5/s6/s7 out of loop), v=arg0+0x14X (v4 810), x2 (840), all case orders (c1-c5 480-1150), if/else (x1 1010), return in cases (y5 395), goto loop2 (q3 1577), goto dispatch (p1 320), s3[-7] alias (m4 955, m5 615), GCC flags (-fno-schedule-insns 380, -fno-schedule-insns2 710, -fno-strength-reduce 1460, -fforce-addr 2866, -fvolatile 2905, -fvolatile-global 320, -fno-rerun-cse-after-loop 535, -fno-omit-frame-pointer 786, -O3 -g 320, -fforce-mem 320, -fno-defer-pop 320, -fno-thread-jumps 320, -fno-peephole 320), SN 2.7.2 toolchains (0001: 335, 0004: 2712, 0006: 2741), prove_chain (200 judged, stuck at 340).",
-  "by": "manual-68710bc7b6e3402e",
-  "created_at": 1798407523.714073,
-  "score_before": 705,
-  "score_after": 340,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4e6f01a3bf7d8ca0579f48b45dee331bbd0c3abec4dda7b103612a1f31ecb1ae"
  },
  {
   "function": "func_8004639C",
@@ -40025,5 +39989,41 @@
   "created_at": 1798398438.895321,
   "score_before": 325,
   "score_after": 325
+ },
+ {
+  "function": "func_80025C60",
+  "text": "Not matched. Best 3060 at revision 3a7bcf749dafbe74cd27 (plain-C rewrite: loop1 over 3 slots at arg0+0x98 with a2 pointer stepping 4, return when slot's 0x64 == arg0->0x56; loop2 creates a record at first null slot and restores D_801731C0 at the end). Tried and worse: continue-based null path (3330, rev 3c7e15b34b9adbc1c834); for-loop with sl=(void**)arg0+38 (3790, rev 6c093474f9307f37c2e0). try_local_repairs on 3a7bcf7 gave no change. Structure facts: the ROM uses branch-likely beql on the null slot (a1++ in delay slot) and the second loop keeps s1=arg0 with the +0x98 displacement on loads/stores (no strength-reduced 0x98 pointer); D_801731DC-0x1C == D_801731C0, so the store at -0x1C(s3) writes the global via s3=&D_801731DC. Next step (untested): keep loop2 pointer as u8 *s1 = arg0 and advance it only at the loop tail with no preloaded +0x98 (e.g. index FLD(s1,void*,0x98) in a do/while whose condition is a1<3), and for loop1 write the null case as a1 += 1 before the if so gcc emits the branch-likely form.",
+  "by": "claude-haiku-126",
+  "created_at": 1797939042.094831,
+  "score_before": 4548,
+  "score_after": 3060,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4e6f01a3bf7d8ca0579f48b45dee331bbd0c3abec4dda7b103612a1f31ecb1ae"
+ },
+ {
+  "function": "func_80025C60",
+  "text": "Profile probe: the attempt kept under another profile scores 2385 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1538 functions of this project were built with it), the saved C scores 3060 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109181.884786,
+  "score_before": 3060,
+  "score_after": 2385,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4e6f01a3bf7d8ca0579f48b45dee331bbd0c3abec4dda7b103612a1f31ecb1ae"
+ },
+ {
+  "function": "func_80025C60",
+  "text": "Profile probe: the attempt kept under another profile scores 2385 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1539 functions of this project were built with it), the saved C scores 3060 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798192836.436223,
+  "score_before": 3060,
+  "score_after": 2385,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4e6f01a3bf7d8ca0579f48b45dee331bbd0c3abec4dda7b103612a1f31ecb1ae"
+ },
+ {
+  "function": "func_80025C60",
+  "text": "705 -> 340 (320 with gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g). Two edits: (1) local cur = D_801731C0 before FLD(cur, s16, 0x14) = s2 + ((s16)FLD(cur, u16, 0x32) / 2); removes the extra lui/lw reload; (2) switch (FLD(arg0, u16, 0x56)) with case 1 (0x140), case 2 (0x142), default (0x144) matches exact beq/j CFG and 117/119 instructions and registers. ONLY remaining diff under -O2 -g: reorg puts nop instead of addiu $v0, $s0, 0x142 (in beq 2 slot) and addiu $v0, $s0, 0x144 (in j default slot) because D_801731C0 is volatile and GCC 2.7.2 reorg.c:716 resource_conflicts_p blocks moving across MEM_VOLATILE_P lw. Without volatile (v1.c, 1065), both delay slots fill verbatim. Tried and ruled out: volatile field only (w1 2425, w2 2371, w3 2121), inline set_p68/stmt-expr/block-local RHS (z1/z5/m1/q1 1553: hoists s5/s6/s7 out of loop), v=arg0+0x14X (v4 810), x2 (840), all case orders (c1-c5 480-1150), if/else (x1 1010), return in cases (y5 395), goto loop2 (q3 1577), goto dispatch (p1 320), s3[-7] alias (m4 955, m5 615), GCC flags (-fno-schedule-insns 380, -fno-schedule-insns2 710, -fno-strength-reduce 1460, -fforce-addr 2866, -fvolatile 2905, -fvolatile-global 320, -fno-rerun-cse-after-loop 535, -fno-omit-frame-pointer 786, -O3 -g 320, -fforce-mem 320, -fno-defer-pop 320, -fno-thread-jumps 320, -fno-peephole 320), SN 2.7.2 toolchains (0001: 335, 0004: 2712, 0006: 2741), prove_chain (200 judged, stuck at 340).",
+  "by": "manual-68710bc7b6e3402e",
+  "created_at": 1798407523.714073,
+  "score_before": 705,
+  "score_after": 340,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4e6f01a3bf7d8ca0579f48b45dee331bbd0c3abec4dda7b103612a1f31ecb1ae"
  }
 ]
