@@ -93,7 +93,23 @@ void func_80049730(MainObj *arg0, s32 arg1) {
     if (s0 != NULL) {
         if (D_8008B730 & 1) {
             s0->m14.w += s0->mC;
-            if (func_8004B548(s0, arg0) == 1 || func_8004B148(s0, arg0) == 1 || func_8004B390(s0, arg0) == 1) {
+            if (func_8004B548(s0, arg0) == 1) {
+                slot->mB4[0] = NULL;
+                func_8004C094(s0->m14.hi.s, s0->m18, s0->m22);
+                func_80024764(s0);
+                D_8008B730 = 0;
+                func_80046EF8();
+                *p_saved = saved_s4;
+                return;
+            } else if (func_8004B148(s0, arg0) == 1) {
+                slot->mB4[0] = NULL;
+                func_8004C094(s0->m14.hi.s, s0->m18, s0->m22);
+                func_80024764(s0);
+                D_8008B730 = 0;
+                func_80046EF8();
+                *p_saved = saved_s4;
+                return;
+            } else if (func_8004B390(s0, arg0) == 1) {
                 slot->mB4[0] = NULL;
                 func_8004C094(s0->m14.hi.s, s0->m18, s0->m22);
                 func_80024764(s0);

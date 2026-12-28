@@ -10663,15 +10663,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ca4d39b138a5b4f36c791051c52401bd6f5dc8c3154ce78f376cb7a66afcf080"
  },
  {
-  "function": "func_80049730",
-  "text": "Profile probe: this saved C scores 3707 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 5277 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797712913.571607,
-  "score_before": 5277,
-  "score_after": 3707,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fa33fb2f95bdce8d08ad3275c7c581ffe254a592ed2aefc80710302feb8f1151"
- },
- {
   "function": "func_800565A8",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 16450 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 18590 under its own settings (the saved C: 15040); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -16907,15 +16898,6 @@
   "score_before": 3985,
   "score_after": 3525,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:aab13e9ebf60309501660e6fdcdee59f58a2d597000a260af3a431e28cf97cf8"
- },
- {
-  "function": "func_80049730",
-  "text": "Profile probe: this saved C scores 3707 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 5277 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797782002.296013,
-  "score_before": 5277,
-  "score_after": 3707,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fa33fb2f95bdce8d08ad3275c7c581ffe254a592ed2aefc80710302feb8f1151"
  },
  {
   "function": "func_80062F3C",
@@ -25626,15 +25608,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:aab13e9ebf60309501660e6fdcdee59f58a2d597000a260af3a431e28cf97cf8"
  },
  {
-  "function": "func_80049730",
-  "text": "Profile probe: this saved C scores 3642 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 5072 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797868962.212654,
-  "score_before": 5072,
-  "score_after": 3642,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fa33fb2f95bdce8d08ad3275c7c581ffe254a592ed2aefc80710302feb8f1151"
- },
- {
   "function": "func_80059394",
   "text": "Profile probe: this saved C scores 15680 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 17770 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -32192,15 +32165,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:6ad97b8b9085884d981f8e59d67586d803e967cbfed68ec67f9bc96c0dc1e7df"
  },
  {
-  "function": "func_80049730",
-  "text": "Best score 5072 (81.8%), revision aa937e49ea81b6a2d3d6. Full-source resend of the m2c candidate (revision 5ebcf32d91476cf2fa24) also scored 5072 with no gain. The shared context.h lacks the M2C_FIELD macros and prototypes, so the source must include them inline; compiling without them gives parse errors.\n\nWhat still differs: the target frame is 0x38 (saves s0..s6, ra at 0x18..0x34); the candidate frame is 0x40. The target keeps arg1 in $s6 (move $s6,$a1) and stores $s6 at 0x30, but the candidate keeps it in $s4. The target has one extra saved register that the candidate lacks, and the candidate spills s2 and s0 at different offsets. The target also shows lh/lhu of 0x14($s0) twice and lw of 0xc($a0) twice, which the candidate does not reproduce in the same order.\n\nTried: m2c draft as-is (5072); full-source compile of the same draft (5072, no change in mismatch count).\n\nNext step: restructure the arg1 handling so arg1 lives across the calls in a separate variable (e.g. copy arg1 into a local s32 before the first call) to force the s6 save and reduce the frame to 0x38.",
-  "by": "claude-haiku-126",
-  "created_at": 1797973357.391499,
-  "score_before": 5072,
-  "score_after": 5072,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fa33fb2f95bdce8d08ad3275c7c581ffe254a592ed2aefc80710302feb8f1151"
- },
- {
   "function": "func_80059394",
   "text": "Best score 5065 (82.8%), revision 5fa294ef792daed1dfa8. Started from the saved -O2 C (17770). The branch-order rewrite (test ==1 first, then <2, then ==3, with block_one placed last) was the big win.\n\nWhat still differs:\n- The target keeps the corrupt-pak block out of line, after the fall-through to block_32; the candidate inlines it under if (x==0). The target's branch is beqz v1 (x==0) jumping to a block placed after; the candidate emits bnez.\n- The target re-reads D_800D4720 at the top, then D_80169710. The candidate computes temp_v0 once and uses it for the mask test. Writing ((D_80169710 & 0x3FFFFFFF) & 0x100401) instead gave a worse score, so this needs checking against the target's register use.\n- The string literals' rodata order follows source order of the blocks. Moving the corrupt block to the end of the function (as a goto target after return) gave 19000 and the linker reported .rodata addresses and D_80155524 / D_800D4AAC data mismatches. So the string blocks must stay in the source position that matches the ROM's rodata layout.\n\nTried and rejected: -O1 profile (15680, not exact); moving the corrupt block to the end (19000, rodata mismatch).\n\nNext step: keep the corrupt block in its current source position, and change only the branch polarity: write the x==0 test as an early goto to a label placed right before the corrupt block, so the emitted beqz matches the target.",
   "by": "claude-haiku-126",
@@ -37601,15 +37565,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:6ad97b8b9085884d981f8e59d67586d803e967cbfed68ec67f9bc96c0dc1e7df"
  },
  {
-  "function": "func_80049730",
-  "text": "Profile probe: the attempt kept under another profile scores 3577 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), the saved C scores 5072 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109252.241001,
-  "score_before": 5072,
-  "score_after": 3577,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fa33fb2f95bdce8d08ad3275c7c581ffe254a592ed2aefc80710302feb8f1151"
- },
- {
   "function": "func_80028034",
   "text": "Profile probe: the attempt kept under another profile scores 8757 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), the saved C scores 12425 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39506,15 +39461,6 @@
   "score_after": 0
  },
  {
-  "function": "func_80049730",
-  "text": "Hand-off of func_80049730: best 1895 (33 differing rows) in /tmp/dd-r2h558/cand55.c.\n\nRemaining rows (marker | target | candidate):\n  i | sw $s6, 0x30($sp) | sw $s5, 0x2c($sp)\n  r | move $s6, $a1 | move $s5, $a1\n  r | sll $v0, $s6, 2 | sll $v0, $s5, 2\n  i | sw $s5, 0x2c($sp) | sw $s6, 0x30($sp)\n  r | lui $s5, %hi(D_801731C0) | lui $s6, %hi(D_801731C0)\n  r | addiu $s5, $s5, %lo(D_801731C0) | addiu $s6, $s6, %lo(D_801731C0)\n  > |  | beqz $s0, 0x418\n  r | lw $s4, ($s5) | lw $s4, ($s6)\n  < | beqz $s0, 0x434 | \n  < | nop | \n  o |  | jal func_8004C094\n  o | jal func_8004C094 | \n  < | nop | \n  o |  | jal func_80046EF8\n  o | jal func_80046EF8 | \n  < | nop | \n  r | sw $s4, ($s5) | sw $s4, ($s6)\n  r | sll $v0, $s6, 2 | sll $v0, $s5, 2\n  > |  | j func_80049730+0x408\n  < | j func_80049730+0x424 | \n  < | nop | \n  o |  | jal func_8005F504\n  o | jal func_8005F504 | \n  < | nop | \n  > |  | j func_80049730+0x410\n  < | j func_80049730+0x42c | \n  < | nop | \n  > |  | j func_80049730+0x410\n  < | j func_80049730+0x42c | \n  < | nop | \n  o |  | jr $ra\n  o | jr $ra | \n  < | nop | \n\nRegister pairs (explain_regs.py):\n  $s6 where the target has $s5 (4 rows):\n  why not $s5: pseudo 73 conflicts with it and was allocated first (priority 0.05 > 0.04) into $s5: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $s5 where the target has $s6 (3 rows):\n  why not $s6: $s6 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n\nTried (approach: score):\n  - clean typed C rewrite (union m14/mC for lh/lhu, MainObj* slot = (arg1<<2)+(s32)arg0, flipped m188<limit, removed bogus D_8008B730=0 in mode 3): 4212 -> 1895 (-O2), 3577 -> 917 (-O2 -g)\n  - p_saved = &D_801731C0; saved_s4 = *p_saved; with *p_saved = saved_s4 only at early return (and D_801731C0 = saved_s4 at tail): 917 -> 65 -> 60 (-O2 -g); registers s4=arg1, s5=p_saved, s6=saved_s4\n  - duplicated D_801731C0 = saved_s4 in m60==0 (+return), mode1 &4, mode2, mode3 (trial 02998681c4bcdb8ecd8b): 60 -> 55 (-O2 -g); registers s4=saved_s4, s5=arg1, s6=p_saved\n  - try70.c (dup restore in 3 branches without m60==0 return): 70 (-O2 -g); registers s4=arg1, s5=saved_s4, s6=p_saved\n  - ALL 271/280 instructions, frame (0x38), branches, offsets, delay slots match 100% under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g. Only 1 reg swap remains: s5 (arg1) <-> s6 (p_saved). Target has s4=saved_s4, s5=p_saved, s6=arg1.\n  - Tested: PtrBox, D_801731C0[], volatile, array decay, register hints, decl order, local Child68/TargetObj, -g1/-g2/-g3/-ggdb/-gdwarf (-g2 required), ternary/if/goto variants, return placement in hits/mode1/mode2/m60=0, L996C ptr arith. None swapped s5/s6 without dropping back to 60/70/605.",
-  "by": "manual-b63df776202d43a6",
-  "created_at": 1798430843.645224,
-  "score_before": 4212,
-  "score_after": 1895,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fa33fb2f95bdce8d08ad3275c7c581ffe254a592ed2aefc80710302feb8f1151"
- },
- {
   "function": "func_8000D304",
   "text": "Dropped 4930 -> 635 (95.7% match, -O2) and 475 under -G0 -mips3 -mgp32 -mfp32 -O2 -g (trial_id=b0fea424ac8d7b4e6616, rev bf3c413ae199363c1471). Exact Rec layout (sizeof 0x54, Item fC[3] stride 0x18) and exact control flow recovered (fixed m2c swapped func_8000F648/func_8000F218, f2E polarity, f6==2 vs 60, and arg1->f6 vs arg1->f2). Instructions match 100% (150/150 under -O2 -g); $s0, $s1, $s6, $s7, $a0, $a1, $a2 all match. Remaining diff is pure regalloc: s2($s5->s2), s3($s4->s3), prev($s2->s4), arg0($s3->s5), arg1($a3->t0). Tested ~70 variants (volatile/non-vol D_801731C0 ptr, param casts/copies, struct vs u8*/s32/u16* ptrs, compound +=/-=, decl reorders, register kw, inline returns, flag tweaks). Inline D_801731C0=saved; return; on func_8000D55C dropped 745->505, f6_next&f6_prev 505->495, early returns on f70/f14 locked $s6/$s7 (495->475).",
   "by": "manual-d656656150464399",
@@ -39751,5 +39697,59 @@
   "score_before": 2190,
   "score_after": 185,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5fab69e8fa23b6b2052a384366fe64f63f31c7c80d63b872abef1edddb1a6ae9"
+ },
+ {
+  "function": "func_80049730",
+  "text": "Profile probe: this saved C scores 3707 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 5277 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797712913.571607,
+  "score_before": 5277,
+  "score_after": 3707,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fa33fb2f95bdce8d08ad3275c7c581ffe254a592ed2aefc80710302feb8f1151"
+ },
+ {
+  "function": "func_80049730",
+  "text": "Profile probe: this saved C scores 3707 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 5277 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797782002.296013,
+  "score_before": 5277,
+  "score_after": 3707,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fa33fb2f95bdce8d08ad3275c7c581ffe254a592ed2aefc80710302feb8f1151"
+ },
+ {
+  "function": "func_80049730",
+  "text": "Profile probe: this saved C scores 3642 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 5072 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797868962.212654,
+  "score_before": 5072,
+  "score_after": 3642,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fa33fb2f95bdce8d08ad3275c7c581ffe254a592ed2aefc80710302feb8f1151"
+ },
+ {
+  "function": "func_80049730",
+  "text": "Best score 5072 (81.8%), revision aa937e49ea81b6a2d3d6. Full-source resend of the m2c candidate (revision 5ebcf32d91476cf2fa24) also scored 5072 with no gain. The shared context.h lacks the M2C_FIELD macros and prototypes, so the source must include them inline; compiling without them gives parse errors.\n\nWhat still differs: the target frame is 0x38 (saves s0..s6, ra at 0x18..0x34); the candidate frame is 0x40. The target keeps arg1 in $s6 (move $s6,$a1) and stores $s6 at 0x30, but the candidate keeps it in $s4. The target has one extra saved register that the candidate lacks, and the candidate spills s2 and s0 at different offsets. The target also shows lh/lhu of 0x14($s0) twice and lw of 0xc($a0) twice, which the candidate does not reproduce in the same order.\n\nTried: m2c draft as-is (5072); full-source compile of the same draft (5072, no change in mismatch count).\n\nNext step: restructure the arg1 handling so arg1 lives across the calls in a separate variable (e.g. copy arg1 into a local s32 before the first call) to force the s6 save and reduce the frame to 0x38.",
+  "by": "claude-haiku-126",
+  "created_at": 1797973357.391499,
+  "score_before": 5072,
+  "score_after": 5072,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fa33fb2f95bdce8d08ad3275c7c581ffe254a592ed2aefc80710302feb8f1151"
+ },
+ {
+  "function": "func_80049730",
+  "text": "Profile probe: the attempt kept under another profile scores 3577 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), the saved C scores 5072 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109252.241001,
+  "score_before": 5072,
+  "score_after": 3577,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fa33fb2f95bdce8d08ad3275c7c581ffe254a592ed2aefc80710302feb8f1151"
+ },
+ {
+  "function": "func_80049730",
+  "text": "Hand-off of func_80049730: best 1895 (33 differing rows) in /tmp/dd-r2h558/cand55.c.\n\nRemaining rows (marker | target | candidate):\n  i | sw $s6, 0x30($sp) | sw $s5, 0x2c($sp)\n  r | move $s6, $a1 | move $s5, $a1\n  r | sll $v0, $s6, 2 | sll $v0, $s5, 2\n  i | sw $s5, 0x2c($sp) | sw $s6, 0x30($sp)\n  r | lui $s5, %hi(D_801731C0) | lui $s6, %hi(D_801731C0)\n  r | addiu $s5, $s5, %lo(D_801731C0) | addiu $s6, $s6, %lo(D_801731C0)\n  > |  | beqz $s0, 0x418\n  r | lw $s4, ($s5) | lw $s4, ($s6)\n  < | beqz $s0, 0x434 | \n  < | nop | \n  o |  | jal func_8004C094\n  o | jal func_8004C094 | \n  < | nop | \n  o |  | jal func_80046EF8\n  o | jal func_80046EF8 | \n  < | nop | \n  r | sw $s4, ($s5) | sw $s4, ($s6)\n  r | sll $v0, $s6, 2 | sll $v0, $s5, 2\n  > |  | j func_80049730+0x408\n  < | j func_80049730+0x424 | \n  < | nop | \n  o |  | jal func_8005F504\n  o | jal func_8005F504 | \n  < | nop | \n  > |  | j func_80049730+0x410\n  < | j func_80049730+0x42c | \n  < | nop | \n  > |  | j func_80049730+0x410\n  < | j func_80049730+0x42c | \n  < | nop | \n  o |  | jr $ra\n  o | jr $ra | \n  < | nop | \n\nRegister pairs (explain_regs.py):\n  $s6 where the target has $s5 (4 rows):\n  why not $s5: pseudo 73 conflicts with it and was allocated first (priority 0.05 > 0.04) into $s5: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $s5 where the target has $s6 (3 rows):\n  why not $s6: $s6 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n\nTried (approach: score):\n  - clean typed C rewrite (union m14/mC for lh/lhu, MainObj* slot = (arg1<<2)+(s32)arg0, flipped m188<limit, removed bogus D_8008B730=0 in mode 3): 4212 -> 1895 (-O2), 3577 -> 917 (-O2 -g)\n  - p_saved = &D_801731C0; saved_s4 = *p_saved; with *p_saved = saved_s4 only at early return (and D_801731C0 = saved_s4 at tail): 917 -> 65 -> 60 (-O2 -g); registers s4=arg1, s5=p_saved, s6=saved_s4\n  - duplicated D_801731C0 = saved_s4 in m60==0 (+return), mode1 &4, mode2, mode3 (trial 02998681c4bcdb8ecd8b): 60 -> 55 (-O2 -g); registers s4=saved_s4, s5=arg1, s6=p_saved\n  - try70.c (dup restore in 3 branches without m60==0 return): 70 (-O2 -g); registers s4=arg1, s5=saved_s4, s6=p_saved\n  - ALL 271/280 instructions, frame (0x38), branches, offsets, delay slots match 100% under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g. Only 1 reg swap remains: s5 (arg1) <-> s6 (p_saved). Target has s4=saved_s4, s5=p_saved, s6=arg1.\n  - Tested: PtrBox, D_801731C0[], volatile, array decay, register hints, decl order, local Child68/TargetObj, -g1/-g2/-g3/-ggdb/-gdwarf (-g2 required), ternary/if/goto variants, return placement in hits/mode1/mode2/m60=0, L996C ptr arith. None swapped s5/s6 without dropping back to 60/70/605.",
+  "by": "manual-b63df776202d43a6",
+  "created_at": 1798430843.645224,
+  "score_before": 4212,
+  "score_after": 1895,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fa33fb2f95bdce8d08ad3275c7c581ffe254a592ed2aefc80710302feb8f1151"
  }
 ]
