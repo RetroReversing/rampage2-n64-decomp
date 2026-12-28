@@ -9997,15 +9997,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a38fee6db464ee852f48f021665e6cb2b6fedec1044570173c5dafd0cf2855c2"
  },
  {
-  "function": "func_80067024",
-  "text": "Profile probe: this saved C scores 15098 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 20248 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797712876.054084,
-  "score_before": 20248,
-  "score_after": 15098,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:e9278d674dd232b6c57dbf4b6b5939f1cac456decfe3fc65cd6855c30100c5e8"
- },
- {
   "function": "func_8004F2B0",
   "text": "Profile probe: this saved C scores 1435 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 2065 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -30308,15 +30299,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:804f01d0b1d2160fe5c49cf64dbd39b47899530344c60445b10096655153eae4"
  },
  {
-  "function": "func_80067024",
-  "text": "Best 13628 (3.3%, revision d388770b3becb4967fb7). Same bytecode interpreter as func_80066DF0 (its 13419 draft is the sibling): FIELD(p,T,off) macro, offs/dbc/pl pointer locals, tok=0x22 local. Differs from 80066DF0 in the prologue: sp54=0; p=a0->0x30; a0->0x34=p; cur=p; a0->0x34=func_80069480(p,&sp54). The returned *arg2 is cur (the last computed pointer, s5), not a separate s2. Remaining diff is the frame: target is 0x60 with s0-s7, fp, ra all saved, sp54 at 0x54, and a2 stored to 0x68 at entry; ours is 0x48 with sp54 at 0x10 and 0x20 for s0. Same frame mismatch as func_80066DF0, so the two probably share a local layout. Next step (untested): find the stack layout (what fills 0x40-0x53) from func_80066DF0's frame first; the same fix should apply to both.",
-  "by": "claude-haiku-126",
-  "created_at": 1797968154.351284,
-  "score_before": 20248,
-  "score_after": 13628,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:e9278d674dd232b6c57dbf4b6b5939f1cac456decfe3fc65cd6855c30100c5e8"
- },
- {
   "function": "func_8005C5F0",
   "text": "Best 1513 (saved); my clean rewrite reached 1843 (87.0%, revision 991c91f8cc83ab92a25e). The rewrite uses two for-loops over D_8016A510/D_8016A518 (stride 12) and D_80120528/D_8012052C (stride 8), the 7 \"= -1\" stores, func_8005C010(i, q) after the loops, then the osCreateMesgQueue/osSetEventMesg/osViSetEvent/osCreateThread/osStartThread sequence, and an if (D_80000300 == 0) block. osSetTimer needs 64-bit countdown/interval: declared as osSetTimer(void*, s64, s64, void*, s32) so the args land in a2:a3 and stack 0x10/0x14 with a1 left untouched; this matches. Remaining diffs: (1) frame: target saves only ra and s0 (frame 0x28); mine saves s1 too because D_800C6150 is cached across calls; the target re-materialises lui/addiu D_800C6150 at each use. (2) the 0xC240 step is kept in a register in mine, while the target re-issues ori per iteration. Next step (untested): avoid caching D_800C6150 and D_800C4F98 across calls (e.g. use each address directly in the call args), and keep the step as an immediate.\nclean for-loop version with s64 osSetTimer args\n1843 (87.0%); frame saves s1 vs target s0 only",
   "by": "claude-haiku-126",
@@ -35019,15 +35001,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c3f0f68b0b86ce2c6fe14548ee26361a806e5e0fbe9c22e8da6c14790a1bb3c1"
  },
  {
-  "function": "func_80067024",
-  "text": "Profile probe: the attempt kept under another profile scores 3396 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (8 of its 12 nearest matched neighbours were built with it), the saved C scores 13628 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109198.138422,
-  "score_before": 13628,
-  "score_after": 3396,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:e9278d674dd232b6c57dbf4b6b5939f1cac456decfe3fc65cd6855c30100c5e8"
- },
- {
   "function": "func_80066DF0",
   "text": "Profile probe: the attempt kept under another profile scores 3136 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (8 of its 12 nearest matched neighbours were built with it), the saved C scores 13419 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39367,5 +39340,32 @@
   "score_before": 8225,
   "score_after": 6825,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1c8e2c88482adef29437f3374240404736f80396709e7b623900a7c33b0b51ad"
+ },
+ {
+  "function": "func_80067024",
+  "text": "Profile probe: this saved C scores 15098 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 20248 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797712876.054084,
+  "score_before": 20248,
+  "score_after": 15098,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:e9278d674dd232b6c57dbf4b6b5939f1cac456decfe3fc65cd6855c30100c5e8"
+ },
+ {
+  "function": "func_80067024",
+  "text": "Best 13628 (3.3%, revision d388770b3becb4967fb7). Same bytecode interpreter as func_80066DF0 (its 13419 draft is the sibling): FIELD(p,T,off) macro, offs/dbc/pl pointer locals, tok=0x22 local. Differs from 80066DF0 in the prologue: sp54=0; p=a0->0x30; a0->0x34=p; cur=p; a0->0x34=func_80069480(p,&sp54). The returned *arg2 is cur (the last computed pointer, s5), not a separate s2. Remaining diff is the frame: target is 0x60 with s0-s7, fp, ra all saved, sp54 at 0x54, and a2 stored to 0x68 at entry; ours is 0x48 with sp54 at 0x10 and 0x20 for s0. Same frame mismatch as func_80066DF0, so the two probably share a local layout. Next step (untested): find the stack layout (what fills 0x40-0x53) from func_80066DF0's frame first; the same fix should apply to both.",
+  "by": "claude-haiku-126",
+  "created_at": 1797968154.351284,
+  "score_before": 20248,
+  "score_after": 13628,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:e9278d674dd232b6c57dbf4b6b5939f1cac456decfe3fc65cd6855c30100c5e8"
+ },
+ {
+  "function": "func_80067024",
+  "text": "Profile probe: the attempt kept under another profile scores 3396 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (8 of its 12 nearest matched neighbours were built with it), the saved C scores 13628 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109198.138422,
+  "score_before": 13628,
+  "score_after": 3396,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:e9278d674dd232b6c57dbf4b6b5939f1cac456decfe3fc65cd6855c30100c5e8"
  }
 ]
