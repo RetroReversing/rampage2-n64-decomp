@@ -29884,15 +29884,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2ac93ba770e63d59ff385358eed308e79d666e7c8134bc2e3b304c6dd1fda6f8"
  },
  {
-  "function": "func_8005F950",
-  "text": "Gfx display-list writer (pkt pushes: E7000000 pipe sync, a one-time block guarded by D_8008F974 != 3, FA000000 + packed colour word, F6 fill rectangle with lrx=arg0+arg2, lry=arg1+arg3). Best measured is ~2080-2535; the machine draft is far off. Facts from the target: the args a0..a3 are copied to t5/t7/t8/t9 at entry; arg4 is loaded from 0x10(sp) before the if; the colour bytes are computed before the D_8008F974 branch (in registers, not via a stack local); inside the if the pointer stores are ordered D=+0x10, D=+0x18, words[2..5], D=+0x20, words[6..7]; D_8008F974 = 3 is stored last. Tried: colour in a u32 local at top (spills to stack, 2965), store order fix alone (2535). Next step: keep colour as inline expression but write the if-body as the exact store order above, and check whether the draft's do{}while was hiding a different if-shape.\nstore-order fix inside the if; colour computed in a u32 local at top\n2535 with store order fixed; 2965 with colour local (spilled to stack)",
-  "by": "claude-haiku-126",
-  "created_at": 1797945687.297209,
-  "score_before": 2435,
-  "score_after": 2435,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b95ad28ca9526c8f477cd9628181c86f876845dc9dacd8bda52fec881b716b07"
- },
- {
   "function": "func_80062480",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712: score 270 (96.8%). The asm is ido-style (or-moves, delay-slot copies), so the default gcc-2.7.2 profile is the wrong one. Fixed: the 8-byte buffer must be `char sp40[0x8]` passed as (M2C_UNK *)sp40 (puts the buffer at sp+0x40 like the target; the M2C_UNK sp40 scalar gave 0x44). Remaining: the target loads the next pointer into $v0 (used by the body's `sw v0,4(s2)`) and copies it into $s1 in the delay slot of the beqz; ours loads straight into $s1. Tried: separate var_s1 = temp_v0 gives 273 and grows the frame to 0x50 (extra local), so it is worse. Next step: find a source form that makes ido keep the body value in a temp and copy to the loop variable, without adding a stack local (e.g. the copy inside the if-cond, or reuse var_s0 type).",
   "by": "claude-haiku-126",
@@ -39296,5 +39287,14 @@
   "score_before": 1305,
   "score_after": 0,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:94e6394293d5d4fc5181ff843e28dbe0c2e3de53aaa8a3fba9a55f300114bc0f"
+ },
+ {
+  "function": "func_8005F950",
+  "text": "Gfx display-list writer (pkt pushes: E7000000 pipe sync, a one-time block guarded by D_8008F974 != 3, FA000000 + packed colour word, F6 fill rectangle with lrx=arg0+arg2, lry=arg1+arg3). Best measured is ~2080-2535; the machine draft is far off. Facts from the target: the args a0..a3 are copied to t5/t7/t8/t9 at entry; arg4 is loaded from 0x10(sp) before the if; the colour bytes are computed before the D_8008F974 branch (in registers, not via a stack local); inside the if the pointer stores are ordered D=+0x10, D=+0x18, words[2..5], D=+0x20, words[6..7]; D_8008F974 = 3 is stored last. Tried: colour in a u32 local at top (spills to stack, 2965), store order fix alone (2535). Next step: keep colour as inline expression but write the if-body as the exact store order above, and check whether the draft's do{}while was hiding a different if-shape.\nstore-order fix inside the if; colour computed in a u32 local at top\n2535 with store order fixed; 2965 with colour local (spilled to stack)",
+  "by": "claude-haiku-126",
+  "created_at": 1797945687.297209,
+  "score_before": 2435,
+  "score_after": 2435,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b95ad28ca9526c8f477cd9628181c86f876845dc9dacd8bda52fec881b716b07"
  }
 ]
