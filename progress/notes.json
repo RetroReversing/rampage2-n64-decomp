@@ -10168,15 +10168,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7fb4ab8d146b434ce960571068fe26080e0e32db842afae35c8089cef0c75175"
  },
  {
-  "function": "func_8006E8D0",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3567 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (61 functions of this project were built with it), the saved C scores 17658 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797712895.1284218,
-  "score_before": 17658,
-  "score_after": 3567,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a4161a2bdc182960cbe64b0bada3c96fe5e67c35031ce2be97d7d2e1049bc561"
- },
- {
   "function": "func_8004AE5C",
   "text": "Profile probe: this saved C scores 6750 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 7785 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -16196,15 +16187,6 @@
   "score_before": 2410,
   "score_after": 925,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7fb4ab8d146b434ce960571068fe26080e0e32db842afae35c8089cef0c75175"
- },
- {
-  "function": "func_8006E8D0",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3567 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (104 functions of this project were built with it), the saved C scores 17658 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797781990.0705311,
-  "score_before": 17658,
-  "score_after": 3567,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a4161a2bdc182960cbe64b0bada3c96fe5e67c35031ce2be97d7d2e1049bc561"
  },
  {
   "function": "func_8004AE5C",
@@ -24582,15 +24564,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1fe7993272a2ff591c3a58f6cf809c9cf36cddfff1e063aee07d99b2a5fa9aa8"
  },
  {
-  "function": "func_8006E8D0",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3567 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (143 functions of this project were built with it), the saved C scores 17658 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797868938.423528,
-  "score_before": 17658,
-  "score_after": 3567,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a4161a2bdc182960cbe64b0bada3c96fe5e67c35031ce2be97d7d2e1049bc561"
- },
- {
   "function": "func_8002C29C",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 7875 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), the saved C scores 10015 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -30214,14 +30187,6 @@
   "score_after": 5302
  },
  {
-  "function": "func_8006E8D0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. Handoff: the machine draft scores 3567 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (saved C 3357 under that profile, 17658 under its own). Start with try_compiler on that profile.",
-  "by": "claude-haiku-126",
-  "created_at": 1797969062.378607,
-  "score_before": 17658,
-  "score_after": 17658
- },
- {
   "function": "func_8004AE5C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Saved C under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g: 6750 (63.9%), not exact. Its own-profile best (7785) is the saved candidate. Tried: reordering the opening statements (var_a0 = arg0+arg2 and temp_a1 first, before temp_t0): identical 6750, the compiler normalizes that order. Remaining diff: the final compound boolean (the ((...)&(...))==0 chain around var_v0 = 1 and the temp_a0/temp_a1_2 reuse) compiles to beqz/andi where the target uses and/bnez, and the blocks around block_27/28/29 differ in register choice (target keeps arg0/arg2 sums in $a0 and loads the struct fields into $t2/$t0 earlier).\nNext step: rewrite the final rect-overlap test as a plain nested condition (no temp_a0 sharing, a single bool per comparison) and compare the diff; try the flags without -g as well.",
   "by": "claude-haiku-126",
@@ -31774,15 +31739,6 @@
   "score_before": 860,
   "score_after": 860,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:e2f3b523c5517cd2df45c17762e113c5638a3cb3ae398a742e3bd8de439549bc"
- },
- {
-  "function": "func_8006E8D0",
-  "text": "Tried under own profile (gcc-2.7.2-kmc): plain while-loop rewrite with shared u8 byte temp, 21083 (worse than saved 17658); the earlier m2c-style source with distinct var_v1_2/3/4 stays best. Under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712: saved 3357-scored source reproduces at 3357 (regalloc 69, frame 0x60 vs target 0x40 because of extra live temps, and fp used); shared-temp rewrite gave 3805. Mismatch is register allocation and extra stack frame; target keeps D_800D122C in s0, D_800D1228 in s1, D_800D1214 in s7, D_800D1204 in s4 and D_800D1200 in s2. Next step: under ido, declare the loop byte as s32 and keep D_800D120C in a local to get the frame to 0x40 and drop fp.\nido-7.1 distinct-var source (3357) and shared-temp rewrite (3805); own-profile plain rewrite (21083)\n3357 best under ido; frame 0x60 vs target 0x40",
-  "by": "claude-haiku-126",
-  "created_at": 1797984120.0163908,
-  "score_before": 17658,
-  "score_after": 17658,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a4161a2bdc182960cbe64b0bada3c96fe5e67c35031ce2be97d7d2e1049bc561"
  },
  {
   "function": "func_8004AE5C",
@@ -34824,15 +34780,6 @@
   "score_before": 4236,
   "score_after": 3215,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7e509579aac0c2fe1e81cbc763bd038f42ccebb00a3911a7315f24320026b708"
- },
- {
-  "function": "func_8006E8D0",
-  "text": "Profile probe: the attempt kept under another profile scores 3357 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (143 functions of this project were built with it), the saved C scores 17658 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109221.994456,
-  "score_before": 17658,
-  "score_after": 3357,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a4161a2bdc182960cbe64b0bada3c96fe5e67c35031ce2be97d7d2e1049bc561"
  },
  {
   "function": "func_8002C29C",
@@ -39367,5 +39314,58 @@
   "score_before": 2895,
   "score_after": 2895,
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d5bd4d3bb4149b3b459341cf87c69dcad47d0c0ac24aa818ecd9d2c83fb37414"
+ },
+ {
+  "function": "func_8006E8D0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3567 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (61 functions of this project were built with it), the saved C scores 17658 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797712895.1284218,
+  "score_before": 17658,
+  "score_after": 3567,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a4161a2bdc182960cbe64b0bada3c96fe5e67c35031ce2be97d7d2e1049bc561"
+ },
+ {
+  "function": "func_8006E8D0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3567 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (104 functions of this project were built with it), the saved C scores 17658 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797781990.0705311,
+  "score_before": 17658,
+  "score_after": 3567,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a4161a2bdc182960cbe64b0bada3c96fe5e67c35031ce2be97d7d2e1049bc561"
+ },
+ {
+  "function": "func_8006E8D0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3567 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (143 functions of this project were built with it), the saved C scores 17658 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797868938.423528,
+  "score_before": 17658,
+  "score_after": 3567,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a4161a2bdc182960cbe64b0bada3c96fe5e67c35031ce2be97d7d2e1049bc561"
+ },
+ {
+  "function": "func_8006E8D0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. Handoff: the machine draft scores 3567 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (saved C 3357 under that profile, 17658 under its own). Start with try_compiler on that profile.",
+  "by": "claude-haiku-126",
+  "created_at": 1797969062.378607,
+  "score_before": 17658,
+  "score_after": 17658
+ },
+ {
+  "function": "func_8006E8D0",
+  "text": "Tried under own profile (gcc-2.7.2-kmc): plain while-loop rewrite with shared u8 byte temp, 21083 (worse than saved 17658); the earlier m2c-style source with distinct var_v1_2/3/4 stays best. Under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712: saved 3357-scored source reproduces at 3357 (regalloc 69, frame 0x60 vs target 0x40 because of extra live temps, and fp used); shared-temp rewrite gave 3805. Mismatch is register allocation and extra stack frame; target keeps D_800D122C in s0, D_800D1228 in s1, D_800D1214 in s7, D_800D1204 in s4 and D_800D1200 in s2. Next step: under ido, declare the loop byte as s32 and keep D_800D120C in a local to get the frame to 0x40 and drop fp.\nido-7.1 distinct-var source (3357) and shared-temp rewrite (3805); own-profile plain rewrite (21083)\n3357 best under ido; frame 0x60 vs target 0x40",
+  "by": "claude-haiku-126",
+  "created_at": 1797984120.0163908,
+  "score_before": 17658,
+  "score_after": 17658,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a4161a2bdc182960cbe64b0bada3c96fe5e67c35031ce2be97d7d2e1049bc561"
+ },
+ {
+  "function": "func_8006E8D0",
+  "text": "Profile probe: the attempt kept under another profile scores 3357 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (143 functions of this project were built with it), the saved C scores 17658 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109221.994456,
+  "score_before": 17658,
+  "score_after": 3357,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a4161a2bdc182960cbe64b0bada3c96fe5e67c35031ce2be97d7d2e1049bc561"
  }
 ]
