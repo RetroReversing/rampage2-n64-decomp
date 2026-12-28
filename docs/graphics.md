@@ -30,7 +30,7 @@ The game's own code for graphics, and why each function is listed. A reason is a
 | `0x8005CB80` | [func\_8005CB80](../src/main_047BE8/func_8005CB80.c "[[func_8005CB80]]") |  | Calls osViBlack, osViSetMode, osViSetSpecialFeatures and 1 more | Matched C |
 | `0x8005CF00` | [func\_8005CF00](../src/main_047BE8/func_8005CF00.c "[[func_8005CF00]]") |  | Calls osViBlack, osViSetMode | Matched C |
 | `0x8005CF98` | [requestGfxPump](../src/main_047BE8/requestGfxPump.c "[[requestGfxPump]]") |  | Its name | Matched C |
-| `0x8005E198` | `func_8005E198` |  | Calls guFrustum, guMtxIdent | Not matched yet |
+| `0x8005E198` | [func\_8005E198](../progress/src/func_8005E198.c "[[func_8005E198]]") |  | Calls guFrustum, guMtxIdent | Not matched yet |
 
 ## Library functions
 
