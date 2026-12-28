@@ -55,7 +55,7 @@ void func_80024764(void *);
 void func_80027468(s32, s32);
 void func_8002771C(s32);
 void func_80028CC8(void);
-s32 func_800290C0(void);
+s32 func_800290C0(s32);
 
 void func_800266C0(void) {
     u16 i;
@@ -65,6 +65,7 @@ void func_800266C0(void) {
     Player *p;
     Player *p2;
     Struct584 *s;
+    Struct584 *sn;
 
     D_801731A8 = 7;
     if (D_80154054 != 0) {
@@ -78,15 +79,36 @@ void func_800266C0(void) {
         s = D_80159390;
         i = 0;
         alive = 0;
-        do {
-            if (s->f58 == 0 && s->f14 == 0x11) {
-                alive++;
+        if (s->f58 == 0) {
+            if (s->f14 == 0x11) {
+                alive = 1;
                 if (D_80159210 >= 2) {
-                    break;
+                    goto end_loop;
                 }
+            } else {
+                sn = s + 1;
+                goto loop_body;
             }
-            s++;
-        } while (i++ < D_801203E4);
+        }
+        for (;;) {
+            sn = s + 1;
+        loop_body:
+            s = sn;
+            if (i++ >= D_801203E4) {
+                break;
+            }
+            if (sn->f58 != 0) {
+                continue;
+            }
+            if (sn->f14 != 0x11) {
+                continue;
+            }
+            alive++;
+            if (D_80159210 >= 2) {
+                break;
+            }
+        }
+    end_loop:;
         if ((D_80159210 == 1) & (alive == 2)) {
             if (D_80154054 == 0) {
                 D_80154054 = D_80120540[0];
@@ -116,7 +138,7 @@ void func_800266C0(void) {
                 D_80154054 = 1;
                 return;
             }
-            D_800857E0.f4[0] = func_800290C0();
+            D_800857E0.f4[0] = func_800290C0(D_800857E0.f4[0]);
             D_800857E0.f14 = 0x14;
             D_800857FE = 0;
             D_800857E0.f0 |= 0x200;

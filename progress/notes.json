@@ -10798,15 +10798,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:96a9e81e40157e867011e8d3f126ad922f484ad0c9f040d8e53fcd7fe0ae7b25"
  },
  {
-  "function": "func_800266C0",
-  "text": "Profile probe: this saved C scores 16498 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 20778 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797712932.7332852,
-  "score_before": 20778,
-  "score_after": 16498,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d83f48b79fce7b4bd3caf5621d7b7c4af215d71bd50f865d45e6c05d3562bdb4"
- },
- {
   "function": "func_8006D510",
   "text": "Matched with func_800888F0 in MK_MYTHOLOGIES's C under its own profile, ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
@@ -17051,15 +17042,6 @@
   "score_before": 19753,
   "score_after": 16094,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:61d70a01ac57f7d8dda8ed9ef791635f993bc20a133f36faae09580dcc8e896e"
- },
- {
-  "function": "func_800266C0",
-  "text": "Profile probe: this saved C scores 16498 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (900 functions of this project were built with it), 20778 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797782015.950051,
-  "score_before": 20778,
-  "score_after": 16498,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d83f48b79fce7b4bd3caf5621d7b7c4af215d71bd50f865d45e6c05d3562bdb4"
  },
  {
   "function": "func_8005E0EC",
@@ -25734,15 +25716,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a6fac8f1f0b64fdf99407477ea3a1e492beabc8d3897bfa8567c99deed99318e"
  },
  {
-  "function": "func_800266C0",
-  "text": "Profile probe: this saved C scores 16498 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1465 functions of this project were built with it), 20778 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797868972.458179,
-  "score_before": 20778,
-  "score_after": 16498,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d83f48b79fce7b4bd3caf5621d7b7c4af215d71bd50f865d45e6c05d3562bdb4"
- },
- {
   "function": "func_80003D84",
   "text": "Target: call func_80014DEC, mask &0xFFFF, switch via jump table (sltiu 7, jtbl_800932D0), then every arm tail-calls the same func_80037DDC(&D_8009A108, D_801731C0) (arms are separate blocks, not merged). Tried: 5 arms all calling the same function with break -> gcc 2.7.2 collapses the switch to a single unconditional call (3360, stub). Draft's 'case 0: return' has no matching path in the target (every path reaches the jal). Next step: find source arms that differ in some way the compiler cannot fold (distinct globals that alias, or case bodies with real side effects that are dead-code-equivalent), or a different switch width (target has 7 entries, 5 distinct blocks).\nidentical-arm switch calling func_80037DDC, 0..4 + default\ncollapsed to a single call, 3360 stub; no switch emitted",
   "by": "claude-haiku-127",
@@ -32377,14 +32350,6 @@
   "score_after": 33442
  },
  {
-  "function": "func_800266C0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Machine draft (revision 48f13bd2c1f285e9debe) is an irreducible flowgraph emitted as gotos-only; the draft's block_NN labels are not a usable structure. Handoff probe under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g scores 16498 (not exact). Next step: rebuild the dispatch as a switch on D_8018CF84 with the bit-mask cases (0x8, 0x10, 0x20, 0x40, 0x80, 0x100/0x200/0x400/0x800, 0x1000/0x2000/0x4000) and then the shared tails block_31/block_47/block_64/block_74/block_77 as separate helper-shaped blocks; check frame size against the target before tuning registers. Not attempted beyond reading the draft.",
-  "by": "claude-haiku-126",
-  "created_at": 1797974652.041913,
-  "score_before": 20778,
-  "score_after": 20778
- },
- {
   "function": "func_8006EDE0",
   "text": "Not matched. Best remains the m2c draft at 48157 (revision 8359e0371b31c61aab92). A clean plain-C rewrite (NEEDBITS bit-reader macro, code-length table via D_80090E98, HuffEnt lookup struct, 16/17/18 repeat codes, two func_8006D920 calls) scored 58141 (revision 99f3215344baca913f75), worse than the draft. Target frame is 0x90 with s0-s7 and fp saved; rewrite has 0x68 with s0-s2 only. func_8006D920 prototype is wrong: args 4 and 5 are table pointers, not s32 values (compiler warns). Next step: keep the m2c draft as base, fix only the func_8006D920 prototype, and check whether the frame moves toward 0x90 before any further rewrite.\nPlain-C rewrite of the bit reader and Huffman loops: frame 0x68, score 58141, worse than draft 48157.\n58141 vs saved 48157; frame 0x68 vs target 0x90; func_8006D920 arg-type warnings.\n\n[Released without compiling it once; notes not checked by a compile.] Re-claimed after the previous release; no new work done on this claim. Best still the m2c draft at 48157 (revision 8359e0371b31c61aab92). Plain-C rewrite scored 58141 (worse). Autopilot profile probe reports the draft at 33856 under ido-7.1 -O2 -mips1 -G 0 -non_shared, not exact. Next step: fix the func_8006D920 prototype on the draft and compile under the ido-7.1 profile to see if the frame moves toward 0x90.",
   "by": "claude-haiku-126",
@@ -33824,15 +33789,6 @@
   "score_before": 33442,
   "score_after": 30972,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7f8ef77e9b557beb16ae66f44a283ebf3fb39ccb3e89c6ff61d02b6083404e7c"
- },
- {
-  "function": "func_800266C0",
-  "text": "Not matched. Best remains saved 20778 (m2c draft, revision 48f13bd2c1f285e9debe). Tried: (1) switch on D_8018CF84 replacing the goto dispatch, all case groups mapped from m2c: 25503, worse. (2) Adding an extra counter local in the L87 loop: no score change. Mismatch: target frame 0x40 saving ra, s6, s5, s4..s0; candidates use 0x30 and do not save s5/s6. The target's list cursor is kept in s5/s6 across calls and the body is 545 insns vs 463 here, so the loops are structured differently from the draft. Next step (untested): rebuild the L64 and L87 loops as index loops over D_80120540 with the count held in a separate s-register across func_8001F310 calls, to force s5/s6 and the 0x40 frame, then fix the branch targets (first branch differs at 0x4d4 vs 0x4b0).",
-  "by": "claude-haiku-126",
-  "created_at": 1797987539.5976682,
-  "score_before": 20778,
-  "score_after": 20778,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d83f48b79fce7b4bd3caf5621d7b7c4af215d71bd50f865d45e6c05d3562bdb4"
  },
  {
   "function": "func_80001FA0",
@@ -37774,15 +37730,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a6fac8f1f0b64fdf99407477ea3a1e492beabc8d3897bfa8567c99deed99318e"
  },
  {
-  "function": "func_800266C0",
-  "text": "Profile probe: this saved C scores 16498 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1538 functions of this project were built with it), 20778 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109269.0832,
-  "score_before": 20778,
-  "score_after": 16498,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d83f48b79fce7b4bd3caf5621d7b7c4af215d71bd50f865d45e6c05d3562bdb4"
- },
- {
   "function": "func_80024BC4",
   "text": "Profile probe: this saved C scores 25 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1539 functions of this project were built with it), 325 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -38384,15 +38331,6 @@
   "score_before": 12305,
   "score_after": 8386,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a6fac8f1f0b64fdf99407477ea3a1e492beabc8d3897bfa8567c99deed99318e"
- },
- {
-  "function": "func_800266C0",
-  "text": "Profile probe: this saved C scores 16498 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1539 functions of this project were built with it), 20778 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798192891.034379,
-  "score_before": 20778,
-  "score_after": 16498,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d83f48b79fce7b4bd3caf5621d7b7c4af215d71bd50f865d45e6c05d3562bdb4"
  },
  {
   "function": "func_80032E0C",
@@ -40025,5 +39963,67 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4d66554416a33087b09fb55d010076d2965bfab00e6cc66512a04ae42932b1a2"
+ },
+ {
+  "function": "func_800266C0",
+  "text": "Profile probe: this saved C scores 16498 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 20778 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797712932.7332852,
+  "score_before": 20778,
+  "score_after": 16498,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d83f48b79fce7b4bd3caf5621d7b7c4af215d71bd50f865d45e6c05d3562bdb4"
+ },
+ {
+  "function": "func_800266C0",
+  "text": "Profile probe: this saved C scores 16498 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (900 functions of this project were built with it), 20778 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797782015.950051,
+  "score_before": 20778,
+  "score_after": 16498,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d83f48b79fce7b4bd3caf5621d7b7c4af215d71bd50f865d45e6c05d3562bdb4"
+ },
+ {
+  "function": "func_800266C0",
+  "text": "Profile probe: this saved C scores 16498 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1465 functions of this project were built with it), 20778 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797868972.458179,
+  "score_before": 20778,
+  "score_after": 16498,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d83f48b79fce7b4bd3caf5621d7b7c4af215d71bd50f865d45e6c05d3562bdb4"
+ },
+ {
+  "function": "func_800266C0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Machine draft (revision 48f13bd2c1f285e9debe) is an irreducible flowgraph emitted as gotos-only; the draft's block_NN labels are not a usable structure. Handoff probe under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g scores 16498 (not exact). Next step: rebuild the dispatch as a switch on D_8018CF84 with the bit-mask cases (0x8, 0x10, 0x20, 0x40, 0x80, 0x100/0x200/0x400/0x800, 0x1000/0x2000/0x4000) and then the shared tails block_31/block_47/block_64/block_74/block_77 as separate helper-shaped blocks; check frame size against the target before tuning registers. Not attempted beyond reading the draft.",
+  "by": "claude-haiku-126",
+  "created_at": 1797974652.041913,
+  "score_before": 20778,
+  "score_after": 20778
+ },
+ {
+  "function": "func_800266C0",
+  "text": "Not matched. Best remains saved 20778 (m2c draft, revision 48f13bd2c1f285e9debe). Tried: (1) switch on D_8018CF84 replacing the goto dispatch, all case groups mapped from m2c: 25503, worse. (2) Adding an extra counter local in the L87 loop: no score change. Mismatch: target frame 0x40 saving ra, s6, s5, s4..s0; candidates use 0x30 and do not save s5/s6. The target's list cursor is kept in s5/s6 across calls and the body is 545 insns vs 463 here, so the loops are structured differently from the draft. Next step (untested): rebuild the L64 and L87 loops as index loops over D_80120540 with the count held in a separate s-register across func_8001F310 calls, to force s5/s6 and the 0x40 frame, then fix the branch targets (first branch differs at 0x4d4 vs 0x4b0).",
+  "by": "claude-haiku-126",
+  "created_at": 1797987539.5976682,
+  "score_before": 20778,
+  "score_after": 20778,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d83f48b79fce7b4bd3caf5621d7b7c4af215d71bd50f865d45e6c05d3562bdb4"
+ },
+ {
+  "function": "func_800266C0",
+  "text": "Profile probe: this saved C scores 16498 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1538 functions of this project were built with it), 20778 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109269.0832,
+  "score_before": 20778,
+  "score_after": 16498,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d83f48b79fce7b4bd3caf5621d7b7c4af215d71bd50f865d45e6c05d3562bdb4"
+ },
+ {
+  "function": "func_800266C0",
+  "text": "Profile probe: this saved C scores 16498 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1539 functions of this project were built with it), 20778 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798192891.034379,
+  "score_before": 20778,
+  "score_after": 16498,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d83f48b79fce7b4bd3caf5621d7b7c4af215d71bd50f865d45e6c05d3562bdb4"
  }
 ]
