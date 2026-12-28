@@ -35982,15 +35982,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:31a7a8a1f8ff5a0a85edaa31436add7aaed9d85e634d18c056b8c92b2cdc496b"
  },
  {
-  "function": "func_80013174",
-  "text": "Profile probe: the attempt kept under another profile scores 1900 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1538 functions of this project were built with it), the saved C scores 2125 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109131.766117,
-  "score_before": 2125,
-  "score_after": 1900,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4711ae087dcd8dbc5cdefb79b4895dea40a3e86261b5eed0b56883bdd7dd39ee"
- },
- {
   "function": "func_8005CD94",
   "text": "Profile probe: the attempt kept under another profile scores 1196 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), the saved C scores 3011 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -38007,15 +37998,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c5b3439dae4fdcde3e64061d6f7f9cd1cb5b86776a78b8a836f647b3c5d60181"
  },
  {
-  "function": "func_80013174",
-  "text": "Profile probe: the attempt kept under another profile scores 1900 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1539 functions of this project were built with it), the saved C scores 2125 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798192804.185621,
-  "score_before": 2125,
-  "score_after": 1900,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4711ae087dcd8dbc5cdefb79b4895dea40a3e86261b5eed0b56883bdd7dd39ee"
- },
- {
   "function": "func_80013F2C",
   "text": "Profile probe: the attempt kept under another profile scores 5125 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1539 functions of this project were built with it), the saved C scores 5783 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39367,5 +39349,23 @@
   "score_before": 2515,
   "score_after": 1995,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d377d5eb58a9a858f21ca3931d44e8d979b79bab538ad10340032af530fdb844"
+ },
+ {
+  "function": "func_80013174",
+  "text": "Profile probe: the attempt kept under another profile scores 1900 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1538 functions of this project were built with it), the saved C scores 2125 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109131.766117,
+  "score_before": 2125,
+  "score_after": 1900,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4711ae087dcd8dbc5cdefb79b4895dea40a3e86261b5eed0b56883bdd7dd39ee"
+ },
+ {
+  "function": "func_80013174",
+  "text": "Profile probe: the attempt kept under another profile scores 1900 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1539 functions of this project were built with it), the saved C scores 2125 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798192804.185621,
+  "score_before": 2125,
+  "score_after": 1900,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4711ae087dcd8dbc5cdefb79b4895dea40a3e86261b5eed0b56883bdd7dd39ee"
  }
 ]
