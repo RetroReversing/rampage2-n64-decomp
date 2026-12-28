@@ -30093,15 +30093,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1c8e2c88482adef29437f3374240404736f80396709e7b623900a7c33b0b51ad"
  },
  {
-  "function": "func_8004D32C",
-  "text": "Target has `addiu $sp,-0x10` with no saved regs. The -g profile reproduces that frame; the default profile does not. Under try_compiler gcc-2.7.2-kmc \"-G0 -mips3 -mgp32 -mfp32 -O2 -g\" the best is 5320 (D_801731C0 read through struct casts in place of local h, s16 a1/a2, s32 cnt, D_800D46A8 hoisted). Default-profile best is 5700 (rev 34400441c7746183b7ca). Tried and worse: s32 a1/a2 with (s16) casts (7030 default); volatile D read in loop (5690 under -g); local s16 d re-read of D in loop (5615 under -g). Target puts a1 in a0 and copies it with `move $a1,$a0`, which I did not reproduce. Sibling func_8004D184 has an -g closer attempt (4195), so the -g profile looks like the project's real build flags for this region.\nunder -g: struct-cast reads of D_801731C0, local s16 d re-read of D_800D46A8 in loop, volatile read in loop\nbest 5320 under -g, still not a match; default-profile 5700",
-  "by": "claude-haiku-126",
-  "created_at": 1797961087.362564,
-  "score_before": 5700,
-  "score_after": 5700,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ba47009d8ba838dae94d3c3d6a3c812c6e72f7d3a22608457b24cf5328d6dd47"
- },
- {
   "function": "func_8005D71C",
   "text": "Best C at 670 (94.0%), revision af8924f7b0416f566067. Structure is right: a dispatch label after the D_8008F934 check, st0/st1/st2 blocks with goto, fail/done exit (ret=1 at the bottom, return 5 for st1 default). r/s1/sp18 types and the findMemCardFile u32 return are confirmed. Remaining diffs: (1) the ROM has two copies of `j dispatch; addiu s0,1` (state0 case 5 at +0x7C and state1 case 0 at +0x13C); the compiler tail-merges them into one, so the jump tables jtbl_800C1E58/1E70/1E98 still differ; (2) the ROM frame is 0x30 (saves s0,s1,s2 only), ours saves s0..s4 with a 0x38 frame. The extra saved regs are the CSE'd addresses &D_8008F930 and &sp18 and arg0 copy. Next step: try making the state-case blocks distinct (e.g. case 5 of st0 goes via a separate label that sets s0 before a goto), or try_local_repairs(families=[structured_backedge, branch_orientation]) on af8924f7b0416f566067.",
   "by": "claude-haiku-126",
@@ -35308,15 +35299,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:883b6ff59a8dd4ed003bc8c5565c9cfd7fa3a6de420df71f02c21ec85e91ff3e"
  },
  {
-  "function": "func_8004D32C",
-  "text": "Profile probe: the attempt kept under another profile scores 5010 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), the saved C scores 5700 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109172.3277981,
-  "score_before": 5700,
-  "score_after": 5010,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ba47009d8ba838dae94d3c3d6a3c812c6e72f7d3a22608457b24cf5328d6dd47"
- },
- {
   "function": "func_8000C778",
   "text": "Profile probe: the attempt kept under another profile scores 3041 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), the saved C scores 3607 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39367,5 +39349,23 @@
   "score_before": 4249,
   "score_after": 5428,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:66dff909edd1f6b50c03e6aa8c280390112a2ed399db6e1895684d7ecff7bcd2"
+ },
+ {
+  "function": "func_8004D32C",
+  "text": "Target has `addiu $sp,-0x10` with no saved regs. The -g profile reproduces that frame; the default profile does not. Under try_compiler gcc-2.7.2-kmc \"-G0 -mips3 -mgp32 -mfp32 -O2 -g\" the best is 5320 (D_801731C0 read through struct casts in place of local h, s16 a1/a2, s32 cnt, D_800D46A8 hoisted). Default-profile best is 5700 (rev 34400441c7746183b7ca). Tried and worse: s32 a1/a2 with (s16) casts (7030 default); volatile D read in loop (5690 under -g); local s16 d re-read of D in loop (5615 under -g). Target puts a1 in a0 and copies it with `move $a1,$a0`, which I did not reproduce. Sibling func_8004D184 has an -g closer attempt (4195), so the -g profile looks like the project's real build flags for this region.\nunder -g: struct-cast reads of D_801731C0, local s16 d re-read of D_800D46A8 in loop, volatile read in loop\nbest 5320 under -g, still not a match; default-profile 5700",
+  "by": "claude-haiku-126",
+  "created_at": 1797961087.362564,
+  "score_before": 5700,
+  "score_after": 5700,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ba47009d8ba838dae94d3c3d6a3c812c6e72f7d3a22608457b24cf5328d6dd47"
+ },
+ {
+  "function": "func_8004D32C",
+  "text": "Profile probe: the attempt kept under another profile scores 5010 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), the saved C scores 5700 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109172.3277981,
+  "score_before": 5700,
+  "score_after": 5010,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ba47009d8ba838dae94d3c3d6a3c812c6e72f7d3a22608457b24cf5328d6dd47"
  }
 ]
