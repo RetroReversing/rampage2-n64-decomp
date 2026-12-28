@@ -30612,15 +30612,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5c636af3bd12ada796d64ec48f4fb52244c114baa93bf73311d5ff73b9a6b9ef"
  },
  {
-  "function": "func_8006A8AC",
-  "text": "Best 13586 (40.9%, revision 74201305fdb3bdd21ed1). Rewrote from assembly as labelled gotos (L_loop, L_a9c8, L_a9f8, L_aa94, L_ab2c, L_ab48, L_ab60, L_abac, L_next, L_end). Hoisting &D_80090D20, &D_80090DBC and D_80090C50 into locals before the loop matches the target's s1/s2/s3 setup and gained ~1600 points (15224 -> 13586). Remaining diff: stack save order and offsets (target saves ra at 0x24, then s3,s2,s1,s0 at 0x20..0x14; ours places them one slot lower), and the first D_80090E10 load uses a different register. Also the target writes D_800D0E28 five times and branches back with b .L300 where we use direct jumps; the decrement store order differs. Next step: try_local_repairs(spill_normalization) on revision 74201305fdb3bdd21ed1, and test declaring the locals in a different order to move the saves up one slot.",
-  "by": "claude-haiku-126",
-  "created_at": 1797971366.706995,
-  "score_before": 16844,
-  "score_after": 13586,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2003543b77b82797aa989523f2c4b6c5954a6da429741661ab5834dcf2c04b42"
- },
- {
   "function": "func_8005363C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not yet compiled by me. Structure from the first 120 target lines: frame 0x80 saving ra, fp, s0-s7. Outer loop of 3 over index s6 = i*4 (sp24) reads halfword D_80158AF8[i*2] and compares it to D_800D4DF8[i]; on change it stores the new value, writes D_8008FB04[val*4] into the 16-entry sp10 table, then loops over func_800246DC(u16 index) for the range sp44[0]..+4. Inner loop of 16 entries (sp2C) reads a u16 type code from the 256-byte sp table at offset i*0x10 (sp+sp3C+0x10 pointer) and dispatches on 0x10, 0x20, 0x40, 0x80 (other codes skip, pointer advance +4 on D_8008D5DC). Each hit calls func_8005F340(*D_8008D5DC walk) and writes a u16 pair to D_800A98xx/D_800A98xx+2, and a shared tail (block_17) calls func_80000760 and func_80016BA0 and stores s16 at record+0x14 and u16 at record+0x18. The draft's line 92 compile issue does not apply here (this is the m2c draft, which compiled). Next step: compile the draft once with the -g profile flags (the saved -g result is 15068 versus 17270 default), then fix the dispatch order (branch tree for 0x10/0x20/0x40/0x80 in the asm is 0x20 first, then slti 0x21 split).",
   "by": "claude-haiku-126",
@@ -39367,5 +39358,14 @@
   "score_before": 18790,
   "score_after": 3671,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:226323192d7ae3a911425e4b43928119a78473ca89bbe40bcef40771e3e48105"
+ },
+ {
+  "function": "func_8006A8AC",
+  "text": "Best 13586 (40.9%, revision 74201305fdb3bdd21ed1). Rewrote from assembly as labelled gotos (L_loop, L_a9c8, L_a9f8, L_aa94, L_ab2c, L_ab48, L_ab60, L_abac, L_next, L_end). Hoisting &D_80090D20, &D_80090DBC and D_80090C50 into locals before the loop matches the target's s1/s2/s3 setup and gained ~1600 points (15224 -> 13586). Remaining diff: stack save order and offsets (target saves ra at 0x24, then s3,s2,s1,s0 at 0x20..0x14; ours places them one slot lower), and the first D_80090E10 load uses a different register. Also the target writes D_800D0E28 five times and branches back with b .L300 where we use direct jumps; the decrement store order differs. Next step: try_local_repairs(spill_normalization) on revision 74201305fdb3bdd21ed1, and test declaring the locals in a different order to move the saves up one slot.",
+  "by": "claude-haiku-126",
+  "created_at": 1797971366.706995,
+  "score_before": 16844,
+  "score_after": 13586,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2003543b77b82797aa989523f2c4b6c5954a6da429741661ab5834dcf2c04b42"
  }
 ]
