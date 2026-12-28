@@ -7324,15 +7324,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7ea7c0941db5b4acf259a9344002e2b3d8fb5d80ab9882e9d3b3f843de485864"
  },
  {
-  "function": "func_80003EFC",
-  "text": "Profile probe: this saved C scores 2562 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (61 functions of this project were built with it), 3920 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797712640.661514,
-  "score_before": 3920,
-  "score_after": 2562,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1ca1a6fbb88afeb62b9e96d416e82c9423954587180fff8bee30ba5716702acb"
- },
- {
   "function": "func_800661D4",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1652 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (8 of its 12 nearest matched neighbours were built with it), the saved C scores 6116 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -14036,15 +14027,6 @@
   "score_before": 1325,
   "score_after": 1030,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f618f817ef489538a5603a9adcd7a6272980ae899eb7fc2887f4cf958ae285a0"
- },
- {
-  "function": "func_80003EFC",
-  "text": "Profile probe: this saved C scores 2562 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (104 functions of this project were built with it), 3920 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797781783.8219059,
-  "score_before": 3920,
-  "score_after": 2562,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1ca1a6fbb88afeb62b9e96d416e82c9423954587180fff8bee30ba5716702acb"
  },
  {
   "function": "func_8003F50C",
@@ -21533,14 +21515,6 @@
   "score_after": 567
  },
  {
-  "function": "func_80003EFC",
-  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 3300 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 3920 under its own settings, so func_80003EFC now builds with it (this function only; score 3300). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797846668.52151,
-  "score_before": 3920,
-  "score_after": 3300
- },
- {
   "function": "func_80066380",
   "text": "Profile probe: 8 of its 12 nearest matched neighbours were built with it, and this saved C scores 510 under ido-7.1 -O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 against 1915 under its own settings, so func_80066380 now builds with it (this function only; score 510). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -23927,15 +23901,6 @@
   "score_before": 3432,
   "score_after": 946,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4e7bb25112486dda0c76baa2bbd200515fedaff8e1b10a87463a189084261599"
- },
- {
-  "function": "func_80003EFC",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2562 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (143 functions of this project were built with it), 3300 under its own settings (the saved C: 2410); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797868756.1164632,
-  "score_before": 2410,
-  "score_after": 2562,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1ca1a6fbb88afeb62b9e96d416e82c9423954587180fff8bee30ba5716702acb"
  },
  {
   "function": "func_8002D0B0",
@@ -32156,15 +32121,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b62360f15bb6b2a35b2a0a2e2840e9609d5383584b410799f010e237bda3eeff"
  },
  {
-  "function": "func_80003EFC",
-  "text": "Same stall as the twin func_80003E40. Compiled the draft's switch (case 0 returns, cases 1..6 and default break, shared call after): score 2410, instructions match except the switch shape. The ROM jump table at jtbl_80093310 has entries 0->0x3F30, 1,2->0x3F48, 3,4->0x3F60, 5,6->0x3F78 (blocks 0x18 apart). Our compile puts case 0 at 0x3F48 (return block) and merges 1..6 onto 0x3F30, so the table data never matches. Case 0 in the target is a call block like the others, not a return. search_flags: best -fno-delayed-branch 2360 (not exact); others 2410. Next step: untested. Use the switch with case 0 calling func_80037DDC as in 80003E40, and test whether any compiler trick keeps four identical call blocks distinct before tuning grouping.\nswitch with case 0 returning and grouped cases; search_flags over 13 variants\n2410 (project flags); 2360 with -fno-delayed-branch (not exact); jtbl data mismatch remains",
-  "by": "claude-haiku-126",
-  "created_at": 1797975108.4629729,
-  "score_before": 3300,
-  "score_after": 2410,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1ca1a6fbb88afeb62b9e96d416e82c9423954587180fff8bee30ba5716702acb"
- },
- {
   "function": "func_80034378",
   "text": "Best current candidate 5502cc4702572ccafeec scores 1005 (79.8% insns) but saved best is 370, so restore saved_best first. Structure is right: a2=arg0 moved first; D_80173294 is a word global; clamp to 0x40000 with bnel; 0x18 halfword compare with sh 0xE1; func_80037DDC(&D_800A0B20, D_801731C0). Remaining diff: the target reloads D_801731C0 once per block (lui/lw at the start of each statement group) and keeps the pointer in $v1/$a0, while our draft reloads it in every statement. Using a volatile pointer fixed the reload count (4285 -> 1005) but changed the register picks. Next step: untested. Restore saved_best (370) and try compile_patch that keeps a single pointer temp for the 0x14/0xC block, then the 0x10/0x18 block, to match the target's register sequence.\nplain global pointer (4285, reloads collapsed); volatile global pointer (1005, reload count close but registers differ)\n1005 vs saved best 370; register picks and branch target differ",
   "by": "claude-haiku-126",
@@ -39367,5 +39323,49 @@
   "score_before": 2410,
   "score_after": 2410,
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:991cbb8f22715d772f9d66aee9f115cc61529903061e1dce812f4250132690f4"
+ },
+ {
+  "function": "func_80003EFC",
+  "text": "Profile probe: this saved C scores 2562 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (61 functions of this project were built with it), 3920 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797712640.661514,
+  "score_before": 3920,
+  "score_after": 2562,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1ca1a6fbb88afeb62b9e96d416e82c9423954587180fff8bee30ba5716702acb"
+ },
+ {
+  "function": "func_80003EFC",
+  "text": "Profile probe: this saved C scores 2562 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (104 functions of this project were built with it), 3920 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797781783.8219059,
+  "score_before": 3920,
+  "score_after": 2562,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1ca1a6fbb88afeb62b9e96d416e82c9423954587180fff8bee30ba5716702acb"
+ },
+ {
+  "function": "func_80003EFC",
+  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 3300 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 3920 under its own settings, so func_80003EFC now builds with it (this function only; score 3300). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797846668.52151,
+  "score_before": 3920,
+  "score_after": 3300
+ },
+ {
+  "function": "func_80003EFC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2562 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (143 functions of this project were built with it), 3300 under its own settings (the saved C: 2410); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797868756.1164632,
+  "score_before": 2410,
+  "score_after": 2562,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1ca1a6fbb88afeb62b9e96d416e82c9423954587180fff8bee30ba5716702acb"
+ },
+ {
+  "function": "func_80003EFC",
+  "text": "Same stall as the twin func_80003E40. Compiled the draft's switch (case 0 returns, cases 1..6 and default break, shared call after): score 2410, instructions match except the switch shape. The ROM jump table at jtbl_80093310 has entries 0->0x3F30, 1,2->0x3F48, 3,4->0x3F60, 5,6->0x3F78 (blocks 0x18 apart). Our compile puts case 0 at 0x3F48 (return block) and merges 1..6 onto 0x3F30, so the table data never matches. Case 0 in the target is a call block like the others, not a return. search_flags: best -fno-delayed-branch 2360 (not exact); others 2410. Next step: untested. Use the switch with case 0 calling func_80037DDC as in 80003E40, and test whether any compiler trick keeps four identical call blocks distinct before tuning grouping.\nswitch with case 0 returning and grouped cases; search_flags over 13 variants\n2410 (project flags); 2360 with -fno-delayed-branch (not exact); jtbl data mismatch remains",
+  "by": "claude-haiku-126",
+  "created_at": 1797975108.4629729,
+  "score_before": 3300,
+  "score_after": 2410,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1ca1a6fbb88afeb62b9e96d416e82c9423954587180fff8bee30ba5716702acb"
  }
 ]
