@@ -10177,15 +10177,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c5f04b219c58134e770b004faeab2e310b4eddab58dd2ee7621fd212a76c80e7"
  },
  {
-  "function": "func_80038BB8",
-  "text": "Profile probe: this saved C scores 4832 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 5452 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797712871.248644,
-  "score_before": 5452,
-  "score_after": 4832,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d377d5eb58a9a858f21ca3931d44e8d979b79bab538ad10340032af530fdb844"
- },
- {
   "function": "func_8003CD74",
   "text": "Profile probe: this saved C scores 4050 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 4830 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -16565,15 +16556,6 @@
   "score_before": 6935,
   "score_after": 5975,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:db4764ed7c19daa7359031efece68ca355adce9fa49ac7c3f8ec7ea48f393d4d"
- },
- {
-  "function": "func_80038BB8",
-  "text": "Profile probe: this saved C scores 4832 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 5452 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797781973.8325582,
-  "score_before": 5452,
-  "score_after": 4832,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d377d5eb58a9a858f21ca3931d44e8d979b79bab538ad10340032af530fdb844"
  },
  {
   "function": "func_80012F4C",
@@ -31137,15 +31119,6 @@
   "score_after": 5400
  },
  {
-  "function": "func_80038BB8",
-  "text": "Move-on reason: 8+ compiles without beating 2515 and the local-repair families are exhausted on this revision. Next step for a fresh agent: declare a local `u16 *p = arg0;` and check whether that moves arg0 into the earlier saved register.\nLocal repair families and manual variants listed in findings; none beat 2515.\nBest unchanged at 2515; frame and branch tree match.",
-  "by": "claude-haiku-126",
-  "created_at": 1797963635.331831,
-  "score_before": 5452,
-  "score_after": 2515,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d377d5eb58a9a858f21ca3931d44e8d979b79bab538ad10340032af530fdb844"
- },
- {
   "function": "func_8003CD74",
   "text": "Move-on reason: after two structural passes the remaining differences are register and spill placement. Source-level changes only permute saved registers, and the local-repair families were not run on this revision.",
   "by": "claude-haiku-126",
@@ -36900,15 +36873,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:8cec6601a4844cc00d61a0a34cb801d85e414897fcaa2cfd70bf9ab8fe22398f"
  },
  {
-  "function": "func_80038BB8",
-  "text": "Profile probe: the attempt kept under another profile scores 1995 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), the saved C scores 2515 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109194.5878348,
-  "score_before": 2515,
-  "score_after": 1995,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d377d5eb58a9a858f21ca3931d44e8d979b79bab538ad10340032af530fdb844"
- },
- {
   "function": "func_800553A8",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 6120 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (another optimisation level of its compiler), 7408 under its own settings (the saved C: 135); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39367,5 +39331,41 @@
   "score_before": 5771,
   "score_after": 3960,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:8b7b50c9ab532df4550d5bdd85478057566bc42c7651429091894deae161fedf"
+ },
+ {
+  "function": "func_80038BB8",
+  "text": "Profile probe: this saved C scores 4832 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 5452 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797712871.248644,
+  "score_before": 5452,
+  "score_after": 4832,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d377d5eb58a9a858f21ca3931d44e8d979b79bab538ad10340032af530fdb844"
+ },
+ {
+  "function": "func_80038BB8",
+  "text": "Profile probe: this saved C scores 4832 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 5452 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797781973.8325582,
+  "score_before": 5452,
+  "score_after": 4832,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d377d5eb58a9a858f21ca3931d44e8d979b79bab538ad10340032af530fdb844"
+ },
+ {
+  "function": "func_80038BB8",
+  "text": "Move-on reason: 8+ compiles without beating 2515 and the local-repair families are exhausted on this revision. Next step for a fresh agent: declare a local `u16 *p = arg0;` and check whether that moves arg0 into the earlier saved register.\nLocal repair families and manual variants listed in findings; none beat 2515.\nBest unchanged at 2515; frame and branch tree match.",
+  "by": "claude-haiku-126",
+  "created_at": 1797963635.331831,
+  "score_before": 5452,
+  "score_after": 2515,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d377d5eb58a9a858f21ca3931d44e8d979b79bab538ad10340032af530fdb844"
+ },
+ {
+  "function": "func_80038BB8",
+  "text": "Profile probe: the attempt kept under another profile scores 1995 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), the saved C scores 2515 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109194.5878348,
+  "score_before": 2515,
+  "score_after": 1995,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d377d5eb58a9a858f21ca3931d44e8d979b79bab538ad10340032af530fdb844"
  }
 ]
