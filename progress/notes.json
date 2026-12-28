@@ -29107,15 +29107,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:6924c4604d30448a9234ed83ef5b2dfd18f5a8a13f233c30f3011e66581c9d58"
  },
  {
-  "function": "func_8002DBA4",
-  "text": "Best 3885 (revision 935ab752a9eab018691a). The m2c draft used temp_v1 for the sign tests where the target uses the second argument (arg1, s16): D->0x10 = ((arg1<0) ? 0xFFFE0000 : 0x10000) | 0x8000, and the second bounds check is on arg1 (abs(arg1) < 0x1F). The first check (temp = (arg0->0x28 - 0x6C) - D->0x18, abs < 0xB goes to block 6) matches. Volatile D_801731C0 reloads each access, as in the target. Remaining diff: the target does `move $a1, $v1` before the sign branch (the temp is kept in $a1), and the branch sense/ordering on the first test is reversed (bltzl vs bgezl).",
-  "by": "claude-haiku-126",
-  "created_at": 1797935569.879831,
-  "score_before": 4979,
-  "score_after": 3885,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:504a2f6a31cfb0b38ea51ecb3519faddf1df18551728916621ab44194a41fa61"
- },
- {
   "function": "func_80013D98",
   "text": "Best 6868 (revision 4d1b5cf6370be06c8d3f). Control flow is close to func_80014418: the m10 clamp uses a signed compare (var <= -0x90000, not 0xFFF70000, which compiles unsigned), and the m18 check uses (s16). Main gap is the frame: the target is addiu sp,-0x28 with ra at 0x20 and s0..s3 saved, while the candidate is -0x20. The target also reloads D_801731C0 for every field, so the volatile global is in place. Next step: fix the saved-register set to s0..s3 plus ra first, then the reload pattern.",
   "by": "claude-haiku-126",
@@ -35625,15 +35616,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:3acf537110db12760d4e0a06326f98cde0037b9a5e9985256544fd0831ac7977"
  },
  {
-  "function": "func_8002DBA4",
-  "text": "Profile probe: the attempt kept under another profile scores 2870 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1538 functions of this project were built with it), the saved C scores 3885 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109148.225354,
-  "score_before": 3885,
-  "score_after": 2870,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:504a2f6a31cfb0b38ea51ecb3519faddf1df18551728916621ab44194a41fa61"
- },
- {
   "function": "func_80013D98",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 6839 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 8608 under its own settings (the saved C: 6868); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -37360,15 +37342,6 @@
   "score_before": 991,
   "score_after": 6,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2f1c2123433a0362c0540c39535ee9d0b539ed06f50900e8b70ba3aa60ab919c"
- },
- {
-  "function": "func_8002DBA4",
-  "text": "Profile probe: the attempt kept under another profile scores 2870 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1539 functions of this project were built with it), the saved C scores 3885 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798192815.038673,
-  "score_before": 3885,
-  "score_after": 2870,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:504a2f6a31cfb0b38ea51ecb3519faddf1df18551728916621ab44194a41fa61"
  },
  {
   "function": "func_8002CE4C",
@@ -39367,5 +39340,32 @@
   "score_before": 3947,
   "score_after": 2967,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:03f4ff8931067c57fd52bfe61a711b8793b95cee045bb69988064949261add2c"
+ },
+ {
+  "function": "func_8002DBA4",
+  "text": "Best 3885 (revision 935ab752a9eab018691a). The m2c draft used temp_v1 for the sign tests where the target uses the second argument (arg1, s16): D->0x10 = ((arg1<0) ? 0xFFFE0000 : 0x10000) | 0x8000, and the second bounds check is on arg1 (abs(arg1) < 0x1F). The first check (temp = (arg0->0x28 - 0x6C) - D->0x18, abs < 0xB goes to block 6) matches. Volatile D_801731C0 reloads each access, as in the target. Remaining diff: the target does `move $a1, $v1` before the sign branch (the temp is kept in $a1), and the branch sense/ordering on the first test is reversed (bltzl vs bgezl).",
+  "by": "claude-haiku-126",
+  "created_at": 1797935569.879831,
+  "score_before": 4979,
+  "score_after": 3885,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:504a2f6a31cfb0b38ea51ecb3519faddf1df18551728916621ab44194a41fa61"
+ },
+ {
+  "function": "func_8002DBA4",
+  "text": "Profile probe: the attempt kept under another profile scores 2870 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1538 functions of this project were built with it), the saved C scores 3885 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109148.225354,
+  "score_before": 3885,
+  "score_after": 2870,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:504a2f6a31cfb0b38ea51ecb3519faddf1df18551728916621ab44194a41fa61"
+ },
+ {
+  "function": "func_8002DBA4",
+  "text": "Profile probe: the attempt kept under another profile scores 2870 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1539 functions of this project were built with it), the saved C scores 3885 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798192815.038673,
+  "score_before": 3885,
+  "score_after": 2870,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:504a2f6a31cfb0b38ea51ecb3519faddf1df18551728916621ab44194a41fa61"
  }
 ]
