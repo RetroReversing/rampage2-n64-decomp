@@ -28873,15 +28873,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1133bd26097c14541a97f7edb3e9854f67ffb7e56f8d6be40ea5360517807904"
  },
  {
-  "function": "func_8001E72C",
-  "text": "Loop over 7..0 index with D_80153F94 records (stride 0x21C). Target hoists arg0->u16@0 (key), D_801731C0 and D_80153F94 base into regs before the loop. Each failing exit recomputes t1-1 separately (addiu $v0,$t1,-1 repeated). Condition on rec+0x1B0 is compiled as (v!=0)&(v==2) via sltu/xori/sltiu/and. Best saved draft 3485 (rev 935631e848fec477924b); clean rewrites scored worse (3660, 3905, 4300). Unresolved: register assignment (target t1=counter, t3=key) and whether the diff check is written as two-sided abs or as the m2c if-chain.\nclean do-while rewrites with t1-1 at each exit, bitwise (v!=0)&(v==2) condition, hoisted key/scale loads\nrewrites scored 3660-4300, worse than the m2c-based 3485 draft",
-  "by": "claude-haiku-126",
-  "created_at": 1797924890.1245031,
-  "score_before": 3485,
-  "score_after": 3485,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:df2e8286e6f099aaceea8fde7e96fd028d8b1766b6f0394e4b6fb5c1a3512616"
- },
- {
   "function": "func_8001E850",
   "text": "Twin of func_8001E72C (same loop over index 7..0, records at D_80153F94 stride 0x21C, callee func_8001E430, compares rec+0x1B2 with arg0+0x1B2 instead of an argument). m2c draft scores 3735; hoisting key (arg0->u16@0), D_80153F94 base, and D_801731C0 pointer into locals gives 3540 (best, revision 0f1b6a517b79262e3ff2). Target loads key and both globals before the loop, and recomputes t-1 at each exit. Clean do-while rewrites were worse on the sister function. Unresolved: the loop's exit/return shape and register roles (counter in $a3, key in $t1).",
   "by": "claude-haiku-126",
@@ -39367,5 +39358,14 @@
   "score_before": 2975,
   "score_after": 2975,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:6ed9ac431c42c9f687ccd081cbf66bb9831aad9226da34684de8b36a3f42c765"
+ },
+ {
+  "function": "func_8001E72C",
+  "text": "Loop over 7..0 index with D_80153F94 records (stride 0x21C). Target hoists arg0->u16@0 (key), D_801731C0 and D_80153F94 base into regs before the loop. Each failing exit recomputes t1-1 separately (addiu $v0,$t1,-1 repeated). Condition on rec+0x1B0 is compiled as (v!=0)&(v==2) via sltu/xori/sltiu/and. Best saved draft 3485 (rev 935631e848fec477924b); clean rewrites scored worse (3660, 3905, 4300). Unresolved: register assignment (target t1=counter, t3=key) and whether the diff check is written as two-sided abs or as the m2c if-chain.\nclean do-while rewrites with t1-1 at each exit, bitwise (v!=0)&(v==2) condition, hoisted key/scale loads\nrewrites scored 3660-4300, worse than the m2c-based 3485 draft",
+  "by": "claude-haiku-126",
+  "created_at": 1797924890.1245031,
+  "score_before": 3485,
+  "score_after": 3485,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:df2e8286e6f099aaceea8fde7e96fd028d8b1766b6f0394e4b6fb5c1a3512616"
  }
 ]
