@@ -32011,14 +32011,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5f662fc7e7dc779e0b0ce410b82c2208e6b69b6715ee1c3c7c4a50df2e61d7b0"
  },
  {
-  "function": "func_8006E0EC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Baseline (machine draft, revision 7fbd14da60cc559ec45b) scores 69826 with 769 differing rows. try_local_repairs compare=true found only trivial variants (sp44 signedness, sp48 declaration order, var_a0 -> temp_a0 renames), all 69826, so none were kept. The target has a 0x60-byte frame and starts `lui $v0, %hi(D_80090FDC)` with the table read as a plain index, while the draft has a different frame and mangled var_* chains from the m2c output. This is an LZ-style bit-stream decoder (reads bits via D_800D1204/D_800D1200 and func_8006F704 refill, copies from D_800D1210 window). Needs a plain-C rewrite of the whole loop, not local edits. Next step: write the decoder fresh from the assembly (bit-buffer refill as a helper-shaped inline block, length/distance tables from D_80090FDC indexed by (n*2)), then compile_and_diff and check the frame size first.",
-  "by": "claude-haiku-126",
-  "created_at": 1797974609.530165,
-  "score_before": 69826,
-  "score_after": 69826
- },
- {
   "function": "func_80015CCC",
   "text": "[Released without compiling it once; notes not checked by a compile.] try_compiler with gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g reproduces 19181 (not exact); the earlier 18866 figure was not reproduced here. Frame: target is 0x88 with s0\u2013s7 and fp saved; candidate is 0x78 with the same set minus the extra locals, so the candidate is missing ~16 bytes of live locals. Register allocation puts the arg pointer in $s5 in the target but $fp in the candidate. Most rows are regalloc and stack offset after that. Next step: first add the missing live locals (the sp-stack temporaries for the four 0xBC00-table vertex computations) so the frame reaches 0x88, then rerun try_compiler before touching register choice.",
   "by": "claude-haiku-126",
@@ -33422,15 +33414,6 @@
   "created_at": 1797986937.836312,
   "score_before": 6793,
   "score_after": 6793
- },
- {
-  "function": "func_8006E0EC",
-  "text": "Not matched. Measured: machine draft 7fbd14da60cc559ec45b scores 69826; sp44 changed from u32 to s32 (revision 1257f739cd1a4e7c1f82) also 69826 with the same 769 differing rows. The target begins with lui $v0,%hi(D_80090FDC) then addiu, sll $t8,$a2,1 and sll $t2,$a3,1 (the table index setup for arg2/arg3); the draft's prologue differs, and the target frame is 0x60 with sw $s3,0x24($sp). Why it can't get closer here: it needs a restructuring of the whole bit-reader loop (hoisting the two table index computations and reworking the variable lifetimes), which isn't a bounded edit. Next step (untested): rewrite the prologue to compute D_80090FDC + arg2*2 and D_80090FDC + arg3*2 up front, then compile_and_diff.",
-  "by": "claude-haiku-126",
-  "created_at": 1797987025.937175,
-  "score_before": 69826,
-  "score_after": 69826,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ca3f97e758da317f8bd40e67a8c98829e6d9c91617b9a566af8ac89082858431"
  },
  {
   "function": "func_80015CCC",
@@ -39585,5 +39568,40 @@
   "score_before": 39010,
   "score_after": 33625,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:96a9e81e40157e867011e8d3f126ad922f484ad0c9f040d8e53fcd7fe0ae7b25"
+ },
+ {
+  "function": "func_8006E0EC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Baseline (machine draft, revision 7fbd14da60cc559ec45b) scores 69826 with 769 differing rows. try_local_repairs compare=true found only trivial variants (sp44 signedness, sp48 declaration order, var_a0 -> temp_a0 renames), all 69826, so none were kept. The target has a 0x60-byte frame and starts `lui $v0, %hi(D_80090FDC)` with the table read as a plain index, while the draft has a different frame and mangled var_* chains from the m2c output. This is an LZ-style bit-stream decoder (reads bits via D_800D1204/D_800D1200 and func_8006F704 refill, copies from D_800D1210 window). Needs a plain-C rewrite of the whole loop, not local edits. Next step: write the decoder fresh from the assembly (bit-buffer refill as a helper-shaped inline block, length/distance tables from D_80090FDC indexed by (n*2)), then compile_and_diff and check the frame size first.",
+  "by": "claude-haiku-126",
+  "created_at": 1797974609.530165,
+  "score_before": 69826,
+  "score_after": 69826
+ },
+ {
+  "function": "func_8006E0EC",
+  "text": "Not matched. Measured: machine draft 7fbd14da60cc559ec45b scores 69826; sp44 changed from u32 to s32 (revision 1257f739cd1a4e7c1f82) also 69826 with the same 769 differing rows. The target begins with lui $v0,%hi(D_80090FDC) then addiu, sll $t8,$a2,1 and sll $t2,$a3,1 (the table index setup for arg2/arg3); the draft's prologue differs, and the target frame is 0x60 with sw $s3,0x24($sp). Why it can't get closer here: it needs a restructuring of the whole bit-reader loop (hoisting the two table index computations and reworking the variable lifetimes), which isn't a bounded edit. Next step (untested): rewrite the prologue to compute D_80090FDC + arg2*2 and D_80090FDC + arg3*2 up front, then compile_and_diff.",
+  "by": "claude-haiku-126",
+  "created_at": 1797987025.937175,
+  "score_before": 69826,
+  "score_after": 69826,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ca3f97e758da317f8bd40e67a8c98829e6d9c91617b9a566af8ac89082858431"
+ },
+ {
+  "function": "func_8006E0EC",
+  "text": "func_8006E0EC is Info-ZIP/gzip 1.2.4 inflate_codes(tl, td, bl, bd). Compiler is WRONG in app: currently gcc-2.7.2-kmc, actual is ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (same TU as func_8006D920 huft_build, func_8006E8D0 inflate_stored, func_8006EBA8 inflate_fixed). Best candidate: revision ed01332c09f1f677c86c, trial_id=a495ff0ad4f33a704dd1, score 20 (501/505 insns byte-identical, -0x60 frame, 0 stack/opcode/order diffs). Decisive shapes: struct huft { u8 e; u8 b; union { u16 n; struct huft *t; } v; }; locals ordered register u32 e; u32 n, d; struct huft *t; u32 ml, md; u32 w; register u32 b; register u32 k;; wrapped copy branch uses u8 *src; w += e; src = D_800D1210 - 0x8000; do { *D_800D11F4++ = src[d++]; } while (--e); (w += e before src = ... fixed final reorder, 80->20); non-wrapped uses *D_800D11F4++ = D_800D1210[d++];. Only remaining diff (score 20): 4 register rows at .L8006E340 in e==16 literal branch \u2014 target emits lui/addiu/lw/sw $v1 for &D_800D120C, ours emits $a0. Ruled out: ido-7.1 (850), -g3 (1150), prove_chain all 538 children (none improved), 100+ edits to D_800D120C decrement/types/return/w-flush/flags/register keywords.",
+  "by": "manual-697131a97f4f4d3c",
+  "created_at": 1798434591.633797,
+  "score_before": 52854,
+  "score_after": 52854,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ca3f97e758da317f8bd40e67a8c98829e6d9c91617b9a566af8ac89082858431"
+ },
+ {
+  "function": "func_8006E0EC",
+  "text": "Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-697131a97f4f4d3c",
+  "created_at": 1798434597.366557,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ca3f97e758da317f8bd40e67a8c98829e6d9c91617b9a566af8ac89082858431"
  }
 ]
