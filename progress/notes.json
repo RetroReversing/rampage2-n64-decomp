@@ -30155,15 +30155,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:05fba38cd1489ddb277a20168e40dc94cf0ac2961a1856c9ccce08b8175c6743"
  },
  {
-  "function": "func_80052028",
-  "text": "Not matched. Best 3947 (58.8%), revision 93636a6bb2722c3365bd. The machine draft scores 4047 (57.8%). Findings: (1) the target keeps the address of D_800A1FF0 in $fp across the four func_800306EC blocks and stores it at +0x28 (`sw $fp,0x28(v1)`), and also loads its value once with `lw v0,(fp)`. A local `s32 *a1ff0 = &D_800A1FF0` did not reproduce that register reuse (still 3947). (2) The 3947 gain from try_local_repairs came from inventing a fake struct `D_800A1FEC` with a pad field; that is not a real type, so do not keep it. (3) Likely wrong parameter types: arg0..arg3 are s16 in the draft, and the `(arg4 << 16) >> 15` index is probably `(s16)arg4 * 2`; the repair family 'narrow_parameters_wide_copy_all' did not change the score. Next step: check the call order around func_80023E44 (its result is used for the +0x74 store in each block) and try a single pointer `temp_fp` that is reused for all four D_800A20xx addresses, to see whether the 0x30(sp) spill of $fp appears.",
-  "by": "claude-haiku-126",
-  "created_at": 1797955783.82721,
-  "score_before": 4047,
-  "score_after": 3947,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:03f4ff8931067c57fd52bfe61a711b8793b95cee045bb69988064949261add2c"
- },
- {
   "function": "func_80059834",
   "text": "Not matched. Best under the -g profile (gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g) is 720 (92.5%) using the handoff C with `if (D_80120080 == 0) {...} else {...}` order; via try_compiler, not recorded as a match. Under the function's own profile the reversed-branch order (`if (D != 0)` first) scores 3100 (67.7%), so the -g profile is the better bet. Remaining diff under -g: target emits `beqz $v1,...` then `beq $v1,$v0` (the ==2 check) with an explicit `j` back to the return, while ours emits `bnez` / `bne` with the fall-through placed differently; the target's D_80169720 load/store (lhu, addiu -1, sll 16, sh) is also reordered after the `bnez`. Next step (untested): write the ==2 branch as `if (D_80120080 == 2) { ...timer block...; } else if (D_80120080 == 0) { ...formatting block... }` under the -g profile and check whether the explicit j back to the return disappears.",
   "by": "claude-haiku-126",
@@ -35517,15 +35508,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:0b056e2c9a9837e01c80d02c93f2178153ffc41f43ff4c03e47e90417b47fca6"
  },
  {
-  "function": "func_80052028",
-  "text": "Profile probe: the attempt kept under another profile scores 2967 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), the saved C scores 3947 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109141.469472,
-  "score_before": 3947,
-  "score_after": 2967,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:03f4ff8931067c57fd52bfe61a711b8793b95cee045bb69988064949261add2c"
- },
- {
   "function": "func_8006C934",
   "text": "Profile probe: the attempt kept under another profile scores 6103 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (8 of its 12 nearest matched neighbours were built with it), the saved C scores 7122 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39367,5 +39349,23 @@
   "score_before": 4360,
   "score_after": 3610,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:36d4d084bb38d825532c746756524e8e2173a2e8da9dd43c2967894827112c5d"
+ },
+ {
+  "function": "func_80052028",
+  "text": "Not matched. Best 3947 (58.8%), revision 93636a6bb2722c3365bd. The machine draft scores 4047 (57.8%). Findings: (1) the target keeps the address of D_800A1FF0 in $fp across the four func_800306EC blocks and stores it at +0x28 (`sw $fp,0x28(v1)`), and also loads its value once with `lw v0,(fp)`. A local `s32 *a1ff0 = &D_800A1FF0` did not reproduce that register reuse (still 3947). (2) The 3947 gain from try_local_repairs came from inventing a fake struct `D_800A1FEC` with a pad field; that is not a real type, so do not keep it. (3) Likely wrong parameter types: arg0..arg3 are s16 in the draft, and the `(arg4 << 16) >> 15` index is probably `(s16)arg4 * 2`; the repair family 'narrow_parameters_wide_copy_all' did not change the score. Next step: check the call order around func_80023E44 (its result is used for the +0x74 store in each block) and try a single pointer `temp_fp` that is reused for all four D_800A20xx addresses, to see whether the 0x30(sp) spill of $fp appears.",
+  "by": "claude-haiku-126",
+  "created_at": 1797955783.82721,
+  "score_before": 4047,
+  "score_after": 3947,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:03f4ff8931067c57fd52bfe61a711b8793b95cee045bb69988064949261add2c"
+ },
+ {
+  "function": "func_80052028",
+  "text": "Profile probe: the attempt kept under another profile scores 2967 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), the saved C scores 3947 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109141.469472,
+  "score_before": 3947,
+  "score_after": 2967,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:03f4ff8931067c57fd52bfe61a711b8793b95cee045bb69988064949261add2c"
  }
 ]
