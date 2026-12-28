@@ -22880,14 +22880,6 @@
   "score_after": 2497
  },
  {
-  "function": "func_8004CB7C",
-  "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 1960 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 2035 under its own settings, so func_8004CB7C now builds with it (this function only; score 1960). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797847123.880278,
-  "score_before": 2035,
-  "score_after": 1960
- },
- {
   "function": "func_8002A338",
   "text": "Profile probe: 8 of its 12 nearest matched neighbours were built with it, and this saved C scores 1760 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 1920 under its own settings, so func_8002A338 now builds with it (this function only; score 1760). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -30198,15 +30190,6 @@
   "score_before": 3711,
   "score_after": 3006,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f9022a642b948f01beee6fd62b421af935549ca0e2b20848c53d28bb1f569b15"
- },
- {
-  "function": "func_8004CB7C",
-  "text": "Best 330 (96.0%) at revision 23c51379de4f4a4a17a5. Only register-level diffs remain: target keeps the u16 0x54 / 0x22 flag loads in $a1 and the index in $a1, pointer base in $a0; ours puts them in $v0/$a0. Gains came from: a local u16 `flags` for the two 0x10 tests, and `idx = field & 3` indexing `var_a0_2[idx]` directly (not `(x&3)*4` pointer arithmetic, which doubled the scale). Tried without effect: flags as s32, idx as s32/u32, statement-joining variants from try_local_repairs. Next step: restructure so the base pointer is loaded after the index (or split the 0x20==1 test into its own temp) to push allocation toward $a1 for the index.\nu16 flags locals, idx = field & 3 indexing var_a0_2[idx]; scalar type swaps and statement joins\nscore 330, register-only diff (lhu/andi/sll in $v0/$a0 vs $a1)",
-  "by": "claude-haiku-126",
-  "created_at": 1797945466.5584111,
-  "score_before": 1960,
-  "score_after": 330,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2ac93ba770e63d59ff385358eed308e79d666e7c8134bc2e3b304c6dd1fda6f8"
  },
  {
   "function": "func_8005F950",
@@ -38456,15 +38439,6 @@
   "handoff_inputs": "a0ddb84d13583fe955b5fa4edcd86148da022c0c225317cbe96254daef47175c:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b02c5349f365a03b904f84f00b9d40f8658babfe3afaa54f0f69cf21200b41de"
  },
  {
-  "function": "func_8004CB7C",
-  "text": "Dropped saved best 105 -> 30 -> 20 (99.7%, 83/83 insns, saved as rev 84c3f8a2a79356318236). Decisive edits: (1) loop_reread_scalar_global_in_struct on D_801731C0 in func_80037DDC call (105->30), (2) var_a0_2 += idx; before do { func_80037DDC(*var_a0_2, ...); } while (0); (30->20). Remaining 4 reg rows only: TARGET has lhu $a1, 0x54($s0) / andi $v0, $a1, 0x10 and lhu $a1, 0x22($v0) / andi $v0, $a1, 0x10 whereas ours uses $v0 for lhu. Tried and ruled out: all 1021 single children of prove_chain.py on step2.c, flags types (u16/s16/s32/u32/register/volatile/pointer/bitfield/block-scope), var_v0/var_a0/temp_v0 types and register qualifiers, ternary/cross-jump/no-flags-var (1060-1230), rev f64!=0 (715), do-while on flags/var_a0/sh 0x14 (290-985), GCC flags (-O3/-g0/-g1/-g2/-g3/-G8/-mips2/-fno-schedule-insns/etc; -O2 -g is exact).",
-  "by": "manual-efbb6ec19b804498",
-  "created_at": 1798392480.818981,
-  "score_before": 105,
-  "score_after": 20,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2ac93ba770e63d59ff385358eed308e79d666e7c8134bc2e3b304c6dd1fda6f8"
- },
- {
   "function": "func_8006ADA8",
   "text": "Matched with func_8010E5E8 in Cruis'n USA's C under its own profile, ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
@@ -40025,5 +39999,31 @@
   "score_before": 265,
   "score_after": 25,
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:86c602230a782a15fe22c0e686f7ec3b28d3b94b94c335f23bfbe23e6246b374"
+ },
+ {
+  "function": "func_8004CB7C",
+  "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 1960 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 2035 under its own settings, so func_8004CB7C now builds with it (this function only; score 1960). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797847123.880278,
+  "score_before": 2035,
+  "score_after": 1960
+ },
+ {
+  "function": "func_8004CB7C",
+  "text": "Best 330 (96.0%) at revision 23c51379de4f4a4a17a5. Only register-level diffs remain: target keeps the u16 0x54 / 0x22 flag loads in $a1 and the index in $a1, pointer base in $a0; ours puts them in $v0/$a0. Gains came from: a local u16 `flags` for the two 0x10 tests, and `idx = field & 3` indexing `var_a0_2[idx]` directly (not `(x&3)*4` pointer arithmetic, which doubled the scale). Tried without effect: flags as s32, idx as s32/u32, statement-joining variants from try_local_repairs. Next step: restructure so the base pointer is loaded after the index (or split the 0x20==1 test into its own temp) to push allocation toward $a1 for the index.\nu16 flags locals, idx = field & 3 indexing var_a0_2[idx]; scalar type swaps and statement joins\nscore 330, register-only diff (lhu/andi/sll in $v0/$a0 vs $a1)",
+  "by": "claude-haiku-126",
+  "created_at": 1797945466.5584111,
+  "score_before": 1960,
+  "score_after": 330,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2ac93ba770e63d59ff385358eed308e79d666e7c8134bc2e3b304c6dd1fda6f8"
+ },
+ {
+  "function": "func_8004CB7C",
+  "text": "Dropped saved best 105 -> 30 -> 20 (99.7%, 83/83 insns, saved as rev 84c3f8a2a79356318236). Decisive edits: (1) loop_reread_scalar_global_in_struct on D_801731C0 in func_80037DDC call (105->30), (2) var_a0_2 += idx; before do { func_80037DDC(*var_a0_2, ...); } while (0); (30->20). Remaining 4 reg rows only: TARGET has lhu $a1, 0x54($s0) / andi $v0, $a1, 0x10 and lhu $a1, 0x22($v0) / andi $v0, $a1, 0x10 whereas ours uses $v0 for lhu. Tried and ruled out: all 1021 single children of prove_chain.py on step2.c, flags types (u16/s16/s32/u32/register/volatile/pointer/bitfield/block-scope), var_v0/var_a0/temp_v0 types and register qualifiers, ternary/cross-jump/no-flags-var (1060-1230), rev f64!=0 (715), do-while on flags/var_a0/sh 0x14 (290-985), GCC flags (-O3/-g0/-g1/-g2/-g3/-G8/-mips2/-fno-schedule-insns/etc; -O2 -g is exact).",
+  "by": "manual-efbb6ec19b804498",
+  "created_at": 1798392480.818981,
+  "score_before": 105,
+  "score_after": 20,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2ac93ba770e63d59ff385358eed308e79d666e7c8134bc2e3b304c6dd1fda6f8"
  }
 ]
