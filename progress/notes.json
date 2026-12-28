@@ -32143,14 +32143,6 @@
   "score_after": 19340
  },
  {
-  "function": "func_80052CE4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me. Brief shows the best draft at 7015 under the function's own profile and 6170 with -g (earlier attempt, not reproduced here). Untested next step: start from the saved best; the m2c draft has a function-pointer table call (D_8008D5C0 entries) and an indirect call through M2C_FIELD(..., 0x1C) that need a proper typedef for the record that holds that pointer before the dispatch order can match.",
-  "by": "claude-haiku-126",
-  "created_at": 1797972613.159754,
-  "score_before": 7015,
-  "score_after": 7015
- },
- {
   "function": "func_8006CD0C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me. The draft is marked partial and still uses M2C_FIELD in every record access, with an s32 sp2C/sp3C stack layout that needs a real struct for the 0xC-stride entries and the 0x30-stride inner loop. Untested next step: write the entry and record structs (0x10 header with fields at 0, 2, 4, 8, 0xC; 0xC-byte and 0x30-byte items), then compile the unrolled loop shapes separately to see which one the target uses.",
   "by": "claude-haiku-126",
@@ -33745,15 +33737,6 @@
   "score_before": 19340,
   "score_after": 8405,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b6aa2dea87c3ebee33e4c7a4a0d1f89f33cce947e3d71ae1efe4116dd3ce62b7"
- },
- {
-  "function": "func_80052CE4",
-  "text": "Best source scores 3210 (86-87% match; m2c draft was 7015). Key facts: first branch must test (s16)t < 0 for the D_800D46E2 wrap; 0x1304C13 branch calls fn-ptr at obj + idx*12 + 0x1C with obj as arg and returns when D_8018CF88 == 5; 0x4010040 branch returns after setting D_8017329C/D_8016A78A/D_800DE2F8; loop1 (5 iters) stores D_8008D590[k][0x18] = D_800D429B[0x421+k], calls func_800246DC then func_80000760(obj+k*12+0x18); loop2 (7 iters) calls D_8008D5C0[k]() when func_8007DF90(D_800D46BC, D_8008D5A4[k]) == 0. Remaining diff: first branch bgez targets the shared arg-setup tail (layout), and obj is held in s4. Tried: inlining the first-branch call (same score 3210); reading D_80120130 directly in loop2 (worse, 3537, reverted by release at best 3210). Next step (untested): keep obj in one local used across the whole function (so it lives in s4 with the 0x20 save slot) and express the first branch so the non-negative path jumps to a shared arg-setup block placed after the 0x802008 branch.",
-  "by": "claude-haiku-126",
-  "created_at": 1797986458.815014,
-  "score_before": 7015,
-  "score_after": 3210,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2b40bc570fd747786adc0b30010e88bf217b26081a5ebd0fbf578fdd2c008647"
  },
  {
   "function": "func_8006CD0C",
@@ -37530,15 +37513,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:9ecbdf945fe5cef6f71af8da3dc8044449aaa227526e36b518f21a7ba6508335"
  },
  {
-  "function": "func_80052CE4",
-  "text": "Profile probe: this saved C scores 2500 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 3210 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109245.1415548,
-  "score_before": 3210,
-  "score_after": 2500,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2b40bc570fd747786adc0b30010e88bf217b26081a5ebd0fbf578fdd2c008647"
- },
- {
   "function": "func_80045450",
   "text": "Profile probe: this saved C scores 3480 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), 3960 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39514,5 +39488,31 @@
   "score_before": 6200,
   "score_after": 6295,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c64e399271f38a8bfa575aedb64c09e68e28abc695af70378b305f7474034e3e"
+ },
+ {
+  "function": "func_80052CE4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me. Brief shows the best draft at 7015 under the function's own profile and 6170 with -g (earlier attempt, not reproduced here). Untested next step: start from the saved best; the m2c draft has a function-pointer table call (D_8008D5C0 entries) and an indirect call through M2C_FIELD(..., 0x1C) that need a proper typedef for the record that holds that pointer before the dispatch order can match.",
+  "by": "claude-haiku-126",
+  "created_at": 1797972613.159754,
+  "score_before": 7015,
+  "score_after": 7015
+ },
+ {
+  "function": "func_80052CE4",
+  "text": "Best source scores 3210 (86-87% match; m2c draft was 7015). Key facts: first branch must test (s16)t < 0 for the D_800D46E2 wrap; 0x1304C13 branch calls fn-ptr at obj + idx*12 + 0x1C with obj as arg and returns when D_8018CF88 == 5; 0x4010040 branch returns after setting D_8017329C/D_8016A78A/D_800DE2F8; loop1 (5 iters) stores D_8008D590[k][0x18] = D_800D429B[0x421+k], calls func_800246DC then func_80000760(obj+k*12+0x18); loop2 (7 iters) calls D_8008D5C0[k]() when func_8007DF90(D_800D46BC, D_8008D5A4[k]) == 0. Remaining diff: first branch bgez targets the shared arg-setup tail (layout), and obj is held in s4. Tried: inlining the first-branch call (same score 3210); reading D_80120130 directly in loop2 (worse, 3537, reverted by release at best 3210). Next step (untested): keep obj in one local used across the whole function (so it lives in s4 with the 0x20 save slot) and express the first branch so the non-negative path jumps to a shared arg-setup block placed after the 0x802008 branch.",
+  "by": "claude-haiku-126",
+  "created_at": 1797986458.815014,
+  "score_before": 7015,
+  "score_after": 3210,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2b40bc570fd747786adc0b30010e88bf217b26081a5ebd0fbf578fdd2c008647"
+ },
+ {
+  "function": "func_80052CE4",
+  "text": "Profile probe: this saved C scores 2500 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 3210 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109245.1415548,
+  "score_before": 3210,
+  "score_after": 2500,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2b40bc570fd747786adc0b30010e88bf217b26081a5ebd0fbf578fdd2c008647"
  }
 ]
