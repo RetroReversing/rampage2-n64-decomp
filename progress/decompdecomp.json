@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798431925.056237,
- "revision": 2943,
+ "saved_at": 1798432018.485924,
+ "revision": 2945,
  "title": "RAMPAGE2",
  "platform": "n64",
  "game": {
@@ -28010,6 +28010,20 @@
     "-g"
    ],
    "timeout": 20
+  },
+  "141408:2147621984": {
+   "vram": 2147621984,
+   "function": "func_80021C60",
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g"
+   ],
+   "timeout": 20
   }
  },
  "instructions": "",
@@ -29251,7 +29265,8 @@
   "local_source_1202590843919": "common_local_source_1202590843919.h",
   "local_source_1202590844885": "common_local_source_1202590844885.h",
   "local_source_1202590844061": "common_local_source_1202590844061.h",
-  "local_source_1202590843926": "common_local_source_1202590843926.h"
+  "local_source_1202590843926": "common_local_source_1202590843926.h",
+  "local_source_1202590843820": "common_local_source_1202590843820.h"
  },
  "functions": {
   "func_80000450": {
@@ -34867,8 +34882,8 @@
   },
   "func_80021C60": {
    "vram": 2147621984,
-   "best_score": 5857,
-   "best_by": "autopilot"
+   "matched_by": "manual-3284da2c3e6c481d",
+   "readable": false
   },
   "func_80021FD0": {
    "vram": 2147622864,
