@@ -29242,15 +29242,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:9d782d4702353892a4c0361d1dda95c5f59679a54538ea12439ee0544153fdb8"
  },
  {
-  "function": "func_800311D4",
-  "text": "Not matched. Best 3950 (58.4%, revision 4ac5cfd3f48470dc8c65), down from saved 4545 by using s32 for the state value (signed slti) and a u16 loop variable var_a0 = (u16) var_s1. Control flow now matches the target: state 1 -> func_800315C8; state 0 with 0x1E0 != 2 and 0 != 0 checks; 0x60/0x37 -> set 4; 0x26 -> set 4; state 4 with 0x46 -> func_800311B0(var_a0) and the 0x38 compare; init sequence (0xA8C, 0x48, 0x4C, 0x4E=0x1B, 0x50=0x1B, func_800313AC, 0x52=1). Remaining diffs: the target keeps the loop counter in s1 and writes `addu s1, v0, zero` at one shared exit, with 0x1B/4/1 held in s2/s3/s4 across the loop; mine uses move copies and rematerialises 7 and 1 as immediates. Tried: u16 temp_v1 (4150, sltiu instead of slti). Next step: write the loop counter as a single `var_s1 = var_s1 - 1` at each branch with the shared exit, so the copy goes away; or hoist the 0x1B constant into a local used for both halfwords.",
-  "by": "claude-haiku-126",
-  "created_at": 1797934307.8634932,
-  "score_before": 4545,
-  "score_after": 3950,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2bc775029fb3d3bce70eacd02d76bdc7965376a8a7e9104d68b16ea9bcc67532"
- },
- {
   "function": "func_8003F5C8",
   "text": "Not matched. Best 2480 (73.8%, revision 309369c386d8dccd28f7), down from saved 3464 under its own profile. Gains: load D_801731C0 into a local first (before the D_801731A4 stores); base = D_801731A4 as u8 * with temp_s2 = base + 8, so the stores and s2 come from one pointer (target: sw zero,0(v0); addiu s2,v0,8); the do-loop state var_v1 = var_s3 & 0xFFFF. Remaining diffs: target recomputes `andi v1,s3,0xffff` at each loop entry instead of keeping var_v1, and keeps the s3 counter in s3 with 0x270F in s4 and the 1 in s6; mine swaps those saved registers (sw s1 at 0x1c vs s3 at 0x24). Frame is 0x38 with ra, s0-s6 saved. The `goto block_12` shape is an m2c artefact; a plain if/else with the shared assignment might help. Next step: replace var_v1 with `(var_s3 & 0xFFFF)` inline in the temp_s0 computation and check the s3/s4/s6 assignment order.",
   "by": "claude-haiku-126",
@@ -39367,5 +39358,14 @@
   "score_before": 4648,
   "score_after": 4648,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:61ff531491c64f62c08fd7837bcb8901cbceaedef0b87b438a6e14056103afbd"
+ },
+ {
+  "function": "func_800311D4",
+  "text": "Not matched. Best 3950 (58.4%, revision 4ac5cfd3f48470dc8c65), down from saved 4545 by using s32 for the state value (signed slti) and a u16 loop variable var_a0 = (u16) var_s1. Control flow now matches the target: state 1 -> func_800315C8; state 0 with 0x1E0 != 2 and 0 != 0 checks; 0x60/0x37 -> set 4; 0x26 -> set 4; state 4 with 0x46 -> func_800311B0(var_a0) and the 0x38 compare; init sequence (0xA8C, 0x48, 0x4C, 0x4E=0x1B, 0x50=0x1B, func_800313AC, 0x52=1). Remaining diffs: the target keeps the loop counter in s1 and writes `addu s1, v0, zero` at one shared exit, with 0x1B/4/1 held in s2/s3/s4 across the loop; mine uses move copies and rematerialises 7 and 1 as immediates. Tried: u16 temp_v1 (4150, sltiu instead of slti). Next step: write the loop counter as a single `var_s1 = var_s1 - 1` at each branch with the shared exit, so the copy goes away; or hoist the 0x1B constant into a local used for both halfwords.",
+  "by": "claude-haiku-126",
+  "created_at": 1797934307.8634932,
+  "score_before": 4545,
+  "score_after": 3950,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2bc775029fb3d3bce70eacd02d76bdc7965376a8a7e9104d68b16ea9bcc67532"
  }
 ]
