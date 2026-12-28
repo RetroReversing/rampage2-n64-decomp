@@ -31360,23 +31360,6 @@
   "score_after": 2050
  },
  {
-  "function": "func_80008EF0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without compiling; ending the session. Handoff reports 7130 under its own settings and 5960 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g. The draft has goto/loop_4 structure from m2c. Next step: measure the draft with try_compiler under the -g flags, then rewrite the search loop (the D_800838F0 stride-16 scan) as a for loop.",
-  "by": "claude-haiku-126",
-  "created_at": 1797967065.831153,
-  "score_before": 7130,
-  "score_after": 7130
- },
- {
-  "function": "func_80008EF0",
-  "text": "Not matched. Best 6530 under the function's own profile, revision f04d6335decc90fb76bc (was 7130 at claim). Gains came from: (1) the search pointer steps by 0x10 bytes: `var_v1 = (s32 *)((u8 *)var_v1 + 0x10);` (6980); (2) the index term is the byte offset itself, not index*4: `temp_v0 = var_t0;` and `*(&D_800838F4 + var_t0)`, `*(&D_800838FC + var_t0)` (6830, 6680, 6530). Note var_t0 is already 4*index because of `var_t0 += 4`. Remaining diffs: target starts with `addiu $sp,-0x18` then `move $t6,$a0`, `move $t1,$a1` (arg0/arg1 kept in saved temporaries), then `lui $a1,%hi(D_800838F0)`/`addiu $a1,$a1,%lo` and `lw $v0,($a1)` (base pointer in $a1, reloaded 4 times), and `lw $v1,0x38($t1)` for the compare; ours keeps arg1 in $a1 and uses `lui $v0`. Also `and $t2,$v1,$a0`: the target masks var_t2 with D_80173294 into $t2 before the table lookup, and ours emits `lui $v0,0xffff` and `bgez $v1` (the sign test in the clamp `(u32)(temp_a0+0x500000)`, not the `(s32)` cast) late. Next step (untested): in the loop, use a local `s32 *base = &D_800838F0;` and index `base` for the first element, and write the clamp using `temp_a0 + 0x500000` unsigned compare before the sra; then compile and check whether `move $t6,$a0`/`move $t1,$a1` appear at the top.",
-  "by": "claude-haiku-126",
-  "created_at": 1797967146.010099,
-  "score_before": 7130,
-  "score_after": 6530,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2fe8cf538144b219cc246bf2c80d6445720427e9b6954521a6ab217a71ce2105"
- },
- {
   "function": "func_8003AA8C",
   "text": "Not matched. Best stays 2575 (86.3%), revision d7981aaa1d08fb38e94d. Tried and rejected this session: six local-repair families (best equal 2575, others 2685 to 3415); changing var_s2 to s32 (2968, worse). Findings: (1) frame is 0x28 vs target 0x20; target keeps arg0 in $s1, ours in $s2, so one extra saved local is the cause. (2) With the 2968 variant the jump table jtbl_80094060 differs by only 5 bytes, so the case order is close. Next step (untested): from the 2575 source, remove the case-4-only `temp_v1_2`/`var_s0` pair from the outer scope (declare them inside case 4) so that arg0 lands in $s1 and the frame drops to 0x20. Note: start_from takes C source, not a revision; the saved best is already the 2575 candidate.",
   "by": "claude-haiku-126",
@@ -36965,15 +36948,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:9d50404a4d967edc0c39a6bc40bfee21d161d8f5c4bd2d1200d4ab42bcc54280"
  },
  {
-  "function": "func_80008EF0",
-  "text": "Profile probe: the attempt kept under another profile scores 5520 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), the saved C scores 6530 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109226.509517,
-  "score_before": 6530,
-  "score_after": 5520,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2fe8cf538144b219cc246bf2c80d6445720427e9b6954521a6ab217a71ce2105"
- },
- {
   "function": "func_80055C28",
   "text": "Profile probe: the attempt kept under another profile scores 7348 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1538 functions of this project were built with it), the saved C scores 8823 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39514,5 +39488,31 @@
   "score_before": 5265,
   "score_after": 4670,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c3f0f68b0b86ce2c6fe14548ee26361a806e5e0fbe9c22e8da6c14790a1bb3c1"
+ },
+ {
+  "function": "func_80008EF0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without compiling; ending the session. Handoff reports 7130 under its own settings and 5960 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g. The draft has goto/loop_4 structure from m2c. Next step: measure the draft with try_compiler under the -g flags, then rewrite the search loop (the D_800838F0 stride-16 scan) as a for loop.",
+  "by": "claude-haiku-126",
+  "created_at": 1797967065.831153,
+  "score_before": 7130,
+  "score_after": 7130
+ },
+ {
+  "function": "func_80008EF0",
+  "text": "Not matched. Best 6530 under the function's own profile, revision f04d6335decc90fb76bc (was 7130 at claim). Gains came from: (1) the search pointer steps by 0x10 bytes: `var_v1 = (s32 *)((u8 *)var_v1 + 0x10);` (6980); (2) the index term is the byte offset itself, not index*4: `temp_v0 = var_t0;` and `*(&D_800838F4 + var_t0)`, `*(&D_800838FC + var_t0)` (6830, 6680, 6530). Note var_t0 is already 4*index because of `var_t0 += 4`. Remaining diffs: target starts with `addiu $sp,-0x18` then `move $t6,$a0`, `move $t1,$a1` (arg0/arg1 kept in saved temporaries), then `lui $a1,%hi(D_800838F0)`/`addiu $a1,$a1,%lo` and `lw $v0,($a1)` (base pointer in $a1, reloaded 4 times), and `lw $v1,0x38($t1)` for the compare; ours keeps arg1 in $a1 and uses `lui $v0`. Also `and $t2,$v1,$a0`: the target masks var_t2 with D_80173294 into $t2 before the table lookup, and ours emits `lui $v0,0xffff` and `bgez $v1` (the sign test in the clamp `(u32)(temp_a0+0x500000)`, not the `(s32)` cast) late. Next step (untested): in the loop, use a local `s32 *base = &D_800838F0;` and index `base` for the first element, and write the clamp using `temp_a0 + 0x500000` unsigned compare before the sra; then compile and check whether `move $t6,$a0`/`move $t1,$a1` appear at the top.",
+  "by": "claude-haiku-126",
+  "created_at": 1797967146.010099,
+  "score_before": 7130,
+  "score_after": 6530,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2fe8cf538144b219cc246bf2c80d6445720427e9b6954521a6ab217a71ce2105"
+ },
+ {
+  "function": "func_80008EF0",
+  "text": "Profile probe: the attempt kept under another profile scores 5520 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), the saved C scores 6530 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109226.509517,
+  "score_before": 6530,
+  "score_after": 5520,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2fe8cf538144b219cc246bf2c80d6445720427e9b6954521a6ab217a71ce2105"
  }
 ]
