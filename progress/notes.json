@@ -9592,15 +9592,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d916ca43f99c61987e9fff18ce458f300816bb0cc6c65ae91338d67c456bdb98"
  },
  {
-  "function": "func_80013D98",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 6839 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 8608 under its own settings (the saved C: 6928); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797712825.74289,
-  "score_before": 6928,
-  "score_after": 6839,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:0691acd8f41db607d9dc7e46bca7e215d02ee4eefef76fd4332ee0de4f9c3397"
- },
- {
   "function": "func_8002AB28",
   "text": "Profile probe: this saved C scores 3530 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 4250 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -29087,15 +29078,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:504a2f6a31cfb0b38ea51ecb3519faddf1df18551728916621ab44194a41fa61"
  },
  {
-  "function": "func_80013D98",
-  "text": "Best 6868 (revision 4d1b5cf6370be06c8d3f). Control flow is close to func_80014418: the m10 clamp uses a signed compare (var <= -0x90000, not 0xFFF70000, which compiles unsigned), and the m18 check uses (s16). Main gap is the frame: the target is addiu sp,-0x28 with ra at 0x20 and s0..s3 saved, while the candidate is -0x20. The target also reloads D_801731C0 for every field, so the volatile global is in place. Next step: fix the saved-register set to s0..s3 plus ra first, then the reload pattern.",
-  "by": "claude-haiku-126",
-  "created_at": 1797935633.220664,
-  "score_before": 6928,
-  "score_after": 6868,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:0691acd8f41db607d9dc7e46bca7e215d02ee4eefef76fd4332ee0de4f9c3397"
- },
- {
   "function": "func_80021070",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to compile. Assembly reading: the first block tests (arg0->0x58 & 1) and then the 0x5E / 0x1C8 fields, and stores 0x12C0000 to three places on the early-out path. The main path sets D_801731C0 = arg0->0x68 before any other access (sw a2 to the global), so the global write comes before the field reads. The clamp uses (D_800D46A8 >= t1) & (a1 < t1) with t1 = D_80173294 + 1 - 0x1900000 (addiu/xori form), so the compare is signed and the draft's `temp_t1` is right. The switch case 0x2c and the list of cases 2/0x11/0x16/0x19/0x4e/0x57 share block_23; check the jump table before writing the switch.",
   "by": "claude-haiku-126",
@@ -35485,15 +35467,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:504a2f6a31cfb0b38ea51ecb3519faddf1df18551728916621ab44194a41fa61"
  },
  {
-  "function": "func_80013D98",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 6839 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 8608 under its own settings (the saved C: 6868); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109148.5670779,
-  "score_before": 6868,
-  "score_after": 6839,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:0691acd8f41db607d9dc7e46bca7e215d02ee4eefef76fd4332ee0de4f9c3397"
- },
- {
   "function": "func_8002AB28",
   "text": "Profile probe: the attempt kept under another profile scores 785 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), the saved C scores 2165 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39296,5 +39269,32 @@
   "score_before": 5783,
   "score_after": 5125,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:aea4639015ac3fe2b633e76e364127d3b57650fba2549b208e45e72645167c06"
+ },
+ {
+  "function": "func_80013D98",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 6839 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 8608 under its own settings (the saved C: 6928); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797712825.74289,
+  "score_before": 6928,
+  "score_after": 6839,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:0691acd8f41db607d9dc7e46bca7e215d02ee4eefef76fd4332ee0de4f9c3397"
+ },
+ {
+  "function": "func_80013D98",
+  "text": "Best 6868 (revision 4d1b5cf6370be06c8d3f). Control flow is close to func_80014418: the m10 clamp uses a signed compare (var <= -0x90000, not 0xFFF70000, which compiles unsigned), and the m18 check uses (s16). Main gap is the frame: the target is addiu sp,-0x28 with ra at 0x20 and s0..s3 saved, while the candidate is -0x20. The target also reloads D_801731C0 for every field, so the volatile global is in place. Next step: fix the saved-register set to s0..s3 plus ra first, then the reload pattern.",
+  "by": "claude-haiku-126",
+  "created_at": 1797935633.220664,
+  "score_before": 6928,
+  "score_after": 6868,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:0691acd8f41db607d9dc7e46bca7e215d02ee4eefef76fd4332ee0de4f9c3397"
+ },
+ {
+  "function": "func_80013D98",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 6839 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 8608 under its own settings (the saved C: 6868); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109148.5670779,
+  "score_before": 6868,
+  "score_after": 6839,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:0691acd8f41db607d9dc7e46bca7e215d02ee4eefef76fd4332ee0de4f9c3397"
  }
 ]
