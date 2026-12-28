@@ -10537,15 +10537,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fab49b0e31e853796a2af9cf4db92937561599e49974493f9c7f992ebb2c9db6"
  },
  {
-  "function": "func_80027CC8",
-  "text": "Profile probe: this saved C scores 14467 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 16479 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797712905.468145,
-  "score_before": 16479,
-  "score_after": 14467,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4f27bce33c04b99d7153e8187a416bbb3e8d1bcf6a104a032c3c95b9478c63f2"
- },
- {
   "function": "func_80021C60",
   "text": "Profile probe: this saved C scores 6730 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 8750 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -31448,15 +31439,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2236162e5b1ae419a19c2ac29d023232a0ea13a15c8474721cb562915650f1e3"
  },
  {
-  "function": "func_80027CC8",
-  "text": "Best 16024 (26.8%) at candidate revision b220f3dcb1cd0fbb23a3, which is the saved draft with one fix: the field offset in the D_8018CF84 loop (*(s16*)((char*)*(s32*)((char*)temp_s0+0x68)+0x14)). The saved draft scored 16479 and is worse. Tried: retyped the draft with char*/void* casts (16479 -> 16024, the same score as the saved draft's source). Remaining diff is structural, not a register issue: the target frame is 0x48 with s0..s7 saved and the target's first instructions load D_800857E0 through $a0 (lui/addiu) before the |= 0x10000, then D_8018CF84; the candidate loads D_800857E0 with a lui/lw pair and loads D_8018CF84 next, with a 0x38 frame. The target has more live loop state (s-regs), so the loops over D_80159210 and D_80120540 are probably written differently. Next step: write the function from the assembly in one go rather than from the draft: two loops (over D_80159210 entries calling func_8001F310 with an 0x21C-stride record, and a second loop calling func_80028034 with D_80085F60), keeping the switch on D_8018CF84 as a plain if-chain on the target's beq order, and check whether the block_34 loop body is one loop with a single s2 cursor.",
-  "by": "claude-haiku-126",
-  "created_at": 1797969967.249968,
-  "score_before": 16479,
-  "score_after": 16024,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4f27bce33c04b99d7153e8187a416bbb3e8d1bcf6a104a032c3c95b9478c63f2"
- },
- {
   "function": "func_80021C60",
   "text": "Stalled. Best saved remains 8750 (own profile). Tried two rewrites: direct globals (9720) and a `s32 *base = D_80120184` pointer (9315). The target loads D_80120184[0] through $a0 (lui/addiu/lw) first, then uses $s0 for var_s0 and $s1 for var_s1 with a 0x7777 constant. The rewrites put var_a1/var_s2 in the wrong registers. Differences are register roles plus a delay-slot/branch-likely layout at the top of the function. Next step: keep the saved best (8750), and try declaring var_s0/var_s1 as the first locals (before var_s2 and var_a1) so the constant 0x77770000 lands in $s1 and -1 lands in $s0; check the block_14 / block_23 join against the target's beqz order before changing the rest.",
   "by": "claude-haiku-126",
@@ -36527,15 +36509,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:17ba9281dbfd2c545757327bb86f7b2587667b621035f30cdebb895f7f9ae2a0"
  },
  {
-  "function": "func_80027CC8",
-  "text": "Profile probe: this saved C scores 13837 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 16024 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109237.64222,
-  "score_before": 16024,
-  "score_after": 13837,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4f27bce33c04b99d7153e8187a416bbb3e8d1bcf6a104a032c3c95b9478c63f2"
- },
- {
   "function": "func_80021C60",
   "text": "Profile probe: the attempt kept under another profile scores 6460 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1538 functions of this project were built with it), the saved C scores 8750 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39514,5 +39487,32 @@
   "score_before": 15820,
   "score_after": 14780,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4e090ccfe66631620165c8e65ba1acb9ea902cabc71d9b501ba48a8fdce17493"
+ },
+ {
+  "function": "func_80027CC8",
+  "text": "Profile probe: this saved C scores 14467 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 16479 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797712905.468145,
+  "score_before": 16479,
+  "score_after": 14467,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4f27bce33c04b99d7153e8187a416bbb3e8d1bcf6a104a032c3c95b9478c63f2"
+ },
+ {
+  "function": "func_80027CC8",
+  "text": "Best 16024 (26.8%) at candidate revision b220f3dcb1cd0fbb23a3, which is the saved draft with one fix: the field offset in the D_8018CF84 loop (*(s16*)((char*)*(s32*)((char*)temp_s0+0x68)+0x14)). The saved draft scored 16479 and is worse. Tried: retyped the draft with char*/void* casts (16479 -> 16024, the same score as the saved draft's source). Remaining diff is structural, not a register issue: the target frame is 0x48 with s0..s7 saved and the target's first instructions load D_800857E0 through $a0 (lui/addiu) before the |= 0x10000, then D_8018CF84; the candidate loads D_800857E0 with a lui/lw pair and loads D_8018CF84 next, with a 0x38 frame. The target has more live loop state (s-regs), so the loops over D_80159210 and D_80120540 are probably written differently. Next step: write the function from the assembly in one go rather than from the draft: two loops (over D_80159210 entries calling func_8001F310 with an 0x21C-stride record, and a second loop calling func_80028034 with D_80085F60), keeping the switch on D_8018CF84 as a plain if-chain on the target's beq order, and check whether the block_34 loop body is one loop with a single s2 cursor.",
+  "by": "claude-haiku-126",
+  "created_at": 1797969967.249968,
+  "score_before": 16479,
+  "score_after": 16024,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4f27bce33c04b99d7153e8187a416bbb3e8d1bcf6a104a032c3c95b9478c63f2"
+ },
+ {
+  "function": "func_80027CC8",
+  "text": "Profile probe: this saved C scores 13837 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 16024 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109237.64222,
+  "score_before": 16024,
+  "score_after": 13837,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4f27bce33c04b99d7153e8187a416bbb3e8d1bcf6a104a032c3c95b9478c63f2"
  }
 ]
