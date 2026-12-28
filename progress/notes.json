@@ -26617,15 +26617,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:eec6dedae392c3f53fcf75edfc17b0df01cec9f57879b71c92e782437ff401d0"
  },
  {
-  "function": "func_8003C518",
-  "text": "Best 135 (96.9%) at revision c1d86947bd2f5cc62de5 (the m2c-structured form with __repair_hoisted = arg2->0x68 and goto __shared_return_0). Remaining diff is registers only: target uses $v0 for lh 0x108 and $a0 for lh 0x10C, and reloads lh 0x108 for the final compare; mine picks $a0/$a2. Clean if-chain rewrite (no hoist) scored 1345; with p alias 1285; hoisting h at top 1285. try_local_repairs found no applicable family (scratch_role_reuse declined). Next step: untested \u2014 write the first range test with a fresh s16 temp declared after var_a1, or force the 0x10C value into a separate local declared before the 0x108 compare.",
-  "by": "claude-haiku-126",
-  "created_at": 1797891707.527688,
-  "score_before": 135,
-  "score_after": 135,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:8c13edc5ea567f4c85a893265f1c4a6c1b1a656f79604105d4bdc83119c710b1"
- },
- {
   "function": "func_80001670",
   "text": "Integer-to-decimal-string writer: digits pushed into a stack word array (frame 0x28), then written backwards into buffer; returns end pointer. My clean version (s32 tmp[10], do/while digit loop, backward write loop guarded by n>0) scores 460 (89.7%). Saved best (332) is the m2c-structured draft (u8 sp[256], var_a3/var_a3_entry, __repair_literal) \u2014 start from saved_best. Remaining diffs: register allocation (target: n in $t0 first, p=$a3=sp, backward-write pointer $a2/$a0 swapped with ret) and the blez delay-slot: target puts `i=0` (move $v1,$zero) in the blez delay slot, mine does not; the blez byte offset differs by one instruction. Reordering n=0 to the top did not change the score. Next step: untested \u2014 keep the digit-array loop as m2c writes it and put the `i=0` init after the `if (n > 0)` test so it lands in the delay slot.",
   "by": "claude-haiku-126",
@@ -38344,22 +38335,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4df129d2f85ecac9f0576dd5ddfe8534f797ef514611c82bc233230d7144e439"
  },
  {
-  "function": "func_8003C518",
-  "text": "Best remains 135 (saved best.c, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2). Key structural finding: negating the flag branch into if (!(*(u16 *)((s8 *)h + 0x22) & 0x10)) { var_v0 = var_a1 < temp_a0; } else { var_v0 = *(volatile s16 *)((s8 *)arg2 + 0x108) < var_a1; } (with goto ret0) scores 550 with ZERO register diffs, ZERO order diffs, and ZERO branch-polarity diffs (matches beqz $v0, 0x94; slt $v0, $v1, $a0 and all regs $v0/$v1/$a0/$a1/$a2/$a3). The ONLY difference from exact 0 is lh $v0, 0x108($a2) (target) vs lhu $v0, 0x108($a2); sll $v0, $v0, 0x10; sra $v0, $v0, 0x10 (ours, because gcc-2.7.2-kmc-source/config/mips/mips.md extendhisi2 calls force_not_mem, which refuses MEM_VOLATILE_P). Without volatile, cse_basic_block eliminates the second lh 0x108($a2) (insn 106) even with -fno-cse-follow-jumps -fno-cse-skip-blocks -fno-rerun-cse-after-loop. Dead ends tested: prove_chain --families all (400/689 judged, 135); flags -fno-strength-reduce, -fno-schedule-insns, -fno-schedule-insns2 (330), -fno-expensive-optimizations, -fvolatile (1550), -mips2, -O1 -fschedule-insns -fschedule-insns2 (135/660); compilers sn-n64-272-0001 (135/330/565), -0004, -0006, -970404, sn-n64-281, gcc-2.8.1-pm, gcc-egcs-2.91.66, ido-5.3, ido-7.1; C shapes: do{}while(0) (135/460/485), goto labels, switch, for(i<1) (980), static inline getter s16 (325) & s32 (135/330), struct/pair/bitfield views, volatile on h+0x22 / first 0x108 (560/575) / 0x10C (535) / ptr (1110), u16/s16/s32 casts, two ptrs p/q, ternary (330/690), early return (1360/1160), and_range_and_if_else (330), if_else_var_v0 (330). Untested/blocker: finding a non-volatile way to prevent CSE of the second lh 0x108($a2) in gcc-2.7.2-kmc (or identifying a compiler nuance/flag).",
-  "by": "manual-9c3ca74c497c4b2d",
-  "created_at": 1798393153.582702,
-  "score_before": 135,
-  "score_after": 135
- },
- {
-  "function": "func_8003C518",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
-  "by": "manual-9c3ca74c497c4b2d",
-  "created_at": 1798393156.180776,
-  "score_before": 135,
-  "score_after": 135
- },
- {
   "function": "func_8001867C",
   "text": "Matched at score 0 with gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (matches 12/12 nearest matched neighbours; -g keeps reorg from moving addiu $sp into the jr $ra delay slot). Removed the saved best do { ... } while (0); fence and s32 n local by reading *(s32 *)((u8 *)D_801731C0.value + 0xC) directly in the if condition and += updates (kept extern struct { void * value; } D_801731C0; for the 4 global reloads). Note: sn-n64-272-0006 -G8 -mips2 -O2 also scored 0 on the old best.c, but the neighbours confirm gcc-2.7.2-kmc -O2 -g is the real profile.",
   "by": "manual-3184f2bd4e144f34",
@@ -40025,5 +40000,30 @@
   "score_before": 4236,
   "score_after": 3215,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7e509579aac0c2fe1e81cbc763bd038f42ccebb00a3911a7315f24320026b708"
+ },
+ {
+  "function": "func_8003C518",
+  "text": "Best 135 (96.9%) at revision c1d86947bd2f5cc62de5 (the m2c-structured form with __repair_hoisted = arg2->0x68 and goto __shared_return_0). Remaining diff is registers only: target uses $v0 for lh 0x108 and $a0 for lh 0x10C, and reloads lh 0x108 for the final compare; mine picks $a0/$a2. Clean if-chain rewrite (no hoist) scored 1345; with p alias 1285; hoisting h at top 1285. try_local_repairs found no applicable family (scratch_role_reuse declined). Next step: untested \u2014 write the first range test with a fresh s16 temp declared after var_a1, or force the 0x10C value into a separate local declared before the 0x108 compare.",
+  "by": "claude-haiku-126",
+  "created_at": 1797891707.527688,
+  "score_before": 135,
+  "score_after": 135,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:8c13edc5ea567f4c85a893265f1c4a6c1b1a656f79604105d4bdc83119c710b1"
+ },
+ {
+  "function": "func_8003C518",
+  "text": "Best remains 135 (saved best.c, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2). Key structural finding: negating the flag branch into if (!(*(u16 *)((s8 *)h + 0x22) & 0x10)) { var_v0 = var_a1 < temp_a0; } else { var_v0 = *(volatile s16 *)((s8 *)arg2 + 0x108) < var_a1; } (with goto ret0) scores 550 with ZERO register diffs, ZERO order diffs, and ZERO branch-polarity diffs (matches beqz $v0, 0x94; slt $v0, $v1, $a0 and all regs $v0/$v1/$a0/$a1/$a2/$a3). The ONLY difference from exact 0 is lh $v0, 0x108($a2) (target) vs lhu $v0, 0x108($a2); sll $v0, $v0, 0x10; sra $v0, $v0, 0x10 (ours, because gcc-2.7.2-kmc-source/config/mips/mips.md extendhisi2 calls force_not_mem, which refuses MEM_VOLATILE_P). Without volatile, cse_basic_block eliminates the second lh 0x108($a2) (insn 106) even with -fno-cse-follow-jumps -fno-cse-skip-blocks -fno-rerun-cse-after-loop. Dead ends tested: prove_chain --families all (400/689 judged, 135); flags -fno-strength-reduce, -fno-schedule-insns, -fno-schedule-insns2 (330), -fno-expensive-optimizations, -fvolatile (1550), -mips2, -O1 -fschedule-insns -fschedule-insns2 (135/660); compilers sn-n64-272-0001 (135/330/565), -0004, -0006, -970404, sn-n64-281, gcc-2.8.1-pm, gcc-egcs-2.91.66, ido-5.3, ido-7.1; C shapes: do{}while(0) (135/460/485), goto labels, switch, for(i<1) (980), static inline getter s16 (325) & s32 (135/330), struct/pair/bitfield views, volatile on h+0x22 / first 0x108 (560/575) / 0x10C (535) / ptr (1110), u16/s16/s32 casts, two ptrs p/q, ternary (330/690), early return (1360/1160), and_range_and_if_else (330), if_else_var_v0 (330). Untested/blocker: finding a non-volatile way to prevent CSE of the second lh 0x108($a2) in gcc-2.7.2-kmc (or identifying a compiler nuance/flag).",
+  "by": "manual-9c3ca74c497c4b2d",
+  "created_at": 1798393153.582702,
+  "score_before": 135,
+  "score_after": 135
+ },
+ {
+  "function": "func_8003C518",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-9c3ca74c497c4b2d",
+  "created_at": 1798393156.180776,
+  "score_before": 135,
+  "score_after": 135
  }
 ]
