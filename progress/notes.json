@@ -29097,15 +29097,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1e66d4311fe1e038669b99555df3db5c0be9c6e10b6bbf881f7702bef164b09d"
  },
  {
-  "function": "func_80028B7C",
-  "text": "Saved best 2975 (the m2c draft, revision of the claim's C). The clean rewrite (revision 13e66edb040233493fba) scored 5080: the list head is loaded as D_80120120 then the loop compares &D_80120120 with a separate lui/addiu; the target keeps the sentinel address in t1 and tests `beq v1,t1` with the loads hoisted. Branch logic in target (verified from asm): flags a2&1 and a2&4 tested per node; for the default path, v=*0x78+arg1, store, if v>0x808080 then *0x78=0x808080, *0x22&=0xFAFF, D_800857E0 bit-clear chosen by arg0: 0x7E1 -> &=0xFFFBFFFF, <0x7E2 and ==0x7E0 -> &=0xFFFDFFFF, ==0x7E2 -> &=0xFFF7FFFF. D_800857E0 is accessed as a 32-bit word (lw/sw), so declare it s32, not u8. Next step: start from saved draft, change only the D_800857E0 type and the flag-test order.\nclean list-walk rewrite (5080)\nworse than saved 2975",
-  "by": "claude-haiku-126",
-  "created_at": 1797929515.736172,
-  "score_before": 2975,
-  "score_after": 2975,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:6ed9ac431c42c9f687ccd081cbf66bb9831aad9226da34684de8b36a3f42c765"
- },
- {
   "function": "func_8002A338",
   "text": "Saved best stays 905 (m2c-derived). Clean rewrite (revision 333dd558c1b6d0a293bf) scored 1307, frame 0x30 vs target 0x38: target keeps arg0 in s2 (move s2,a0 then lhu s4,2(s2)), holds constant 1 in fp, saves s0-s7 and fp/ra (9 slots). Loop is do/while on the u16 count s4, three s32 reads per entry (w0 flags, w1 = s16 value, w2 = offset), node=func_800306EC() with 0x1C=1, 0x20=arg2, 0xC=arg1, 0=w0&0xFF7FFFFF, D_801731DC=node, obj=func_80023E44(); v=obj[u16 0x1C]+(w2-obj[u16 0x30]), store s16 at 0x14/0xA/0x8/0x18; if arg2!=0x300 obj[0x6C]|=0x10; if w0&0x800000 {v=obj[u16 0x14]+obj[u16 0x32]; obj[0x22]|=0x10; 0xA=0x14=v}. Next step: keep arg0 in a named pointer that is used after the call (so gcc keeps it in s2), and check the register order of fp.\nclean do/while rewrite (1307)\nframe 0x30 vs 0x38, register order differs",
   "by": "claude-haiku-126",
@@ -39367,5 +39358,14 @@
   "score_before": 4938,
   "score_after": 3850,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:9eeec61b98e79a4d3f2f1c1986dad6e7fe6970611bab8a10f8236fbfeabd0515"
+ },
+ {
+  "function": "func_80028B7C",
+  "text": "Saved best 2975 (the m2c draft, revision of the claim's C). The clean rewrite (revision 13e66edb040233493fba) scored 5080: the list head is loaded as D_80120120 then the loop compares &D_80120120 with a separate lui/addiu; the target keeps the sentinel address in t1 and tests `beq v1,t1` with the loads hoisted. Branch logic in target (verified from asm): flags a2&1 and a2&4 tested per node; for the default path, v=*0x78+arg1, store, if v>0x808080 then *0x78=0x808080, *0x22&=0xFAFF, D_800857E0 bit-clear chosen by arg0: 0x7E1 -> &=0xFFFBFFFF, <0x7E2 and ==0x7E0 -> &=0xFFFDFFFF, ==0x7E2 -> &=0xFFF7FFFF. D_800857E0 is accessed as a 32-bit word (lw/sw), so declare it s32, not u8. Next step: start from saved draft, change only the D_800857E0 type and the flag-test order.\nclean list-walk rewrite (5080)\nworse than saved 2975",
+  "by": "claude-haiku-126",
+  "created_at": 1797929515.736172,
+  "score_before": 2975,
+  "score_after": 2975,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:6ed9ac431c42c9f687ccd081cbf66bb9831aad9226da34684de8b36a3f42c765"
  }
 ]
