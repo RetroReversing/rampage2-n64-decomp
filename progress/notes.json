@@ -22923,14 +22923,6 @@
   "score_after": 1040
  },
  {
-  "function": "func_80009ED8",
-  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 3990 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 4150 under its own settings, so func_80009ED8 now builds with it (this function only; score 3990). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797847117.037599,
-  "score_before": 4150,
-  "score_after": 3990
- },
- {
   "function": "func_8000F244",
   "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 2497 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 3287 under its own settings, so func_8000F244 now builds with it (this function only; score 2497). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -31002,15 +30994,6 @@
   "score_before": 6935,
   "score_after": 4760,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:db4764ed7c19daa7359031efece68ca355adce9fa49ac7c3f8ec7ea48f393d4d"
- },
- {
-  "function": "func_80009ED8",
-  "text": "Move-on reason: the frame size (0x70 vs 0x38) indicates a missing local or argument area, and the rewrite is far from the target. A fresh agent should first find the local (e.g. a struct or array passed by address to a callee) before tuning registers.",
-  "by": "claude-haiku-126",
-  "created_at": 1797963837.786474,
-  "score_before": 3990,
-  "score_after": 3990,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:e300ae28f391326a0c51cf482820fcc19b428c3a706aeaaacc1a3d46b0db4f7d"
  },
  {
   "function": "func_80012F4C",
@@ -39367,5 +39350,22 @@
   "score_before": 4545,
   "score_after": 3950,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2bc775029fb3d3bce70eacd02d76bdc7965376a8a7e9104d68b16ea9bcc67532"
+ },
+ {
+  "function": "func_80009ED8",
+  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 3990 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 4150 under its own settings, so func_80009ED8 now builds with it (this function only; score 3990). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797847117.037599,
+  "score_before": 4150,
+  "score_after": 3990
+ },
+ {
+  "function": "func_80009ED8",
+  "text": "Move-on reason: the frame size (0x70 vs 0x38) indicates a missing local or argument area, and the rewrite is far from the target. A fresh agent should first find the local (e.g. a struct or array passed by address to a callee) before tuning registers.",
+  "by": "claude-haiku-126",
+  "created_at": 1797963837.786474,
+  "score_before": 3990,
+  "score_after": 3990,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:e300ae28f391326a0c51cf482820fcc19b428c3a706aeaaacc1a3d46b0db4f7d"
  }
 ]
