@@ -25,15 +25,12 @@ extern u16 D_801203A6;
 extern s32 D_80173294;
 
 s32 func_8003EA34(void *arg0) {
-    int pad[2];
-  s32 sentinel_const0 = 14;
+  s32 sentinel_const0;
     s16 temp_a0_2;
     s16 temp_v0;
     s16 temp_v0_2;
-    s16 temp_v0_4;
     s16 temp_v1;
     s16 temp_v1_2;
-    s16 var_a1;
     
     s16 var_v1;
     s32 temp_v0_3;
@@ -47,6 +44,7 @@ s32 func_8003EA34(void *arg0) {
     var_s3 = D_801203A6;
     var_s2 = &D_800D4AB0;
     if (var_s3 != 0) {
+        sentinel_const0 = 14;
         var_s0 = (void *)(&D_800D4AB0);
  var_s0 = (void *)((char *)var_s0 + (s32)(6));
 loop_2:
@@ -57,29 +55,29 @@ loop_2:
                 if (!(M2C_FIELD(temp_a2, const u16 *, 0x6C) & 0x80) && (((M2C_FIELD(var_s0, const s16 *, 0) != 0) && (M2C_FIELD(var_s0, const u16 *, 0x22) == 0)) || (M2C_FIELD(var_s0, const u16 *, -2) == 0x8E))) {
                     if (M2C_FIELD(var_s0, const s16 *, 0) != sentinel_const0) {
                         temp_v0 = M2C_FIELD(temp_a2, const s16 *, 0x14);
-                        var_a1 = temp_v0;
+                        temp_v1_2 = temp_v0;
                         if (temp_v0 < D_800D46A8) {
-                            var_a1 += (s32) (D_80173294 + 1) >> 0x10;
+                            temp_v1_2 += (s32) (D_80173294 + 1) >> 0x10;
                         }
                         temp_v1 = M2C_FIELD(arg0, const s16 *, 0x120);
-                        if ((var_a1 - temp_v1) >= 0) {
-                            var_v1 = var_a1 - temp_v1;
+                        if ((temp_v1_2 - temp_v1) >= 0) {
+                            var_v1 = temp_v1_2 - temp_v1;
                         }
  else {
-                            var_v1 = temp_v1 - var_a1;
+                            var_v1 = temp_v1 - temp_v1_2;
                         }
                         if ((((s32) (M2C_FIELD(temp_a2, const u16 *, 0x32) << 0x10) >> 0x11) + 8) >= var_v1) {
                             temp_v1_2 = M2C_FIELD(temp_a2, const s16 *, 0x18);
                             temp_v0_2 = M2C_FIELD(arg0, const s16 *, 0x122);
                             temp_v0_3 = temp_v0_2 + 5;
-                            if ((temp_v1_2 - (temp_v0_2 + 5)) >= 0) {
-                                var_a1 = temp_v1_2 - temp_v0_3;
-                            }
- else {
-                                var_a1 = temp_v0_3 - temp_v1_2;
+                            if ((temp_v1_2 - temp_v0_3) >= 0) {
+                                temp_v1_2 = temp_v1_2 - (s16)(temp_v0_2 + 5);
+                            } else {
+                                temp_v1_2 = (s16)(temp_v0_2 + 5) - temp_v1_2;
                             }
                             var_s0 += 0x40;
-                            if (var_a1 < M2C_FIELD(temp_a2, const s16 *, 0x30)) {
+                            if (temp_v1_2 < M2C_FIELD(temp_a2, const s16 *, 0x30)) {
+                                hit_f12c:
                                 return func_8003F12C(arg0, var_s2) & 0xFFFF;
                             }
                             goto block_27;
@@ -87,13 +85,12 @@ loop_2:
                         goto block_26;
                     }
                     do {
- temp_v0_4 = (u16) M2C_FIELD(temp_a2, const s16 *, 0x18) - M2C_FIELD(temp_a2, const u16 *, 0x1C);
+ temp_v1_2 = (u16) M2C_FIELD(temp_a2, const s16 *, 0x18) - M2C_FIELD(temp_a2, const u16 *, 0x1C);
                     temp_a0_2 = (u16) M2C_FIELD(temp_a2, const s16 *, 0x14) - M2C_FIELD(temp_a2, const u16 *, 0x1E);
-                    if ((func_8003E9B8(temp_a0_2, temp_v0_4, M2C_FIELD(arg0, const s16 *, 0x120), M2C_FIELD(arg0, const s16 *, 0x122), (s32) temp_a0_2, (s32) (s16) (temp_v0_4 + (u16) M2C_FIELD(temp_a2, const s16 *, 0x30))) & 0xFFFF) == 1) {
-                        goto block_26;
+                    if ((func_8003E9B8(temp_a0_2, temp_v1_2, M2C_FIELD(arg0, const s16 *, 0x120), M2C_FIELD(arg0, const s16 *, 0x122), (s32) temp_a0_2, (s32) (s16) (temp_v1_2 + (u16) M2C_FIELD(temp_a2, const s16 *, 0x30))) & 0xFFFF) == 1) {
+                        goto hit_f12c;
                     }
  } while (0);
-                    return func_8003F12C(arg0, var_s2) & 0xFFFF;
                 }
             }
         }

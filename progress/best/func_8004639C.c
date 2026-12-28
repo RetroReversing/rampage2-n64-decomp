@@ -22,8 +22,8 @@ void func_8004639C(void) {
     ret = func_800306EC();
     D_801731DC = ret;
     temp_v1 = M2C_FIELD(D_801731C0.value, M2C_UNK **, 0x34);
-    temp_a2 = M2C_FIELD(temp_v1, const u16 *, 0x22);
-    temp_a2 = temp_a2 - M2C_FIELD(temp_v1, const u16 *, 8);
+    var_a3 = M2C_FIELD(temp_v1, const u16 *, 0x22);
+    temp_a2 = var_a3 - M2C_FIELD(temp_v1, const u16 *, 8);
     temp_a1_2 = M2C_FIELD(temp_v1, const u16 *, 0x20) - M2C_FIELD(temp_v1, const u16 *, 0xA);
     var_a3 = temp_a1_2;
     obj = ret;

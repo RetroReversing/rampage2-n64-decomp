@@ -119,7 +119,7 @@ block_7:
 block_16:
                     temp_v0_3 = (s32) (M2C_FIELD(temp_a2, u16 *, 0x30) << 0x10) >> 0x11;
                     temp_a1_2 = temp_v0_3 + 4;
-                    temp_v1_2 = M2C_FIELD(temp_a2, u16 *, 0x18) - temp_v0_3;
+                    temp_v1_2 = (var_a0 = M2C_FIELD(temp_a2, u16 *, 0x18)) - temp_v0_3;
                     if ((temp_v1_2 - temp_t2) < 0)
                     {
                         var_v0_2 = temp_t2 - temp_v1_2;
@@ -220,7 +220,7 @@ block_29:
 block_43:
                     temp_v0_8 = (s32) (M2C_FIELD(temp_a2, u16 *, 0x30) << 0x10) >> 0x11;
                     temp_a1_2 = (unsigned short)temp_v0_8 + (unsigned short)-4;
-                    temp_v1_3 = M2C_FIELD(temp_a2, u16 *, 0x18) - temp_v0_8;
+                    temp_v1_3 = (var_a0_2 = M2C_FIELD(temp_a2, u16 *, 0x18)) - temp_v0_8;
                     if ((temp_v1_3 - temp_t2) < 0)
                     {
                         var_v0_4 = temp_t2 - temp_v1_3;
