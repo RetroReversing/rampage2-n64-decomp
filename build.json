@@ -20101,9 +20101,7 @@
    "function": "func_800540BC"
   },
   "435816:2147916392": {
-   "vram": 2147916392,
-   "function": "func_80069A68",
-   "toolchain": "ido-7.1",
+   "toolchain": "ido-5.3",
    "flags": [
     "-O2",
     "-mips1",
@@ -20111,10 +20109,11 @@
     "0",
     "-non_shared",
     "-Xcpluscomm",
-    "-Wab,-r4300_mul",
-    "-woff",
-    "649,838,712"
-   ]
+    "-Wab,-r4300_mul"
+   ],
+   "timeout": 20,
+   "vram": 2147916392,
+   "function": "func_80069A68"
   },
   "214256:2147694832": {
    "toolchain": "gcc-2.7.2-kmc",
@@ -21055,9 +21054,7 @@
    "function": "func_8001734C"
   },
   "435592:2147916168": {
-   "vram": 2147916168,
-   "function": "func_80069988",
-   "toolchain": "ido-7.1",
+   "toolchain": "ido-5.3",
    "flags": [
     "-O2",
     "-mips1",
@@ -21065,10 +21062,11 @@
     "0",
     "-non_shared",
     "-Xcpluscomm",
-    "-Wab,-r4300_mul",
-    "-woff",
-    "649,838,712"
-   ]
+    "-Wab,-r4300_mul"
+   ],
+   "timeout": 20,
+   "vram": 2147916168,
+   "function": "func_80069988"
   },
   "6424:2147487000": {
    "toolchain": "gcc-2.7.2-kmc",
@@ -39209,6 +39207,105 @@
    "timeout": 20,
    "vram": 2147927428,
    "function": "func_8006C584"
+  },
+  "122736:2147603312": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g"
+   ],
+   "timeout": 20,
+   "vram": 2147603312,
+   "function": "func_8001D370"
+  },
+  "122880:2147603456": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g"
+   ],
+   "timeout": 20,
+   "vram": 2147603456,
+   "function": "func_8001D400"
+  },
+  "123024:2147603600": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g"
+   ],
+   "timeout": 20,
+   "vram": 2147603600,
+   "function": "func_8001D490"
+  },
+  "123180:2147603756": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g"
+   ],
+   "timeout": 20,
+   "vram": 2147603756,
+   "function": "func_8001D52C"
+  },
+  "273264:2147753840": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g"
+   ],
+   "timeout": 20,
+   "vram": 2147753840,
+   "function": "func_80041F70"
+  },
+  "306428:2147787004": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-g"
+   ],
+   "timeout": 20,
+   "vram": 2147787004,
+   "function": "func_8004A0FC"
+  },
+  "448780:2147929356": {
+   "toolchain": "ido-5.3",
+   "flags": [
+    "-O2",
+    "-mips1",
+    "-G",
+    "0",
+    "-non_shared",
+    "-Xcpluscomm",
+    "-Wab,-r4300_mul"
+   ],
+   "timeout": 20,
+   "vram": 2147929356,
+   "function": "func_8006CD0C"
   }
  },
  "gp": 0,
@@ -46829,28 +46926,36 @@
    "seg": "main_0035D0",
    "vram": 2147603312,
    "rom": 122736,
-   "asm": "asm/nonmatchings/main_0035D0/func_8001D370.s"
+   "asm": "asm/nonmatchings/main_0035D0/func_8001D370.s",
+   "c": "src/main_0035D0/func_8001D370.c",
+   "own": {}
   },
   {
    "name": "func_8001D400",
    "seg": "main_0035D0",
    "vram": 2147603456,
    "rom": 122880,
-   "asm": "asm/nonmatchings/main_0035D0/func_8001D400.s"
+   "asm": "asm/nonmatchings/main_0035D0/func_8001D400.s",
+   "c": "src/main_0035D0/func_8001D400.c",
+   "own": {}
   },
   {
    "name": "func_8001D490",
    "seg": "main_0035D0",
    "vram": 2147603600,
    "rom": 123024,
-   "asm": "asm/nonmatchings/main_0035D0/func_8001D490.s"
+   "asm": "asm/nonmatchings/main_0035D0/func_8001D490.s",
+   "c": "src/main_0035D0/func_8001D490.c",
+   "own": {}
   },
   {
    "name": "func_8001D52C",
    "seg": "main_0035D0",
    "vram": 2147603756,
    "rom": 123180,
-   "asm": "asm/nonmatchings/main_0035D0/func_8001D52C.s"
+   "asm": "asm/nonmatchings/main_0035D0/func_8001D52C.s",
+   "c": "src/main_0035D0/func_8001D52C.c",
+   "own": {}
   },
   {
    "name": "func_8001D5C8",
@@ -54734,7 +54839,9 @@
    "seg": "main_025364",
    "vram": 2147753840,
    "rom": 273264,
-   "asm": "asm/nonmatchings/main_025364/func_80041F70.s"
+   "asm": "asm/nonmatchings/main_025364/func_80041F70.s",
+   "c": "src/main_025364/func_80041F70.c",
+   "own": {}
   },
   {
    "name": "func_8004208C",
@@ -57506,7 +57613,11 @@
    "seg": "main_047BE8",
    "vram": 2147787004,
    "rom": 306428,
-   "asm": "asm/nonmatchings/main_047BE8/func_8004A0FC.s"
+   "asm": "asm/nonmatchings/main_047BE8/func_8004A0FC.s",
+   "c": "src/main_047BE8/func_8004A0FC.c",
+   "own": {
+    ".rodata": 2148090544
+   }
   },
   {
    "name": "func_8004AAAC",
@@ -62959,14 +63070,22 @@
    "seg": "main_047BE8",
    "vram": 2147916168,
    "rom": 435592,
-   "asm": "asm/nonmatchings/main_047BE8/func_80069988.s"
+   "asm": "asm/nonmatchings/main_047BE8/func_80069988.s",
+   "c": "src/main_047BE8/func_80069988.c",
+   "own": {
+    ".bss": 2148339088
+   }
   },
   {
    "name": "func_80069A68",
    "seg": "main_047BE8",
    "vram": 2147916392,
    "rom": 435816,
-   "asm": "asm/nonmatchings/main_047BE8/func_80069A68.s"
+   "asm": "asm/nonmatchings/main_047BE8/func_80069A68.s",
+   "c": "src/main_047BE8/func_80069A68.c",
+   "own": {
+    ".bss": 2148339100
+   }
   },
   {
    "name": "func_80069B54",
@@ -63666,7 +63785,9 @@
    "seg": "main_047BE8",
    "vram": 2147929356,
    "rom": 448780,
-   "asm": "asm/nonmatchings/main_047BE8/func_8006CD0C.s"
+   "asm": "asm/nonmatchings/main_047BE8/func_8006CD0C.s",
+   "c": "src/main_047BE8/func_8006CD0C.c",
+   "own": {}
   },
   {
    "name": "func_8006D120",
