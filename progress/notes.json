@@ -28333,15 +28333,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:792cac2b18520013328c4f844f7802030023866ade97f0b23b9095917e83eebe"
  },
  {
-  "function": "func_80069B54",
-  "text": "Best 2465 (draft cleaned up, saved). Tried: local repairs (do/while as goto, global base local, address-taken local): none improved. Restructuring the if/else (0xFF test inverted, else-path first, early return, u8 loop counter) all scored 5095-5390, so the if/else shape in the saved C is closest; the remaining gap is in register/loop structure of the 0xFF-fill loop (target keeps a loop pointer in v1 and the counter in v0 with andi per iteration). Next step: rewrite the 0xFF fill as an explicit loop over a u8 counter with the pointer incremented after the store, and check where the D_800D0DA8 store lands.",
-  "by": "claude-haiku-126",
-  "created_at": 1797913164.0763829,
-  "score_before": 3750,
-  "score_after": 2465,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:3a8f43511ac6d45014afdfd4bd36875231e3951590ac5d71295c0407a9339970"
- },
- {
   "function": "func_8004CF94",
   "text": "Best 20 (saved C, the draft cleaned up; 52/52 insns, only two branch rows differ). Target: beq(v==2)->0x74 and bne(v!=3)->0x94, with the 18A8 call as the fall-through. Tried: swapping the ==2 / !=2 nesting (380, 500), if==2 first (380), !=3 inner-else variants (250, 500), and branch_orientation/target_constant local repairs (none applicable). Every swap moved the address rows (18A8/18EC/1930) rather than the branch orientation alone. Next step: check whether the 1930 call block should come first in the layout (a separate early return before the 18A8/18EC block) rather than the nested if/else.",
   "by": "claude-haiku-126",
@@ -39367,5 +39358,14 @@
   "score_before": 4410,
   "score_after": 985,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f1660015b2b7d06b24f5103bc041a62f1d269688ec9138f54583e67518978b14"
+ },
+ {
+  "function": "func_80069B54",
+  "text": "Best 2465 (draft cleaned up, saved). Tried: local repairs (do/while as goto, global base local, address-taken local): none improved. Restructuring the if/else (0xFF test inverted, else-path first, early return, u8 loop counter) all scored 5095-5390, so the if/else shape in the saved C is closest; the remaining gap is in register/loop structure of the 0xFF-fill loop (target keeps a loop pointer in v1 and the counter in v0 with andi per iteration). Next step: rewrite the 0xFF fill as an explicit loop over a u8 counter with the pointer incremented after the store, and check where the D_800D0DA8 store lands.",
+  "by": "claude-haiku-126",
+  "created_at": 1797913164.0763829,
+  "score_before": 3750,
+  "score_after": 2465,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:3a8f43511ac6d45014afdfd4bd36875231e3951590ac5d71295c0407a9339970"
  }
 ]
