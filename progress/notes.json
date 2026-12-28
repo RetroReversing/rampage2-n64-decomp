@@ -10096,15 +10096,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:96868ac1942887cd9d9ba9679591025077116fc00fb17812c4d1c02f53b7ee72"
  },
  {
-  "function": "func_8006779C",
-  "text": "Profile probe: this saved C scores 4877 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (11 of its 12 nearest matched neighbours were built with it), 12654 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797712886.448591,
-  "score_before": 12654,
-  "score_after": 4877,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:624f958ed650d71d6188e063270fc19f5bbc364f869d36aed728e9a17c300641"
- },
- {
   "function": "func_80031AE0",
   "text": "Profile probe: this saved C scores 2201 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 3596 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -24662,15 +24653,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:34cc56b840bc09074d49928c48c2980e4e9fd6d6c3287d0535d210c443caead3"
  },
  {
-  "function": "func_8006779C",
-  "text": "Profile probe: this saved C scores 4877 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (10 of its 12 nearest matched neighbours were built with it), 12654 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797868930.08305,
-  "score_before": 12654,
-  "score_after": 4877,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:624f958ed650d71d6188e063270fc19f5bbc364f869d36aed728e9a17c300641"
- },
- {
   "function": "func_8002E7A0",
   "text": "Profile probe: this saved C scores 9100 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1465 functions of this project were built with it), 10720 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -30358,15 +30340,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:39b247b66df90a3d2017ef1dd28717868492549a6c83a8fccd79f7ba4e24be48"
  },
  {
-  "function": "func_8006779C",
-  "text": "Not exact. Best C 9624 (revision 6beaf329a0eac4f0d9d4; saved best before this claim was 12654). Rewritten as a flat chain: for each bit in v (1,2,4,8,0x10,0x20,0x40), do the side effect, clear the bit, and return if v becomes 0; then 0x80 sets arg0[0]|=4. The calls func_80067758(arg0, arg, &funcptr) are right. Remaining diffs: frame is 0x28 in the target (saves ra, s0, s1; v spilled to 0x24(sp) around each call) and ours is 0x20 with arg1 in s2 instead of s1; the two byte stores to arg0[0] (sb and then sb again after &0xFB) are folded into one by the compiler, which did not change the score. Next step (untested): use arg0/arg1 as void* directly (not u8* copies) and hold v in a local that lives across the calls, so it gets spilled to 0x24(sp) and the frame becomes 0x28.\nflat bit-chain rewrite; split double store to arg0[0]\n12654 -> 9624; the double store change had no effect",
-  "by": "claude-haiku-126",
-  "created_at": 1797968730.2417421,
-  "score_before": 12654,
-  "score_after": 9624,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:624f958ed650d71d6188e063270fc19f5bbc364f869d36aed728e9a17c300641"
- },
- {
   "function": "func_8004F56C",
   "text": "Not exact. Best 10755 (revision 8af757c6e0d1463a1a5b): the m2c typed-struct draft with temp_v1 as s32 (signed slti compare against 2 matches the target better than u16/sltiu). Tried: making D_801731C0 volatile (12265, worse, rejected). Remaining diffs: the target uses a fresh lui/lw of D_801731C0 at each use (no caching across the block), and the branch layout of the temp_v1 != 1 arm differs (target has j-to-epilogue jumps). Next step (untested): restructure the if-chain as an early-return switch on temp_v1 (0, 1, 2, 3, default) so the epilogue is shared, and reload D_801731C0 per access through a macro (not volatile).\ns16/u16 temp_v1 vs s32; volatile D_801731C0\n10955 -> 10755 with s32 temp_v1; volatile made it worse (12265)",
   "by": "claude-haiku-126",
@@ -35109,15 +35082,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:34cc56b840bc09074d49928c48c2980e4e9fd6d6c3287d0535d210c443caead3"
  },
  {
-  "function": "func_8006779C",
-  "text": "Profile probe: the attempt kept under another profile scores 2397 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (10 of its 12 nearest matched neighbours were built with it), the saved C scores 9624 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109209.762618,
-  "score_before": 9624,
-  "score_after": 2397,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:624f958ed650d71d6188e063270fc19f5bbc364f869d36aed728e9a17c300641"
- },
- {
   "function": "func_8002B11C",
   "text": "Profile probe: this saved C scores 3425 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 4625 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39367,5 +39331,41 @@
   "score_before": 13628,
   "score_after": 3396,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:e9278d674dd232b6c57dbf4b6b5939f1cac456decfe3fc65cd6855c30100c5e8"
+ },
+ {
+  "function": "func_8006779C",
+  "text": "Profile probe: this saved C scores 4877 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (11 of its 12 nearest matched neighbours were built with it), 12654 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797712886.448591,
+  "score_before": 12654,
+  "score_after": 4877,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:624f958ed650d71d6188e063270fc19f5bbc364f869d36aed728e9a17c300641"
+ },
+ {
+  "function": "func_8006779C",
+  "text": "Profile probe: this saved C scores 4877 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (10 of its 12 nearest matched neighbours were built with it), 12654 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797868930.08305,
+  "score_before": 12654,
+  "score_after": 4877,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:624f958ed650d71d6188e063270fc19f5bbc364f869d36aed728e9a17c300641"
+ },
+ {
+  "function": "func_8006779C",
+  "text": "Not exact. Best C 9624 (revision 6beaf329a0eac4f0d9d4; saved best before this claim was 12654). Rewritten as a flat chain: for each bit in v (1,2,4,8,0x10,0x20,0x40), do the side effect, clear the bit, and return if v becomes 0; then 0x80 sets arg0[0]|=4. The calls func_80067758(arg0, arg, &funcptr) are right. Remaining diffs: frame is 0x28 in the target (saves ra, s0, s1; v spilled to 0x24(sp) around each call) and ours is 0x20 with arg1 in s2 instead of s1; the two byte stores to arg0[0] (sb and then sb again after &0xFB) are folded into one by the compiler, which did not change the score. Next step (untested): use arg0/arg1 as void* directly (not u8* copies) and hold v in a local that lives across the calls, so it gets spilled to 0x24(sp) and the frame becomes 0x28.\nflat bit-chain rewrite; split double store to arg0[0]\n12654 -> 9624; the double store change had no effect",
+  "by": "claude-haiku-126",
+  "created_at": 1797968730.2417421,
+  "score_before": 12654,
+  "score_after": 9624,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:624f958ed650d71d6188e063270fc19f5bbc364f869d36aed728e9a17c300641"
+ },
+ {
+  "function": "func_8006779C",
+  "text": "Profile probe: the attempt kept under another profile scores 2397 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (10 of its 12 nearest matched neighbours were built with it), the saved C scores 9624 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109209.762618,
+  "score_before": 9624,
+  "score_after": 2397,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:624f958ed650d71d6188e063270fc19f5bbc364f869d36aed728e9a17c300641"
  }
 ]
