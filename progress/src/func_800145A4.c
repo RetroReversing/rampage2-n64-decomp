@@ -53,13 +53,11 @@ void func_800145A4(Obj *arg0) {
             }
             D_801731C0.value->f10 = (D_801731C0.value->f10 >> 2) - D_801731C0.value->f10;
             if (D_801731C0.value->fC == 0) {
-                s32 dist;
-                if (D_801731C0.value->f14 > D_800D46A8) {
-                    dist = D_801731C0.value->f14 - D_800D46A8;
-                } else {
+                s32 dist = D_801731C0.value->f14;
+                if (D_800D46A8 >= dist) {
                     dist = D_80173294 + 1;
-                    dist -= D_800D46A8;
                 }
+                dist -= D_800D46A8;
                 D_801731C0.value->fC = (dist <= 0xC80000) ? 0x20000 : -0x20000;
             }
         }
@@ -78,3 +76,4 @@ void func_800145A4(Obj *arg0) {
         } while (--i != 0);
     }
 }
+

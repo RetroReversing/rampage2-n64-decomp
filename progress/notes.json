@@ -29656,15 +29656,6 @@
   "score_after": 6476
  },
  {
-  "function": "func_800145A4",
-  "text": "func_800145A4: best 5263 (rev 0acb09a3213bd4240fa3). Fixed a compile error (char* + int ordering). Target frame is 0x30 with ra and s0-s3 saved; arg0 is kept in $s2 (move $s2,$a0) across the calls, and D_801731C0 is reloaded per field. Mine has 0x28 frame and no s2 copy. Next step: make arg0 a local `void *self = arg0` used for all arg0 field reads and writes, and check that the 0x30 frame comes from the calls with five args.",
-  "by": "claude-haiku-126",
-  "created_at": 1797937653.9799051,
-  "score_before": 6658,
-  "score_after": 5263,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7e895b02a85323fed23e7f306efc67072f3d5cbface2ea568e1fb06276ed49fc"
- },
- {
   "function": "func_8002551C",
   "text": "func_8002551C: best 5050 (rev b3e19ddfb3f6824e3712), down from 6310. Target keeps s0 = &D_801731C0 (the address, not the value) for the stores through it, and the /10 uses magic 0x66666667 in s7. Frame is 0x38 with ra, fp, s0-s7; mine is 0x40 with an extra s5 slot. Next step: use `void **slot = &D_801731C0` in all slot accesses and drop the extra saved local so the frame becomes 0x38.",
   "by": "claude-haiku-126",
@@ -39290,15 +39281,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c88ce2340ba370f189ab8d09b493e8e54ab2005d4d79914a224addcf2374fe0a"
  },
  {
-  "function": "func_800145A4",
-  "text": "3313 -> 405 (245 with gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g, trial 3a7afde01c729a1baae4, rev 0bc1a612a1b84d32db9e). Restored missing func_8003BA80(0x58000, r) and D_801731C0->f44 = D_8009D55C, fixed lh 0x14(v0) via *(s16 *)&f14, ternary fC store, and dist = D_80173294 + 1; dist -= D_800D46A8;. All 111 opcodes/operands match under -O2 -g. In 0bc1a612a1b84d32db9e (405/245), only D_801731C0 chooses $v1 instead of $a0 at row 32 (causing a 2-insn reload at row 47). In c4ac57259584463e9516 (515/355, trial 07404678b031e3c10f1a), computing s32 x = f14; s32 dist = x - D_800D46A8; if (x <= D_800D46A8) eliminated the reload (111 vs 111 insns), leaving only subu hoisted before slt and $a0/$a1 swapped. Next step: start from 0bc1a612a1b84d32db9e or c4ac57259584463e9516 under -O2 -g and try moving/typing D_800D46A8 vs x/dist so D_801731C0 gets $a0 and subu lands in the bnez delay slot (likely instant 0).",
-  "by": "manual-bf6ff72cdfd74d59",
-  "created_at": 1798423903.395671,
-  "score_before": 3313,
-  "score_after": 405,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7e895b02a85323fed23e7f306efc67072f3d5cbface2ea568e1fb06276ed49fc"
- },
- {
   "function": "func_8006C584",
   "text": "Best measured: score 200 under ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (0 regalloc, 0 order, 0 opcode, ONLY 2 missing insns: duplicate lui/sw D_800D115C right before jal alSynSetVol). Also reached score 255 (0 missing/extra/order/opcode, just +1 $t ring shift from mflo $t0 instead of $v1) by writing `D_800D115C = (u32)(sub->u13 * vol) >> 7; vol = D_800D115C; if (D_80090CB0 != 0) { D_800D115C = vol; ... }` (NO volatile needed!). Key findings: D_800D115C and D_800D1160 MUST be function-local statics (file-scope static/extern jumped to 2450). Using D_800D1160 directly (no local Obj *obj) aligned every single register in the target. Tested ido-7.1 (1440/2370), ido-5.3 -O1/-O3/-mips2/-g2/-g3 (worse), volatile D_800D115C (445/1615/310), volatile cast (775/785), volatile D_800D1160 (2005), static vol (1345), S bitfield u32 (840), sub->u1 * arg0->u6 on P (245, 49 regalloc). Exact C structure:\nextern void *alGlobals;\nextern u8 *D_800CE820;\nextern s32 D_80090CB0;\nextern u8 D_80090E6C;\nextern u8 D_80090E70;\n\ntypedef struct {\n    u8 pad0[0x1];\n    u8 u1;\n    u8 pad2[0xC];\n    u16 hE;\n    u8 pad10[0x3];\n    u8 u13;\n} Sub;\n\ntypedef struct {\n    u8 b7 : 1;\n    u8 b6 : 1;\n    u8 b5 : 1;\n    u8 rest : 5;\n    u8 pad1;\n    u8 u2;\n    u8 u3;\n    u8 pad4[2];\n    u8 u6;\n    u8 pad7;\n    Sub *p8;\n} S;\n\ntypedef struct {\n    u8 pad0[0x3];\n    u8 u3;\n    u8 pad4[0x9];\n    u8 uD;\n    u8 padE[0x42];\n} Obj;\n\nextern Obj *D_800D0E38;\n\nvoid alSynSetVol(void *synth, void *voice, s32 vol, s32 t);\n\nvoid func_8006C584(S *arg0) {\n    static s32 D_800D115C;\n    static Obj *D_800D1160;\n    Sub *sub;\n    u32 vol;\n\n    D_800D1160 = &D_800D0E38[arg0->u3];\n    if (D_800D1160->u3 == 0) {\n        sub = arg0->p8;\n        vol = (u32)(arg0->u6 * sub->u1 * D_800D1160->uD * D_80090E6C) >> 13;\n    } else {\n        sub = arg0->p8;\n        vol = (u32)(arg0->u6 * sub->u1 * D_800D1160->uD * D_80090E70) >> 13;\n    }\n    vol = (u32)(sub->u13 * vol) >> 7;\n    D_800D115C = vol;\n    if (D_80090CB0 != 0) {\n        D_800D115C = vol;\n        alSynSetVol(alGlobals, &D_800CE820[arg0->u2 * 0x1C], (s16)vol, sub->hE * 1000);\n    }\n    arg0->b5 = 0;\n}",
   "by": "manual-892c4aa5b54a48c3",
@@ -39751,5 +39733,31 @@
   "created_at": 1798426746.929261,
   "score_before": 17305,
   "score_after": 17305
+ },
+ {
+  "function": "func_800145A4",
+  "text": "func_800145A4: best 5263 (rev 0acb09a3213bd4240fa3). Fixed a compile error (char* + int ordering). Target frame is 0x30 with ra and s0-s3 saved; arg0 is kept in $s2 (move $s2,$a0) across the calls, and D_801731C0 is reloaded per field. Mine has 0x28 frame and no s2 copy. Next step: make arg0 a local `void *self = arg0` used for all arg0 field reads and writes, and check that the 0x30 frame comes from the calls with five args.",
+  "by": "claude-haiku-126",
+  "created_at": 1797937653.9799051,
+  "score_before": 6658,
+  "score_after": 5263,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7e895b02a85323fed23e7f306efc67072f3d5cbface2ea568e1fb06276ed49fc"
+ },
+ {
+  "function": "func_800145A4",
+  "text": "3313 -> 405 (245 with gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g, trial 3a7afde01c729a1baae4, rev 0bc1a612a1b84d32db9e). Restored missing func_8003BA80(0x58000, r) and D_801731C0->f44 = D_8009D55C, fixed lh 0x14(v0) via *(s16 *)&f14, ternary fC store, and dist = D_80173294 + 1; dist -= D_800D46A8;. All 111 opcodes/operands match under -O2 -g. In 0bc1a612a1b84d32db9e (405/245), only D_801731C0 chooses $v1 instead of $a0 at row 32 (causing a 2-insn reload at row 47). In c4ac57259584463e9516 (515/355, trial 07404678b031e3c10f1a), computing s32 x = f14; s32 dist = x - D_800D46A8; if (x <= D_800D46A8) eliminated the reload (111 vs 111 insns), leaving only subu hoisted before slt and $a0/$a1 swapped. Next step: start from 0bc1a612a1b84d32db9e or c4ac57259584463e9516 under -O2 -g and try moving/typing D_800D46A8 vs x/dist so D_801731C0 gets $a0 and subu lands in the bnez delay slot (likely instant 0).",
+  "by": "manual-bf6ff72cdfd74d59",
+  "created_at": 1798423903.395671,
+  "score_before": 3313,
+  "score_after": 405,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7e895b02a85323fed23e7f306efc67072f3d5cbface2ea568e1fb06276ed49fc"
+ },
+ {
+  "function": "func_800145A4",
+  "text": "Matched at score 0 (trial d4b61d39c97664aed6f9, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g). Decisive edit: rewrote if (f14 > D_800D46A8) { dist = f14 - D_800D46A8; } else { dist = D_80173294 + 1; dist -= D_800D46A8; } as s32 dist = D_801731C0.value->f14; if (D_800D46A8 >= dist) { dist = D_80173294 + 1; } dist -= D_800D46A8;. No scaffolding. Under -O2 without -g, same C scored 160 (only epilogue addiu $sp; jr $ra; nop).",
+  "by": "manual-58badab639af488a",
+  "created_at": 1798438504.142146,
+  "score_before": 405,
+  "score_after": 0
  }
 ]
