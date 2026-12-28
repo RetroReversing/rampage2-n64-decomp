@@ -9475,15 +9475,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:934ef36efb68bafe6d185b113ddf6797619c8eb7376d2e5a8a936ec7f9b907cd"
  },
  {
-  "function": "func_8003B830",
-  "text": "Profile probe: this saved C scores 3085 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 3450 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797712819.229826,
-  "score_before": 3450,
-  "score_after": 3085,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2a88fc6d2072e3731673b15af96dcb9b021ced30ee185b5c66a3c4a7b7deb03a"
- },
- {
   "function": "func_8000920C",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1721 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), the saved C scores 2361 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -28960,15 +28951,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:934ef36efb68bafe6d185b113ddf6797619c8eb7376d2e5a8a936ec7f9b907cd"
  },
  {
-  "function": "func_8003B830",
-  "text": "Best: revision bad8f68cf53c2498d8a0, score 3450 (64%). Structure matches (conditions, return values, 5th arg loaded from 0x10(sp) into t0). Diff is entry register allocation: target does move t1,a1 (saves arg1) then move a1,a0 (var_a1 = arg0 in a1), then move t5,t1, move t3,a2, move t4,a3; ours keeps arg1 in a1 and puts var_a1 in t1. Tried: local repairs (6 families; best variant 3820, others worse or equal to 3450). Next step: put arg1 into a separate local at the top (s16 saved = arg1) before var_a1 = arg0, so the copy sequence matches the target.",
-  "by": "claude-haiku-126",
-  "created_at": 1797934799.141554,
-  "score_before": 3450,
-  "score_after": 3450,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2a88fc6d2072e3731673b15af96dcb9b021ced30ee185b5c66a3c4a7b7deb03a"
- },
- {
   "function": "func_8000920C",
   "text": "Best stays the saved draft at 996 (goto-loop version). My clean rewrite (char* strides, do-while on n, s4 = func_8003DBCC result) scores 3403 and is worse. Target facts: frame 0x38, saves ra and s0-s6; loop stride 0x78 over D_800DDFB8 via s3, s2 = s3+6, s1 = s4+0xC, s4 += 0x10 per iteration; n clamped to 6 when >= 7; func_80023E44 takes no args; func_80001414(0xC8,0x64) when the field is -1. Remaining diff: our extra saved reg (s7) and frame 0x40; the target holds the constant 1 in s6 across the loop. Next step: keep the draft's loop shape and hoist the constant 1 into a local used by sh (sh s6,2(s2)).",
   "by": "claude-haiku-126",
@@ -35374,15 +35356,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:679e3ae96938b645eac93627bea75edadaea9cc96693439dce7f9365d39a5396"
  },
  {
-  "function": "func_8003B830",
-  "text": "Profile probe: the attempt kept under another profile scores 3015 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), the saved C scores 3450 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109139.6701682,
-  "score_before": 3450,
-  "score_after": 3015,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2a88fc6d2072e3731673b15af96dcb9b021ced30ee185b5c66a3c4a7b7deb03a"
- },
- {
   "function": "func_80059834",
   "text": "Profile probe: the attempt kept under another profile scores 720 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), the saved C scores 3100 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39367,5 +39340,32 @@
   "score_before": 3868,
   "score_after": 3868,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:52304a05bb789c71250a16bc1759d647fdf743870c332b1c2992b8558bc58b78"
+ },
+ {
+  "function": "func_8003B830",
+  "text": "Profile probe: this saved C scores 3085 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 3450 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797712819.229826,
+  "score_before": 3450,
+  "score_after": 3085,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2a88fc6d2072e3731673b15af96dcb9b021ced30ee185b5c66a3c4a7b7deb03a"
+ },
+ {
+  "function": "func_8003B830",
+  "text": "Best: revision bad8f68cf53c2498d8a0, score 3450 (64%). Structure matches (conditions, return values, 5th arg loaded from 0x10(sp) into t0). Diff is entry register allocation: target does move t1,a1 (saves arg1) then move a1,a0 (var_a1 = arg0 in a1), then move t5,t1, move t3,a2, move t4,a3; ours keeps arg1 in a1 and puts var_a1 in t1. Tried: local repairs (6 families; best variant 3820, others worse or equal to 3450). Next step: put arg1 into a separate local at the top (s16 saved = arg1) before var_a1 = arg0, so the copy sequence matches the target.",
+  "by": "claude-haiku-126",
+  "created_at": 1797934799.141554,
+  "score_before": 3450,
+  "score_after": 3450,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2a88fc6d2072e3731673b15af96dcb9b021ced30ee185b5c66a3c4a7b7deb03a"
+ },
+ {
+  "function": "func_8003B830",
+  "text": "Profile probe: the attempt kept under another profile scores 3015 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), the saved C scores 3450 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109139.6701682,
+  "score_before": 3450,
+  "score_after": 3015,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2a88fc6d2072e3731673b15af96dcb9b021ced30ee185b5c66a3c4a7b7deb03a"
  }
 ]
