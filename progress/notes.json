@@ -29359,15 +29359,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ac9976ffa9a6c550f82cd92d2e0f28d8387ad853844d61606e56b876ac49260f"
  },
  {
-  "function": "func_80012A20",
-  "text": "Best 2420 (76.7%) at revision 9a3a84f4412833b33416. Structure matched: gp = &D_801731C0 pointer used for the allocation result store and the null-restore (target keeps it in s2); s1 = old global saved for the restore; field writes on t0 (new record) at 0x10,0x20,0x28,0x0,0xC,0x14; flag 0x10 in the global's 0x22 negates the delta and sets t0->4 |= 0x10; the sign select at the end uses the saved s1 flags. Still differing: argument save order (target saves arg2 into s0 first, then arg0 into s4) and the lui/lw re-reads of D_801731C0 around the 0x14/0x18 field reads; the 0x4F0000AA constant is built lui/ori in the target but emitted differently. Tried and not better: fresh a3 local (2530 -> 2500), direct global reads (2420 best).",
-  "by": "claude-haiku-126",
-  "created_at": 1797936244.647686,
-  "score_before": 4486,
-  "score_after": 2420,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5ffda79085e3f7218e61f6031ffe828bf546939ebacb7a6f55abe5cb5a65e4de"
- },
- {
   "function": "func_8002D484",
   "text": "Best C is revision e0dc55287b2f7ea5b641 (score 4908): s16 sp10/sp12/d and u16 flags, abs-delta check vs 11, flag bits 8/4 by sign, func_8002E56C(&sp10,&sp12,arg0), two branches on arg0->0x3C&0x10 setting flag bits 1/2 from range checks, then table lookup at flags*8 in D_80086A50/D_80086A54 stored to D+0xC/D+0x10, else zeros and return 1. Logic matches the asm. Unresolved: target frame is 0x50 with sp10/sp12 at 0x10/0x12 and saved regs at 0x40/0x44/0x48; our frames are 0x48 (no pad), 0x68 (pad[0x20] up front or at the end) or 0x50 with pad[8] but then sp10/sp12 move to 0x18/0x1a. Tried: u8 pad[] of sizes 8/0x20 before/after the scalars, s32 temporaries (5933, worse). Register order after the frame fix still differs (move $v0,$v1 ordering and branch layout). Next step: find a local arrangement that keeps sp10/sp12 at 0x10/0x12 while adding 8 bytes of frame (e.g. a pad declared in a nested block, or a second s16 pair used by the callee), then re-check register allocation.",
   "by": "claude-haiku-126",
@@ -36091,15 +36082,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:03952a594a3a0651273f405e695fb85cc002e8ba9a75191c61039afccff20c52"
  },
  {
-  "function": "func_80012A20",
-  "text": "Profile probe: the attempt kept under another profile scores 1530 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1538 functions of this project were built with it), the saved C scores 2420 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109155.813067,
-  "score_before": 2420,
-  "score_after": 1530,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5ffda79085e3f7218e61f6031ffe828bf546939ebacb7a6f55abe5cb5a65e4de"
- },
- {
   "function": "func_8001DEEC",
   "text": "Profile probe: the attempt kept under another profile scores 40 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), the saved C scores 205 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -37819,15 +37801,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:377461fe99c4009869393e4eb4dd74f6725e15fa9c97047c390cd58c05610968"
  },
  {
-  "function": "func_80012A20",
-  "text": "Profile probe: the attempt kept under another profile scores 1530 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1539 functions of this project were built with it), the saved C scores 2420 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798192820.4265862,
-  "score_before": 2420,
-  "score_after": 1530,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5ffda79085e3f7218e61f6031ffe828bf546939ebacb7a6f55abe5cb5a65e4de"
- },
- {
   "function": "func_80013B94",
   "text": "Profile probe: the attempt kept under another profile scores 1110 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1539 functions of this project were built with it), the saved C scores 1375 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -38881,15 +38854,6 @@
   "score_before": 1305,
   "score_after": 0,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:94e6394293d5d4fc5181ff843e28dbe0c2e3de53aaa8a3fba9a55f300114bc0f"
- },
- {
-  "function": "func_80012A20",
-  "text": "Improved saved best 1330 -> 305 (revision a44e419557529b7d6275), and 145 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (trial 9efefcb252b2b6e1e002). Decisive edits: (1) added missing *(s32 *)((char *)t0 + 0x20) = 0x1005; (2) reloaded *(u16 *)((char *)D_801731C0 + 0x14) and hoisted y = *(u16 *)((char *)D_801731C0 + 0x18) before the 0x20/0x28/0x0/0xC stores; (3) changed func_80023E44 prototype to (void) matching its actual target assembly (first 30 insns read no $a0-$a3). Remaining gap at 145 (-O2 -g): 103/104 insns match; only missing move $v1, $a0 right after subu $a0, $a0, $v1 (plus the resulting $a0/$a1/$a2/$v1 register permutation). Note: matched sibling func_80013A1C (0 under -O2 -g) keeps its addu $t0, $a3, $zero only because it uses do { var_t0 = temp_a3; } while (0); AND passes temp_a3 as arg3 to func_80023E44 (removing either breaks func_80013A1C: 525 / 450). In func_80012A20, $a0 is overwritten by 0x4F0000AA before jal func_80023E44. Tried and not better: do { v1 = a0; } while (0); alone (585), t0 = D_801731DC reread + do-while (690/890), 1-4 arg func_80023E44 combos (245-595), PtrBox (395), if/else/ternary/goto/switch/comma variants (145), alternate KMC flags (-O1+sched 810, -fno-schedule-insns 1490, -fno-strength-reduce 145, -fno-expensive-optimizations 230, -fno-cse-* 145, -fno-schedule-insns2 1045), prove_chain --families all (400 cap, no improvement).",
-  "by": "manual-bd452569f2814238",
-  "created_at": 1798415697.144438,
-  "score_before": 1330,
-  "score_after": 305,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5ffda79085e3f7218e61f6031ffe828bf546939ebacb7a6f55abe5cb5a65e4de"
  },
  {
   "function": "func_80041F70",
@@ -40025,5 +39989,41 @@
   "created_at": 1798393156.180776,
   "score_before": 135,
   "score_after": 135
+ },
+ {
+  "function": "func_80012A20",
+  "text": "Best 2420 (76.7%) at revision 9a3a84f4412833b33416. Structure matched: gp = &D_801731C0 pointer used for the allocation result store and the null-restore (target keeps it in s2); s1 = old global saved for the restore; field writes on t0 (new record) at 0x10,0x20,0x28,0x0,0xC,0x14; flag 0x10 in the global's 0x22 negates the delta and sets t0->4 |= 0x10; the sign select at the end uses the saved s1 flags. Still differing: argument save order (target saves arg2 into s0 first, then arg0 into s4) and the lui/lw re-reads of D_801731C0 around the 0x14/0x18 field reads; the 0x4F0000AA constant is built lui/ori in the target but emitted differently. Tried and not better: fresh a3 local (2530 -> 2500), direct global reads (2420 best).",
+  "by": "claude-haiku-126",
+  "created_at": 1797936244.647686,
+  "score_before": 4486,
+  "score_after": 2420,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5ffda79085e3f7218e61f6031ffe828bf546939ebacb7a6f55abe5cb5a65e4de"
+ },
+ {
+  "function": "func_80012A20",
+  "text": "Profile probe: the attempt kept under another profile scores 1530 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1538 functions of this project were built with it), the saved C scores 2420 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109155.813067,
+  "score_before": 2420,
+  "score_after": 1530,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5ffda79085e3f7218e61f6031ffe828bf546939ebacb7a6f55abe5cb5a65e4de"
+ },
+ {
+  "function": "func_80012A20",
+  "text": "Profile probe: the attempt kept under another profile scores 1530 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1539 functions of this project were built with it), the saved C scores 2420 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798192820.4265862,
+  "score_before": 2420,
+  "score_after": 1530,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5ffda79085e3f7218e61f6031ffe828bf546939ebacb7a6f55abe5cb5a65e4de"
+ },
+ {
+  "function": "func_80012A20",
+  "text": "Improved saved best 1330 -> 305 (revision a44e419557529b7d6275), and 145 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (trial 9efefcb252b2b6e1e002). Decisive edits: (1) added missing *(s32 *)((char *)t0 + 0x20) = 0x1005; (2) reloaded *(u16 *)((char *)D_801731C0 + 0x14) and hoisted y = *(u16 *)((char *)D_801731C0 + 0x18) before the 0x20/0x28/0x0/0xC stores; (3) changed func_80023E44 prototype to (void) matching its actual target assembly (first 30 insns read no $a0-$a3). Remaining gap at 145 (-O2 -g): 103/104 insns match; only missing move $v1, $a0 right after subu $a0, $a0, $v1 (plus the resulting $a0/$a1/$a2/$v1 register permutation). Note: matched sibling func_80013A1C (0 under -O2 -g) keeps its addu $t0, $a3, $zero only because it uses do { var_t0 = temp_a3; } while (0); AND passes temp_a3 as arg3 to func_80023E44 (removing either breaks func_80013A1C: 525 / 450). In func_80012A20, $a0 is overwritten by 0x4F0000AA before jal func_80023E44. Tried and not better: do { v1 = a0; } while (0); alone (585), t0 = D_801731DC reread + do-while (690/890), 1-4 arg func_80023E44 combos (245-595), PtrBox (395), if/else/ternary/goto/switch/comma variants (145), alternate KMC flags (-O1+sched 810, -fno-schedule-insns 1490, -fno-strength-reduce 145, -fno-expensive-optimizations 230, -fno-cse-* 145, -fno-schedule-insns2 1045), prove_chain --families all (400 cap, no improvement).",
+  "by": "manual-bd452569f2814238",
+  "created_at": 1798415697.144438,
+  "score_before": 1330,
+  "score_after": 305,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5ffda79085e3f7218e61f6031ffe828bf546939ebacb7a6f55abe5cb5a65e4de"
  }
 ]
