@@ -32128,15 +32128,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a4459b5763f91cebc296bf95724dc6a98e12026965adeca69f0735c1f89ce932"
  },
  {
-  "function": "func_8002EB74",
-  "text": "Best: revision 01a3ad134bcc3e7d46d3, score 14710 (about 58% match). Target is 352 insns; candidate about 330. Changes that helped: the string calls take `char *` (the first arg was declared s32*, which caused pointer warnings); D_800D4E66 is u16 (target uses lhu); func_80000450 takes 2 args. Remaining mismatch: frame size. Target is addiu $sp,-0x48 with ra at 0x44, s2 at 0x40, s1 at 0x3c, s0 at 0x38; candidate is -0x30 with saves at 0x2c..0x20. So the target has about 0x18 more stack locals or outgoing space than the draft; the 0x10 unset_a0..a3 locals may be the wrong shape. Tried and not better: (s16) casts on the signed compares (15141); slti vs sltiu on D_800D4E66 is still off. Next step (untested): find what occupies the extra 0x18 bytes (try a local array or struct for the string/vector setup in the 0x800D4E66==0x64 / 0x69 branches), then redo the compare signedness.",
-  "by": "claude-haiku-126",
-  "created_at": 1797974032.766336,
-  "score_before": 15050,
-  "score_after": 14710,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ed5399c3141e371f1ca7f50abba3de73a4f6018cdc56f28b330c71dadf87f740"
- },
- {
   "function": "func_80007490",
   "text": "Best: revision 1bcaa35a320507608658, score 8640 (about 77% match). Target 367 insns; candidate about 363. Rewritten from the m2c draft as valid C: M2C_FIELD expanded to casts, the goto-label loop_1 block turned into a do-while, and data-array accesses written as byte offsets (`(s8 *)&X + n`). Local repair variant 3 (store to D_8008F5DE as s16) gave the win from 8840 to 8640. Remaining mismatch: frame and first instructions. Target is addiu $sp,-0x30, saves s0 at 0x28, and loads D_80169790 into $s0 before D_80169710 is loaded and masked. Candidate is -0x28 and loads D_80169710 first, masking with lui 0x3fff/ori. Tried: loop-counter shifts and an if/goto copy of the D_800D4724 block (12170, worse). Next step (untested): make the first statement the D_80169790 load only, and move the D_80169710 mask into a separate temp so gcc schedules the $s0 load first; then check the -0x30 frame.",
   "by": "claude-haiku-126",
@@ -39585,5 +39576,14 @@
   "score_before": 48157,
   "score_after": 31376,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5a48135bba5006491bce01727763f924e592caa71d5d8795d8ba3f61202378fd"
+ },
+ {
+  "function": "func_8002EB74",
+  "text": "Best: revision 01a3ad134bcc3e7d46d3, score 14710 (about 58% match). Target is 352 insns; candidate about 330. Changes that helped: the string calls take `char *` (the first arg was declared s32*, which caused pointer warnings); D_800D4E66 is u16 (target uses lhu); func_80000450 takes 2 args. Remaining mismatch: frame size. Target is addiu $sp,-0x48 with ra at 0x44, s2 at 0x40, s1 at 0x3c, s0 at 0x38; candidate is -0x30 with saves at 0x2c..0x20. So the target has about 0x18 more stack locals or outgoing space than the draft; the 0x10 unset_a0..a3 locals may be the wrong shape. Tried and not better: (s16) casts on the signed compares (15141); slti vs sltiu on D_800D4E66 is still off. Next step (untested): find what occupies the extra 0x18 bytes (try a local array or struct for the string/vector setup in the 0x800D4E66==0x64 / 0x69 branches), then redo the compare signedness.",
+  "by": "claude-haiku-126",
+  "created_at": 1797974032.766336,
+  "score_before": 15050,
+  "score_after": 14710,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ed5399c3141e371f1ca7f50abba3de73a4f6018cdc56f28b330c71dadf87f740"
  }
 ]
