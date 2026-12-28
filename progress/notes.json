@@ -22129,14 +22129,6 @@
   "score_after": 400
  },
  {
-  "function": "func_80022960",
-  "text": "Profile probe: 8 of its 12 nearest matched neighbours were built with it, and this saved C scores 2895 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 2940 under its own settings, so func_80022960 now builds with it (this function only; score 2895). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797847051.534647,
-  "score_before": 2940,
-  "score_after": 2895
- },
- {
   "function": "func_800495C0",
   "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 1520 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 2185 under its own settings, so func_800495C0 now builds with it (this function only; score 1520). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -29977,14 +29969,6 @@
   "score_after": 11042
  },
  {
-  "function": "func_80022960",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without compiling; ending the session here. The machine draft at 2940 (own settings) / 2895 (gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g) is the start. Its C has goto/duplicate-return noise from m2c that should be cleaned up before tuning. Next step: rewrite the control flow as a plain if/else tree, then compile under the -g profile.",
-  "by": "claude-haiku-126",
-  "created_at": 1797967063.1692631,
-  "score_before": 2050,
-  "score_after": 2050
- },
- {
   "function": "func_80008EF0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without compiling; ending the session. Handoff reports 7130 under its own settings and 5960 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g. The draft has goto/loop_4 structure from m2c. Next step: measure the draft with try_compiler under the -g flags, then rewrite the search loop (the D_800838F0 stride-16 scan) as a for loop.",
   "by": "claude-haiku-126",
@@ -31654,15 +31638,6 @@
   "score_before": 11042,
   "score_after": 9040,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2d9e09cce2bcb6d84501b46f369a8af57bf6f133561122588c60b2bfca22a97c"
- },
- {
-  "function": "func_80022960",
-  "text": "Best this claim under the function's own settings: 3200 at revision 7def0df422ae8035dc4b (the clean control-flow rewrite with a shared exit, `t` reused as a5a, from local repair variant 4). The 2050 saved best is from the -g profile.\n\nWhat the rewrite gets right: the entry and 0x37/0x26 path, the 0x60 and m8>0xFFFF checks, the block_29 tail, and the 0xE1/0x18 range checks. Its structure follows the target assembly. Each `return 0` is a `goto out0`, and the final `return 1` is a `goto out1`.\n\nStill differs:\n- Load order after the func_80024FB0 call: the target loads m58 and m0 first, then D_80086AF0. Reordering this made it worse (3300). Do not repeat that reorder.\n- The check on 0x18E: the target has `bnez v0` to a shared block that stores 0x50000. Flipping the condition to `== 0` did not change the score (3410 vs 3410).\n- The 0x18E-flip variant without the ret variable has the same 3410 layout. The `ret` version with the s2 saved register (3367) is worse than the goto-out version.\n\nRuled out: a single `ret` variable (adds an s2 save), and a separate `out1` return for the success path, which moved the shared-exit layout (3410 vs 3200).\n\nNext step: try the 0x18E-check block as `if (m18E != 0) { m8 = 0x50000; goto out0; }` placed after the 0x1B0 check, so the shared store block comes last. Then reconcile the m0/m58 load order using a0-based reads rather than temps.",
-  "by": "claude-haiku-126",
-  "created_at": 1797981861.73469,
-  "score_before": 2895,
-  "score_after": 2895,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d5bd4d3bb4149b3b459341cf87c69dcad47d0c0ac24aa818ecd9d2c83fb37414"
  },
  {
   "function": "func_80023E44",
@@ -39367,5 +39342,30 @@
   "score_before": 17120,
   "score_after": 3550,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:193a748438c2f31bcaa055b7ccc49bd4a89afa2de67241ebfe544fa21ac1a90a"
+ },
+ {
+  "function": "func_80022960",
+  "text": "Profile probe: 8 of its 12 nearest matched neighbours were built with it, and this saved C scores 2895 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 2940 under its own settings, so func_80022960 now builds with it (this function only; score 2895). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797847051.534647,
+  "score_before": 2940,
+  "score_after": 2895
+ },
+ {
+  "function": "func_80022960",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without compiling; ending the session here. The machine draft at 2940 (own settings) / 2895 (gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g) is the start. Its C has goto/duplicate-return noise from m2c that should be cleaned up before tuning. Next step: rewrite the control flow as a plain if/else tree, then compile under the -g profile.",
+  "by": "claude-haiku-126",
+  "created_at": 1797967063.1692631,
+  "score_before": 2050,
+  "score_after": 2050
+ },
+ {
+  "function": "func_80022960",
+  "text": "Best this claim under the function's own settings: 3200 at revision 7def0df422ae8035dc4b (the clean control-flow rewrite with a shared exit, `t` reused as a5a, from local repair variant 4). The 2050 saved best is from the -g profile.\n\nWhat the rewrite gets right: the entry and 0x37/0x26 path, the 0x60 and m8>0xFFFF checks, the block_29 tail, and the 0xE1/0x18 range checks. Its structure follows the target assembly. Each `return 0` is a `goto out0`, and the final `return 1` is a `goto out1`.\n\nStill differs:\n- Load order after the func_80024FB0 call: the target loads m58 and m0 first, then D_80086AF0. Reordering this made it worse (3300). Do not repeat that reorder.\n- The check on 0x18E: the target has `bnez v0` to a shared block that stores 0x50000. Flipping the condition to `== 0` did not change the score (3410 vs 3410).\n- The 0x18E-flip variant without the ret variable has the same 3410 layout. The `ret` version with the s2 saved register (3367) is worse than the goto-out version.\n\nRuled out: a single `ret` variable (adds an s2 save), and a separate `out1` return for the success path, which moved the shared-exit layout (3410 vs 3200).\n\nNext step: try the 0x18E-check block as `if (m18E != 0) { m8 = 0x50000; goto out0; }` placed after the 0x1B0 check, so the shared store block comes last. Then reconcile the m0/m58 load order using a0-based reads rather than temps.",
+  "by": "claude-haiku-126",
+  "created_at": 1797981861.73469,
+  "score_before": 2895,
+  "score_after": 2895,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d5bd4d3bb4149b3b459341cf87c69dcad47d0c0ac24aa818ecd9d2c83fb37414"
  }
 ]
