@@ -30785,14 +30785,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ab3deb0df096f581d7eea4b2821d54b58ee3a9a1700c1bd32c4b871087245bf9"
  },
  {
-  "function": "func_80020E28",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unworked to stop the claim chain. Saved best is 5155 (own profile) and 4635 under gcc-2.7.2-kmc -O2 -g. Next step: try_compiler with the -g profile on the saved C before rewriting the source.",
-  "by": "claude-haiku-126",
-  "created_at": 1797964477.172231,
-  "score_before": 5155,
-  "score_after": 5155
- },
- {
   "function": "func_8001501C",
   "text": "Not matched. Under the -g profile (try_compiler, not recorded): the saved -g variant scores 4675; changing `var_a0 < 0xFFFD0000` to the signed `var_a0 < -0x30000` (target uses slt) scores 3725 (74.7%). Remaining diff: target keeps arg0 in $s2 and the loop counter in $s1 (ours swaps them); target loads D_801731C0 once per block and reuses $a1, while ours reloads it. Under the function's own profile, a non-volatile rewrite with a local `st = D_801731C0` scored 6316 (candidate bfa8a42f3fe6b9684364), worse than saved best 5890. Next step: under the -g profile, try the non-volatile local `st` version (same as bfa8a42f3fe6b9684364) with the signed -0x30000 compare, and check whether the reloads after the 0x14 store are required.\nnon-volatile D_801731C0 with a single local st per block, own profile\nscore 6316 vs saved best 5890; register order and first-block reload still differ",
   "by": "claude-haiku-126",
@@ -32639,15 +32631,6 @@
   "score_before": 10484,
   "score_after": 2305,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a90a50343960af3717f916f1170806cf5e11d8b8e542c35fd9d683fd5c1023d4"
- },
- {
-  "function": "func_80020E28",
-  "text": "Best candidate is the current revision 5eb37914cb0d5c01dabc, score 1555 (89.3%, down from 5155 saved; not exact). Source: `p = arg0->0x68` pointer, `D_801731C0 = p`, `s16 sgn` (target stores the sign-extended a2), the 0x5A==2 block as `if (==2) cur=0; else {neg/shift, clamp}` with else-if clamps (this gives the bnel form), and the first A000 clamp as two sequential ifs. Remaining diffs: the prologue (target loads v0 then moves to s0 before storing D_801731C0) and the tail (target keeps p[6]+cur in v1 and stores p[4] before the 0xE50000 compare; my code rereads p[6]). Tried and worse: `tv` temp for the pointer (1705), sequential ifs on the 0x50000 clamp (3345/3605), `t2` temp tail rewrite (1800), per-branch `flag` split (3050).\nNext step: untested: write the tail as `t2 = p[6] + cur; p[4] = cur; p[6] = t2; if (t2 > 0xE50000) {...}` only after the prologue is fixed, so the tail change is judged alone.\ns16 sgn; 0x5A==2 if/else with else-if clamp; sequential first clamp; tail via t2 (worse alone, 1800); tv temp for the pointer (worse, 1705)\nscore 1555 (from 5155); remaining diff is the prologue pointer register and the tail reread of p[6]",
-  "by": "claude-haiku-126",
-  "created_at": 1797979063.623583,
-  "score_before": 5155,
-  "score_after": 1555,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c00b0f50e0d9bc8879a3d9ed2ca1d681de9278b84de3c34347aa49fc5e4c4b11"
  },
  {
   "function": "func_8002B6B8",
@@ -36408,15 +36391,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:9f01ea648620d2f43fc08e7fb87111dd05c829ac8bd1ae819a7d50365ebf65a1"
  },
  {
-  "function": "func_80020E28",
-  "text": "Profile probe: the attempt kept under another profile scores 1235 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1538 functions of this project were built with it), the saved C scores 1555 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109204.4342551,
-  "score_before": 1555,
-  "score_after": 1235,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c00b0f50e0d9bc8879a3d9ed2ca1d681de9278b84de3c34347aa49fc5e4c4b11"
- },
- {
   "function": "func_8002B6B8",
   "text": "Profile probe: this saved C scores 160 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 1980 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -37522,15 +37496,6 @@
   "score_before": 2305,
   "score_after": 1635,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a90a50343960af3717f916f1170806cf5e11d8b8e542c35fd9d683fd5c1023d4"
- },
- {
-  "function": "func_80020E28",
-  "text": "Profile probe: the attempt kept under another profile scores 1235 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1539 functions of this project were built with it), the saved C scores 1555 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798192852.31537,
-  "score_before": 1555,
-  "score_after": 1235,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c00b0f50e0d9bc8879a3d9ed2ca1d681de9278b84de3c34347aa49fc5e4c4b11"
  },
  {
   "function": "func_80021FD0",
@@ -39287,5 +39252,40 @@
   "score_before": 3930,
   "score_after": 2575,
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:647167e50f883e070f2aa7b0ac8de025908ab4746d6190656a01c0218eb3e60c"
+ },
+ {
+  "function": "func_80020E28",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unworked to stop the claim chain. Saved best is 5155 (own profile) and 4635 under gcc-2.7.2-kmc -O2 -g. Next step: try_compiler with the -g profile on the saved C before rewriting the source.",
+  "by": "claude-haiku-126",
+  "created_at": 1797964477.172231,
+  "score_before": 5155,
+  "score_after": 5155
+ },
+ {
+  "function": "func_80020E28",
+  "text": "Best candidate is the current revision 5eb37914cb0d5c01dabc, score 1555 (89.3%, down from 5155 saved; not exact). Source: `p = arg0->0x68` pointer, `D_801731C0 = p`, `s16 sgn` (target stores the sign-extended a2), the 0x5A==2 block as `if (==2) cur=0; else {neg/shift, clamp}` with else-if clamps (this gives the bnel form), and the first A000 clamp as two sequential ifs. Remaining diffs: the prologue (target loads v0 then moves to s0 before storing D_801731C0) and the tail (target keeps p[6]+cur in v1 and stores p[4] before the 0xE50000 compare; my code rereads p[6]). Tried and worse: `tv` temp for the pointer (1705), sequential ifs on the 0x50000 clamp (3345/3605), `t2` temp tail rewrite (1800), per-branch `flag` split (3050).\nNext step: untested: write the tail as `t2 = p[6] + cur; p[4] = cur; p[6] = t2; if (t2 > 0xE50000) {...}` only after the prologue is fixed, so the tail change is judged alone.\ns16 sgn; 0x5A==2 if/else with else-if clamp; sequential first clamp; tail via t2 (worse alone, 1800); tv temp for the pointer (worse, 1705)\nscore 1555 (from 5155); remaining diff is the prologue pointer register and the tail reread of p[6]",
+  "by": "claude-haiku-126",
+  "created_at": 1797979063.623583,
+  "score_before": 5155,
+  "score_after": 1555,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c00b0f50e0d9bc8879a3d9ed2ca1d681de9278b84de3c34347aa49fc5e4c4b11"
+ },
+ {
+  "function": "func_80020E28",
+  "text": "Profile probe: the attempt kept under another profile scores 1235 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1538 functions of this project were built with it), the saved C scores 1555 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109204.4342551,
+  "score_before": 1555,
+  "score_after": 1235,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c00b0f50e0d9bc8879a3d9ed2ca1d681de9278b84de3c34347aa49fc5e4c4b11"
+ },
+ {
+  "function": "func_80020E28",
+  "text": "Profile probe: the attempt kept under another profile scores 1235 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1539 functions of this project were built with it), the saved C scores 1555 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798192852.31537,
+  "score_before": 1555,
+  "score_after": 1235,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c00b0f50e0d9bc8879a3d9ed2ca1d681de9278b84de3c34347aa49fc5e4c4b11"
  }
 ]

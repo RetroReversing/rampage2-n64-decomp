@@ -1,6 +1,7 @@
 extern s32 func_80020DA4(void *arg0);
 extern s8 D_80120174[];
-extern void *D_801731C0;
+typedef struct { void *value; } PtrBox;
+extern PtrBox D_801731C0;
 extern s32 D_80173294;
 extern s32 D_8018EFCC[];
 
@@ -16,17 +17,19 @@ void func_80020E28(void *arg0) {
     s32 t2;
     s32 v;
 
-    do { p = *(s32 **)((u8 *)arg0 + 0x68); } while (0);
-    D_801731C0 = p;
+    D_801731C0.value = *(s32 **)((u8 *)arg0 + 0x68);
+    p = D_801731C0.value;
     V = p[3];
     cur = V;
     if (V != 0) {
-        cur = -(V >> 2);
-        if (cur > 0xA000) {
+        cur >>= 2;
+        cur = -cur;
+        if (cur <= 0xA000) {
+            if (cur <= -0xA000) {
+                cur = -0xA000;
+            }
+        } else {
             cur = 0xA000;
-        }
-        if (cur <= -0xA000) {
-            cur = -0xA000;
         }
     }
     temp = *(s32 *)((u8 *)arg0 + 0x100);
@@ -51,14 +54,18 @@ void func_80020E28(void *arg0) {
     }
     cur = cur & -flag;
     *q = sgn;
+    t2 = p[5];
     if (cur > 0x50000) {
         cur = 0x50000;
-    } else if (cur < -0x50000) {
-        cur = -0x50000;
+        p[3] = cur;
+    } else {
+        if (cur < -0x50000) {
+            cur = -0x50000;
+        }
+        p[3] = cur;
     }
-    p[3] = cur;
-    if (arg0 != 0) V = *(s32 *)arg0;
-    V = (p[5] + cur); p[5] = V & D_80173294;
+    t2 += cur;
+    p[5] = t2 & D_80173294;
 L_F60:
     if ((func_80020DA4(arg0) & 0xFFFF) == 1) {
         *(u16 *)((u8 *)arg0 + 0x5A) = 0;
@@ -71,7 +78,8 @@ L_F60:
         if (*(u16 *)((u8 *)arg0 + 0x5A) == 2) {
             cur = 0;
         } else {
-            cur = -(v >> 2);
+            cur >>= 2;
+            cur = -cur;
             if (cur > 0xA000) {
                 cur = 0xA000;
             } else if (cur < -0xA000) {
@@ -79,24 +87,26 @@ L_F60:
             }
         }
     }
-    t2 = *(s32 *)((u8 *)arg0 + 0x104);
+    temp = *(s32 *)((u8 *)arg0 + 0x104);
     cur = cur + V;
-    if (t2 == 0) {
+    if (temp == 0) {
         if (V < 0x801 || V >= -0x800) {
             *(s32 *)((u8 *)arg0 + 0x104) = 0;
             goto block_39;
         }
     } else {
-        cur += t2;
+        cur += temp;
     }
+    t2 = p[6];
     if (cur > 0x30000) {
         cur = 0x30000;
     } else if (cur < -0x30000) {
         cur = -0x30000;
     }
-    p[6] += cur;
+    t2 += cur;
     p[4] = cur;
-    if (p[6] > 0xE50000) {
+    p[6] = t2;
+    if (t2 > 0xE50000) {
         p[6] = 0xE50000;
         if (p[4] > 0) {
 block_39:
