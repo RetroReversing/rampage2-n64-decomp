@@ -29107,15 +29107,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:274bcca26e507b3c15286ec8368c08e76968a55bd71387a728d4dfde8fe4e5db"
  },
  {
-  "function": "func_8002D624",
-  "text": "Cannot get closer from source yet: the frame is off (target addiu sp,-0x48 with s0 at 0x40, ra at 0x44; the clean rewrite gets -0x20). The 0x48 frame implies about 0x28 bytes of locals this C does not declare, and the callee's arguments are only the two s16 slots at 0x10/0x12. Without knowing that local the branch layout can't be checked, and the saved draft (4648) is still the best. Next step (untested): identify the extra stack local (likely a struct or array whose address is taken in a call that the draft doesn't show, or a second helper call) from the surrounding functions, then rerun the rewrite with it declared.",
-  "by": "claude-haiku-126",
-  "created_at": 1797930772.17582,
-  "score_before": 4648,
-  "score_after": 4648,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:61ff531491c64f62c08fd7837bcb8901cbceaedef0b87b438a6e14056103afbd"
- },
- {
   "function": "func_8001BB20",
   "text": "Best 1070 (revision d31556b61f656e9b3a4f, 87.7%): D_801731B0 declared as s32 array so D_801731B4 is element [1]. Matches now: the func_8001E850 branch orientation (`!= 1` -> func_8001BDD8 + return, block_10 falls through), the E708/D5C8 path, and the D330 early return. Remaining diff: the target keeps the address of D_801731B4 in $a1 (lui/addiu, then lw (a1) for the ==5 test and lw -4(a1) for the >= compare), while ours folds it into lui + lw from the symbol; a pointer local (1080) and the plain array form (1070) both fold it. Also register choice for the temp_v1 != 0x300 / 0x200 mask (target uses $a0 for var_a0). Next step (untested): hold the address in a local declared before the first use, with the store D_801731B0[0] moved after the ==5 test, to see whether gcc then keeps $a1 live. Tried and rejected: pointer local 1080; plain array 1070 (same as this).",
   "by": "claude-haiku-126",
@@ -39367,5 +39358,14 @@
   "score_before": 3407,
   "score_after": 3407,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:20b77469c978dd422c9d8b6973ef249b3943fef24630fa439992e4beb0bf84b6"
+ },
+ {
+  "function": "func_8002D624",
+  "text": "Cannot get closer from source yet: the frame is off (target addiu sp,-0x48 with s0 at 0x40, ra at 0x44; the clean rewrite gets -0x20). The 0x48 frame implies about 0x28 bytes of locals this C does not declare, and the callee's arguments are only the two s16 slots at 0x10/0x12. Without knowing that local the branch layout can't be checked, and the saved draft (4648) is still the best. Next step (untested): identify the extra stack local (likely a struct or array whose address is taken in a call that the draft doesn't show, or a second helper call) from the surrounding functions, then rerun the rewrite with it declared.",
+  "by": "claude-haiku-126",
+  "created_at": 1797930772.17582,
+  "score_before": 4648,
+  "score_after": 4648,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:61ff531491c64f62c08fd7837bcb8901cbceaedef0b87b438a6e14056103afbd"
  }
 ]
