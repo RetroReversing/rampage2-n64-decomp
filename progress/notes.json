@@ -25041,15 +25041,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:6924c4604d30448a9234ed83ef5b2dfd18f5a8a13f233c30f3011e66581c9d58"
  },
  {
-  "function": "func_800230F4",
-  "text": "Profile probe: this saved C scores 1670 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), 2050 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797868881.405914,
-  "score_before": 2050,
-  "score_after": 1670,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ac8de4ae23be889d24fe64972e76335eaa574ff670a6a011a8fd32b70e007395"
- },
- {
   "function": "func_80069D2C",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 8127 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (11 of its 12 nearest matched neighbours were built with it), the saved C scores 10094 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -29493,15 +29484,6 @@
   "created_at": 1797935653.731333,
   "score_before": 1455,
   "score_after": 1455
- },
- {
-  "function": "func_800230F4",
-  "text": "Best this claim: 2130 at revision febffe6429965d8ba017 (saved best 2050 is an older C). Matched structure: shared tail (0x18=0x190, D_800D4766=0) reached from both the flag-true branch and the counter branch; s0==NULL check precedes the D_800D4764 reset. Needs a void** local pp=&D_800D4760 (target keeps it in s1 across calls, frame 0x20). Counter test must be signed slti on the unmasked lhu value (no (u16) cast). Still differing: target loads D_8016983A before the stack setup; C puts the first test after the prologue. Local repairs (ido_store_pair_compound_block, ido_narrow_const_store_sign_split, narrow_or_two_step) did not move the score. -g profile is worse (2385 on the current C).\nshared-label tail, void** pp local, unmasked signed counter compare\n2130 (from 3045); local-repair variants unchanged at 2130",
-  "by": "claude-haiku-126",
-  "created_at": 1797935808.826105,
-  "score_before": 2913,
-  "score_after": 2130,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ac8de4ae23be889d24fe64972e76335eaa574ff670a6a011a8fd32b70e007395"
  },
  {
   "function": "func_8002CE4C",
@@ -36279,15 +36261,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:e6e93dad6fe4ebe734c6cc77a4122536e3b4a1a02ae747e8824bc1c656d97e84"
  },
  {
-  "function": "func_800230F4",
-  "text": "Profile probe: the attempt kept under another profile scores 1480 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), the saved C scores 2050 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109154.4288378,
-  "score_before": 2050,
-  "score_after": 1480,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ac8de4ae23be889d24fe64972e76335eaa574ff670a6a011a8fd32b70e007395"
- },
- {
   "function": "func_80068E88",
   "text": "Profile probe: the attempt kept under another profile scores 5136 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), the saved C scores 6421 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39367,5 +39340,32 @@
   "score_before": 2125,
   "score_after": 1900,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4711ae087dcd8dbc5cdefb79b4895dea40a3e86261b5eed0b56883bdd7dd39ee"
+ },
+ {
+  "function": "func_800230F4",
+  "text": "Profile probe: this saved C scores 1670 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), 2050 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797868881.405914,
+  "score_before": 2050,
+  "score_after": 1670,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ac8de4ae23be889d24fe64972e76335eaa574ff670a6a011a8fd32b70e007395"
+ },
+ {
+  "function": "func_800230F4",
+  "text": "Best this claim: 2130 at revision febffe6429965d8ba017 (saved best 2050 is an older C). Matched structure: shared tail (0x18=0x190, D_800D4766=0) reached from both the flag-true branch and the counter branch; s0==NULL check precedes the D_800D4764 reset. Needs a void** local pp=&D_800D4760 (target keeps it in s1 across calls, frame 0x20). Counter test must be signed slti on the unmasked lhu value (no (u16) cast). Still differing: target loads D_8016983A before the stack setup; C puts the first test after the prologue. Local repairs (ido_store_pair_compound_block, ido_narrow_const_store_sign_split, narrow_or_two_step) did not move the score. -g profile is worse (2385 on the current C).\nshared-label tail, void** pp local, unmasked signed counter compare\n2130 (from 3045); local-repair variants unchanged at 2130",
+  "by": "claude-haiku-126",
+  "created_at": 1797935808.826105,
+  "score_before": 2913,
+  "score_after": 2130,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ac8de4ae23be889d24fe64972e76335eaa574ff670a6a011a8fd32b70e007395"
+ },
+ {
+  "function": "func_800230F4",
+  "text": "Profile probe: the attempt kept under another profile scores 1480 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), the saved C scores 2050 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109154.4288378,
+  "score_before": 2050,
+  "score_after": 1480,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ac8de4ae23be889d24fe64972e76335eaa574ff670a6a011a8fd32b70e007395"
  }
 ]
