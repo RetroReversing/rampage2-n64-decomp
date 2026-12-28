@@ -28660,14 +28660,6 @@
   "score_after": 3998
  },
  {
-  "function": "func_8000B15C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g the brief's draft with `s32 temp_v1` and plain-C field reads scores 2480 (68.2%), same as the recorded closer attempt. Diffs are branch layout only (20 reordered rows, 6 branch targets): the target emits the dispatch as `beq $v1,$v0` per case with the case bodies out of line and `j` to a shared epilogue; the draft keeps the m2c nesting with `goto block_20/17`. Same pattern as func_8000ACE8 (sibling switch: 2630 under its own profile, early-return rewrites were worse there). Next step (untested): apply whatever layout fixes func_8000ACE8 once it matches, since both share the 0xD/0x1E/0x64 dispatch shape.",
-  "by": "claude-haiku-126",
-  "created_at": 1797926818.11176,
-  "score_before": 3450,
-  "score_after": 3450
- },
- {
   "function": "func_8000E470",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g: 2207 (71.7%). Clean C written from the assembly (no m2c debris): `temp_p = *(void ***)(arg0 + 0x70); temp_s4 = D_801731C0; temp_a0 = *temp_p; D_801731C0 = temp_a0;` then the if/else with the do-while loop. Load order of the global matters: reading D_801731C0 before the `arg0+0x70` deref scored 2302, and a `base = &D_801731C0` pointer scored 2460 (worse). Remaining diffs: 31 register rows; the target addresses the global through $a1 (lui/addiu $a1) for the store and reads it back as `lw $s4,($a1)`, the draft uses $s3 and `%lo` absolute. Next step (untested): make arg0 a `void *` parameter and write the else branch's struct pointer as `void **temp_s0` declared before the if.",
   "by": "claude-haiku-126",
@@ -32234,14 +32226,6 @@
   "score_after": 3998
  },
  {
-  "function": "func_8000B15C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (stopped at low effort budget). Start from the handoff: the -g profile closer attempt (2480) and the own-profile draft (3450). The diffs are branch layout only: the dispatch should be `beq` per case with case bodies out of line, so rewrite the if-chain as a switch-like structure and check the branch order first.",
-  "by": "claude-haiku-126",
-  "created_at": 1797976497.662142,
-  "score_before": 3450,
-  "score_after": 3450
- },
- {
   "function": "func_8000E470",
   "text": "Not matched. Best 996 (87.2%) under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g. Helped: the 0x70 pointer needs two loads, `temp_a0 = **(u8 ***)(arg0 + 0x70);` (1875 -> 1477); the global via local `base = &D_801731C0;` for the first read and store, with the final store to the global directly (1477 -> 996). No effect: declaration reordering; `if (!(temp_v1 < 0x12D && sum < h-8))` form. Remaining diff: target keeps arg0 in s2 (saved at 0x18) and the loop pointer in s0; candidate puts arg0 in s0. Also the slti/beqz ordering on temp_v1 and the `lui $a1` reuse for the final store. Next step: try arg0 copied into a separate local after the first load, so the allocator places it in s2.",
   "by": "claude-haiku-126",
@@ -32373,15 +32357,6 @@
   "score_before": 3998,
   "score_after": 3820,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5fb952740a02bf53ac6c3ca1dd3d121e40ecd61316b1cbdb685ebe32e690d246"
- },
- {
-  "function": "func_8000B15C",
-  "text": "Not matched. Own profile best 2640 (rev fdb92f91da1881c04b17). Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g the earlier m2c-draft variant scores 2480. Remaining diff is branch layout: the target emits a beq per case (0xD, 0x33, 0x1E, 0x64, 0x3B) with case bodies out of line and a shared block_20 tail reached by j; ours uses bne chains. Untested next step: rewrite the dispatch as a switch over temp_v1 whose cases each call one func and return, then compare branch order. Stopped at session effort budget; the claim is handed over with this note.",
-  "by": "claude-haiku-126",
-  "created_at": 1797977504.416861,
-  "score_before": 3450,
-  "score_after": 2640,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7febb27b75eedb672b60640b14fbbec275afa54a350f688753ff63ae0debb963"
  },
  {
   "function": "func_80036F80",
@@ -35003,15 +34978,6 @@
   "score_before": 1100,
   "score_after": 940,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7d1933d037b4937bd397b5da8b987e08a7fca67f33eca804cc107d4fb8d81cf3"
- },
- {
-  "function": "func_8000B15C",
-  "text": "Profile probe: the attempt kept under another profile scores 2170 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), the saved C scores 2640 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109103.4683452,
-  "score_before": 2640,
-  "score_after": 2170,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7febb27b75eedb672b60640b14fbbec275afa54a350f688753ff63ae0debb963"
  },
  {
   "function": "func_80066548",
@@ -39296,5 +39262,39 @@
   "score_before": 2260,
   "score_after": 1680,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:8901a3d7ac627b9285f09e9230ec830702d993b169183b1b9710fb7dc519f796"
+ },
+ {
+  "function": "func_8000B15C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g the brief's draft with `s32 temp_v1` and plain-C field reads scores 2480 (68.2%), same as the recorded closer attempt. Diffs are branch layout only (20 reordered rows, 6 branch targets): the target emits the dispatch as `beq $v1,$v0` per case with the case bodies out of line and `j` to a shared epilogue; the draft keeps the m2c nesting with `goto block_20/17`. Same pattern as func_8000ACE8 (sibling switch: 2630 under its own profile, early-return rewrites were worse there). Next step (untested): apply whatever layout fixes func_8000ACE8 once it matches, since both share the 0xD/0x1E/0x64 dispatch shape.",
+  "by": "claude-haiku-126",
+  "created_at": 1797926818.11176,
+  "score_before": 3450,
+  "score_after": 3450
+ },
+ {
+  "function": "func_8000B15C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (stopped at low effort budget). Start from the handoff: the -g profile closer attempt (2480) and the own-profile draft (3450). The diffs are branch layout only: the dispatch should be `beq` per case with case bodies out of line, so rewrite the if-chain as a switch-like structure and check the branch order first.",
+  "by": "claude-haiku-126",
+  "created_at": 1797976497.662142,
+  "score_before": 3450,
+  "score_after": 3450
+ },
+ {
+  "function": "func_8000B15C",
+  "text": "Not matched. Own profile best 2640 (rev fdb92f91da1881c04b17). Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g the earlier m2c-draft variant scores 2480. Remaining diff is branch layout: the target emits a beq per case (0xD, 0x33, 0x1E, 0x64, 0x3B) with case bodies out of line and a shared block_20 tail reached by j; ours uses bne chains. Untested next step: rewrite the dispatch as a switch over temp_v1 whose cases each call one func and return, then compare branch order. Stopped at session effort budget; the claim is handed over with this note.",
+  "by": "claude-haiku-126",
+  "created_at": 1797977504.416861,
+  "score_before": 3450,
+  "score_after": 2640,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7febb27b75eedb672b60640b14fbbec275afa54a350f688753ff63ae0debb963"
+ },
+ {
+  "function": "func_8000B15C",
+  "text": "Profile probe: the attempt kept under another profile scores 2170 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), the saved C scores 2640 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109103.4683452,
+  "score_before": 2640,
+  "score_after": 2170,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7febb27b75eedb672b60640b14fbbec275afa54a350f688753ff63ae0debb963"
  }
 ]
