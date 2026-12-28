@@ -30281,15 +30281,6 @@
   "score_after": 1895
  },
  {
-  "function": "func_8003E500",
-  "text": "Not matched. Best is 3870 (rev 08c9c4549aeac17b00b1). It is a hand rewrite that uses the s0 = a1+0x20 induction pointer, does s0+=0x40 in every skip, and copies t3/t2 into t0/a3. Remaining differences:\n- Frame: target 0x38 (saves ra,s0,s1,s2), mine 0x30. Probably 8 more bytes of locals or a different outgoing-arg area.\n- Register/order: target loads s2=1 before the t3/t2 loads, and does `move $t0,$t3` before `move $a3,$t2`. Swapping the two load statements had no effect (rev ce4da6c55f30be0b083b, still 3870).\n- Target uses t0 for the abs-diff math, my compile put the a0 compare on t0. Register-only.\n- Store of 0x48000 vs 0xFFFB8000 at diff row 123 is the branch orientation of `if (v0 & 0x10)`. Worth checking against the then/else block order.\nNext step: add the 8 extra frame bytes (try an unused s32 local whose lifetime spans the call), then recheck the branch orientation in the 0x10 test.\nhand rewrite with explicit s0 induction pointer and t0/a3 copies; swapping t3/t2 load order\nscore 6596 -> 3870; load-order swap no effect (3870)",
-  "by": "claude-haiku-126",
-  "created_at": 1797965225.671391,
-  "score_before": 6596,
-  "score_after": 3870,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:3824a729dba5b1542a1cabb770a13259f7c323d733cedb9e20804b6ae9f0eebf"
- },
- {
   "function": "func_800292A8",
   "text": "Not matched. Saved best stays 1501 (m2c draft, rev 5ff38edd6099c297c3e5). My clean rewrite (explicit char* pointers, one do-while loop, s2=s3+0xE, type local) scored 6256 and then 6466, both worse. The frame came out 0x48 with ra/fp/s7 saved; the target is 0x38 and keeps s0..s6 only. The compiler keeps too many values live across the calls (func_800306EC, func_80023E44, func_8000B2F8). Target hoists 0x71A into s6, and s1 = s4+0x40 with s4 = &D_801550F8.\nNext step: keep the m2c draft and remove the extra live locals. Drop the separate ent2/o2/type locals and reuse one ent and o. Try s3 = func_8003DBCC(...) with the loop pointer from the first load, as in the target's move $s3,$v0 / lhu $s5,4($s3).\nclean rewrite with char* pointers and one do-while loop; s3 loaded directly from the call\n6256, then 6466; frame 0x48 with extra fp/s7 saved; worse than saved 1501",
   "by": "claude-haiku-126",
@@ -35561,15 +35552,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:624f958ed650d71d6188e063270fc19f5bbc364f869d36aed728e9a17c300641"
  },
  {
-  "function": "func_8003E500",
-  "text": "Profile probe: the attempt kept under another profile scores 3100 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), the saved C scores 3870 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109209.930754,
-  "score_before": 3870,
-  "score_after": 3100,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:3824a729dba5b1542a1cabb770a13259f7c323d733cedb9e20804b6ae9f0eebf"
- },
- {
   "function": "func_8002B11C",
   "text": "Profile probe: this saved C scores 3425 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), 4625 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39367,5 +39349,23 @@
   "score_before": 5291,
   "score_after": 5291,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:0010200d5e57cbb21cabcc20d1633b788cb5fcb76bcdcffae0586884aef7b28d"
+ },
+ {
+  "function": "func_8003E500",
+  "text": "Not matched. Best is 3870 (rev 08c9c4549aeac17b00b1). It is a hand rewrite that uses the s0 = a1+0x20 induction pointer, does s0+=0x40 in every skip, and copies t3/t2 into t0/a3. Remaining differences:\n- Frame: target 0x38 (saves ra,s0,s1,s2), mine 0x30. Probably 8 more bytes of locals or a different outgoing-arg area.\n- Register/order: target loads s2=1 before the t3/t2 loads, and does `move $t0,$t3` before `move $a3,$t2`. Swapping the two load statements had no effect (rev ce4da6c55f30be0b083b, still 3870).\n- Target uses t0 for the abs-diff math, my compile put the a0 compare on t0. Register-only.\n- Store of 0x48000 vs 0xFFFB8000 at diff row 123 is the branch orientation of `if (v0 & 0x10)`. Worth checking against the then/else block order.\nNext step: add the 8 extra frame bytes (try an unused s32 local whose lifetime spans the call), then recheck the branch orientation in the 0x10 test.\nhand rewrite with explicit s0 induction pointer and t0/a3 copies; swapping t3/t2 load order\nscore 6596 -> 3870; load-order swap no effect (3870)",
+  "by": "claude-haiku-126",
+  "created_at": 1797965225.671391,
+  "score_before": 6596,
+  "score_after": 3870,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:3824a729dba5b1542a1cabb770a13259f7c323d733cedb9e20804b6ae9f0eebf"
+ },
+ {
+  "function": "func_8003E500",
+  "text": "Profile probe: the attempt kept under another profile scores 3100 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), the saved C scores 3870 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109209.930754,
+  "score_before": 3870,
+  "score_after": 3100,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:3824a729dba5b1542a1cabb770a13259f7c323d733cedb9e20804b6ae9f0eebf"
  }
 ]
