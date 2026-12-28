@@ -29719,15 +29719,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b70633a7b668fa5084e199fc0b22b362bc7df227b21c2bc144d9ba65fa6400a5"
  },
  {
-  "function": "func_8000C778",
-  "text": "func_8000C778: saved best 3607 (draft). Routing the D_801731C0 global through a local `s32 *slot = &D_801731C0` matches the target's $s2 base and gives 3690 (67%); not better than 3607. Remaining diffs: target stores with `lui $at; sw` vs slot-based sw, and the compare on the u16 field at 0x14 is `slti` in the target but `sltiu` in mine (signed compare of an lhu value). Next step: find the C type that yields slti on an lhu value (try `(s16)` compare of a u16 field), then recheck the branch targets.",
-  "by": "claude-haiku-126",
-  "created_at": 1797937834.806533,
-  "score_before": 3607,
-  "score_after": 3607,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5fab69e8fa23b6b2052a384366fe64f63f31c7c80d63b872abef1edddb1a6ae9"
- },
- {
   "function": "func_80029D6C",
   "text": "[Released without compiling it once; notes not checked by a compile.] func_80029D6C: saved best 1191 (-O2 -g profile, draft C). A flattened while-loop rewrite scored 3695 under -O2 -g, worse. Target keeps the record base in $s3 (&D_801550F8 stepped by 0x58 per record) and the loop counter in $s5 from D_8015923C; mine swaps those registers. Next step: keep the saved goto/loop_0 structure and only fix which variable holds the 0x58 record pointer versus the counter.",
   "by": "claude-haiku-126",
@@ -36593,15 +36584,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ba47009d8ba838dae94d3c3d6a3c812c6e72f7d3a22608457b24cf5328d6dd47"
  },
  {
-  "function": "func_8000C778",
-  "text": "Profile probe: the attempt kept under another profile scores 3041 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), the saved C scores 3607 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109172.5121212,
-  "score_before": 3607,
-  "score_after": 3041,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5fab69e8fa23b6b2052a384366fe64f63f31c7c80d63b872abef1edddb1a6ae9"
- },
- {
   "function": "func_80029D6C",
   "text": "Profile probe: the attempt kept under another profile scores 1165 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1538 functions of this project were built with it), the saved C scores 1351 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39413,15 +39395,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b7afe388b042714955ad4a2f3e0c73695b84c16c7a1b4136bfc24dd91617319b"
  },
  {
-  "function": "func_8000C778",
-  "text": "Cut 2190 -> 185 (saved best, rev e216eea75d9b96118f9b) on default -O2 and score 25 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (trial c511030f6c0c69c6ee4b). Fixed m2c draft: swapped func_8000C628/func_8000C6DC in cases 5/7, ordered switch cases 5/7/8/4/default with f58 != 3, removed goto/M2C_FIELD scaffolding, used extern s32 D_801731C0[] (or non-volatile PtrBox). Under -O2 -g, all 112 insns match identically except $s1 <-> $s2 swapped on D_801731C0 base vs saved value (lui $s2/addiu $s2/lw $s1,($s2) vs lui $s1/addiu $s1/lw $s2,($s1)). Tested register s32, s32 *ptr = D_801731C0, PtrBox, saved = 0 init, unused u16 local, and duplicated restore in if/else (540). Flag variants -fno-schedule-insns, -fno-strength-reduce, -fcaller-saves all stay 25 under -O2 -g. Next: find the C spelling or pseudo-order change that swaps $s1/$s2 under -O2 -g.",
-  "by": "manual-8f4da0c1593d48fc",
-  "created_at": 1798420479.266461,
-  "score_before": 2190,
-  "score_after": 185,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5fab69e8fa23b6b2052a384366fe64f63f31c7c80d63b872abef1edddb1a6ae9"
- },
- {
   "function": "func_8003D3AC",
   "text": "Improved func_8003D3AC from 2345 -> 1310 under own profile (-O2) and 2035 -> 690 (92.1%) under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (recorded via try_compiler). Every instruction matches target in -O2 -g; func_80023E44 takes 0 args (reads D_801731DC). Key wins: (1) p->f30 + p->f18 operand order (1185->1045), (2) *(s32 *)((u8 *)t0 + 0x20) = arg0->f08 prevents sw $v0,0x20($t0) moving into jal func_80023E44 delay slot (1185->890), (3) s0->f00 = v0 after s0->f1E (1185->1125), (4) s0++; D_8018CF9C = s0 (1195->690). Remaining 690 diff is purely a 4-register rotation in the clamp/loop block: target assigns node=$t0, clamp=$a3, y=$a2, a0_copy/i=$a1, a0=$a0; ours assigns node=$a3, clamp=$a2, y=$a1, a0_copy=$t0, a0=$a0 (with lhu $a0,($s1) scheduled before lw $v0,($v0)). Tried: prove_chain (best 640 via dead_backedge_label with wrong branch), flag sweep (-fno-strength-reduce, -fno-schedule-insns/-insns2, -O1/-O3, -fomit-frame-pointer), s16/u16/s32 types on locals/fields, loop forms (while/for/do-while/goto), raw vs struct pointers, decl/stmt orders, volatile D_801731DC, register keyword.",
   "by": "manual-905cc6a632824d00",
@@ -39751,5 +39724,32 @@
   "score_before": 53979,
   "score_after": 53979,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4da487209f7df92e9734a19d72ec4394f92627ff91cdf8d25d02284fb1411c6e"
+ },
+ {
+  "function": "func_8000C778",
+  "text": "func_8000C778: saved best 3607 (draft). Routing the D_801731C0 global through a local `s32 *slot = &D_801731C0` matches the target's $s2 base and gives 3690 (67%); not better than 3607. Remaining diffs: target stores with `lui $at; sw` vs slot-based sw, and the compare on the u16 field at 0x14 is `slti` in the target but `sltiu` in mine (signed compare of an lhu value). Next step: find the C type that yields slti on an lhu value (try `(s16)` compare of a u16 field), then recheck the branch targets.",
+  "by": "claude-haiku-126",
+  "created_at": 1797937834.806533,
+  "score_before": 3607,
+  "score_after": 3607,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5fab69e8fa23b6b2052a384366fe64f63f31c7c80d63b872abef1edddb1a6ae9"
+ },
+ {
+  "function": "func_8000C778",
+  "text": "Profile probe: the attempt kept under another profile scores 3041 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), the saved C scores 3607 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109172.5121212,
+  "score_before": 3607,
+  "score_after": 3041,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5fab69e8fa23b6b2052a384366fe64f63f31c7c80d63b872abef1edddb1a6ae9"
+ },
+ {
+  "function": "func_8000C778",
+  "text": "Cut 2190 -> 185 (saved best, rev e216eea75d9b96118f9b) on default -O2 and score 25 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (trial c511030f6c0c69c6ee4b). Fixed m2c draft: swapped func_8000C628/func_8000C6DC in cases 5/7, ordered switch cases 5/7/8/4/default with f58 != 3, removed goto/M2C_FIELD scaffolding, used extern s32 D_801731C0[] (or non-volatile PtrBox). Under -O2 -g, all 112 insns match identically except $s1 <-> $s2 swapped on D_801731C0 base vs saved value (lui $s2/addiu $s2/lw $s1,($s2) vs lui $s1/addiu $s1/lw $s2,($s1)). Tested register s32, s32 *ptr = D_801731C0, PtrBox, saved = 0 init, unused u16 local, and duplicated restore in if/else (540). Flag variants -fno-schedule-insns, -fno-strength-reduce, -fcaller-saves all stay 25 under -O2 -g. Next: find the C spelling or pseudo-order change that swaps $s1/$s2 under -O2 -g.",
+  "by": "manual-8f4da0c1593d48fc",
+  "created_at": 1798420479.266461,
+  "score_before": 2190,
+  "score_after": 185,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5fab69e8fa23b6b2052a384366fe64f63f31c7c80d63b872abef1edddb1a6ae9"
  }
 ]

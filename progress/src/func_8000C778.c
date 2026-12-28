@@ -76,5 +76,6 @@ void func_8000C778(Obj_8000C778 *arg0) {
     } else {
         arg0->f32 = 0;
     }
-    D_801731C0[0] = saved;
+    do { s32 *t = D_801731C0; t[0] = saved; } while (0);
 }
+
