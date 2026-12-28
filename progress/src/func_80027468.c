@@ -24,7 +24,6 @@ extern s32 D_80085F00[];
 s32 func_800306EC(void);
 void *func_80023E44(void);
 
-static inline int repair_nonzero(int value) { return value != 0; }
 void func_80027468(s32 arg0, s32 arg1) {
     u8 *__base_D_800857F8;
     void *old;
@@ -36,8 +35,6 @@ void func_80027468(s32 arg0, s32 arg1) {
     s32 fp;
     s32 s1;
     s16 x;
-    s32 s7;
-    int late_zero;
 
     old = D_801731C0;
     obj = (Obj *) (D_801731DC = func_800306EC());
@@ -46,15 +43,23 @@ void func_80027468(s32 arg0, s32 arg1) {
         fp = 0;
         s1 = 0;
         n = 3;
-        if (arg0 == 1) {
-            obj->w0 = 0x4F00230A;
-        } else {
-            obj->w0 = 0x4F0021DE;
+        {
+            s32 w0;
+            u16 f;
+            if (arg0 == 1) {
+                w0 = 0x4F00230A;
+                f = obj->flags;
+            } else {
+                w0 = 0x4F0021DE;
+                f = obj->flags;
+            }
+            obj->w0 = w0;
+            obj->y = fp + 0x30;
+            obj->x = x;
+            obj->w20 = 0x500;
+            do { f |= 0x20; } while (0);
+            obj->flags = f;
         }
-        obj->y = fp + 0x30;
-        obj->x = x;
-        obj->w20 = 0x500;
-        obj->flags |= 0x20;
         D_801731C0 = func_80023E44();
         ((Obj *) *(volatile void **)&D_801731C0)->f70 = arg1 + 0x7B0;
     } else {
@@ -66,45 +71,35 @@ void func_80027468(s32 arg0, s32 arg1) {
     do {
         x += 0x5B;
     } while (0);
-    i = 0;
-    late_zero = 0;
-    if (n > late_zero) {
-        s7 = arg1 < 4;
-        pp = &D_801731C0;
-        __base_D_800857F8 = D_800857F8;
-        slot = (s32 *) (__base_D_800857F8 + arg1 * 12);
-        do {
+    for (i = 0; i < n; i++)
+  {
             obj->x = x;
-            if (repair_nonzero(s7)) {
+            if (arg1 < 4) {
                 obj->w0 = D_80085ED8[s1 % 10];
             } else {
                 obj->w0 = D_80085F00[s1 % 10];
             }
             obj->y = fp + 0x30;
             obj->flags |= 0x20;
-            if (repair_nonzero(s7)) {
+            if (arg1 < 4) {
                 obj->w20 = 0x500;
             } else {
                 obj->w20 = 0x7000;
             }
+            do { pp = &D_801731C0; } while (0);
             *pp = func_80023E44();
             ((Obj *) D_801731C0)->f70 = arg1 + 0x7B0;
+            __base_D_800857F8 = D_800857F8;
+            slot = (s32 *) (__base_D_800857F8 + arg1 * 12) + i;
             *slot = (s32) *pp;
             s1 /= 10;
-            if (repair_nonzero(s7)) {
+            if (arg1 < 4) {
                 x -= 8;
             } else {
                 x -= 0xE;
                 ((Obj *) D_801731C0)->f74 = 0x679;
             }
-            do {
-                i++;
-            } while (0);
-            do {
-                slot++;
-            } while (0);
-        } while (i < n);
-    }
+  }
     D_801731C0 = old;
     {
         s32 *held_D_800857E0 = &D_800857E0;
