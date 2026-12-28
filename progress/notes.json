@@ -31950,15 +31950,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:9ecbdf945fe5cef6f71af8da3dc8044449aaa227526e36b518f21a7ba6508335"
  },
  {
-  "function": "func_8005B22C",
-  "text": "Best revision 22bf3c3640186353f0d4 scores 4015 (was 4035 at claim). Fix that worked: the sprintf buffer is `char sp20[0x18]` (a char array, not s32), which makes the frame -0x68 like the target. Remaining: register assignment. Target has arg0 in $s3 (move $s3,$a0), arg1 in $s4 (move $s4,$a1), the D_8018CF30 pointer in $s4 later, and saves fp/s7 at 0x60/0x5c; ours puts arg1 in $s3 and arg0 in $s5. Reordering the declarations of var_s3/var_s6 changed nothing (7aa6426bce1a39fc1784 scores the same). Next step: make the loop variable that holds arg1 a separate `char *` initialised after the first sprintf, or rewrite the loop head so arg0 is copied first, and check whether the -g profile (3875 earlier) fixes the order.\nreorder var_s3/var_s6 declarations (no effect)\n4015 unchanged; frame now matches",
-  "by": "claude-haiku-126",
-  "created_at": 1797970399.840758,
-  "score_before": 4035,
-  "score_after": 4015,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:e03051748c684eff6efb977061c9aab1211acefa9985aa6bcd6db8747af3e8eb"
- },
- {
   "function": "func_8004C3E0",
   "text": "Best saved C scores 3485 (83% match, 199 vs 206 insns). Frame matches via unused `volatile s32 pad[2];`. Reload of D_801731C0 via `void *volatile *pp = &D_801731C0`. `s32 mode = D_80159210` and `mode == 2` for the loop branch. Switch on temp_v0_4 is an if/else-if/else with the case-3 branch first. Tried and worse: ternary for var_v1_2 (5290); moving the 0xC8 default to an else with `if (mode != 1)` wrapper (4380); swapping the 0x1E/0x178 store order back (3505 to 3485 only with 0x178 first). Remaining diff: branch orientation of the mode==1 block (target `beq a0,1 -> 0xac`, mine `bne`), `lw $v0,(s0)` extra reload before the 0x8C store, and some lhu reload order near 0x1E/0x178 stores.\nWrapping mode==1 as else of an if(mode!=1) block, and reordering the 0x1E/0x178 stores.\nWrapper: 4380 (worse). Store order 0x178 first: 3485 (best).",
   "by": "claude-haiku-126",
@@ -39514,5 +39505,14 @@
   "score_before": 4625,
   "score_after": 3425,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:96868ac1942887cd9d9ba9679591025077116fc00fb17812c4d1c02f53b7ee72"
+ },
+ {
+  "function": "func_8005B22C",
+  "text": "Best revision 22bf3c3640186353f0d4 scores 4015 (was 4035 at claim). Fix that worked: the sprintf buffer is `char sp20[0x18]` (a char array, not s32), which makes the frame -0x68 like the target. Remaining: register assignment. Target has arg0 in $s3 (move $s3,$a0), arg1 in $s4 (move $s4,$a1), the D_8018CF30 pointer in $s4 later, and saves fp/s7 at 0x60/0x5c; ours puts arg1 in $s3 and arg0 in $s5. Reordering the declarations of var_s3/var_s6 changed nothing (7aa6426bce1a39fc1784 scores the same). Next step: make the loop variable that holds arg1 a separate `char *` initialised after the first sprintf, or rewrite the loop head so arg0 is copied first, and check whether the -g profile (3875 earlier) fixes the order.\nreorder var_s3/var_s6 declarations (no effect)\n4015 unchanged; frame now matches",
+  "by": "claude-haiku-126",
+  "created_at": 1797970399.840758,
+  "score_before": 4035,
+  "score_after": 4015,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:e03051748c684eff6efb977061c9aab1211acefa9985aa6bcd6db8747af3e8eb"
  }
 ]
