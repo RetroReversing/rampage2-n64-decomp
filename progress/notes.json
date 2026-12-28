@@ -9502,15 +9502,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b8faf227b0ac41380cb3391797d927d19cb31007dc65d8bc5617072ac5a035f2"
  },
  {
-  "function": "func_8006A080",
-  "text": "Profile probe: this saved C scores 6450 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 10725 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797712825.283398,
-  "score_before": 10725,
-  "score_after": 6450,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:38d592eed93700041ff25ed1efd95eeb311dd85f6273430111592cb837d07607"
- },
- {
   "function": "func_80000560",
   "text": "Profile probe: this saved C scores 1151 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 3111 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -29603,15 +29594,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b8faf227b0ac41380cb3391797d927d19cb31007dc65d8bc5617072ac5a035f2"
  },
  {
-  "function": "func_8006A080",
-  "text": "Not matched. Saved best 10725 under the project's kmc -O2 profile. Under kmc -O1, the recorded 6450 source is still the best I measured; my clean rewrite scored 7105 at -O1 and 10815 at -O2 (both worse, so start from the recorded 6450 or the saved best). Target differences I can read: (1) the first statement is computed as `lbu t7,2(v0)` / `lbu t6,1(v0)` then `sll 8` and `or` (byte 2 loaded first), then the global is stored and immediately reloaded (`lui t3; lh t3,D_800D0DE4`) for the `>= 0` test, which the compiler does not forward; (2) the index `arg0[2] * 0x18` is `lbu t5,2(a0); sll t7,t5,2; subu t7,t7,t5; sll t7,t7,3` (x*3*8 via x*4-x), while ours is `sll 1 / addu / sll 3`; (3) the element pointer is then reloaded from D_80090E0C and D_80090E10 (two separate lui/lw pairs), so the two globals are loaded after the byte load, not before. Tried: m2c-derived loop with goto/continue (6450 at O1), clean for(;;) with explicit break and return (7105 at O1, 10815 at O2). Next step (untested): keep the (x*4-x)*8 index form via `(arg0->u8_2 * 4 - arg0->u8_2) * 8` and load D_80090E10 before D_80090E0C, then check whether the byte-load order follows.",
-  "by": "claude-haiku-126",
-  "created_at": 1797956637.416542,
-  "score_before": 10725,
-  "score_after": 10725,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:38d592eed93700041ff25ed1efd95eeb311dd85f6273430111592cb837d07607"
- },
- {
   "function": "func_8004B548",
   "text": "Not matched. Saved best 95 (99%) under the project's kmc -O2 -g profile (the saved profile). Remaining diff: (1) the loop increment `addiu v0,s2,1` sits in the delay slot of the `lhu 0x5A / sltiu / beqz` guard (target [44]-[45]), so the branch offsets are one instruction off (beqz 0x148 bytes differ); (2) the 0x5A guard and the func_8004AE5C call order match. Tried: precomputing next = var_s2 + 1 before the guard (score 1150); the m2c-style if/else with var_v0_2 assigned in both arms (545); both worse, so start from saved best (6cf7615d07766482d428). Next step (untested): write the guard as `(u16)x < 7` with the increment placed in the else arm of the outer `arg1 != temp_s0` test only (not both arms), or try `s16` for var_s2 vs `s32` to change the delay-slot choice.",
   "by": "claude-haiku-126",
@@ -34595,15 +34577,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:33684957b174b2728a564abcaf523190ac0bdd4cc4999e8a842a9dd67e33afc0"
  },
  {
-  "function": "func_8006A080",
-  "text": "Profile probe: the attempt kept under another profile scores 6105 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), the saved C scores 10365 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109147.5698812,
-  "score_before": 10365,
-  "score_after": 6105,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:38d592eed93700041ff25ed1efd95eeb311dd85f6273430111592cb837d07607"
- },
- {
   "function": "func_800654CC",
   "text": "Profile probe: this saved C scores 295 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (143 functions of this project were built with it), 5397 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39367,5 +39340,32 @@
   "score_before": 11723,
   "score_after": 6564,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:579628f3a8f8d1cff931b4e261491dca1c3d749986a1b45463142ac4159d55ad"
+ },
+ {
+  "function": "func_8006A080",
+  "text": "Profile probe: this saved C scores 6450 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 10725 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797712825.283398,
+  "score_before": 10725,
+  "score_after": 6450,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:38d592eed93700041ff25ed1efd95eeb311dd85f6273430111592cb837d07607"
+ },
+ {
+  "function": "func_8006A080",
+  "text": "Not matched. Saved best 10725 under the project's kmc -O2 profile. Under kmc -O1, the recorded 6450 source is still the best I measured; my clean rewrite scored 7105 at -O1 and 10815 at -O2 (both worse, so start from the recorded 6450 or the saved best). Target differences I can read: (1) the first statement is computed as `lbu t7,2(v0)` / `lbu t6,1(v0)` then `sll 8` and `or` (byte 2 loaded first), then the global is stored and immediately reloaded (`lui t3; lh t3,D_800D0DE4`) for the `>= 0` test, which the compiler does not forward; (2) the index `arg0[2] * 0x18` is `lbu t5,2(a0); sll t7,t5,2; subu t7,t7,t5; sll t7,t7,3` (x*3*8 via x*4-x), while ours is `sll 1 / addu / sll 3`; (3) the element pointer is then reloaded from D_80090E0C and D_80090E10 (two separate lui/lw pairs), so the two globals are loaded after the byte load, not before. Tried: m2c-derived loop with goto/continue (6450 at O1), clean for(;;) with explicit break and return (7105 at O1, 10815 at O2). Next step (untested): keep the (x*4-x)*8 index form via `(arg0->u8_2 * 4 - arg0->u8_2) * 8` and load D_80090E10 before D_80090E0C, then check whether the byte-load order follows.",
+  "by": "claude-haiku-126",
+  "created_at": 1797956637.416542,
+  "score_before": 10725,
+  "score_after": 10725,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:38d592eed93700041ff25ed1efd95eeb311dd85f6273430111592cb837d07607"
+ },
+ {
+  "function": "func_8006A080",
+  "text": "Profile probe: the attempt kept under another profile scores 6105 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), the saved C scores 10365 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109147.5698812,
+  "score_before": 10365,
+  "score_after": 6105,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:38d592eed93700041ff25ed1efd95eeb311dd85f6273430111592cb837d07607"
  }
 ]
