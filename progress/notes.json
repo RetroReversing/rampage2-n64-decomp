@@ -30366,15 +30366,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:da896738e78e04888fc69b4fd46ff6876d99080374599d68f7ddea8c3acf08cb"
  },
  {
-  "function": "func_80011034",
-  "text": "Not matched. Saved best stays 4849 (m2c draft). Clean rewrites scored 5373-6788; none beat it. Verified from assembly: loop runs idx = 7..1 (s3), body index = (s3&0xFFFF)*0x21C off D_80153F94; the `var_v0 = s3-1` default is in every path and appears in the branch delay slots. Outer if: (obj+0x58)&1 and obj+0xDC!=0 and (arg0+0xA==1 || obj+0x1B0==0); then d=func_8003F1F0(s1+0x14, D_801731C0+0x14), the window test is -0x31<d<0x31; the skip test is ((s16)D801731C0+0x18 >= (s16)s1+0x18) and (a1-a3 >= 0 ? (v1-4) < a1-a3 : (v1-4) < a3-a1). Action picks a0 = 0xF/0/(d<0?0xA:0x22)/(d>0?0xA:0x22) and calls func_8001123C(a0, obj, a2). Main mismatch: target frame is 0x28 with s0..s4 + ra; every rewrite needs s0..s5 (frame 0x30), so one live value is kept in a callee-saved register too many. The target holds constant 1 in s4 and reloads arg0+0xA (not a cached var_a2) after func_80015268. Next step (untested): hoist `arg0->0xA` into a single s32 local read once at function entry and drop var_a2/var_a0 locals so only s0..s4 are live, then fix the branch orientation.\nclean rewrite with inline skip test, var_v0 loop form, arg0->0xA re-read per branch\n5373 (frame 0x30 vs target 0x28, one extra callee-saved reg); saved best 4849 unchanged",
-  "by": "claude-haiku-126",
-  "created_at": 1797963334.3477519,
-  "score_before": 4849,
-  "score_after": 4849,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a6ea7bba4c80758d2f79072013547e3659d2aa157a8a84e09da18e3de61972bd"
- },
- {
   "function": "func_80018E30",
   "text": "Not matched. Saved best 6935 (m2c draft). My hand-written version (the asm's branch tree, gotos to the default block, same callees and arguments) scored 9525: it saves arg1 in $s0 and arg0 in $s1, but the target saves arg0 in $s0 and arg1 in $s1 (`addu $s0,$a0` in the delay slot of the first beqz), and it reads `lhu $v1,8($s1)` through the saved copy. The compiler also emits sltiu/andi on the u16 compare where the target uses slti on the loaded halfword. The control-flow tree from the asm: v1<0x38 -> (v1<0x36 -> (0x1E: arg0==&D_80085598 ? 197A8 : 19434; v1<0x1F -> (0xA: 8001903C, 0xB: 19148, else default); 0x32/0x33: 191D8; else default) | 193F8); else 0x46: 19494; 0x47 check: 0x3B<=v1<0x3D: 19298, else default; 0xF2: 19648; default: v=func_80036E70(arg1), v!=0 ? 8001917C(v,arg0,arg1) : by arg1->8 (0x15/0x16/0x17 -> 19094/800190D0/8001910C) else 80036DAC(arg1). Next step (untested): take the draft's shape and force arg0 into $s0 by using it after the first compare (e.g. `if (arg0 == &D_80085598)` moved up), then check the slti vs sltiu on temp_v1.\nhand-written branch tree with gotos to the default block\n9525 (worse than saved 6935): arg0/arg1 saved registers swapped, sltiu for slti",
   "by": "claude-haiku-126",
@@ -35719,15 +35710,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:606747eeea9e42ca3c709d9f0c4498f9155026bd096ad790289119384fd82a5c"
  },
  {
-  "function": "func_80011034",
-  "text": "Profile probe: the attempt kept under another profile scores 4303 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), the saved C scores 4849 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109192.474401,
-  "score_before": 4849,
-  "score_after": 4303,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a6ea7bba4c80758d2f79072013547e3659d2aa157a8a84e09da18e3de61972bd"
- },
- {
   "function": "func_80018E30",
   "text": "Profile probe: the attempt kept under another profile scores 5610 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), the saved C scores 6935 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39367,5 +39349,23 @@
   "score_before": 5160,
   "score_after": 4215,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d066ea818b9f37d8e1a154fcd2cf5d709c53fa461e80c453495abada3b6eecd6"
+ },
+ {
+  "function": "func_80011034",
+  "text": "Not matched. Saved best stays 4849 (m2c draft). Clean rewrites scored 5373-6788; none beat it. Verified from assembly: loop runs idx = 7..1 (s3), body index = (s3&0xFFFF)*0x21C off D_80153F94; the `var_v0 = s3-1` default is in every path and appears in the branch delay slots. Outer if: (obj+0x58)&1 and obj+0xDC!=0 and (arg0+0xA==1 || obj+0x1B0==0); then d=func_8003F1F0(s1+0x14, D_801731C0+0x14), the window test is -0x31<d<0x31; the skip test is ((s16)D801731C0+0x18 >= (s16)s1+0x18) and (a1-a3 >= 0 ? (v1-4) < a1-a3 : (v1-4) < a3-a1). Action picks a0 = 0xF/0/(d<0?0xA:0x22)/(d>0?0xA:0x22) and calls func_8001123C(a0, obj, a2). Main mismatch: target frame is 0x28 with s0..s4 + ra; every rewrite needs s0..s5 (frame 0x30), so one live value is kept in a callee-saved register too many. The target holds constant 1 in s4 and reloads arg0+0xA (not a cached var_a2) after func_80015268. Next step (untested): hoist `arg0->0xA` into a single s32 local read once at function entry and drop var_a2/var_a0 locals so only s0..s4 are live, then fix the branch orientation.\nclean rewrite with inline skip test, var_v0 loop form, arg0->0xA re-read per branch\n5373 (frame 0x30 vs target 0x28, one extra callee-saved reg); saved best 4849 unchanged",
+  "by": "claude-haiku-126",
+  "created_at": 1797963334.3477519,
+  "score_before": 4849,
+  "score_after": 4849,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a6ea7bba4c80758d2f79072013547e3659d2aa157a8a84e09da18e3de61972bd"
+ },
+ {
+  "function": "func_80011034",
+  "text": "Profile probe: the attempt kept under another profile scores 4303 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), the saved C scores 4849 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109192.474401,
+  "score_before": 4849,
+  "score_after": 4303,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a6ea7bba4c80758d2f79072013547e3659d2aa157a8a84e09da18e3de61972bd"
  }
 ]
