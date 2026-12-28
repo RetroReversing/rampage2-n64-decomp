@@ -26896,15 +26896,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:3dcc0708a792f7604cd7aeb7db03106db00db0947c90b0204531f6fd2543fcd9"
  },
  {
-  "function": "func_8001E9A4",
-  "text": "Best 1680 (69.4%, 53 vs 55 insns), the m2c draft compiled as-is (revision 060be90cfb420983cbc3). Same structure as sibling func_8001E62C (1680): loop counter t1 starts at 7, index in v1, the D_80153F94 base is computed inside the loop in the target (lui t3 after the branch), and the draft adds an extra `addiu v1,$zero,7` plus hoists the base. The draft's `&&` chain of field tests (0x58, 0x1B0 ==1 or 2, 0x1B2) is compiled differently: target uses branch-to-block_10 per test. Next step (untested): write the three tests as separate guards that each goto block_10 on failure, and take the 0x1B4 compare path as in the target's bltz/slti sequence. Note the sibling 8001E62C differs only in the 0x1B0 comparison constant (2 vs 1), so one fix should carry to both.",
-  "by": "claude-haiku-126",
-  "created_at": 1797895550.085999,
-  "score_before": 2260,
-  "score_after": 1680,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:8901a3d7ac627b9285f09e9230ec830702d993b169183b1b9710fb7dc519f796"
- },
- {
   "function": "func_80039D8C",
   "text": "Saved best 120 (m2c draft, &&-chain form) stays. Plain nested-if rewrite scores 200 with one difference: the first call func_80009474(arg0) ends up with a nop in its delay slot, while the target fills it with move $a0,$s0 (after the jal). All other calls match, including the later ones that take arg0. Tried: the m2c &&-chain form (120) and nested ifs (200), with the same single delay-slot row. try_local_repairs families had nothing untried. Next step: try a form where the first call's arg is set from a separate local (e.g. void *p = arg0 before the if), or compare the 120 draft's block structure around that first call.",
   "by": "claude-haiku-127",
@@ -39296,5 +39287,14 @@
   "score_before": 2435,
   "score_after": 2435,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b95ad28ca9526c8f477cd9628181c86f876845dc9dacd8bda52fec881b716b07"
+ },
+ {
+  "function": "func_8001E9A4",
+  "text": "Best 1680 (69.4%, 53 vs 55 insns), the m2c draft compiled as-is (revision 060be90cfb420983cbc3). Same structure as sibling func_8001E62C (1680): loop counter t1 starts at 7, index in v1, the D_80153F94 base is computed inside the loop in the target (lui t3 after the branch), and the draft adds an extra `addiu v1,$zero,7` plus hoists the base. The draft's `&&` chain of field tests (0x58, 0x1B0 ==1 or 2, 0x1B2) is compiled differently: target uses branch-to-block_10 per test. Next step (untested): write the three tests as separate guards that each goto block_10 on failure, and take the 0x1B4 compare path as in the target's bltz/slti sequence. Note the sibling 8001E62C differs only in the 0x1B0 comparison constant (2 vs 1), so one fix should carry to both.",
+  "by": "claude-haiku-126",
+  "created_at": 1797895550.085999,
+  "score_before": 2260,
+  "score_after": 1680,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:8901a3d7ac627b9285f09e9230ec830702d993b169183b1b9710fb7dc519f796"
  }
 ]
