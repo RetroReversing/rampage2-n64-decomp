@@ -29675,14 +29675,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:9ba6f05e041280fed8c0619cc1e2304b64787559bc85ddf1db37c07b10e4420a"
  },
  {
-  "function": "func_800361CC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] func_800361CC: 123-insn loop over 9-word records (stride 0x24 from D_8016A538+0x1C), with a break/continue structure. Under gcc-2.7.2-kmc -O2 -g the closer draft scores 5361 (51%). Target hoists &D_800D46A8 and &D_80173294 into $s1/$s0 and uses $t1 as the record base, while the draft reloads globals each time. Next step: write the loop with pointer locals for the two globals (s16 *lim = &D_800D46A8; s32 *scale = &D_80173294) and a separate record pointer, then compare.",
-  "by": "claude-haiku-126",
-  "created_at": 1797937636.641917,
-  "score_before": 6476,
-  "score_after": 6476
- },
- {
   "function": "func_800145A4",
   "text": "func_800145A4: best 5263 (rev 0acb09a3213bd4240fa3). Fixed a compile error (char* + int ordering). Target frame is 0x30 with ra and s0-s3 saved; arg0 is kept in $s2 (move $s2,$a0) across the calls, and D_801731C0 is reloaded per field. Mine has 0x28 frame and no s2 copy. Next step: make arg0 a local `void *self = arg0` used for all arg0 field reads and writes, and check that the 0x30 frame comes from the calls with five args.",
   "by": "claude-haiku-126",
@@ -32879,15 +32871,6 @@
   "score_before": 2788,
   "score_after": 2788,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:29bd282c6c8dea3c20b06b4d5d731dca94a6cf801b0c1907fa470e4bcd93d08f"
- },
- {
-  "function": "func_800361CC",
-  "text": "Best under own profile: 5771 (revision c77edc3e6de1a3c56cd5; saved 6476 originally, 6336 after the first cleanup). Change that helped: lim = &D_800D46A8 and gmid = &D_80173294 as locals set before the loop, read through *lim and *gmid. Still different: the target sets up &D_801731C0 (lui $t8 / lw $t8) and &D_8016A538 (lui $t1 / addiu $t1) at entry, spills s0 and s1 with a 0x20 frame, and loads addiu $t4,$zero,4 before the loop; ours sets up a 0x08 frame with no spills and reads arg0's fields (lhu 0x120, 0x122) inline. Under gcc-2.7.2-kmc -O2 -g the closer draft scored 5361 and the cleaned draft 6316; the hoisting here has not been tested under that profile. Next step: test this revision under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g with try_compiler; if it beats 5361, keep it; then add a local for &D_801731C0 (the target loads through it at entry) and move the arg0 field reads ahead of the loop.",
-  "by": "claude-haiku-126",
-  "created_at": 1797977224.152716,
-  "score_before": 6476,
-  "score_after": 5771,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:8b7b50c9ab532df4550d5bdd85478057566bc42c7651429091894deae161fedf"
  },
  {
   "function": "func_80012510",
@@ -36548,15 +36531,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1c8e2c88482adef29437f3374240404736f80396709e7b623900a7c33b0b51ad"
  },
  {
-  "function": "func_800361CC",
-  "text": "Profile probe: the attempt kept under another profile scores 3960 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), the saved C scores 5771 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109169.67665,
-  "score_before": 5771,
-  "score_after": 3960,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:8b7b50c9ab532df4550d5bdd85478057566bc42c7651429091894deae161fedf"
- },
- {
   "function": "func_8004B390",
   "text": "Profile probe: this saved C scores 1575 under sn-n64-272-0006 -G0 -mips3 -mgp32 -mfp32 -O2 (it releases its frame before `jr ra; nop`, a slot KMC GCC 2.7.2 fills and SN GCC 2.7.2 leaves empty), 1947 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39367,5 +39341,31 @@
   "score_before": 3008,
   "score_after": 3008,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f8e6cf2cfb04b4137cf180a3668ba6e119406c74a3f2d31efa1d5da4f9c87041"
+ },
+ {
+  "function": "func_800361CC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] func_800361CC: 123-insn loop over 9-word records (stride 0x24 from D_8016A538+0x1C), with a break/continue structure. Under gcc-2.7.2-kmc -O2 -g the closer draft scores 5361 (51%). Target hoists &D_800D46A8 and &D_80173294 into $s1/$s0 and uses $t1 as the record base, while the draft reloads globals each time. Next step: write the loop with pointer locals for the two globals (s16 *lim = &D_800D46A8; s32 *scale = &D_80173294) and a separate record pointer, then compare.",
+  "by": "claude-haiku-126",
+  "created_at": 1797937636.641917,
+  "score_before": 6476,
+  "score_after": 6476
+ },
+ {
+  "function": "func_800361CC",
+  "text": "Best under own profile: 5771 (revision c77edc3e6de1a3c56cd5; saved 6476 originally, 6336 after the first cleanup). Change that helped: lim = &D_800D46A8 and gmid = &D_80173294 as locals set before the loop, read through *lim and *gmid. Still different: the target sets up &D_801731C0 (lui $t8 / lw $t8) and &D_8016A538 (lui $t1 / addiu $t1) at entry, spills s0 and s1 with a 0x20 frame, and loads addiu $t4,$zero,4 before the loop; ours sets up a 0x08 frame with no spills and reads arg0's fields (lhu 0x120, 0x122) inline. Under gcc-2.7.2-kmc -O2 -g the closer draft scored 5361 and the cleaned draft 6316; the hoisting here has not been tested under that profile. Next step: test this revision under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g with try_compiler; if it beats 5361, keep it; then add a local for &D_801731C0 (the target loads through it at entry) and move the arg0 field reads ahead of the loop.",
+  "by": "claude-haiku-126",
+  "created_at": 1797977224.152716,
+  "score_before": 6476,
+  "score_after": 5771,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:8b7b50c9ab532df4550d5bdd85478057566bc42c7651429091894deae161fedf"
+ },
+ {
+  "function": "func_800361CC",
+  "text": "Profile probe: the attempt kept under another profile scores 3960 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), the saved C scores 5771 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109169.67665,
+  "score_before": 5771,
+  "score_after": 3960,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:8b7b50c9ab532df4550d5bdd85478057566bc42c7651429091894deae161fedf"
  }
 ]
