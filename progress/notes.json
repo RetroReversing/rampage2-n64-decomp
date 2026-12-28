@@ -31186,15 +31186,6 @@
   "score_after": 4615
  },
  {
-  "function": "func_8003D7D4",
-  "text": "Not matched. Best kept is saved score 5661 (m2c draft). My hand rewrites scored 9920 and 9765, both worse, and their frame and register use differ from the target.\n\nDecoded target semantics (use these, not the m2c names):\n- Table stride is 0x584 bytes. Field offsets from element base: u16 +0 (A), s16 +4 (B), u16 +8 (C, sentinel 0x200), s16 +0xE (D), u16 +0x1E (E, compared with D_801203E4), outputs s16 at +0x24, +0x26, +0x28.\n- The first phase searches from element 0 for a C==0x200 entry, stepping k=count-1 times. It returns if none is found.\n- The main loop walks elements i in a do-while over count, with pointers q (base+0) and r (base+0xE). The test is 0x200 < C_i, where C_i = r-6.\n- Inside that test, comparisons on B_i (r-0xA), D_i (r+0), B_j (p+4), D_j (p+0xE) choose which of the three output slots to store, after computing v = (A_i < A_j) ? (A_i==1 ? 4 : A_i+1) : 0xFFFF.\n- Afterwards, if E(p)==count it returns. Otherwise it scans forward for the next element whose C==0x200 and loops back.\n\nStructure is right in the 9765 attempt (control flow of the first phase and the outer loop), but the target keeps q/r/p as separate live pointers with no saved registers and a 0x20 frame. Mine spills $s0 and uses t-registers differently.\n\nNext step: restore saved_best and try keeping the r pointer as base+0xE from the start, without a separate q, so the register lifetimes match. Also try a single compute of v per element, which may reduce spills.\nhand rewrite with pointers p/q/r and recomputed v\nscore 9920 then 9765, worse than saved 5661",
-  "by": "claude-haiku-126",
-  "created_at": 1797964253.24305,
-  "score_before": 5661,
-  "score_after": 5661,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:28b98ff5136213ceb7038bd3ff390a1614352f5f6cbccee59c20a5db6060439e"
- },
- {
   "function": "func_800205E0",
   "text": "Not matched. Saved best is the m2c draft at score 1245. My hand rewrites are stubs: they drop the jump table and most control flow, scoring 10543 (try_compiler, -g profile) and 8558.\n\nFacts from the target:\n- The switch on arg0->u16[0] is a jump table at jtbl_80093980 with 7 entries (cases 1..7). The ROM entries are 0x80020644, 0x80020644, 0x80020664, 0x80020664, 0x80020688, 0x800207CC, and so on. Pairs of cases share a target, which suggests fallthrough cases.\n- The compile-link check reports jtbl data mismatch at 0x80093983-0x8009399C. The data is ROM-owned, so the jump table has to come out of the switch shape, not out of editing data.\n- Frame is 0x20 with saved s0 and s1 and ra. The draft's 0x18 frame is wrong.\n- Calls: func_8003AD80(arg0) appears in several branches, and func_80024764(temp_a0_3) is called under the (flags & 0xF) path.\n\nNext step: reconstruct the switch with 7 cases and the shared-target pairs first, from the jump table (not by guessing), then add the calls. Keep the saved draft as the baseline until a candidate beats 1245.\nhand reconstruction without the jump-table switch structure\nstub candidate scored 8558 (own profile), 10543 (-g); worse than saved 1245",
   "by": "claude-haiku-126",
@@ -36929,15 +36920,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a90a50343960af3717f916f1170806cf5e11d8b8e542c35fd9d683fd5c1023d4"
  },
  {
-  "function": "func_8003D7D4",
-  "text": "Profile probe: the attempt kept under another profile scores 3792 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), the saved C scores 5661 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109199.385725,
-  "score_before": 5661,
-  "score_after": 3792,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:28b98ff5136213ceb7038bd3ff390a1614352f5f6cbccee59c20a5db6060439e"
- },
- {
   "function": "func_8006F778",
   "text": "Profile probe: the attempt kept under another profile scores 1210 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (143 functions of this project were built with it), the saved C scores 9142 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39585,5 +39567,23 @@
   "score_before": 36775,
   "score_after": 36775,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:8fcc7175e3f73209793d30db6e8df8da63136d8a455a0685177a96e1fc23692b"
+ },
+ {
+  "function": "func_8003D7D4",
+  "text": "Not matched. Best kept is saved score 5661 (m2c draft). My hand rewrites scored 9920 and 9765, both worse, and their frame and register use differ from the target.\n\nDecoded target semantics (use these, not the m2c names):\n- Table stride is 0x584 bytes. Field offsets from element base: u16 +0 (A), s16 +4 (B), u16 +8 (C, sentinel 0x200), s16 +0xE (D), u16 +0x1E (E, compared with D_801203E4), outputs s16 at +0x24, +0x26, +0x28.\n- The first phase searches from element 0 for a C==0x200 entry, stepping k=count-1 times. It returns if none is found.\n- The main loop walks elements i in a do-while over count, with pointers q (base+0) and r (base+0xE). The test is 0x200 < C_i, where C_i = r-6.\n- Inside that test, comparisons on B_i (r-0xA), D_i (r+0), B_j (p+4), D_j (p+0xE) choose which of the three output slots to store, after computing v = (A_i < A_j) ? (A_i==1 ? 4 : A_i+1) : 0xFFFF.\n- Afterwards, if E(p)==count it returns. Otherwise it scans forward for the next element whose C==0x200 and loops back.\n\nStructure is right in the 9765 attempt (control flow of the first phase and the outer loop), but the target keeps q/r/p as separate live pointers with no saved registers and a 0x20 frame. Mine spills $s0 and uses t-registers differently.\n\nNext step: restore saved_best and try keeping the r pointer as base+0xE from the start, without a separate q, so the register lifetimes match. Also try a single compute of v per element, which may reduce spills.\nhand rewrite with pointers p/q/r and recomputed v\nscore 9920 then 9765, worse than saved 5661",
+  "by": "claude-haiku-126",
+  "created_at": 1797964253.24305,
+  "score_before": 5661,
+  "score_after": 5661,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:28b98ff5136213ceb7038bd3ff390a1614352f5f6cbccee59c20a5db6060439e"
+ },
+ {
+  "function": "func_8003D7D4",
+  "text": "Profile probe: the attempt kept under another profile scores 3792 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), the saved C scores 5661 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109199.385725,
+  "score_before": 5661,
+  "score_after": 3792,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:28b98ff5136213ceb7038bd3ff390a1614352f5f6cbccee59c20a5db6060439e"
  }
 ]
