@@ -61,12 +61,13 @@ void func_80058E6C(void) {
             return;
         }
  else {
-            if (D_80169720 <= 0) {
-                shared_tail_1: func_80024E5C(0x400, -0x100);
-                D_800D4E66 -= 2;
+    case 1:
+            if (D_80169720 > 0) {
+                D_80169720 -= 1;
                 return;
             }
-            D_80169720 -= 1;
+            func_80024E5C(0x400, -0x100);
+            D_800D4E66 -= 2;
             return;
         }
         D_800D5A28 = var_v0;
@@ -91,7 +92,6 @@ void func_80058E6C(void) {
                 }
                 func_8005DA28(&D_800D5718);
                 switch (temp_v0) {
-case 0: break;
 
                 case 1:
                     D_800D4E22 = 1;
@@ -113,10 +113,7 @@ case 0: break;
                     D_80169720 = 0x96;
                     func_800010CC("THE DATA RETRIEVED", 0xC8, 0x5A, 1, (s32) D_80155524, &D_80080F20, 0, 0x400);
                     func_800010CC("HAS BEEN CORRUPTED", 0xC8, 0x78, 1, (s32) D_80155524, &D_80080F20, 0, 0x400);
-
-
-                    D_800D5A28 = 6;
-                    return;
+                    /* fallthrough */
                 case 3:
                     D_800D570A = 1;
                     D_800D4E22 = 0;
@@ -135,10 +132,6 @@ case 0: break;
             return;
         }
         break;
-    case 1:
-
-        D_80169720 -= 1;
-        return;
     case 5:
         if (D_80169720 > 0) {
             D_80169720 -= 1;
