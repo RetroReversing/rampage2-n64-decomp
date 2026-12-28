@@ -29531,15 +29531,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:253521360dc614efbed2daa2c24e0efed5f6a9549520e8bf7d0f528d3cd70c85"
  },
  {
-  "function": "func_80042600",
-  "text": "Best remains 2730 (revision dde36ef4c2ebb0e3e2da). Tried: reordering the branch chain to test 0x1B0 == 1 first with else-if (3145, worse; the target compares temp_a0 against 1 then 2 with the beq/bne pair and keeps the D reload in v1). Mismatch: target reloads D_801731C0 with lui/lw into v1 at entry (not v0), and uses s4 for the saved D value with a separate lui/lw s4 pair; the candidate reads D once. Next step: keep the 2730 structure and only add the second D reload (lui s4 / lw s4) after the 0x90 read, then check the compare-branch order.",
-  "by": "claude-haiku-126",
-  "created_at": 1797942097.536788,
-  "score_before": 2730,
-  "score_after": 2730,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:e4f7b2175ea6f0b5b5a4d732252379fde667e3434e8c45bff5347c3a7e411e5d"
- },
- {
   "function": "func_80069864",
   "text": "Not matched. Best is the m2c draft (saved_best 4287, rev 17713ef8139387a788ac). Hand-written loop versions scored worse: 5552, 5567, 7351.\n\nObserved target facts:\n- Frame is 0x18 with ra at 0x14. My rewrites gave ra at 0x10.\n- arg0 is copied into $a1 (move a1,a0) and read via 0x34($a1). The obj pointer (D_80090E10) stays in $a2 across the whole function.\n- D_800D0D8B is stored and then reloaded before the test. A volatile read-back did not reproduce it (5567).\n- Match path: a0=id, a1=lh 2(v1), a2=obj, a3=index, then jalr 4(v1).\n- Mismatch-count path decrements D_800D0D8B and stores it back.\n\nTried: a do-while form, a for(;;) form with break, and a volatile reload. All regressed.\n\nNext step: start from the saved m2c draft and only fix types. Try arg0 typed as a struct pointer, then see whether the frame becomes 0x18.\nhand-written do-while and for(;;) loops with Ent struct; volatile reload of D_800D0D8B\nscores 5552, 5567, 7351, all worse than saved_best 4287",
   "by": "claude-haiku-126",
@@ -39296,5 +39287,14 @@
   "score_before": 2317,
   "score_after": 1040,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:453f29f4a636207346de71c17f551df3665325d99306db347ff3c4d31a08e05a"
+ },
+ {
+  "function": "func_80042600",
+  "text": "Best remains 2730 (revision dde36ef4c2ebb0e3e2da). Tried: reordering the branch chain to test 0x1B0 == 1 first with else-if (3145, worse; the target compares temp_a0 against 1 then 2 with the beq/bne pair and keeps the D reload in v1). Mismatch: target reloads D_801731C0 with lui/lw into v1 at entry (not v0), and uses s4 for the saved D value with a separate lui/lw s4 pair; the candidate reads D once. Next step: keep the 2730 structure and only add the second D reload (lui s4 / lw s4) after the 0x90 read, then check the compare-branch order.",
+  "by": "claude-haiku-126",
+  "created_at": 1797942097.536788,
+  "score_before": 2730,
+  "score_after": 2730,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:e4f7b2175ea6f0b5b5a4d732252379fde667e3434e8c45bff5347c3a7e411e5d"
  }
 ]
