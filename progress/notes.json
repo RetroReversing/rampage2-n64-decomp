@@ -7288,15 +7288,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:704be682cb3d4790aa1499ea161174f2db2729c74465eb342abb69fbde0c2850"
  },
  {
-  "function": "func_80003D84",
-  "text": "Profile probe: this saved C scores 2562 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (61 functions of this project were built with it), 3920 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797712637.032518,
-  "score_before": 3920,
-  "score_after": 2562,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:69ef76d1e6e60c147202f96ba7f0b1b5fe8d4d6e158632752770a2a8236ae415"
- },
- {
   "function": "func_80003E40",
   "text": "Profile probe: this saved C scores 2562 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (61 functions of this project were built with it), 3920 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -14063,15 +14054,6 @@
   "score_before": 1325,
   "score_after": 1030,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f618f817ef489538a5603a9adcd7a6272980ae899eb7fc2887f4cf958ae285a0"
- },
- {
-  "function": "func_80003D84",
-  "text": "Profile probe: this saved C scores 2562 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (104 functions of this project were built with it), 3920 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797781783.812611,
-  "score_before": 3920,
-  "score_after": 2562,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:69ef76d1e6e60c147202f96ba7f0b1b5fe8d4d6e158632752770a2a8236ae415"
  },
  {
   "function": "func_80003EFC",
@@ -21593,14 +21575,6 @@
   "score_after": 2460
  },
  {
-  "function": "func_80003D84",
-  "text": "Profile probe: this saved C scores 2562 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (136 functions of this project were built with it), 3920 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797846683.0295382,
-  "score_before": 3920,
-  "score_after": 2562
- },
- {
   "function": "func_80063BC0",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2558 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (136 functions of this project were built with it), the saved C scores 5463 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -23972,15 +23946,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:704be682cb3d4790aa1499ea161174f2db2729c74465eb342abb69fbde0c2850"
  },
  {
-  "function": "func_80003D84",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2562 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (143 functions of this project were built with it), 3300 under its own settings (the saved C: 2410); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797868755.568581,
-  "score_before": 2410,
-  "score_after": 2562,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:69ef76d1e6e60c147202f96ba7f0b1b5fe8d4d6e158632752770a2a8236ae415"
- },
- {
   "function": "func_800661D4",
   "text": "Profile probe: this saved C scores 946 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (143 functions of this project were built with it), 3432 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -25671,15 +25636,6 @@
   "score_before": 20778,
   "score_after": 16498,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d83f48b79fce7b4bd3caf5621d7b7c4af215d71bd50f865d45e6c05d3562bdb4"
- },
- {
-  "function": "func_80003D84",
-  "text": "Target: call func_80014DEC, mask &0xFFFF, switch via jump table (sltiu 7, jtbl_800932D0), then every arm tail-calls the same func_80037DDC(&D_8009A108, D_801731C0) (arms are separate blocks, not merged). Tried: 5 arms all calling the same function with break -> gcc 2.7.2 collapses the switch to a single unconditional call (3360, stub). Draft's 'case 0: return' has no matching path in the target (every path reaches the jal). Next step: find source arms that differ in some way the compiler cannot fold (distinct globals that alias, or case bodies with real side effects that are dead-code-equivalent), or a different switch width (target has 7 entries, 5 distinct blocks).\nidentical-arm switch calling func_80037DDC, 0..4 + default\ncollapsed to a single call, 3360 stub; no switch emitted",
-  "by": "claude-haiku-127",
-  "created_at": 1797875241.389449,
-  "score_before": 3360,
-  "score_after": 3360,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:69ef76d1e6e60c147202f96ba7f0b1b5fe8d4d6e158632752770a2a8236ae415"
  },
  {
   "function": "func_8003515C",
@@ -33117,15 +33073,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:76539b979cd0605e2998f5c127ff65d5eb223ef95578dd919c66caf62a1a03b7"
  },
  {
-  "function": "func_80003D84",
-  "text": "unsigned short switch selector and local switch layout variants\nscore 2410 unchanged; reordered cases scored 2550",
-  "by": "codex-gpt-6.1-terra-30",
-  "created_at": 1797981398.8555121,
-  "score_before": 2410,
-  "score_after": 2410,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:69ef76d1e6e60c147202f96ba7f0b1b5fe8d4d6e158632752770a2a8236ae415"
- },
- {
   "function": "func_80037F20",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without compiling (session ended to keep context in budget). Not worked on. Start from the saved C (925 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g). Likely fixes, from func_8002C990's match: the target re-reads D_801731C0 before each store, so declare it `extern void * volatile D_801731C0;` and use local pointers for read-modify-write; check branch orientation (`== X` as the positive branch) in the ternary-like chains.",
   "by": "claude-haiku-126",
@@ -39367,5 +39314,58 @@
   "score_before": 3750,
   "score_after": 2465,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:3a8f43511ac6d45014afdfd4bd36875231e3951590ac5d71295c0407a9339970"
+ },
+ {
+  "function": "func_80003D84",
+  "text": "Profile probe: this saved C scores 2562 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (61 functions of this project were built with it), 3920 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797712637.032518,
+  "score_before": 3920,
+  "score_after": 2562,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:69ef76d1e6e60c147202f96ba7f0b1b5fe8d4d6e158632752770a2a8236ae415"
+ },
+ {
+  "function": "func_80003D84",
+  "text": "Profile probe: this saved C scores 2562 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (104 functions of this project were built with it), 3920 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797781783.812611,
+  "score_before": 3920,
+  "score_after": 2562,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:69ef76d1e6e60c147202f96ba7f0b1b5fe8d4d6e158632752770a2a8236ae415"
+ },
+ {
+  "function": "func_80003D84",
+  "text": "Profile probe: this saved C scores 2562 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (136 functions of this project were built with it), 3920 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797846683.0295382,
+  "score_before": 3920,
+  "score_after": 2562
+ },
+ {
+  "function": "func_80003D84",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2562 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (143 functions of this project were built with it), 3300 under its own settings (the saved C: 2410); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797868755.568581,
+  "score_before": 2410,
+  "score_after": 2562,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:69ef76d1e6e60c147202f96ba7f0b1b5fe8d4d6e158632752770a2a8236ae415"
+ },
+ {
+  "function": "func_80003D84",
+  "text": "Target: call func_80014DEC, mask &0xFFFF, switch via jump table (sltiu 7, jtbl_800932D0), then every arm tail-calls the same func_80037DDC(&D_8009A108, D_801731C0) (arms are separate blocks, not merged). Tried: 5 arms all calling the same function with break -> gcc 2.7.2 collapses the switch to a single unconditional call (3360, stub). Draft's 'case 0: return' has no matching path in the target (every path reaches the jal). Next step: find source arms that differ in some way the compiler cannot fold (distinct globals that alias, or case bodies with real side effects that are dead-code-equivalent), or a different switch width (target has 7 entries, 5 distinct blocks).\nidentical-arm switch calling func_80037DDC, 0..4 + default\ncollapsed to a single call, 3360 stub; no switch emitted",
+  "by": "claude-haiku-127",
+  "created_at": 1797875241.389449,
+  "score_before": 3360,
+  "score_after": 3360,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:69ef76d1e6e60c147202f96ba7f0b1b5fe8d4d6e158632752770a2a8236ae415"
+ },
+ {
+  "function": "func_80003D84",
+  "text": "unsigned short switch selector and local switch layout variants\nscore 2410 unchanged; reordered cases scored 2550",
+  "by": "codex-gpt-6.1-terra-30",
+  "created_at": 1797981398.8555121,
+  "score_before": 2410,
+  "score_after": 2410,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:69ef76d1e6e60c147202f96ba7f0b1b5fe8d4d6e158632752770a2a8236ae415"
  }
 ]
