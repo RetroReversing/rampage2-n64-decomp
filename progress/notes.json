@@ -32254,15 +32254,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:9052392084eb888a4b81fc9e80ba4c98bb38139c24ac2332af862550c62930af"
  },
  {
-  "function": "func_8006D920",
-  "text": "Cannot get closer in this session without a full retype. Measured the m2c draft at 36775 (26.0%). Frame 0xB0 target vs 0x80 candidate; table globals are mistyped (many incompatible-pointer warnings). A one-line retype of D_800D1230 to an array (extern s32 D_800D1230[]) broke the build with incomplete-type arithmetic errors, so the candidate was left at the failed revision bcf99cbf3398; recover saved_best or last_compiling before editing. Next step: write the table-builder fresh with explicit s32 arrays for D_800D1230 (count[17]), D_800D1270 (codes), D_800D1780 (offsets), and D_800D1300 (values), declared with a real size, then recheck the 0xB0 frame.\nextern s32 D_800D1230[] (array retype) on the m2c draft\nbuild broke: incomplete-type arithmetic errors; saved best 36775 unchanged",
-  "by": "claude-haiku-126",
-  "created_at": 1797974473.842865,
-  "score_before": 36775,
-  "score_after": 36775,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:8fcc7175e3f73209793d30db6e8df8da63136d8a455a0685177a96e1fc23692b"
- },
- {
   "function": "func_800599B4",
   "text": "Best now 6880 at revision 9a7be7ce975c45db069d (was 7400). Restructured source so case order matches ROM layout: case 0, 11, 3, 13, 14, then default/block_43 last (ROM jump table entries for default are 0x800A15C). Case 11 now calls func_80000760(&D_800A9574) with `void func_80000760(void *)` prototype (ROM loads $a0 before jal). Still differing: (1) jtbl_800948C0 entries for default point at 0x800A118 vs ROM 0x800A15C, so the case blocks are still too short; (2) block_43 tail is at +0x764 vs ROM +0x7A8; (3) operand order of the D_800D4720 / D_80169710 loads in case 3/14 (ROM loads D_800D4720 first, candidate loads D_80169710 first); (4) the `lhu` vs `lh` for D_80155524 in case 14 and the 0x8000 andi/bnez in the case 3 wrap. Next step: try_local_repairs on the 6880 candidate, then fix the case 14 reads of D_80155524 (s16 vs u16) and the case 3 load order.",
   "by": "claude-haiku-126",
@@ -39585,5 +39576,14 @@
   "score_before": 5890,
   "score_after": 3630,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:9f01ea648620d2f43fc08e7fb87111dd05c829ac8bd1ae819a7d50365ebf65a1"
+ },
+ {
+  "function": "func_8006D920",
+  "text": "Cannot get closer in this session without a full retype. Measured the m2c draft at 36775 (26.0%). Frame 0xB0 target vs 0x80 candidate; table globals are mistyped (many incompatible-pointer warnings). A one-line retype of D_800D1230 to an array (extern s32 D_800D1230[]) broke the build with incomplete-type arithmetic errors, so the candidate was left at the failed revision bcf99cbf3398; recover saved_best or last_compiling before editing. Next step: write the table-builder fresh with explicit s32 arrays for D_800D1230 (count[17]), D_800D1270 (codes), D_800D1780 (offsets), and D_800D1300 (values), declared with a real size, then recheck the 0xB0 frame.\nextern s32 D_800D1230[] (array retype) on the m2c draft\nbuild broke: incomplete-type arithmetic errors; saved best 36775 unchanged",
+  "by": "claude-haiku-126",
+  "created_at": 1797974473.842865,
+  "score_before": 36775,
+  "score_after": 36775,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:8fcc7175e3f73209793d30db6e8df8da63136d8a455a0685177a96e1fc23692b"
  }
 ]
