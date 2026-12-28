@@ -29833,15 +29833,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:0b5dadd388d682c5b6ac3017041dada3dc7a3b98a923c9324550f6e3013b7b83"
  },
  {
-  "function": "func_80041F70",
-  "text": "Best candidate revision 8a955e2e4096374ed907, score 2442 (was 3558). Key fix: call func_800306EC() first, then load arg3->0x14 and arg0->0x14. The target keeps arg3 in s0, arg0 in s1, arg1 in s2, arg2 in s3. Remaining mismatch: frame size. Target is 0x38 with ra at 0x30 and s0..s3 at 0x20..0x2c; the 2442 candidate is 0x30. Tried a 16-byte s32 tmp[4] local: worse (2542, frame 0x40), so the extra space is not a plain array local. Also still differs: the target loads arg3->0x14 (lh v1) before arg0->0x14 (lhu a0) and passes the value in a1 to func_80023E44. Next step: check the caller's expected frame or a struct-typed local whose size is 16 (e.g. a Rec copy of arg3), then fix the load order.",
-  "by": "claude-haiku-126",
-  "created_at": 1797941325.362993,
-  "score_before": 3558,
-  "score_after": 2442,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:0db52f34ab61190e8dfcb00ade816d63cc53306938225e28d2f011ed9f5e324c"
- },
- {
   "function": "func_80042C84",
   "text": "Best candidate revision 932a87e6cd01cc644cd9, score 2371 (was 3066). Remaining mismatch: the target loads the global through its address once, but the candidate reloads it at every use. Tried a `void **gp = &D_801731C0` pointer form: worse (3195, frame and register order off), so the address-taken local is not the match. The target begins with `lui a0,5; ori a0,0x8000` after loading D_801731C0 and saves ra at 0x1c, s2 at 0x18, s1 at 0x14 (frame 0x20). Next step: keep the 2371 source and try only the first call (func_8003BA80 with 0x58000) being the first statement after the global load, to match the lui/ori ordering.",
   "by": "claude-haiku-126",
@@ -35293,15 +35284,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4b0358ed8881f6f8c7a14e84c0ed00a2135e0410806950c3fdcdd637998f59f4"
  },
  {
-  "function": "func_80041F70",
-  "text": "Profile probe: the attempt kept under another profile scores 1702 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1538 functions of this project were built with it), the saved C scores 2442 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109090.14604,
-  "score_before": 2442,
-  "score_after": 1702,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:0db52f34ab61190e8dfcb00ade816d63cc53306938225e28d2f011ed9f5e324c"
- },
- {
   "function": "func_80046D78",
   "text": "Profile probe: the attempt kept under another profile scores 1555 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), the saved C scores 1909 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -37678,15 +37660,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:041d88cf314973def6a7164f1817d56daaa9e529f075a9c7e2f085aa3b08ba09"
  },
  {
-  "function": "func_80041F70",
-  "text": "Profile probe: the attempt kept under another profile scores 1702 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1539 functions of this project were built with it), the saved C scores 2442 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798192778.1781251,
-  "score_before": 2442,
-  "score_after": 1702,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:0db52f34ab61190e8dfcb00ade816d63cc53306938225e28d2f011ed9f5e324c"
- },
- {
   "function": "func_80042C84",
   "text": "Profile probe: the attempt kept under another profile scores 2036 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1539 functions of this project were built with it), the saved C scores 2371 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39025,15 +38998,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5ffda79085e3f7218e61f6031ffe828bf546939ebacb7a6f55abe5cb5a65e4de"
  },
  {
-  "function": "func_80041F70",
-  "text": "Reduced saved best 1315 -> 690 (default gcc-2.7.2-kmc -O2), 370 (-O2 -g), 190 (-O2 -g -fno-rerun-cse-after-loop). Key fixes: (1) Added missing *(u16 *)((u8 *)temp_a2 + 0x14) = *(u16 *)((u8 *)arg3 + 0x18); (2) Fixed func_80023E44 arity from 3 args to void (confirmed from prologue: reads D_801731DC directly); (3) Changed var_a1 from s16 to s32 (drops extra sll/sra); (4) prove_chain dead_local_stage + disjoint_local_merge + merge_integer_lifetimes (625 -> 275 under -O2 -g); (5) Replaced volatile u64 scratch[1] + (void)&temp_v0 with u8 pad[12] for frame size 0x38. Remaining gap at -O2 -g -fno-rerun-cse-after-loop (190): 18 regalloc + 1 missing move $a0, $v1 before slt $v1, $v0, $v1 (temp_a0 in $a1 vs $a0, var_a1 in $a0 vs $a1, sra in $v1 vs $v0).",
-  "by": "manual-10f6b479eecb4956",
-  "created_at": 1798415705.634765,
-  "score_before": 1315,
-  "score_after": 690,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:0db52f34ab61190e8dfcb00ade816d63cc53306938225e28d2f011ed9f5e324c"
- },
- {
   "function": "func_80038494",
   "text": "Matched to score 0 (59 insns, revision 288371d9b926402c2c19) under default gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2. Scaffolding used: single do{}while(0) around the top block (m80..v1+=idx) to lift a1 priority above dx in global.c; no compiler profile change. Fixed wrong store target in saved best (was D_80173294+0x14, actually D_801731C0[0]->m14) and removed volatile on D_801731C0 via extern SubObj *D_801731C0[].",
   "by": "manual-66e102a70902461d",
@@ -40272,5 +40236,67 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:61d70a01ac57f7d8dda8ed9ef791635f993bc20a133f36faae09580dcc8e896e"
+ },
+ {
+  "function": "func_80041F70",
+  "text": "Best candidate revision 8a955e2e4096374ed907, score 2442 (was 3558). Key fix: call func_800306EC() first, then load arg3->0x14 and arg0->0x14. The target keeps arg3 in s0, arg0 in s1, arg1 in s2, arg2 in s3. Remaining mismatch: frame size. Target is 0x38 with ra at 0x30 and s0..s3 at 0x20..0x2c; the 2442 candidate is 0x30. Tried a 16-byte s32 tmp[4] local: worse (2542, frame 0x40), so the extra space is not a plain array local. Also still differs: the target loads arg3->0x14 (lh v1) before arg0->0x14 (lhu a0) and passes the value in a1 to func_80023E44. Next step: check the caller's expected frame or a struct-typed local whose size is 16 (e.g. a Rec copy of arg3), then fix the load order.",
+  "by": "claude-haiku-126",
+  "created_at": 1797941325.362993,
+  "score_before": 3558,
+  "score_after": 2442,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:0db52f34ab61190e8dfcb00ade816d63cc53306938225e28d2f011ed9f5e324c"
+ },
+ {
+  "function": "func_80041F70",
+  "text": "Profile probe: the attempt kept under another profile scores 1702 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1538 functions of this project were built with it), the saved C scores 2442 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109090.14604,
+  "score_before": 2442,
+  "score_after": 1702,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:0db52f34ab61190e8dfcb00ade816d63cc53306938225e28d2f011ed9f5e324c"
+ },
+ {
+  "function": "func_80041F70",
+  "text": "Profile probe: the attempt kept under another profile scores 1702 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1539 functions of this project were built with it), the saved C scores 2442 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798192778.1781251,
+  "score_before": 2442,
+  "score_after": 1702,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:0db52f34ab61190e8dfcb00ade816d63cc53306938225e28d2f011ed9f5e324c"
+ },
+ {
+  "function": "func_80041F70",
+  "text": "Reduced saved best 1315 -> 690 (default gcc-2.7.2-kmc -O2), 370 (-O2 -g), 190 (-O2 -g -fno-rerun-cse-after-loop). Key fixes: (1) Added missing *(u16 *)((u8 *)temp_a2 + 0x14) = *(u16 *)((u8 *)arg3 + 0x18); (2) Fixed func_80023E44 arity from 3 args to void (confirmed from prologue: reads D_801731DC directly); (3) Changed var_a1 from s16 to s32 (drops extra sll/sra); (4) prove_chain dead_local_stage + disjoint_local_merge + merge_integer_lifetimes (625 -> 275 under -O2 -g); (5) Replaced volatile u64 scratch[1] + (void)&temp_v0 with u8 pad[12] for frame size 0x38. Remaining gap at -O2 -g -fno-rerun-cse-after-loop (190): 18 regalloc + 1 missing move $a0, $v1 before slt $v1, $v0, $v1 (temp_a0 in $a1 vs $a0, var_a1 in $a0 vs $a1, sra in $v1 vs $v0).",
+  "by": "manual-10f6b479eecb4956",
+  "created_at": 1798415705.634765,
+  "score_before": 1315,
+  "score_after": 690,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:0db52f34ab61190e8dfcb00ade816d63cc53306938225e28d2f011ed9f5e324c"
+ },
+ {
+  "function": "func_80041F70",
+  "text": "Reduced saved best 690 -> 345 (-O2, rev 2d3d8482c2a8e785636c) and 370 -> 25 (-O2 -g, trial_id=3cf48208e0ce3e3b8b58). Key steps: (1) Clean C rewrite with D_800D46A8 >= v1 and D_800D46A8 >= (s16)a0 (500 -> 290); (2) Typed Arg/ArgU structs + (a0 + v1) sum (280); (3) s32 t = arg3->x14; v1 = t; drops extra lhu $a0, 0x14($s0) (280 -> 62); (4) u8 pad[4] gives exact 0x38 frame (62 -> 50); (5) do { v1 += D_80173294; } while (0); flips global.c priority between pseudo 85 (D_800D46A8) and pseudo 76 (v1) -> 12/12 global.c allocnos match (50 -> 25 under -O2 -g, 345 under -O2). Only 5 regalloc rows left under -O2 -g: target has move $a1,$v1 / slt $v1,$a3,$v1 / bnez $v1,0x58 / move $a2,$v0 / addu $a1,$a1,$v0; ours has move $a2,$v0 / slt $v0,$a3,$v1 / bnez $v0,0x58 / move $a1,$v1 / addu $a1,$v0,$v1. Root cause: addu still reads $v1 (pseudo 81) instead of $a1, keeping $v1 live across slt so pseudo 103 takes $v0 instead of reusing $v1, and sched2/reorg puts move $a1,$v1 in the delay slot. Tried: full prove_chain.py --families all (637/637, max-judged 0) under -O2 -g, single/double do/while(0) fences at every statement, u16/s16/s32/union/cast variations, return types for func_800306EC, and CSE/scheduling flags.",
+  "by": "manual-e9e18b01839d4e04",
+  "created_at": 1798445246.998351,
+  "score_before": 690,
+  "score_after": 345,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:0db52f34ab61190e8dfcb00ade816d63cc53306938225e28d2f011ed9f5e324c"
+ },
+ {
+  "function": "func_80041F70",
+  "text": "Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-e9e18b01839d4e04",
+  "created_at": 1798445258.531308,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:0db52f34ab61190e8dfcb00ade816d63cc53306938225e28d2f011ed9f5e324c"
+ },
+ {
+  "function": "func_80041F70",
+  "text": "Matched score 0 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (trial_id=4f512dae112d357e83f0, saved best 345->320 under -O2, 25->12->0 under -O2 -g). Decisive edit: removed s32 t, u8 pad[4], and do { v1 += D_80173294; } while (0); instead reused s16 avg = arg3->x14 and cached s16 d = D_800D46A8 with <= comparisons (if (avg <= d) avg += D_80173294; if ((s16)a0 <= d) a0 += D_80173294;). This kept addu reading the HI local instead of the sign-extended SI temp, freeing $v1 for slt and dropping the extra frame slot cleanly with zero scaffolding.",
+  "by": "manual-4564d4e4a7fe460d",
+  "created_at": 1798446780.76133,
+  "score_before": 345,
+  "score_after": 0
  }
 ]
