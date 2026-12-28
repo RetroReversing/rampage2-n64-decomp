@@ -29096,14 +29096,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:8ccd4b9c3b5b26fd3ddf2085a8c462afbc3fea8906090a935f0a8acb1f611533"
  },
  {
-  "function": "func_8003B270",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed but not yet compiled; the machine draft has not been measured. Start by compiling the draft with FLD macros (no volatile first), then check the diff for the reload pattern on D_801731C0.",
-  "by": "claude-haiku-126",
-  "created_at": 1797939709.0611572,
-  "score_before": 4105,
-  "score_after": 4105
- },
- {
   "function": "func_80037200",
   "text": "Tried: (1) do-while rewrite with volatile D_801731C0, saved best 4302 (revision 81e2e4aabb474e5e067b). (2) Routing the global through `void *volatile *p`: 5355, worse. It adds a saved fp and grows the frame to 0x40, while the target is 0x38 with s0..s7 and ra at 0x30. The target uses s0 as the global address, which a pointer local does not reproduce. Next step: start from the 4302 version, remove the extra pointer local, and make the loop index a u16 *var_s2 so the frame stays 0x38.",
   "by": "claude-haiku-126",
@@ -31940,15 +31932,6 @@
   "score_before": 2728,
   "score_after": 705,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ade51cbe364282b64b1087853d4ac4990f30671a77b630c58589d5c1a92a16ad"
- },
- {
-  "function": "func_8003B270",
-  "text": "Compiled once. My rewrite scored 7075 (worse than the saved machine draft at 4105); I dropped the draft's 0x208/0x210 delta-clamp and the D_801731C0 field writes in the rewrite. Target loads 0x20C, 0x214 first, then 0x1FC, and writes D_801731C0 fields via lui/%lo each time. Next step: start from the saved draft (4105), not from a hand rewrite; the draft's three-field clamp blocks (0x20C/0x214, 0x208/0x210, then the 0x14/0x18 clamps against D_800D46A8/D_80173294) are structurally right, so only types and load order need fixing.",
-  "by": "claude-haiku-126",
-  "created_at": 1797977733.059242,
-  "score_before": 5215,
-  "score_after": 5215,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c8f0f7ed59ba1c1c8c7ae5497cd24cffe3bd62291a4b44da8551a9e8aea1d471"
  },
  {
   "function": "func_80066A44",
@@ -39367,5 +39350,22 @@
   "score_before": 6388,
   "score_after": 5500,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:9b6ff4385e22e06164d9f0c8c03b68c2a0912d073ee26f3c76e45a8a91d6005d"
+ },
+ {
+  "function": "func_8003B270",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed but not yet compiled; the machine draft has not been measured. Start by compiling the draft with FLD macros (no volatile first), then check the diff for the reload pattern on D_801731C0.",
+  "by": "claude-haiku-126",
+  "created_at": 1797939709.0611572,
+  "score_before": 4105,
+  "score_after": 4105
+ },
+ {
+  "function": "func_8003B270",
+  "text": "Compiled once. My rewrite scored 7075 (worse than the saved machine draft at 4105); I dropped the draft's 0x208/0x210 delta-clamp and the D_801731C0 field writes in the rewrite. Target loads 0x20C, 0x214 first, then 0x1FC, and writes D_801731C0 fields via lui/%lo each time. Next step: start from the saved draft (4105), not from a hand rewrite; the draft's three-field clamp blocks (0x20C/0x214, 0x208/0x210, then the 0x14/0x18 clamps against D_800D46A8/D_80173294) are structurally right, so only types and load order need fixing.",
+  "by": "claude-haiku-126",
+  "created_at": 1797977733.059242,
+  "score_before": 5215,
+  "score_after": 5215,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c8f0f7ed59ba1c1c8c7ae5497cd24cffe3bd62291a4b44da8551a9e8aea1d471"
  }
 ]
