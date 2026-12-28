@@ -10402,15 +10402,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:9b368cb65ae2d200aa06b81c77fc27f4ad8c281fce39be295455d991a758551d"
  },
  {
-  "function": "func_80008558",
-  "text": "Profile probe: this saved C scores 5569 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 7309 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797712889.429046,
-  "score_before": 7309,
-  "score_after": 5569,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f1660015b2b7d06b24f5103bc041a62f1d269688ec9138f54583e67518978b14"
- },
- {
   "function": "func_80053394",
   "text": "Profile probe: this saved C scores 3520 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 3980 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -16673,15 +16664,6 @@
   "score_before": 6298,
   "score_after": 5467,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b9dcde6a1ca97588382648d14ed88ba2ba7f3ac508cde4e7906d71f725b56fc3"
- },
- {
-  "function": "func_80008558",
-  "text": "Profile probe: this saved C scores 5569 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), 7309 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797781985.0713851,
-  "score_before": 7309,
-  "score_after": 5569,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f1660015b2b7d06b24f5103bc041a62f1d269688ec9138f54583e67518978b14"
  },
  {
   "function": "func_8001167C",
@@ -31201,14 +31183,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1bac475aaccbecf60e9a0354b4c338a2df06d08dc8f3dbcae09bc37fcc7b436d"
  },
  {
-  "function": "func_80008558",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g the saved m2c-style C scores 5304 (try_compiler), and a variant that loads D_80169790 into one temp at the top scores 5366. The handoff's 5169 figure did not reproduce from the saved source. Target: frame 0x28, saves s0-s4 and ra; the candidate uses frame 0x30. The target reads D_80169790 into s2 only in the else-branch and uses D_80159230 as a separate base. Its D_80158C88 block is laid out before the loop. Next step: restructure the else-branch so the D_80158C88 test comes first and the D_80159230 base is loaded there, then recheck the prologue with the register list s0-s4.",
-  "by": "claude-haiku-126",
-  "created_at": 1797966812.530965,
-  "score_before": 7044,
-  "score_after": 7044
- },
- {
   "function": "func_80027468",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g the saved C scores 6489 via try_compiler, not the 5654 in the handoff; the handoff figure did not reproduce. Target frame is 0x58 with s0-s7, fp and ra saved. The candidate uses 0x50, and the register assignment is different: the target puts arg1 in s5 and arg0 in s3, with a loop-carried s0 for func_800306EC's result. The target also keeps the D_801731DC store after an extra slti of arg1 < 4. Next step: keep arg0 and arg1 in saved registers, and test the loop with the do/while form, comparing 0x58 frame size.",
   "by": "claude-haiku-126",
@@ -33091,29 +33065,12 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a3d292aa757eab1fd5753a30a96985b6d04ce94005b6394641305dd81daff009"
  },
  {
-  "function": "func_80008558",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: released to end the session at context limit, no compile by me. The previous agent's notes stand: the saved C scores 5304-5569 under gcc-2.7.2-kmc -O2 -g and 7044 under its own profile; the target frame is 0x28 (saves s0-s4 and ra) vs 0x30 in the candidate. Next step: start from the -g profile (try_compiler with the saved C), then reorder the else branch so the D_80158C88 test and the D_80159230 base load come first, and fix the frame to 0x28 by removing one temp.",
-  "by": "claude-haiku-126",
-  "created_at": 1797980330.451412,
-  "score_before": 7044,
-  "score_after": 7044
- },
- {
   "function": "func_80027468",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: released at session context limit, no compile by me. Previous notes: saved C scores 6489 (try_compiler, -O2 -g) and 7009 under its own profile; target frame 0x58 (s0-s7, fp, ra) vs candidate 0x50; target puts arg1 in s5 and arg0 in s3. Next step: start from the -g profile, check the sp1C/sp28 spill slots first, and match the frame size before register order.",
   "by": "claude-haiku-126",
   "created_at": 1797980334.42088,
   "score_before": 7009,
   "score_after": 7009
- },
- {
-  "function": "func_80008558",
-  "text": "Not matched. Best C is revision 4cf19e0430eb982fd5fe, score 4410 (74.5%), default profile. Frame is now 0x28 and matches the target. The s16 to s32 temporary change fixed the stack frame. Since that best, the register-role experiments have not improved it: reordering the top loads (cf58b8393b663c979009) scores 4920; in-place temp_s3 increment scores 4410 with an extra slti; the local repair families guard_forward_jump, branch_orientation and structured_backedge are all worse; scratch_role_reuse, parameter_carriers and dead_copy_source do not apply. -O2 -g compiles to 2880, not a match. Why it can't get closer from here: the remaining mismatches are the allocator's choice of s2/s3 for *arg0 and D_80169790, plus unfilled delay slots after the top beqz and the tail bne, which the source has not controlled. Next step: revisit the top of the true branch with a different shape for the (temp_s3 & 0xF) < 5 test, since that is where the first nop mismatch is.",
-  "by": "claude-haiku-126",
-  "created_at": 1797980779.8969579,
-  "score_before": 7309,
-  "score_after": 4410,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f1660015b2b7d06b24f5103bc041a62f1d269688ec9138f54583e67518978b14"
  },
  {
   "function": "func_80020B44",
@@ -36906,15 +36863,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:8f316fe212e9ef0ba576923d91710c182242e8cd5c3a0d42a42f5368731db405"
  },
  {
-  "function": "func_80008558",
-  "text": "Profile probe: the attempt kept under another profile scores 985 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), the saved C scores 4410 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109216.9079502,
-  "score_before": 4410,
-  "score_after": 985,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f1660015b2b7d06b24f5103bc041a62f1d269688ec9138f54583e67518978b14"
- },
- {
   "function": "func_80027468",
   "text": "Profile probe: the attempt kept under another profile scores 3661 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), the saved C scores 4891 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39367,5 +39315,57 @@
   "score_before": 3998,
   "score_after": 3820,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5fb952740a02bf53ac6c3ca1dd3d121e40ecd61316b1cbdb685ebe32e690d246"
+ },
+ {
+  "function": "func_80008558",
+  "text": "Profile probe: this saved C scores 5569 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 7309 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797712889.429046,
+  "score_before": 7309,
+  "score_after": 5569,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f1660015b2b7d06b24f5103bc041a62f1d269688ec9138f54583e67518978b14"
+ },
+ {
+  "function": "func_80008558",
+  "text": "Profile probe: this saved C scores 5569 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), 7309 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797781985.0713851,
+  "score_before": 7309,
+  "score_after": 5569,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f1660015b2b7d06b24f5103bc041a62f1d269688ec9138f54583e67518978b14"
+ },
+ {
+  "function": "func_80008558",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g the saved m2c-style C scores 5304 (try_compiler), and a variant that loads D_80169790 into one temp at the top scores 5366. The handoff's 5169 figure did not reproduce from the saved source. Target: frame 0x28, saves s0-s4 and ra; the candidate uses frame 0x30. The target reads D_80169790 into s2 only in the else-branch and uses D_80159230 as a separate base. Its D_80158C88 block is laid out before the loop. Next step: restructure the else-branch so the D_80158C88 test comes first and the D_80159230 base is loaded there, then recheck the prologue with the register list s0-s4.",
+  "by": "claude-haiku-126",
+  "created_at": 1797966812.530965,
+  "score_before": 7044,
+  "score_after": 7044
+ },
+ {
+  "function": "func_80008558",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: released to end the session at context limit, no compile by me. The previous agent's notes stand: the saved C scores 5304-5569 under gcc-2.7.2-kmc -O2 -g and 7044 under its own profile; the target frame is 0x28 (saves s0-s4 and ra) vs 0x30 in the candidate. Next step: start from the -g profile (try_compiler with the saved C), then reorder the else branch so the D_80158C88 test and the D_80159230 base load come first, and fix the frame to 0x28 by removing one temp.",
+  "by": "claude-haiku-126",
+  "created_at": 1797980330.451412,
+  "score_before": 7044,
+  "score_after": 7044
+ },
+ {
+  "function": "func_80008558",
+  "text": "Not matched. Best C is revision 4cf19e0430eb982fd5fe, score 4410 (74.5%), default profile. Frame is now 0x28 and matches the target. The s16 to s32 temporary change fixed the stack frame. Since that best, the register-role experiments have not improved it: reordering the top loads (cf58b8393b663c979009) scores 4920; in-place temp_s3 increment scores 4410 with an extra slti; the local repair families guard_forward_jump, branch_orientation and structured_backedge are all worse; scratch_role_reuse, parameter_carriers and dead_copy_source do not apply. -O2 -g compiles to 2880, not a match. Why it can't get closer from here: the remaining mismatches are the allocator's choice of s2/s3 for *arg0 and D_80169790, plus unfilled delay slots after the top beqz and the tail bne, which the source has not controlled. Next step: revisit the top of the true branch with a different shape for the (temp_s3 & 0xF) < 5 test, since that is where the first nop mismatch is.",
+  "by": "claude-haiku-126",
+  "created_at": 1797980779.8969579,
+  "score_before": 7309,
+  "score_after": 4410,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f1660015b2b7d06b24f5103bc041a62f1d269688ec9138f54583e67518978b14"
+ },
+ {
+  "function": "func_80008558",
+  "text": "Profile probe: the attempt kept under another profile scores 985 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (10 of its 12 nearest matched neighbours were built with it), the saved C scores 4410 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109216.9079502,
+  "score_before": 4410,
+  "score_after": 985,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f1660015b2b7d06b24f5103bc041a62f1d269688ec9138f54583e67518978b14"
  }
 ]
