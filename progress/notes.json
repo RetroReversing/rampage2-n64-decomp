@@ -23116,14 +23116,6 @@
   "score_after": 3243
  },
  {
-  "function": "func_80054CB4",
-  "text": "Profile probe: 8 of its 12 nearest matched neighbours were built with it, and this saved C scores 3493 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 3803 under its own settings, so func_80054CB4 now builds with it (this function only; score 3493). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797847197.2422771,
-  "score_before": 3803,
-  "score_after": 3493
- },
- {
   "function": "func_800697A0",
   "text": "Matched with func_800529E0 in Quake's C under its own profile, ido-5.3 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul (this function only). The project page's compiler panel lists it; apply the old profile there to undo.",
   "by": "autopilot",
@@ -30443,15 +30435,6 @@
   "score_before": 65,
   "score_after": 65,
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5885c23bd6a446200a63249147f1f9b66fe63b7c77ed460b7d5fd3f8392d617d"
- },
- {
-  "function": "func_80054CB4",
-  "text": "Plain-C rewrite of the machine draft scores 3493 (62.8%). Frame is wrong: target is 0x30 with ra and s0-s5; mine 0x28. The target copies arg0 to s2 and uses s0 = s2 + 0x18 as an array pointer inside the first loop, which the draft (arg0 as s32*) doesn't express: arg0 is probably a struct with a 0x18 element array (stride unknown; check the loop increment in get_assembly). Also arg3 is kept in s5 (target) vs s2 (mine). Next step: read the first loop's assembly, type arg0 as a struct with the array at +0x18, and redo the loop before any register tuning.\nplain-C rewrite of the draft (3493): arg0 typed as s32*, linear loop kept.\nFrame 0x28 vs target 0x30; arg0 array pointer missing in the first loop.",
-  "by": "claude-haiku-126",
-  "created_at": 1797954394.580309,
-  "score_before": 3493,
-  "score_after": 3493,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:71f9d2b2a81432404ff3e7c1f2cbbd854eea0e09eb3be770467e6a2979e47e23"
  },
  {
   "function": "func_80042DA0",
@@ -39367,5 +39350,22 @@
   "score_before": 3485,
   "score_after": 3485,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a290d43c7e47e013bc26b5e90bfcddf9c56fbe1253e944afbce692d421f46284"
+ },
+ {
+  "function": "func_80054CB4",
+  "text": "Profile probe: 8 of its 12 nearest matched neighbours were built with it, and this saved C scores 3493 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 3803 under its own settings, so func_80054CB4 now builds with it (this function only; score 3493). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797847197.2422771,
+  "score_before": 3803,
+  "score_after": 3493
+ },
+ {
+  "function": "func_80054CB4",
+  "text": "Plain-C rewrite of the machine draft scores 3493 (62.8%). Frame is wrong: target is 0x30 with ra and s0-s5; mine 0x28. The target copies arg0 to s2 and uses s0 = s2 + 0x18 as an array pointer inside the first loop, which the draft (arg0 as s32*) doesn't express: arg0 is probably a struct with a 0x18 element array (stride unknown; check the loop increment in get_assembly). Also arg3 is kept in s5 (target) vs s2 (mine). Next step: read the first loop's assembly, type arg0 as a struct with the array at +0x18, and redo the loop before any register tuning.\nplain-C rewrite of the draft (3493): arg0 typed as s32*, linear loop kept.\nFrame 0x28 vs target 0x30; arg0 array pointer missing in the first loop.",
+  "by": "claude-haiku-126",
+  "created_at": 1797954394.580309,
+  "score_before": 3493,
+  "score_after": 3493,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:71f9d2b2a81432404ff3e7c1f2cbbd854eea0e09eb3be770467e6a2979e47e23"
  }
 ]
