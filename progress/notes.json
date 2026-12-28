@@ -31422,14 +31422,6 @@
   "score_after": 7130
  },
  {
-  "function": "func_80023E44",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without compiling; ending the session. Handoff reports 6179 under its own settings and 5109 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g. Next step: compile the draft under the -g profile with try_compiler, then replace the m2c field arithmetic on D_801731DC/D_801731D8 with typed struct reads.",
-  "by": "claude-haiku-126",
-  "created_at": 1797967068.097805,
-  "score_before": 6179,
-  "score_after": 6179
- },
- {
   "function": "func_80008EF0",
   "text": "Not matched. Best 6530 under the function's own profile, revision f04d6335decc90fb76bc (was 7130 at claim). Gains came from: (1) the search pointer steps by 0x10 bytes: `var_v1 = (s32 *)((u8 *)var_v1 + 0x10);` (6980); (2) the index term is the byte offset itself, not index*4: `temp_v0 = var_t0;` and `*(&D_800838F4 + var_t0)`, `*(&D_800838FC + var_t0)` (6830, 6680, 6530). Note var_t0 is already 4*index because of `var_t0 += 4`. Remaining diffs: target starts with `addiu $sp,-0x18` then `move $t6,$a0`, `move $t1,$a1` (arg0/arg1 kept in saved temporaries), then `lui $a1,%hi(D_800838F0)`/`addiu $a1,$a1,%lo` and `lw $v0,($a1)` (base pointer in $a1, reloaded 4 times), and `lw $v1,0x38($t1)` for the compare; ours keeps arg1 in $a1 and uses `lui $v0`. Also `and $t2,$v1,$a0`: the target masks var_t2 with D_80173294 into $t2 before the table lookup, and ours emits `lui $v0,0xffff` and `bgez $v1` (the sign test in the clamp `(u32)(temp_a0+0x500000)`, not the `(s32)` cast) late. Next step (untested): in the loop, use a local `s32 *base = &D_800838F0;` and index `base` for the first element, and write the clamp using `temp_a0 + 0x500000` unsigned compare before the sra; then compile and check whether `move $t6,$a0`/`move $t1,$a1` appear at the top.",
   "by": "claude-haiku-126",
@@ -33308,15 +33300,6 @@
   "score_before": 2895,
   "score_after": 2895,
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d5bd4d3bb4149b3b459341cf87c69dcad47d0c0ac24aa818ecd9d2c83fb37414"
- },
- {
-  "function": "func_80023E44",
-  "text": "Tried a clean rewrite of the m2c draft as a cursor walk over D_801731DC (u8 *cur, reads via *(u16 *)/*(s32 *)). Scored 6765 under the function's own profile, worse than the saved 6179. Prototypes are now declared: func_80024430 returns void *, which removed a pointer-from-integer warning, and the score did not move (6765).\n\nWhat the rewrite gets right: the global D_80173200 is the flag word, and `D_801731D8 + 0x28` in the draft is D_80173200. The `& 2` and `& 4` tests use that flag word. The 0x20 block reads three words and splits on D_801731E4 & 0x8000 into shifted halves.\n\nStill differs: the first rows. The target reads `lw v0,0(s0)`, stores it to D_801731A4, then `jal func_80024430` with `addiu s0,4` in the delay slot. The candidate puts the jal before the volatile store. The other rows are cursor-offset and register choices that follow from this.\n\nNext step: keep the first three statements as separate `cur` steps so the volatile store is emitted before the call. Try `cur = (u8 *)D_801731DC; D_801731A4 = *(s32 *)cur; cur += 4;` before calling func_80024430. Then check the 0x6C and 0x22 halfword ors, which the target does as lhu + or + sh.",
-  "by": "claude-haiku-126",
-  "created_at": 1797981893.937366,
-  "score_before": 6179,
-  "score_after": 6179,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a632bbb292b348dfc393254c82afe4202c464221582fd5efb91b97d71a4207e7"
  },
  {
   "function": "func_800439EC",
@@ -37140,15 +37123,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:9d50404a4d967edc0c39a6bc40bfee21d161d8f5c4bd2d1200d4ab42bcc54280"
  },
  {
-  "function": "func_80023E44",
-  "text": "Profile probe: the attempt kept under another profile scores 4909 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), the saved C scores 6179 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109225.79123,
-  "score_before": 6179,
-  "score_after": 4909,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a632bbb292b348dfc393254c82afe4202c464221582fd5efb91b97d71a4207e7"
- },
- {
   "function": "func_80008EF0",
   "text": "Profile probe: the attempt kept under another profile scores 5520 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), the saved C scores 6530 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39514,5 +39488,31 @@
   "score_before": 5595,
   "score_after": 2975,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a9ce2f08baaa14cf78624c3b86de3bec1534a8cc195af4ebd9cae2243081923f"
+ },
+ {
+  "function": "func_80023E44",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without compiling; ending the session. Handoff reports 6179 under its own settings and 5109 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g. Next step: compile the draft under the -g profile with try_compiler, then replace the m2c field arithmetic on D_801731DC/D_801731D8 with typed struct reads.",
+  "by": "claude-haiku-126",
+  "created_at": 1797967068.097805,
+  "score_before": 6179,
+  "score_after": 6179
+ },
+ {
+  "function": "func_80023E44",
+  "text": "Tried a clean rewrite of the m2c draft as a cursor walk over D_801731DC (u8 *cur, reads via *(u16 *)/*(s32 *)). Scored 6765 under the function's own profile, worse than the saved 6179. Prototypes are now declared: func_80024430 returns void *, which removed a pointer-from-integer warning, and the score did not move (6765).\n\nWhat the rewrite gets right: the global D_80173200 is the flag word, and `D_801731D8 + 0x28` in the draft is D_80173200. The `& 2` and `& 4` tests use that flag word. The 0x20 block reads three words and splits on D_801731E4 & 0x8000 into shifted halves.\n\nStill differs: the first rows. The target reads `lw v0,0(s0)`, stores it to D_801731A4, then `jal func_80024430` with `addiu s0,4` in the delay slot. The candidate puts the jal before the volatile store. The other rows are cursor-offset and register choices that follow from this.\n\nNext step: keep the first three statements as separate `cur` steps so the volatile store is emitted before the call. Try `cur = (u8 *)D_801731DC; D_801731A4 = *(s32 *)cur; cur += 4;` before calling func_80024430. Then check the 0x6C and 0x22 halfword ors, which the target does as lhu + or + sh.",
+  "by": "claude-haiku-126",
+  "created_at": 1797981893.937366,
+  "score_before": 6179,
+  "score_after": 6179,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a632bbb292b348dfc393254c82afe4202c464221582fd5efb91b97d71a4207e7"
+ },
+ {
+  "function": "func_80023E44",
+  "text": "Profile probe: the attempt kept under another profile scores 4909 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), the saved C scores 6179 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109225.79123,
+  "score_before": 6179,
+  "score_after": 4909,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:a632bbb292b348dfc393254c82afe4202c464221582fd5efb91b97d71a4207e7"
  }
 ]
