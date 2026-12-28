@@ -22349,14 +22349,6 @@
   "score_after": 1945
  },
  {
-  "function": "func_80029908",
-  "text": "Profile probe: 8 of its 12 nearest matched neighbours were built with it, and this saved C scores 4850 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 5010 under its own settings, so func_80029908 now builds with it (this function only; score 4850). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797847039.624903,
-  "score_before": 5010,
-  "score_after": 4850
- },
- {
   "function": "func_80051690",
   "text": "Profile probe: 12 of its 12 nearest matched neighbours were built with it, and this saved C scores 1216 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 2876 under its own settings, so func_80051690 now builds with it (this function only; score 1216). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -30305,14 +30297,6 @@
   "score_after": 10720
  },
  {
-  "function": "func_80029908",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on. Claimed at the end of the session and released unworked. Saved best is kept (4850 under the -g profile). Start from the m2c draft's clamp arithmetic: the two (s16) abs-diff tests and the `s32` shifts (<<16 >>17 / >>18) are the likely place to start.",
-  "by": "claude-haiku-126",
-  "created_at": 1797966414.531651,
-  "score_before": 3200,
-  "score_after": 3200
- },
- {
   "function": "func_80031AE0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on. Claimed at the end of the session and released unworked. Saved best is kept (2201 under -g; a later note shows 816 for this function). Start from the m2c draft's loop over the 0x0C-stride table at D_80158CD0 and the `D_801731A8` countdown.",
   "by": "claude-haiku-126",
@@ -32027,14 +32011,6 @@
   "score_after": 10720
  },
  {
-  "function": "func_80029908",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Best stays the saved m2c-based C at 4850 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (not exact). A cleaner hand rewrite (locals for x/d/t/e/f, block_27 tail, `var_a3 -= 1` loop) scored 9042 (worse): the target sign-extends arg0/arg1 and the s16 temporaries with `sll $v0,$a0,16; sra $t1,$v0,16` (repeated about 10 times), and its frame is 0x38 with $s1-$s3 saved, which the rewrite lost. Next step: keep the saved m2c C and make the s16 arithmetic explicit: write arg0/arg1 as `s32` sign-extended via `(s16)` casts at each use (the 0x14 and 0x18 fields too), then compile under -g; untested.",
-  "by": "claude-haiku-126",
-  "created_at": 1797979729.832206,
-  "score_before": 3200,
-  "score_after": 3200
- },
- {
   "function": "func_80029D6C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g: best 1165 (saved draft 1191). Change from the m2c draft: hoist the s16 limit into a variable after the `var_s4 += D_80173294` branch and compare against it (var_s6 = (s16)var_s4). Flat do-while rewrites over byte pointers scored 3333-4038 (worse). Remaining diffs: (1) target computes the s16 limit as sll/sra of the u16 after the addu, gcc emits a move; (2) target keeps the owner (0x90 field) in $s2 and record base in $s3, mine swaps them; (3) target has addiu $s0,$s3,0x50 for slot, mine places it at $s2+0x140; (4) target saves $ra at 0x3c, mine at 0x38. Next step: swap owner/record declaration order without changing the body, then try the sign-extension form of the limit.",
   "by": "claude-haiku-126",
@@ -32176,15 +32152,6 @@
   "created_at": 1797981223.8762019,
   "score_before": 10720,
   "score_after": 10720
- },
- {
-  "function": "func_80029908",
-  "text": "Not matched. Best stays the saved 3200 (m2c-based C). My clean rewrite (loop over p with stride 0x58 from &D_801550F8, q=p+0x50 for negative-offset field access, s32 params, (s16) casts) scored 8474 at best (9135 before the q pointer); its frame is 0x28 with 4 saved regs, the target is 0x38 with s0-s3 + ra, so the compiler keeps the wrong values live. Decoded semantics (checked against the asm): count=D_8015923C (u16), return if 0; per entry: obj=*(void**)p; skip if obj->u16[0x6C]&0x80 or q->u16[-0x48]!=2; type=q->u16[-0x4A]; need type!=0 && type<0x1D. d = |(s16)(obj->s16[0x14] (+ (D_80173294+1)>>16 if < D_800D46A8)) - arg0| truncated to s16; skip if ((s16)obj->u16[0x32]>>1) < d. If type==0x1B: w=(s16)obj->u16[0x30]>>2, a1=2w+4; else w=(s16)obj->u16[0x30]>>1, a1=w+4. e=(s16)(obj->u16[0x18]-w); f=|e-arg1| (s16); fire if (s16)a1 >= f: arg2->u16[0x24]++, func_8003C34C(0x28,arg2), func_80060F30(arg2,4), q->u16[-0x48]=3, q->ptr[+4]=arg2, q->s16[-2]=arg0, q->s16[0]=arg1, q->u16[-0xC]=D_801731C0->u16[0x22], arg2->s16[0x18A]=1, return. Otherwise p+=0x58, count--, loop while count!=0 (u16).\nNext step: untested, keep the target's register roles: arg0 in s2 and arg1 in s3 (full s32), a2 = p kept live (move s1,a2 before the lui of D_801550F8), and try a 0x38 frame by making arg2 (s1) and two extra locals live across the func calls; compare against saved 3200 first with try_compiler -g.",
-  "by": "claude-haiku-126",
-  "created_at": 1797981298.575335,
-  "score_before": 4850,
-  "score_after": 4850,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4259162637cf3052d3032ba58fdf44720cf9326fb52da944af2505dac9cfbb78"
  },
  {
   "function": "func_8001167C",
@@ -39367,5 +39334,38 @@
   "score_before": 5194,
   "score_after": 5194,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:0c9a5f9db08bcc8ffa7c09f2fbeb940fc72e986989bca035e82485780578b139"
+ },
+ {
+  "function": "func_80029908",
+  "text": "Profile probe: 8 of its 12 nearest matched neighbours were built with it, and this saved C scores 4850 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 5010 under its own settings, so func_80029908 now builds with it (this function only; score 4850). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797847039.624903,
+  "score_before": 5010,
+  "score_after": 4850
+ },
+ {
+  "function": "func_80029908",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on. Claimed at the end of the session and released unworked. Saved best is kept (4850 under the -g profile). Start from the m2c draft's clamp arithmetic: the two (s16) abs-diff tests and the `s32` shifts (<<16 >>17 / >>18) are the likely place to start.",
+  "by": "claude-haiku-126",
+  "created_at": 1797966414.531651,
+  "score_before": 3200,
+  "score_after": 3200
+ },
+ {
+  "function": "func_80029908",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best stays the saved m2c-based C at 4850 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (not exact). A cleaner hand rewrite (locals for x/d/t/e/f, block_27 tail, `var_a3 -= 1` loop) scored 9042 (worse): the target sign-extends arg0/arg1 and the s16 temporaries with `sll $v0,$a0,16; sra $t1,$v0,16` (repeated about 10 times), and its frame is 0x38 with $s1-$s3 saved, which the rewrite lost. Next step: keep the saved m2c C and make the s16 arithmetic explicit: write arg0/arg1 as `s32` sign-extended via `(s16)` casts at each use (the 0x14 and 0x18 fields too), then compile under -g; untested.",
+  "by": "claude-haiku-126",
+  "created_at": 1797979729.832206,
+  "score_before": 3200,
+  "score_after": 3200
+ },
+ {
+  "function": "func_80029908",
+  "text": "Not matched. Best stays the saved 3200 (m2c-based C). My clean rewrite (loop over p with stride 0x58 from &D_801550F8, q=p+0x50 for negative-offset field access, s32 params, (s16) casts) scored 8474 at best (9135 before the q pointer); its frame is 0x28 with 4 saved regs, the target is 0x38 with s0-s3 + ra, so the compiler keeps the wrong values live. Decoded semantics (checked against the asm): count=D_8015923C (u16), return if 0; per entry: obj=*(void**)p; skip if obj->u16[0x6C]&0x80 or q->u16[-0x48]!=2; type=q->u16[-0x4A]; need type!=0 && type<0x1D. d = |(s16)(obj->s16[0x14] (+ (D_80173294+1)>>16 if < D_800D46A8)) - arg0| truncated to s16; skip if ((s16)obj->u16[0x32]>>1) < d. If type==0x1B: w=(s16)obj->u16[0x30]>>2, a1=2w+4; else w=(s16)obj->u16[0x30]>>1, a1=w+4. e=(s16)(obj->u16[0x18]-w); f=|e-arg1| (s16); fire if (s16)a1 >= f: arg2->u16[0x24]++, func_8003C34C(0x28,arg2), func_80060F30(arg2,4), q->u16[-0x48]=3, q->ptr[+4]=arg2, q->s16[-2]=arg0, q->s16[0]=arg1, q->u16[-0xC]=D_801731C0->u16[0x22], arg2->s16[0x18A]=1, return. Otherwise p+=0x58, count--, loop while count!=0 (u16).\nNext step: untested, keep the target's register roles: arg0 in s2 and arg1 in s3 (full s32), a2 = p kept live (move s1,a2 before the lui of D_801550F8), and try a 0x38 frame by making arg2 (s1) and two extra locals live across the func calls; compare against saved 3200 first with try_compiler -g.",
+  "by": "claude-haiku-126",
+  "created_at": 1797981298.575335,
+  "score_before": 4850,
+  "score_after": 4850,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:4259162637cf3052d3032ba58fdf44720cf9326fb52da944af2505dac9cfbb78"
  }
 ]
