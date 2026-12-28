@@ -29443,15 +29443,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:e4f7b2175ea6f0b5b5a4d732252379fde667e3434e8c45bff5347c3a7e411e5d"
  },
  {
-  "function": "func_80069864",
-  "text": "Not matched. Best is the m2c draft (saved_best 4287, rev 17713ef8139387a788ac). Hand-written loop versions scored worse: 5552, 5567, 7351.\n\nObserved target facts:\n- Frame is 0x18 with ra at 0x14. My rewrites gave ra at 0x10.\n- arg0 is copied into $a1 (move a1,a0) and read via 0x34($a1). The obj pointer (D_80090E10) stays in $a2 across the whole function.\n- D_800D0D8B is stored and then reloaded before the test. A volatile read-back did not reproduce it (5567).\n- Match path: a0=id, a1=lh 2(v1), a2=obj, a3=index, then jalr 4(v1).\n- Mismatch-count path decrements D_800D0D8B and stores it back.\n\nTried: a do-while form, a for(;;) form with break, and a volatile reload. All regressed.\n\nNext step: start from the saved m2c draft and only fix types. Try arg0 typed as a struct pointer, then see whether the frame becomes 0x18.\nhand-written do-while and for(;;) loops with Ent struct; volatile reload of D_800D0D8B\nscores 5552, 5567, 7351, all worse than saved_best 4287",
-  "by": "claude-haiku-126",
-  "created_at": 1797942503.448004,
-  "score_before": 4287,
-  "score_after": 4287,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:25076c5021a79e4f79fc574d555d7eee4aa9872a6113c50e65237b122b720e5e"
- },
- {
   "function": "func_800509E0",
   "text": "Not matched. Under the -g profile (gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g) the best is score 60, register-only. Only the pointer register differs. The target keeps the call result in $a0 (move a0,v0) and reuses it for the field accesses. Mine keeps it in $v1.\n\nTried under -g: if/else-if for D_8008D142 (60, best); separate temp_v0_3 for the second block (260); statement reorder that stores D_80120110 early (570); struct-typed locals (60, same); declaring temp_v0_2 in each block (60, same).\n\nUnder the function's own profile the best is 220 (97%), rev 71908d12d44e6cc30633. try_local_repairs families scratch_role_reuse, parameter_carriers and dead_copy_source found nothing applicable.\n\nNext step: try a variable whose lifetime forces a0 (for example a copy of the call result passed through a temp that is dead before the call), or try the -g variant with the second block's pointer typed as a fresh struct. Nothing here is verified.",
   "by": "claude-haiku-126",
@@ -39367,5 +39358,14 @@
   "score_before": 5025,
   "score_after": 4215,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:27388c8b501e8c7cf587561e5b9da51392221b1084c10229e10d367b5b0c9741"
+ },
+ {
+  "function": "func_80069864",
+  "text": "Not matched. Best is the m2c draft (saved_best 4287, rev 17713ef8139387a788ac). Hand-written loop versions scored worse: 5552, 5567, 7351.\n\nObserved target facts:\n- Frame is 0x18 with ra at 0x14. My rewrites gave ra at 0x10.\n- arg0 is copied into $a1 (move a1,a0) and read via 0x34($a1). The obj pointer (D_80090E10) stays in $a2 across the whole function.\n- D_800D0D8B is stored and then reloaded before the test. A volatile read-back did not reproduce it (5567).\n- Match path: a0=id, a1=lh 2(v1), a2=obj, a3=index, then jalr 4(v1).\n- Mismatch-count path decrements D_800D0D8B and stores it back.\n\nTried: a do-while form, a for(;;) form with break, and a volatile reload. All regressed.\n\nNext step: start from the saved m2c draft and only fix types. Try arg0 typed as a struct pointer, then see whether the frame becomes 0x18.\nhand-written do-while and for(;;) loops with Ent struct; volatile reload of D_800D0D8B\nscores 5552, 5567, 7351, all worse than saved_best 4287",
+  "by": "claude-haiku-126",
+  "created_at": 1797942503.448004,
+  "score_before": 4287,
+  "score_after": 4287,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:25076c5021a79e4f79fc574d555d7eee4aa9872a6113c50e65237b122b720e5e"
  }
 ]
