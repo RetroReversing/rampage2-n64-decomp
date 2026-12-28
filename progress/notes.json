@@ -28470,15 +28470,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c1190a8f1fb21fce5cc02ca1faa9a2b81448944ddd8fb152d04c1df113538265"
  },
  {
-  "function": "func_800329F4",
-  "text": "Best is the saved m2c-structure draft at 4140 (42.5%). Target: 0x30 frame with s0..s3 + ra; s2 is the loop index (7 at entry, `andi s2 & 0xFFFF` then *0x21C via sll/addu/sll/subu/sll, so the base is D_80153F94 hoisted into $s3 before the loop). Each exit path recomputes `s2-1` into $v0 (addiu $v0,$s2,-1 on every branch), which the m2c draft's var_v0_3 reproduces. The do/while rewrite with a single `s2 = s2 - 1` at the bottom scored 4959 (worse): it removes the per-path recompute and changes the frame to 0x28.\nRemaining mismatch: frame size and D_80153F94 hoisting (target 0x30 with $s3 = &D_80153F94, my candidates keep it as an immediate lui/addiu inside the loop), plus which of $s1/$s2 holds arg0 vs the index.\nNext step: keep the saved m2c draft's per-branch `var_v0_3 = var_s2 - 1` structure; add a `char *base = D_80153F94;` local before the loop so gcc hoists the address into a callee-saved register and grows the frame to 0x30; then check the first-mismatch row for the arg0/index register assignment.",
-  "by": "claude-haiku-126",
-  "created_at": 1797924495.962327,
-  "score_before": 4140,
-  "score_after": 4140,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d65722683290cd634bb748d095f09a475c927bb78283c896164ae803f2969f14"
- },
- {
   "function": "func_80032610",
   "text": "Best is the saved 380 (94%+ close, from the m2c-style draft). Current plain-cast rewrite scored 395: the body matches the target except register assignment and call scheduling. Target: `if (arg1->0x48 != arg0) { if (arg1->0x80 == 0) arg1->0x80 = (u16)(func_80032B14(arg1->0x90->0x10)->0x8 - 1); func_80000540(-1, arg1); func_800249B4(arg1, arg0); ...`. In the target the 0x90->0x10 pointer is loaded and passed straight to func_80032B14, the return value is reused in $v0 for the 0x8 load, and -1 is set in the delay slot of the store. In my version func_80032B14 is called from a different position and the 0x34 loads swap registers.\nNext step: try writing the three branch arms with the record pointer in a local `s32 *t = (s32 *)temp_v1 - 0xC` taken once, and the `(u16)(... ->0x8 - 1)` written as `u16 n = *(u16 *)((char*)f + 8); arg1->0x80 = n - 1;` so the call result is read before the store, and compare which of the two gives the target's $v0/$v1 assignment.\n\nReclaimed; still best 380 (saved). Tried reading the func_80032B14 result into a local `f` before the 0x80 store: 395, no change. The call-ordering mismatch remains: the target's jal func_80032B14 comes before `addiu $a0,$zero,-1`, and my version places the call later relative to the lw of 0x90. Next step: write the 0x80 init as a separate if block that re-reads arg1->0x90->0x10 (two loads) so gcc schedules the call with its argument loaded just before the jal.",
   "by": "claude-haiku-126",
@@ -34766,15 +34757,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d793f971ce84f620e533926746a64b8366857b8026745400fb29678c561399af"
  },
  {
-  "function": "func_800329F4",
-  "text": "Profile probe: the attempt kept under another profile scores 2896 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), the saved C scores 4140 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109092.2107148,
-  "score_before": 4140,
-  "score_after": 2896,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d65722683290cd634bb748d095f09a475c927bb78283c896164ae803f2969f14"
- },
- {
   "function": "func_80032610",
   "text": "Profile probe: the attempt kept under another profile scores 45 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), the saved C scores 380 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39296,5 +39278,23 @@
   "score_before": 3370,
   "score_after": 2105,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7d95f659e9dd6363440405dacbffccb0c32b02734ec94697db069225ecabcaa9"
+ },
+ {
+  "function": "func_800329F4",
+  "text": "Best is the saved m2c-structure draft at 4140 (42.5%). Target: 0x30 frame with s0..s3 + ra; s2 is the loop index (7 at entry, `andi s2 & 0xFFFF` then *0x21C via sll/addu/sll/subu/sll, so the base is D_80153F94 hoisted into $s3 before the loop). Each exit path recomputes `s2-1` into $v0 (addiu $v0,$s2,-1 on every branch), which the m2c draft's var_v0_3 reproduces. The do/while rewrite with a single `s2 = s2 - 1` at the bottom scored 4959 (worse): it removes the per-path recompute and changes the frame to 0x28.\nRemaining mismatch: frame size and D_80153F94 hoisting (target 0x30 with $s3 = &D_80153F94, my candidates keep it as an immediate lui/addiu inside the loop), plus which of $s1/$s2 holds arg0 vs the index.\nNext step: keep the saved m2c draft's per-branch `var_v0_3 = var_s2 - 1` structure; add a `char *base = D_80153F94;` local before the loop so gcc hoists the address into a callee-saved register and grows the frame to 0x30; then check the first-mismatch row for the arg0/index register assignment.",
+  "by": "claude-haiku-126",
+  "created_at": 1797924495.962327,
+  "score_before": 4140,
+  "score_after": 4140,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d65722683290cd634bb748d095f09a475c927bb78283c896164ae803f2969f14"
+ },
+ {
+  "function": "func_800329F4",
+  "text": "Profile probe: the attempt kept under another profile scores 2896 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), the saved C scores 4140 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109092.2107148,
+  "score_before": 4140,
+  "score_after": 2896,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d65722683290cd634bb748d095f09a475c927bb78283c896164ae803f2969f14"
  }
 ]
