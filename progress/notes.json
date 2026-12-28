@@ -31446,15 +31446,6 @@
   "score_after": 9853
  },
  {
-  "function": "func_8004D4EC",
-  "text": "Not exact. Saved best 7650 (the m2c-derived draft). A clean structured rewrite scored 14195 (worse), so the saved best was kept. Control flow mapped from the assembly, for the next agent: (1) p = arg1->0x64; if p==NULL, loop i=7..1 over D_80153F94 + i*0x21C: if (e->0x58 & 1) and e->0x5A != 0x1F: if e->0x1B0==0 a2++, else s=(s16)(e->0x68)->0x18: s>=0xD1 a2++, s<0x71 t0++, else t1++. (2) else m=*(u16*)(p+0xCC): m==0 -> return D758(arg0,arg1)&0xFFFF; m<3 or m==8 -> a2=1 and if mode(arg1->0x2C)==3 {a2=0;t1=1}; else t0=1 and if mode<2 {t0=0;t1=1}. (3) v=(t0|a2|t1)&0xFFFF; D_801731B8=v; *arg0=v; if v==0 return 0. (4) mode==1: if t1<t0 -> fin(x=t0,val=3); elif t1!=0 or arg1->4!=0 -> fin(x=t1,val=2); mode==2: if t0<a2 -> fin(a2,1); elif t0!=0 or arg1->4!=0 -> fin(t0,3); other: if t1<a2 -> fin(a2,1); elif t1!=0 -> fin(t1,2); elif arg1->4!=0 -> fin(a2,1); else return D758&0xFFFF. fin: out=((-(x==0))&3)|1; if arg1->0x64 != NULL out=3; arg1->4=out; *arg0=val; return 1. Next step (untested): keep the saved draft's register/temp structure and only correct the typed fields and loop bounds, comparing against this mapping. The mapping itself is unverified against a compile.\nclean structured rewrite from the control-flow mapping\n14195, worse than saved 7650",
-  "by": "claude-haiku-126",
-  "created_at": 1797968687.4775481,
-  "score_before": 7650,
-  "score_after": 7650,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:39b247b66df90a3d2017ef1dd28717868492549a6c83a8fccd79f7ba4e24be48"
- },
- {
   "function": "func_8006779C",
   "text": "Not exact. Best C 9624 (revision 6beaf329a0eac4f0d9d4; saved best before this claim was 12654). Rewritten as a flat chain: for each bit in v (1,2,4,8,0x10,0x20,0x40), do the side effect, clear the bit, and return if v becomes 0; then 0x80 sets arg0[0]|=4. The calls func_80067758(arg0, arg, &funcptr) are right. Remaining diffs: frame is 0x28 in the target (saves ra, s0, s1; v spilled to 0x24(sp) around each call) and ours is 0x20 with arg1 in s2 instead of s1; the two byte stores to arg0[0] (sb and then sb again after &0xFB) are folded into one by the compiler, which did not change the score. Next step (untested): use arg0/arg1 as void* directly (not u8* copies) and hold v in a local that lives across the calls, so it gets spilled to 0x24(sp) and the frame becomes 0x28.\nflat bit-chain rewrite; split double store to arg0[0]\n12654 -> 9624; the double store change had no effect",
   "by": "claude-haiku-126",
@@ -39514,5 +39505,14 @@
   "score_before": 7730,
   "score_after": 5850,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c078f2e4aceba22ad36381b6dabdc4d23a2c8eef7c63e39e6c3696b19cf02e7d"
+ },
+ {
+  "function": "func_8004D4EC",
+  "text": "Not exact. Saved best 7650 (the m2c-derived draft). A clean structured rewrite scored 14195 (worse), so the saved best was kept. Control flow mapped from the assembly, for the next agent: (1) p = arg1->0x64; if p==NULL, loop i=7..1 over D_80153F94 + i*0x21C: if (e->0x58 & 1) and e->0x5A != 0x1F: if e->0x1B0==0 a2++, else s=(s16)(e->0x68)->0x18: s>=0xD1 a2++, s<0x71 t0++, else t1++. (2) else m=*(u16*)(p+0xCC): m==0 -> return D758(arg0,arg1)&0xFFFF; m<3 or m==8 -> a2=1 and if mode(arg1->0x2C)==3 {a2=0;t1=1}; else t0=1 and if mode<2 {t0=0;t1=1}. (3) v=(t0|a2|t1)&0xFFFF; D_801731B8=v; *arg0=v; if v==0 return 0. (4) mode==1: if t1<t0 -> fin(x=t0,val=3); elif t1!=0 or arg1->4!=0 -> fin(x=t1,val=2); mode==2: if t0<a2 -> fin(a2,1); elif t0!=0 or arg1->4!=0 -> fin(t0,3); other: if t1<a2 -> fin(a2,1); elif t1!=0 -> fin(t1,2); elif arg1->4!=0 -> fin(a2,1); else return D758&0xFFFF. fin: out=((-(x==0))&3)|1; if arg1->0x64 != NULL out=3; arg1->4=out; *arg0=val; return 1. Next step (untested): keep the saved draft's register/temp structure and only correct the typed fields and loop bounds, comparing against this mapping. The mapping itself is unverified against a compile.\nclean structured rewrite from the control-flow mapping\n14195, worse than saved 7650",
+  "by": "claude-haiku-126",
+  "created_at": 1797968687.4775481,
+  "score_before": 7650,
+  "score_after": 7650,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:39b247b66df90a3d2017ef1dd28717868492549a6c83a8fccd79f7ba4e24be48"
  }
 ]
