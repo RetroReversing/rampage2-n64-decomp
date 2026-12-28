@@ -9475,15 +9475,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:aea4639015ac3fe2b633e76e364127d3b57650fba2549b208e45e72645167c06"
  },
  {
-  "function": "func_8004B6DC",
-  "text": "Profile probe: this saved C scores 700 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 860 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797712813.629775,
-  "score_before": 860,
-  "score_after": 700,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5885c23bd6a446200a63249147f1f9b66fe63b7c77ed460b7d5fd3f8392d617d"
- },
- {
   "function": "func_80059834",
   "text": "Profile probe: this saved C scores 2560 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 3100 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -15955,15 +15946,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:31a7a8a1f8ff5a0a85edaa31436add7aaed9d85e634d18c056b8c92b2cdc496b"
  },
  {
-  "function": "func_8004B6DC",
-  "text": "Profile probe: this saved C scores 700 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), 860 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797781928.4696782,
-  "score_before": 860,
-  "score_after": 700,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5885c23bd6a446200a63249147f1f9b66fe63b7c77ed460b7d5fd3f8392d617d"
- },
- {
   "function": "func_800493EC",
   "text": "Profile probe: this saved C scores 1145 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), 1615 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -22118,14 +22100,6 @@
   "created_at": 1797846839.1216881,
   "score_before": 2410,
   "score_after": 925
- },
- {
-  "function": "func_8004B6DC",
-  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 2147 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 2307 under its own settings, so func_8004B6DC now builds with it (this function only; score 2147). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797846841.9800699,
-  "score_before": 2307,
-  "score_after": 2147
  },
  {
   "function": "func_8001BB20",
@@ -30395,15 +30369,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d52c4c3a4abbb78971fc50ddada1aa995319aff5d851ef66a2f2767ab84d069a"
  },
  {
-  "function": "func_8004B6DC",
-  "text": "Best 65 (revision 0d5eac7c89ee, the goto-based draft). The remaining 11 rows are register allocation only: the target keeps the loop count in s4 (lui s4/lhu s4 of D_80158B10) and arg0 in s3 (move s3,a0), mine swaps them (count in s3, arg0 in s5), with the frame still 0x38. Local repairs on this revision: families parameter_read_scope, assignment_at_use, narrow_widening, local_web_split, single_use_inline, one_shot_unwrap; no variant better than 65 (one_shot_unwrap gave 70). A clean do/while rewrite scored 2220, so the goto/once structure is what holds the 65. Next step: keep the goto draft and change only the declaration order of count/temp_s5/var_s4 to move the count into s4.",
-  "by": "claude-haiku-126",
-  "created_at": 1797954172.957268,
-  "score_before": 65,
-  "score_after": 65,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5885c23bd6a446200a63249147f1f9b66fe63b7c77ed460b7d5fd3f8392d617d"
- },
- {
   "function": "func_80054CB4",
   "text": "Plain-C rewrite of the machine draft scores 3493 (62.8%). Frame is wrong: target is 0x30 with ra and s0-s5; mine 0x28. The target copies arg0 to s2 and uses s0 = s2 + 0x18 as an array pointer inside the first loop, which the draft (arg0 as s32*) doesn't express: arg0 is probably a struct with a 0x18 element array (stride unknown; check the loop increment in get_assembly). Also arg3 is kept in s5 (target) vs s2 (mine). Next step: read the first loop's assembly, type arg0 as a struct with the array at +0x18, and redo the loop before any register tuning.\nplain-C rewrite of the draft (3493): arg0 typed as s32*, linear loop kept.\nFrame 0x28 vs target 0x30; arg0 array pointer missing in the first loop.",
   "by": "claude-haiku-126",
@@ -38386,14 +38351,6 @@
   "score_after": 50
  },
  {
-  "function": "func_8004B6DC",
-  "text": "Stuck at 65 (gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g; same 65 under -mips2 and sn-n64-272-0001). explain_regs shows ONLY $s3/$s4 swapped: pseudo 78 (var_s4, 5 refs/68 live, priority 0.15) takes $s3 before pseudo 72 (arg0, 3 refs/68 live, priority 0.04) which gets $s4; target has arg0 in $s3, var_s4 in $s4, temp_s5 in $s5. New finding: a clean struct countdown do-while (Ent *e, u16 n = D_80158B10, } while (--n != 0);, no once_0/goto) reproduces the exact delay-slot addiu $v0, $sN, -1 and loop tail, scoring 790 (only missing andi $a0,$v1,0xffff, a D_801731C0 reload order, and the same $s3/$s4 swap). Tried: prove_chain --families all (400 cap) and --fp-flip (no gain); register hints on arg0/arg1/var_s4/temp_s5/var_s0/var_s2; var_s4/var_v0/temp_s5 types (s16/s32/u32); hoisting temp_s5 inside loop top (549, not LICM-hoisted due to calls) and inside if (559/919); dropping once_0 (70); struct for/while/switch; compiler flags (-O2, -O2 -g3, -O2 -G8, -O2 -mips1/2, -O3 -g, -fno-strength-reduce, -fexpensive-optimizations, -fomit-frame-pointer, sn-n64-272-0001/0004/0006). Likely needs either a subtle source-level way for arg0 to beat var_s4 in global.c priority (currently 0.04 vs 0.15) or a different compiler/flag version.",
-  "by": "manual-9f88041b455b498f",
-  "created_at": 1798391740.353287,
-  "score_before": 65,
-  "score_after": 65
- },
- {
   "function": "func_80040078",
   "text": "Matched 0 (120 -> 0) by changing extern void *volatile D_801731C0 to extern struct { void *value; } D_801731C0 and using D_801731C0.value, matching neighbours func_80040524 and func_8003FFD0. Verified isolated: non-volatile void * scores 810, callee signature tweaks alone score 120, struct wrapper alone scores 0.",
   "by": "manual-6d34d78d04d34cdd",
@@ -40025,5 +39982,48 @@
   "score_before": 105,
   "score_after": 20,
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2ac93ba770e63d59ff385358eed308e79d666e7c8134bc2e3b304c6dd1fda6f8"
+ },
+ {
+  "function": "func_8004B6DC",
+  "text": "Profile probe: this saved C scores 700 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 860 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797712813.629775,
+  "score_before": 860,
+  "score_after": 700,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5885c23bd6a446200a63249147f1f9b66fe63b7c77ed460b7d5fd3f8392d617d"
+ },
+ {
+  "function": "func_8004B6DC",
+  "text": "Profile probe: this saved C scores 700 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), 860 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797781928.4696782,
+  "score_before": 860,
+  "score_after": 700,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5885c23bd6a446200a63249147f1f9b66fe63b7c77ed460b7d5fd3f8392d617d"
+ },
+ {
+  "function": "func_8004B6DC",
+  "text": "Profile probe: 9 of its 12 nearest matched neighbours were built with it, and this saved C scores 2147 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 2307 under its own settings, so func_8004B6DC now builds with it (this function only; score 2147). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797846841.9800699,
+  "score_before": 2307,
+  "score_after": 2147
+ },
+ {
+  "function": "func_8004B6DC",
+  "text": "Best 65 (revision 0d5eac7c89ee, the goto-based draft). The remaining 11 rows are register allocation only: the target keeps the loop count in s4 (lui s4/lhu s4 of D_80158B10) and arg0 in s3 (move s3,a0), mine swaps them (count in s3, arg0 in s5), with the frame still 0x38. Local repairs on this revision: families parameter_read_scope, assignment_at_use, narrow_widening, local_web_split, single_use_inline, one_shot_unwrap; no variant better than 65 (one_shot_unwrap gave 70). A clean do/while rewrite scored 2220, so the goto/once structure is what holds the 65. Next step: keep the goto draft and change only the declaration order of count/temp_s5/var_s4 to move the count into s4.",
+  "by": "claude-haiku-126",
+  "created_at": 1797954172.957268,
+  "score_before": 65,
+  "score_after": 65,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5885c23bd6a446200a63249147f1f9b66fe63b7c77ed460b7d5fd3f8392d617d"
+ },
+ {
+  "function": "func_8004B6DC",
+  "text": "Stuck at 65 (gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g; same 65 under -mips2 and sn-n64-272-0001). explain_regs shows ONLY $s3/$s4 swapped: pseudo 78 (var_s4, 5 refs/68 live, priority 0.15) takes $s3 before pseudo 72 (arg0, 3 refs/68 live, priority 0.04) which gets $s4; target has arg0 in $s3, var_s4 in $s4, temp_s5 in $s5. New finding: a clean struct countdown do-while (Ent *e, u16 n = D_80158B10, } while (--n != 0);, no once_0/goto) reproduces the exact delay-slot addiu $v0, $sN, -1 and loop tail, scoring 790 (only missing andi $a0,$v1,0xffff, a D_801731C0 reload order, and the same $s3/$s4 swap). Tried: prove_chain --families all (400 cap) and --fp-flip (no gain); register hints on arg0/arg1/var_s4/temp_s5/var_s0/var_s2; var_s4/var_v0/temp_s5 types (s16/s32/u32); hoisting temp_s5 inside loop top (549, not LICM-hoisted due to calls) and inside if (559/919); dropping once_0 (70); struct for/while/switch; compiler flags (-O2, -O2 -g3, -O2 -G8, -O2 -mips1/2, -O3 -g, -fno-strength-reduce, -fexpensive-optimizations, -fomit-frame-pointer, sn-n64-272-0001/0004/0006). Likely needs either a subtle source-level way for arg0 to beat var_s4 in global.c priority (currently 0.04 vs 0.15) or a different compiler/flag version.",
+  "by": "manual-9f88041b455b498f",
+  "created_at": 1798391740.353287,
+  "score_before": 65,
+  "score_after": 65
  }
 ]

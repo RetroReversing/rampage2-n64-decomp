@@ -36,11 +36,10 @@ void func_8004B6DC(void *arg0, void *arg1) {
     var_s4 = D_80158B10;
     var_s2 = &D_800DDFB8;
     if (var_s4 != 0) {
-        temp_s5 = M2C_FIELD(arg0, u16 *, 0x14);
+        do { temp_s5 = M2C_FIELD(arg0, u16 *, 0x14); } while (0);
         var_s0 = (void *)(&D_800DDFB8); var_s0 = (void *)((char *)var_s0 + (s32)(0x1A));
         loop_0: {
             temp_a2 = *var_s2;
-            var_v0 = var_s4 - 1;
             if (temp_a2 != NULL) {
                 if (!(M2C_FIELD(temp_a2, u16 *, 0x6C) & 0x80)) {
                     temp_v1 = M2C_FIELD(var_s0, u16 *, -0x12);
@@ -62,8 +61,8 @@ void func_8004B6DC(void *arg0, void *arg1) {
                 }
                 var_s0 += 0x78;
                 var_s2 += 30;
-                var_v0 = var_s4 - 1;
             }
+            var_v0 = var_s4 - 1;
 join_0:
             var_s4 = var_v0;
         do { once_0 = 0; } while (0); if (once_0) goto join_0;
