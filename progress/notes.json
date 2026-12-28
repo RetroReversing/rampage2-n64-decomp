@@ -29328,15 +29328,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b02c5349f365a03b904f84f00b9d40f8658babfe3afaa54f0f69cf21200b41de"
  },
  {
-  "function": "func_8006B574",
-  "text": "Not matched. Saved best is 5291 (the m2c draft, rev 649df5911a2be6334b58). My rewrite scored 9377 (rev a56fa4b6898b05dfa0ad), so the draft is better.\n\nTarget facts:\n- Frame 0x20, saves ra (0x1C) and s0 (0x18) only. The loop pointer a0 is the only live register besides s0 (&D_800D0E48).\n- Entry: D_800D10E0 = lbu D_800D0E30+6; if nonzero, D_800D10E4 = D_800D0E40 (written twice: store value, then value-1), D_800D10E8 = D_800D0E3C.\n- Per entry v = a0[0]: bit31 clear -> skip to the count step. Bit31 set -> (bit30 && a0[0x10] < *D_800D0E48) calls func_8006C2E4; else if bit29 && a0[0x10] + a0[8]->u16[0xC] < *D_800D0E48 calls func_8006C584. Both branches store D_800D10E8 = a0 first. Then D_800D10E0--, exit if zero.\n- Count step: t = D_800D10E4; D_800D10E4 = t-1; a0 += 0x14; exit (storing D_800D10E8 = a0) when t == 0.\n\nNext step: start from the saved draft's structure; keep the D_800D10E8 stores exactly where the target has them, and drop the extra temporaries that gave a 0x30 frame.\nstructured for(;;) rewrite with explicit D_800D10E8 stores\n9377 (worse than saved draft 5291)",
-  "by": "claude-haiku-126",
-  "created_at": 1797943502.3824441,
-  "score_before": 5291,
-  "score_after": 5291,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:0010200d5e57cbb21cabcc20d1633b788cb5fcb76bcdcffae0586884aef7b28d"
- },
- {
   "function": "func_80050658",
   "text": "Best 1765 (77.6%) at revision ff045fe8ad3be922e8c5, which is the same C as 8b229b89573ce960acd0. Source: a do-style loop over a 0x1C-byte entry table with e[] word indexing (e[3],e[4],e[5],e[6],e[34]), clamp to 0xD0000, reset at 0xDC0000, u16 counter n decremented with break on 0 or NULL next entry. Improved from the old m2c draft (3168) by replacing the goto tail with straight-line code.\nStill differs: (1) prologue order and the D_80158B40 address. Gcc folds &D_80158B40+0x10 into the D_80158B50 symbol (lui s1,%hi(D_80158B50)), but the target does lui/addiu on D_80158B40 and then addiu s1,v0,0x10. Tried u8* base, extern u8 scalar, and split pointer adds: all still 1765. (2) The clamp and guard branches use bnel/bnez differently.\nNext step: untested. Try declaring D_80158B40 as a struct whose field gives the 0x10 offset, or access q via a separate helper, so the symbol is not the same as D_80158B50.\nstraight-line body with e[] word indexing; q = (void**)((u8*)&D_80158B40 + 0x10); u8*/scalar variants\nscore 2415 -> 1765; address variants unchanged at 1765",
   "by": "claude-haiku-126",
@@ -39367,5 +39358,14 @@
   "score_before": 8410,
   "score_after": 5970,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:9bf2033430715fd658cf76e65b32a0294fceec7313d0169194bc264d8c12ccb4"
+ },
+ {
+  "function": "func_8006B574",
+  "text": "Not matched. Saved best is 5291 (the m2c draft, rev 649df5911a2be6334b58). My rewrite scored 9377 (rev a56fa4b6898b05dfa0ad), so the draft is better.\n\nTarget facts:\n- Frame 0x20, saves ra (0x1C) and s0 (0x18) only. The loop pointer a0 is the only live register besides s0 (&D_800D0E48).\n- Entry: D_800D10E0 = lbu D_800D0E30+6; if nonzero, D_800D10E4 = D_800D0E40 (written twice: store value, then value-1), D_800D10E8 = D_800D0E3C.\n- Per entry v = a0[0]: bit31 clear -> skip to the count step. Bit31 set -> (bit30 && a0[0x10] < *D_800D0E48) calls func_8006C2E4; else if bit29 && a0[0x10] + a0[8]->u16[0xC] < *D_800D0E48 calls func_8006C584. Both branches store D_800D10E8 = a0 first. Then D_800D10E0--, exit if zero.\n- Count step: t = D_800D10E4; D_800D10E4 = t-1; a0 += 0x14; exit (storing D_800D10E8 = a0) when t == 0.\n\nNext step: start from the saved draft's structure; keep the D_800D10E8 stores exactly where the target has them, and drop the extra temporaries that gave a 0x30 frame.\nstructured for(;;) rewrite with explicit D_800D10E8 stores\n9377 (worse than saved draft 5291)",
+  "by": "claude-haiku-126",
+  "created_at": 1797943502.3824441,
+  "score_before": 5291,
+  "score_after": 5291,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:0010200d5e57cbb21cabcc20d1633b788cb5fcb76bcdcffae0586884aef7b28d"
  }
 ]
