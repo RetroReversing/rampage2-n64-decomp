@@ -10627,15 +10627,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:aab13e9ebf60309501660e6fdcdee59f58a2d597000a260af3a431e28cf97cf8"
  },
  {
-  "function": "func_80011A60",
-  "text": "Profile probe: this saved C scores 20994 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 23551 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797712909.373763,
-  "score_before": 23551,
-  "score_after": 20994,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5329a74f3aa8a2efb8434ec3d1ff973f87bea945c8c95548cac3b36100d9d910"
- },
- {
   "function": "func_80059394",
   "text": "Profile probe: this saved C scores 16450 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 19220 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -37352,15 +37343,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:9acb3901dee9234802ee28794cf002a2829941a32bb150938b05bbcc84fed328"
  },
  {
-  "function": "func_80011A60",
-  "text": "Profile probe: this saved C scores 19197 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 22011 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109245.9843142,
-  "score_before": 22011,
-  "score_after": 19197,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5329a74f3aa8a2efb8434ec3d1ff973f87bea945c8c95548cac3b36100d9d910"
- },
- {
   "function": "func_800682B4",
   "text": "Profile probe: the attempt kept under another profile scores 13208 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (10 of its 12 nearest matched neighbours were built with it), the saved C scores 28891 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39585,5 +39567,23 @@
   "score_before": 15050,
   "score_after": 14710,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ed5399c3141e371f1ca7f50abba3de73a4f6018cdc56f28b330c71dadf87f740"
+ },
+ {
+  "function": "func_80011A60",
+  "text": "Profile probe: this saved C scores 20994 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 23551 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797712909.373763,
+  "score_before": 23551,
+  "score_after": 20994,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5329a74f3aa8a2efb8434ec3d1ff973f87bea945c8c95548cac3b36100d9d910"
+ },
+ {
+  "function": "func_80011A60",
+  "text": "Profile probe: this saved C scores 19197 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 22011 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109245.9843142,
+  "score_before": 22011,
+  "score_after": 19197,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5329a74f3aa8a2efb8434ec3d1ff973f87bea945c8c95548cac3b36100d9d910"
  }
 ]
