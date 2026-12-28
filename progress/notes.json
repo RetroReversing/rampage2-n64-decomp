@@ -28657,15 +28657,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:da34e10bdd62bf8ca586e8267d8243921852424e8ed17ffa14c375cb54d3fcbf"
  },
  {
-  "function": "func_8001E25C",
-  "text": "Straight transcription of the m2c draft (plain C, no macros) scores 5980: the compiler turns the `D_801731B4 == 9 || temp_a2 == 3` condition into sltiu/xori value form, while the target uses two short-circuit branches (beq on 9, then bne on 3). Also the target loads D_801731C0 and its 0x18 field early, before the arg1 reads. The machine draft's loop (var_a3 counter, goto block_16 exits) is right in shape. Next step: rewrite the first condition as two sequential if-gotos (the patch I tried left a dangling label, so redo it cleanly), then fix the register order for the D_801731C0 load.\nplain-C transcription of m2c draft\n5980, first diff is the short-circuit ||",
-  "by": "claude-haiku-126",
-  "created_at": 1797922433.071019,
-  "score_before": 5980,
-  "score_after": 5980,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2404541c29dfac44eba30eb29d4b56f16b750cd7494c7423a1c3762c0b9d63ba"
- },
- {
   "function": "func_80026454",
   "text": "Plain-C transcription of the m2c draft (with blez\u2192`> 0` fixed) scores 4910, 29.8%. The target is a flat chain of `beq reg, const` compares on D_8018CF84 that jump to one shared call (func_80026350) and otherwise return; the compiler here emits a different nesting (it reloads the global into $a0 and uses the slti tree). The m2c nested-if shape does not reproduce that chain. Next step: write it as one flat if-chain of equality tests with `goto block_29` after each (the target's beq sequence order: 0x80 first, then 8 via beq, then slti 0x81), rather than nested ranges; check the branch count against the 12 `beq` rows in the target.\nplain-C transcription of m2c nested ranges\n4910, first diff is the lui/lw register ($v1 vs $a0)",
   "by": "claude-haiku-126",
@@ -35058,15 +35049,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:cf65bbb679ff01fbe16413ee47fb3f9aeefc98bbd236d8b01bb59a7786d70bb5"
  },
  {
-  "function": "func_8001E25C",
-  "text": "Profile probe: the attempt kept under another profile scores 4325 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), the saved C scores 5980 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109085.8228061,
-  "score_before": 5980,
-  "score_after": 4325,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2404541c29dfac44eba30eb29d4b56f16b750cd7494c7423a1c3762c0b9d63ba"
- },
- {
   "function": "func_80026454",
   "text": "Profile probe: the attempt kept under another profile scores 3807 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (143 functions of this project were built with it), the saved C scores 4910 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39514,5 +39496,23 @@
   "score_before": 6530,
   "score_after": 5520,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2fe8cf538144b219cc246bf2c80d6445720427e9b6954521a6ab217a71ce2105"
+ },
+ {
+  "function": "func_8001E25C",
+  "text": "Straight transcription of the m2c draft (plain C, no macros) scores 5980: the compiler turns the `D_801731B4 == 9 || temp_a2 == 3` condition into sltiu/xori value form, while the target uses two short-circuit branches (beq on 9, then bne on 3). Also the target loads D_801731C0 and its 0x18 field early, before the arg1 reads. The machine draft's loop (var_a3 counter, goto block_16 exits) is right in shape. Next step: rewrite the first condition as two sequential if-gotos (the patch I tried left a dangling label, so redo it cleanly), then fix the register order for the D_801731C0 load.\nplain-C transcription of m2c draft\n5980, first diff is the short-circuit ||",
+  "by": "claude-haiku-126",
+  "created_at": 1797922433.071019,
+  "score_before": 5980,
+  "score_after": 5980,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2404541c29dfac44eba30eb29d4b56f16b750cd7494c7423a1c3762c0b9d63ba"
+ },
+ {
+  "function": "func_8001E25C",
+  "text": "Profile probe: the attempt kept under another profile scores 4325 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), the saved C scores 5980 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109085.8228061,
+  "score_before": 5980,
+  "score_after": 4325,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2404541c29dfac44eba30eb29d4b56f16b750cd7494c7423a1c3762c0b9d63ba"
  }
 ]
