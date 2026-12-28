@@ -31929,15 +31929,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:8d7c26d2b3a5cd4269195cd9a6d38064277a2909df16a31ade80e49150f36d09"
  },
  {
-  "function": "func_8005AC70",
-  "text": "Best: revision 5af511629323be651dea, score 8584 (76.6%). Target 367 insns, candidate 343. The switch is a jump table (jtbl_80094CB8) and the table contents differ from the ROM, so the case-to-address mapping is wrong (the ROM table entries are 0x8005AD44, 0x8005ADB4, 0x8005AF58, ... vs ours 0x8005AD34, 0x8005ADB0, ...). Target starts with `sltiu $v0,$a0,0xb` (switch range 0..10), frame -0x80 with ra at 0x7c and s0 at 0x78, and its case 4 falls into a `slti $v0,$v1,5` compare. Ours is -0x40. Note the linker warns on the table, so a case body is probably longer in the original (the 0x80 frame suggests a big local, e.g. an array for pfsGetFileStates or the 0x60 slot). Also: the calls func_800010CC got `char *` string args; declare it with char * to silence the pointer warnings. Next step (untested): fix the frame by adding the local buffer used by pfsGetFileStates/deleteMemCardFile, then reorder the case bodies so the jump table entries match the ROM's order. Compare the table with get_assembly on jtbl_80094CB8 first.",
-  "by": "claude-haiku-126",
-  "created_at": 1797974145.51247,
-  "score_before": 8734,
-  "score_after": 8584,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:149bd3e154446318f13973489264ad1cfdae4245966f7898b0400d80fef0faff"
- },
- {
   "function": "func_80062F3C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Profile check: the handoff C under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 scores 18099 in the earlier record, and my re-cast of that C with the M2C macros expanded to casts scores 21469 (43.5%) via try_compiler. Not exact. The gcc-2.7.2 own-profile best is about 37943. Target starts with `addiu $sp,-0x38`, saves ra at 0x1c and s0..s2 region, and uses a lui/%lo pair on D_80090C10 and D_80090C14 that the draft keeps as separate globals. The draft has several unresolved types: D_800CE90C is a pointer to a struct at D_800CE8E8 (fields at 0, 0xA, 0xB, 0xC, 0x10, 0x14, 0x18, 0x1C, 0x20), and D_80090C50/54 are function-pointer tables. Next step (untested): declare that struct with those field offsets, then rewrite the D_80090C14 / D_80090C10 setup so the globals load in the target's order before testing the ido profile again.",
   "by": "claude-haiku-126",
@@ -37057,15 +37048,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:34caefde3babfa26f69215daad6032fa348dcf3e34681ef1dc99c98f9b58b734"
  },
  {
-  "function": "func_8005AC70",
-  "text": "Profile probe: the attempt kept under another profile scores 6104 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), the saved C scores 8584 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109256.999302,
-  "score_before": 8584,
-  "score_after": 6104,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:149bd3e154446318f13973489264ad1cfdae4245966f7898b0400d80fef0faff"
- },
- {
   "function": "func_80050E3C",
   "text": "Profile probe: the attempt kept under another profile scores 3177 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (12 of its 12 nearest matched neighbours were built with it), the saved C scores 6615 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39514,5 +39496,23 @@
   "score_before": 6935,
   "score_after": 5610,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b189394dccf4abb44dff3ce4ab9e0b10857805fad71f91b21ec05ba9b9909ecf"
+ },
+ {
+  "function": "func_8005AC70",
+  "text": "Best: revision 5af511629323be651dea, score 8584 (76.6%). Target 367 insns, candidate 343. The switch is a jump table (jtbl_80094CB8) and the table contents differ from the ROM, so the case-to-address mapping is wrong (the ROM table entries are 0x8005AD44, 0x8005ADB4, 0x8005AF58, ... vs ours 0x8005AD34, 0x8005ADB0, ...). Target starts with `sltiu $v0,$a0,0xb` (switch range 0..10), frame -0x80 with ra at 0x7c and s0 at 0x78, and its case 4 falls into a `slti $v0,$v1,5` compare. Ours is -0x40. Note the linker warns on the table, so a case body is probably longer in the original (the 0x80 frame suggests a big local, e.g. an array for pfsGetFileStates or the 0x60 slot). Also: the calls func_800010CC got `char *` string args; declare it with char * to silence the pointer warnings. Next step (untested): fix the frame by adding the local buffer used by pfsGetFileStates/deleteMemCardFile, then reorder the case bodies so the jump table entries match the ROM's order. Compare the table with get_assembly on jtbl_80094CB8 first.",
+  "by": "claude-haiku-126",
+  "created_at": 1797974145.51247,
+  "score_before": 8734,
+  "score_after": 8584,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:149bd3e154446318f13973489264ad1cfdae4245966f7898b0400d80fef0faff"
+ },
+ {
+  "function": "func_8005AC70",
+  "text": "Profile probe: the attempt kept under another profile scores 6104 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), the saved C scores 8584 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109256.999302,
+  "score_before": 8584,
+  "score_after": 6104,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:149bd3e154446318f13973489264ad1cfdae4245966f7898b0400d80fef0faff"
  }
 ]
