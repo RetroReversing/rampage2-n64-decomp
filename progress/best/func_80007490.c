@@ -1,4 +1,5 @@
-void func_800014FC(void);
+/* its saved C fitted to the target by autopilot */
+void func_8003055C(void);
 void func_80024AB0(void);
 void func_8003055C(void);
 void func_8003C8C0(void);
@@ -91,7 +92,7 @@ char *__repair_addr;
         while (0);
         if ((D_800D4718 == 0) & (D_800D471A == 0))
         {
-            var_v0 = 0 << 0x10;
+
             do
             {
 __repair_addr = (char *)((s8 *)&D_8018EFD0 + (var_v0 >> 0xE));
@@ -102,7 +103,7 @@ __repair_addr = (char *)((s8 *)&D_8018EFD0 + (var_v0 >> 0xE));
                 var_v0 = var_a0 << 0x10;
             } while ((s16) temp_v0 < 7);
             var_a0_2 = 0;
-            var_v0_2 = 0 << 0x10;
+
             do
             {
                 temp_v1 = (var_v0_2 >> 0x10) * 0xA;
@@ -120,14 +121,19 @@ __repair_addr = (char *)((s8 *)&D_8018EFD0 + (var_v0 >> 0xE));
             func_8003C8C0();
             D_80086AF0 |= 1;
             func_8003055C();
-            func_800014FC();
+            func_8003055C();
+func_800014FC();
             var_a0_3 = 0;
             D_80120090 = 0x130;
             D_8012039E = 4;
             D_800D4E10 = 0;
             D_80169838 = 0;
             D_800D4E66 = 2;
-            do { do { var_v0_3 = 0 << 0x10; } while (0); } while (0);
+            do {
+ do {
+ var_v0_3 = 0 << 0x10;
+ } while (0);
+ } while (0);
             do
             {
                 *(s32 *)((s8 *)&D_80169790 + (var_v0_3 >> 0xE)) = 0;

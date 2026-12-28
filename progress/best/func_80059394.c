@@ -1,3 +1,4 @@
+/* its saved C fitted to the target by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -51,7 +52,7 @@ void func_80059394(void) {
         goto block_one;
     }
     if (D_800D4E22 < 2) {
-        if (D_800D4E22 == 0) {
+        if (D_800D4E22 != 0) {
             func_800010CC((s32) "CORRUPT CONTROLLER PAK", 0xC8, 0x46, 1, (s32) D_80173EE0, (s32) D_800810A0, 0, 0x400);
             func_800010CC((s32) "DETECTED.", 0xC8, 0x5A, 1, (s32) D_80173EE0, (s32) D_800810A0, 0, 0x400);
             func_800010CC((s32) "ATTEMPT REPAIR (MAY", 0xC8, 0x82, 1, (s32) D_80155524, (s32) D_800810A0, 0, 0x415);
@@ -114,7 +115,8 @@ block_25:
     if (D_8018CF88 == 0) {
         func_8000163C(0x415, D_800D4AAC);
         var_a1 = D_80155524;
-    } else {
+    }
+ else {
         func_8000163C(0x415, D_80155524);
         var_a1 = D_800D4AAC;
     }
@@ -123,7 +125,8 @@ block_25:
 block_one:
     if (D_80169720 > 0) {
         D_80169720 -= 1;
-    } else {
+    }
+ else {
         func_800246DC(0x400);
         func_800246DC(0x415);
         func_800246DC(0x416);

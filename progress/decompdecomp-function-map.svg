@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="550" viewBox="0 0 840 550" role="img" aria-labelledby="title desc">
-<title id="title">2,535 / 2,829 functions matched (89.6%)</title>
+<title id="title">2,611 / 2,829 functions matched (92.3%)</title>
 <desc id="desc">Completion excludes set-aside functions. Green: matched; gold: attempted; grey: open; red: set aside.</desc>
 <rect width="840" height="550" rx="12" fill="#0f172a"/>
 <g font-family="sans-serif" fill="#f1f5f9">
 <text x="20" y="32" font-size="20">Decompilation progress</text>
 <text x="820" y="32" text-anchor="end" font-size="16">n64</text>
-<text x="20" y="59" font-size="16">2,535 / 2,829 functions matched (89.6%)</text>
+<text x="20" y="59" font-size="16">2,611 / 2,829 functions matched (92.3%)</text>
 <rect x="20" y="74" width="800" height="18" rx="4" fill="#334155"/>
-<rect x="20" y="74" width="716.861" height="18" rx="4" fill="#238636"/>
+<rect x="20" y="74" width="738.353" height="18" rx="4" fill="#238636"/>
 <rect x="20" y="108" width="10" height="10" fill="#238636"/>
-<text x="36" y="118" font-size="13">Matched: 2,535</text>
+<text x="36" y="118" font-size="13">Matched: 2,611</text>
 <rect x="220" y="108" width="10" height="10" fill="#bf8700"/>
-<text x="236" y="118" font-size="13">Attempt: 293</text>
+<text x="236" y="118" font-size="13">Attempt: 217</text>
 <rect x="420" y="108" width="10" height="10" fill="#64748b"/>
 <text x="436" y="118" font-size="13">Open: 1</text>
 <rect x="620" y="108" width="10" height="10" fill="#b54747"/>
@@ -200,8 +200,8 @@
 <g><title>func_80001CC4: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80001DAC: {&#x27;attempt&#x27;: 1}</title>
-<rect x="630.000" y="160" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80001DAC: {&#x27;matched&#x27;: 1}</title>
+<rect x="630.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80001E8C: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="160" width="8.000" height="8" fill="#238636"/>
@@ -779,8 +779,8 @@
 <g><title>func_8000670C: {&#x27;attempt&#x27;: 1}</title>
 <rect x="150.000" y="190" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_80006A40: {&#x27;attempt&#x27;: 1}</title>
-<rect x="160.000" y="190" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80006A40: {&#x27;matched&#x27;: 1}</title>
+<rect x="160.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80006B44: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="190" width="8.000" height="8" fill="#238636"/>
@@ -857,8 +857,8 @@
 <g><title>func_80009448: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80009474: {&#x27;attempt&#x27;: 1}</title>
-<rect x="420.000" y="190" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80009474: {&#x27;matched&#x27;: 1}</title>
+<rect x="420.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80009650: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="190" width="8.000" height="8" fill="#238636"/>
@@ -899,14 +899,14 @@
 <g><title>func_8000A4BC: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000A6A0: {&#x27;attempt&#x27;: 1}</title>
-<rect x="560.000" y="190" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_8000A6A0: {&#x27;matched&#x27;: 1}</title>
+<rect x="560.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8000A7DC: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000A7E4: {&#x27;attempt&#x27;: 1}</title>
-<rect x="580.000" y="190" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_8000A7E4: {&#x27;matched&#x27;: 1}</title>
+<rect x="580.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8000A90C: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="190" width="8.000" height="8" fill="#238636"/>
@@ -914,8 +914,8 @@
 <g><title>func_8000A9D4: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000AA30: {&#x27;attempt&#x27;: 1}</title>
-<rect x="610.000" y="190" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_8000AA30: {&#x27;matched&#x27;: 1}</title>
+<rect x="610.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8000ABD4: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="190" width="8.000" height="8" fill="#238636"/>
@@ -947,8 +947,8 @@
 <g><title>func_8000B12C: {&#x27;matched&#x27;: 1}</title>
 <rect x="710.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000B15C: {&#x27;attempt&#x27;: 1}</title>
-<rect x="720.000" y="190" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_8000B15C: {&#x27;matched&#x27;: 1}</title>
+<rect x="720.000" y="190" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8000B294: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="190" width="8.000" height="8" fill="#238636"/>
@@ -1118,8 +1118,8 @@
 <g><title>func_8000D0C4: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000D19C: {&#x27;attempt&#x27;: 1}</title>
-<rect x="490.000" y="200" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_8000D19C: {&#x27;matched&#x27;: 1}</title>
+<rect x="490.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8000D304: {&#x27;attempt&#x27;: 1}</title>
 <rect x="500.000" y="200" width="8.000" height="8" fill="#bf8700"/>
@@ -1199,8 +1199,8 @@
 <g><title>func_8000E988: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000EA0C: {&#x27;attempt&#x27;: 1}</title>
-<rect x="760.000" y="200" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_8000EA0C: {&#x27;matched&#x27;: 1}</title>
+<rect x="760.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8000EB98: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="200" width="8.000" height="8" fill="#238636"/>
@@ -1259,8 +1259,8 @@
 <g><title>func_8000FA18: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000FAF0: {&#x27;attempt&#x27;: 1}</title>
-<rect x="160.000" y="210" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_8000FAF0: {&#x27;matched&#x27;: 1}</title>
+<rect x="160.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8000FC0C: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="210" width="8.000" height="8" fill="#238636"/>
@@ -1268,8 +1268,8 @@
 <g><title>func_8000FC5C: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8000FC7C: {&#x27;attempt&#x27;: 1}</title>
-<rect x="190.000" y="210" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_8000FC7C: {&#x27;matched&#x27;: 1}</title>
+<rect x="190.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8000FDAC: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="210" width="8.000" height="8" fill="#238636"/>
@@ -1346,8 +1346,8 @@
 <g><title>func_80010B88: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80010BBC: {&#x27;attempt&#x27;: 1}</title>
-<rect x="450.000" y="210" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80010BBC: {&#x27;matched&#x27;: 1}</title>
+<rect x="450.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80010C90: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="210" width="8.000" height="8" fill="#238636"/>
@@ -1394,8 +1394,8 @@
 <g><title>func_80011624: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001167C: {&#x27;attempt&#x27;: 1}</title>
-<rect x="610.000" y="210" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_8001167C: {&#x27;matched&#x27;: 1}</title>
+<rect x="610.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80011934: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="210" width="8.000" height="8" fill="#238636"/>
@@ -1475,14 +1475,14 @@
 <g><title>func_8001284C: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80012904: {&#x27;attempt&#x27;: 1}</title>
-<rect x="80.000" y="220" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80012904: {&#x27;matched&#x27;: 1}</title>
+<rect x="80.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80012A20: {&#x27;attempt&#x27;: 1}</title>
 <rect x="90.000" y="220" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_80012BC0: {&#x27;attempt&#x27;: 1}</title>
-<rect x="100.000" y="220" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80012BC0: {&#x27;matched&#x27;: 1}</title>
+<rect x="100.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80012D48: {&#x27;attempt&#x27;: 1}</title>
 <rect x="110.000" y="220" width="8.000" height="8" fill="#bf8700"/>
@@ -1505,8 +1505,8 @@
 <g><title>func_800137F4: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001391C: {&#x27;attempt&#x27;: 1}</title>
-<rect x="180.000" y="220" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_8001391C: {&#x27;matched&#x27;: 1}</title>
+<rect x="180.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80013A1C: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="220" width="8.000" height="8" fill="#238636"/>
@@ -1520,17 +1520,17 @@
 <g><title>func_80013D68: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80013D98: {&#x27;attempt&#x27;: 1}</title>
-<rect x="230.000" y="220" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80013D98: {&#x27;matched&#x27;: 1}</title>
+<rect x="230.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80013F2C: {&#x27;attempt&#x27;: 1}</title>
-<rect x="240.000" y="220" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80013F2C: {&#x27;matched&#x27;: 1}</title>
+<rect x="240.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800140A8: {&#x27;attempt&#x27;: 1}</title>
-<rect x="250.000" y="220" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_800140A8: {&#x27;matched&#x27;: 1}</title>
+<rect x="250.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80014290: {&#x27;attempt&#x27;: 1}</title>
-<rect x="260.000" y="220" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80014290: {&#x27;matched&#x27;: 1}</title>
+<rect x="260.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80014418: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="220" width="8.000" height="8" fill="#238636"/>
@@ -1544,8 +1544,8 @@
 <g><title>func_800147D4: {&#x27;attempt&#x27;: 1}</title>
 <rect x="300.000" y="220" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_800149E8: {&#x27;attempt&#x27;: 1}</title>
-<rect x="310.000" y="220" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_800149E8: {&#x27;matched&#x27;: 1}</title>
+<rect x="310.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80014B8C: {&#x27;attempt&#x27;: 1}</title>
 <rect x="320.000" y="220" width="8.000" height="8" fill="#bf8700"/>
@@ -1592,8 +1592,8 @@
 <g><title>func_80015830: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800158E0: {&#x27;attempt&#x27;: 1}</title>
-<rect x="470.000" y="220" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_800158E0: {&#x27;matched&#x27;: 1}</title>
+<rect x="470.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80015AF4: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="220" width="8.000" height="8" fill="#238636"/>
@@ -1700,8 +1700,8 @@
 <g><title>func_800177B8: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001784C: {&#x27;attempt&#x27;: 1}</title>
-<rect x="30.000" y="230" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_8001784C: {&#x27;matched&#x27;: 1}</title>
+<rect x="30.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80017A78: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="230" width="8.000" height="8" fill="#238636"/>
@@ -1742,8 +1742,8 @@
 <g><title>func_8001805C: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800180A8: {&#x27;attempt&#x27;: 1}</title>
-<rect x="170.000" y="230" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_800180A8: {&#x27;matched&#x27;: 1}</title>
+<rect x="170.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8001828C: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="230" width="8.000" height="8" fill="#238636"/>
@@ -2390,8 +2390,8 @@
 <g><title>func_8001B844: {&#x27;matched&#x27;: 1}</title>
 <rect x="720.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001B8A0: {&#x27;attempt&#x27;: 1}</title>
-<rect x="730.000" y="250" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_8001B8A0: {&#x27;matched&#x27;: 1}</title>
+<rect x="730.000" y="250" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8001BAE4: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="250" width="8.000" height="8" fill="#238636"/>
@@ -2597,8 +2597,8 @@
 <g><title>func_8001E5FC: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001E62C: {&#x27;attempt&#x27;: 1}</title>
-<rect x="620.000" y="260" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_8001E62C: {&#x27;matched&#x27;: 1}</title>
+<rect x="620.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8001E708: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="260" width="8.000" height="8" fill="#238636"/>
@@ -2612,8 +2612,8 @@
 <g><title>func_8001E974: {&#x27;matched&#x27;: 1}</title>
 <rect x="660.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001E9A4: {&#x27;attempt&#x27;: 1}</title>
-<rect x="670.000" y="260" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_8001E9A4: {&#x27;matched&#x27;: 1}</title>
+<rect x="670.000" y="260" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8001EA80: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="260" width="8.000" height="8" fill="#238636"/>
@@ -2798,8 +2798,8 @@
 <g><title>func_80020DA4: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80020E28: {&#x27;attempt&#x27;: 1}</title>
-<rect x="490.000" y="270" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80020E28: {&#x27;matched&#x27;: 1}</title>
+<rect x="490.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80021070: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="270" width="8.000" height="8" fill="#238636"/>
@@ -2885,8 +2885,8 @@
 <g><title>func_8002328C: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800232B8: {&#x27;attempt&#x27;: 1}</title>
-<rect x="780.000" y="270" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_800232B8: {&#x27;matched&#x27;: 1}</title>
+<rect x="780.000" y="270" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800233C4: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="270" width="8.000" height="8" fill="#238636"/>
@@ -3038,8 +3038,8 @@
 <g><title>func_80024E38: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80024E5C: {&#x27;attempt&#x27;: 1}</title>
-<rect x="490.000" y="280" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80024E5C: {&#x27;matched&#x27;: 1}</title>
+<rect x="490.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80024EE8: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="280" width="8.000" height="8" fill="#238636"/>
@@ -3077,8 +3077,8 @@
 <g><title>func_80025818: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800258BC: {&#x27;attempt&#x27;: 1}</title>
-<rect x="620.000" y="280" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_800258BC: {&#x27;matched&#x27;: 1}</title>
+<rect x="620.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80025ABC: {&#x27;attempt&#x27;: 1}</title>
 <rect x="630.000" y="280" width="8.000" height="8" fill="#bf8700"/>
@@ -3134,8 +3134,8 @@
 <g><title>func_8002641C: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80026454: {&#x27;attempt&#x27;: 1}</title>
-<rect x="810.000" y="280" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80026454: {&#x27;matched&#x27;: 1}</title>
+<rect x="810.000" y="280" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8002656C: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="290" width="8.000" height="8" fill="#238636"/>
@@ -3224,11 +3224,11 @@
 <g><title>func_8002959C: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800295C8: {&#x27;attempt&#x27;: 1}</title>
-<rect x="310.000" y="290" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_800295C8: {&#x27;matched&#x27;: 1}</title>
+<rect x="310.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800296B4: {&#x27;attempt&#x27;: 1}</title>
-<rect x="320.000" y="290" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_800296B4: {&#x27;matched&#x27;: 1}</title>
+<rect x="320.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80029908: {&#x27;attempt&#x27;: 1}</title>
 <rect x="330.000" y="290" width="8.000" height="8" fill="#bf8700"/>
@@ -3242,8 +3242,8 @@
 <g><title>func_80029C88: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80029D6C: {&#x27;attempt&#x27;: 1}</title>
-<rect x="370.000" y="290" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80029D6C: {&#x27;matched&#x27;: 1}</title>
+<rect x="370.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80029F2C: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="290" width="8.000" height="8" fill="#238636"/>
@@ -3425,8 +3425,8 @@
 <g><title>func_8002CDC0: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8002CE4C: {&#x27;attempt&#x27;: 1}</title>
-<rect x="180.000" y="300" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_8002CE4C: {&#x27;matched&#x27;: 1}</title>
+<rect x="180.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8002CFE4: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="300" width="8.000" height="8" fill="#238636"/>
@@ -3539,8 +3539,8 @@
 <g><title>func_8002E7A0: {&#x27;attempt&#x27;: 1}</title>
 <rect x="550.000" y="300" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_8002EA2C: {&#x27;attempt&#x27;: 1}</title>
-<rect x="560.000" y="300" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_8002EA2C: {&#x27;matched&#x27;: 1}</title>
+<rect x="560.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8002EB04: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="300" width="8.000" height="8" fill="#238636"/>
@@ -3857,8 +3857,8 @@
 <g><title>func_8003293C: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800329F4: {&#x27;attempt&#x27;: 1}</title>
-<rect x="20.000" y="320" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_800329F4: {&#x27;matched&#x27;: 1}</title>
+<rect x="20.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80032B14: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="320" width="8.000" height="8" fill="#238636"/>
@@ -3887,8 +3887,8 @@
 <g><title>func_80032EA4: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80032EE0: {&#x27;attempt&#x27;: 1}</title>
-<rect x="120.000" y="320" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80032EE0: {&#x27;matched&#x27;: 1}</title>
+<rect x="120.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80032F90: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="320" width="8.000" height="8" fill="#238636"/>
@@ -3920,8 +3920,8 @@
 <g><title>func_8003336C: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800333AC: {&#x27;attempt&#x27;: 1}</title>
-<rect x="230.000" y="320" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_800333AC: {&#x27;matched&#x27;: 1}</title>
+<rect x="230.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80033514: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="320" width="8.000" height="8" fill="#238636"/>
@@ -4244,8 +4244,8 @@
 <g><title>func_800360C4: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80036104: {&#x27;attempt&#x27;: 1}</title>
-<rect x="510.000" y="330" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80036104: {&#x27;matched&#x27;: 1}</title>
+<rect x="510.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800361CC: {&#x27;attempt&#x27;: 1}</title>
 <rect x="520.000" y="330" width="8.000" height="8" fill="#bf8700"/>
@@ -4319,8 +4319,8 @@
 <g><title>func_800371E0: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80037200: {&#x27;attempt&#x27;: 1}</title>
-<rect x="760.000" y="330" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80037200: {&#x27;matched&#x27;: 1}</title>
+<rect x="760.000" y="330" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800373F8: {&#x27;attempt&#x27;: 1}</title>
 <rect x="770.000" y="330" width="8.000" height="8" fill="#bf8700"/>
@@ -4409,8 +4409,8 @@
 <g><title>func_800383EC: {&#x27;matched&#x27;: 1}</title>
 <rect x="250.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80038494: {&#x27;attempt&#x27;: 1}</title>
-<rect x="260.000" y="340" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80038494: {&#x27;matched&#x27;: 1}</title>
+<rect x="260.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80038580: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="340" width="8.000" height="8" fill="#238636"/>
@@ -4499,8 +4499,8 @@
 <g><title>func_80039A1C: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80039B00: {&#x27;attempt&#x27;: 1}</title>
-<rect x="560.000" y="340" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80039B00: {&#x27;matched&#x27;: 1}</title>
+<rect x="560.000" y="340" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80039D5C: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="340" width="8.000" height="8" fill="#238636"/>
@@ -4580,8 +4580,8 @@
 <g><title>func_8003AA84: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003AA8C: {&#x27;attempt&#x27;: 1}</title>
-<rect x="30.000" y="350" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_8003AA8C: {&#x27;matched&#x27;: 1}</title>
+<rect x="30.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8003AD80: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="350" width="8.000" height="8" fill="#238636"/>
@@ -4661,8 +4661,8 @@
 <g><title>func_8003C154: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003C1FC: {&#x27;attempt&#x27;: 1}</title>
-<rect x="300.000" y="350" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_8003C1FC: {&#x27;matched&#x27;: 1}</title>
+<rect x="300.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8003C34C: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="350" width="8.000" height="8" fill="#238636"/>
@@ -4832,8 +4832,8 @@
 <g><title>func_8003E040: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003E060: {&#x27;attempt&#x27;: 1}</title>
-<rect x="70.000" y="360" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_8003E060: {&#x27;matched&#x27;: 1}</title>
+<rect x="70.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8003E23C: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="360" width="8.000" height="8" fill="#238636"/>
@@ -5030,8 +5030,8 @@
 <g><title>func_80040A84: {&#x27;matched&#x27;: 1}</title>
 <rect x="720.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80040BA4: {&#x27;attempt&#x27;: 1}</title>
-<rect x="730.000" y="360" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80040BA4: {&#x27;matched&#x27;: 1}</title>
+<rect x="730.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80040CD8: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="360" width="8.000" height="8" fill="#238636"/>
@@ -5042,8 +5042,8 @@
 <g><title>func_80040DC8: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80040DD0: {&#x27;attempt&#x27;: 1}</title>
-<rect x="770.000" y="360" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80040DD0: {&#x27;matched&#x27;: 1}</title>
+<rect x="770.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80040EEC: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="360" width="8.000" height="8" fill="#238636"/>
@@ -5084,8 +5084,8 @@
 <g><title>func_800415A0: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800415E8: {&#x27;attempt&#x27;: 1}</title>
-<rect x="110.000" y="370" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_800415E8: {&#x27;matched&#x27;: 1}</title>
+<rect x="110.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8004175C: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="370" width="8.000" height="8" fill="#238636"/>
@@ -5096,8 +5096,8 @@
 <g><title>func_80041A44: {&#x27;attempt&#x27;: 1}</title>
 <rect x="140.000" y="370" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_80041BA0: {&#x27;attempt&#x27;: 1}</title>
-<rect x="150.000" y="370" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80041BA0: {&#x27;matched&#x27;: 1}</title>
+<rect x="150.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80041D74: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="370" width="8.000" height="8" fill="#238636"/>
@@ -5153,20 +5153,20 @@
 <g><title>func_800423EC: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80042478: {&#x27;attempt&#x27;: 1}</title>
-<rect x="340.000" y="370" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80042478: {&#x27;matched&#x27;: 1}</title>
+<rect x="340.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800425D8: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80042600: {&#x27;attempt&#x27;: 1}</title>
-<rect x="360.000" y="370" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80042600: {&#x27;matched&#x27;: 1}</title>
+<rect x="360.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80042724: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80042810: {&#x27;attempt&#x27;: 1}</title>
-<rect x="380.000" y="370" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80042810: {&#x27;matched&#x27;: 1}</title>
+<rect x="380.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80042928: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="370" width="8.000" height="8" fill="#238636"/>
@@ -5654,8 +5654,8 @@
 <g><title>func_80046BC4: {&#x27;attempt&#x27;: 1}</title>
 <rect x="400.000" y="390" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_80046D78: {&#x27;attempt&#x27;: 1}</title>
-<rect x="410.000" y="390" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80046D78: {&#x27;matched&#x27;: 1}</title>
+<rect x="410.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80046E94: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="390" width="8.000" height="8" fill="#238636"/>
@@ -5702,8 +5702,8 @@
 <g><title>func_8004739C: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80047400: {&#x27;attempt&#x27;: 1}</title>
-<rect x="570.000" y="390" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80047400: {&#x27;matched&#x27;: 1}</title>
+<rect x="570.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80047540: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="390" width="8.000" height="8" fill="#238636"/>
@@ -5753,11 +5753,11 @@
 <g><title>func_80047B14: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80047B90: {&#x27;attempt&#x27;: 1}</title>
-<rect x="740.000" y="390" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80047B90: {&#x27;matched&#x27;: 1}</title>
+<rect x="740.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80047C84: {&#x27;attempt&#x27;: 1}</title>
-<rect x="750.000" y="390" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80047C84: {&#x27;matched&#x27;: 1}</title>
+<rect x="750.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80047D78: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="390" width="8.000" height="8" fill="#238636"/>
@@ -5945,8 +5945,8 @@
 <g><title>func_80048908: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="400" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80048930: {&#x27;attempt&#x27;: 1}</title>
-<rect x="580.000" y="400" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80048930: {&#x27;matched&#x27;: 1}</title>
+<rect x="580.000" y="400" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800489B0: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="400" width="8.000" height="8" fill="#238636"/>
@@ -5990,8 +5990,8 @@
 <g><title>func_80048C18: {&#x27;matched&#x27;: 1}</title>
 <rect x="720.000" y="400" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80048DE0: {&#x27;attempt&#x27;: 1}</title>
-<rect x="730.000" y="400" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80048DE0: {&#x27;matched&#x27;: 1}</title>
+<rect x="730.000" y="400" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80048FDC: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="400" width="8.000" height="8" fill="#238636"/>
@@ -6026,8 +6026,8 @@
 <g><title>func_80049730: {&#x27;attempt&#x27;: 1}</title>
 <rect x="40.000" y="410" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_80049B90: {&#x27;attempt&#x27;: 1}</title>
-<rect x="50.000" y="410" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80049B90: {&#x27;matched&#x27;: 1}</title>
+<rect x="50.000" y="410" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80049D10: {&#x27;attempt&#x27;: 1}</title>
 <rect x="60.000" y="410" width="8.000" height="8" fill="#bf8700"/>
@@ -6065,8 +6065,8 @@
 <g><title>func_8004B6DC: {&#x27;attempt&#x27;: 1}</title>
 <rect x="170.000" y="410" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_8004B854: {&#x27;attempt&#x27;: 1}</title>
-<rect x="180.000" y="410" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_8004B854: {&#x27;matched&#x27;: 1}</title>
+<rect x="180.000" y="410" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8004BA40: {&#x27;attempt&#x27;: 1}</title>
 <rect x="190.000" y="410" width="8.000" height="8" fill="#bf8700"/>
@@ -6074,8 +6074,8 @@
 <g><title>func_8004BB8C: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="410" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004BD10: {&#x27;attempt&#x27;: 1}</title>
-<rect x="210.000" y="410" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_8004BD10: {&#x27;matched&#x27;: 1}</title>
+<rect x="210.000" y="410" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8004BF30: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="410" width="8.000" height="8" fill="#238636"/>
@@ -6167,8 +6167,8 @@
 <g><title>func_8004D064: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="410" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004D184: {&#x27;attempt&#x27;: 1}</title>
-<rect x="520.000" y="410" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_8004D184: {&#x27;matched&#x27;: 1}</title>
+<rect x="520.000" y="410" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8004D32C: {&#x27;attempt&#x27;: 1}</title>
 <rect x="530.000" y="410" width="8.000" height="8" fill="#bf8700"/>
@@ -6218,8 +6218,8 @@
 <g><title>func_8004E330: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="410" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004E394: {&#x27;attempt&#x27;: 1}</title>
-<rect x="690.000" y="410" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_8004E394: {&#x27;matched&#x27;: 1}</title>
+<rect x="690.000" y="410" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8004E514: {&#x27;attempt&#x27;: 1}</title>
 <rect x="700.000" y="410" width="8.000" height="8" fill="#bf8700"/>
@@ -6242,8 +6242,8 @@
 <g><title>func_8004EBC8: {&#x27;attempt&#x27;: 1}</title>
 <rect x="760.000" y="410" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_8004ED78: {&#x27;attempt&#x27;: 1}</title>
-<rect x="770.000" y="410" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_8004ED78: {&#x27;matched&#x27;: 1}</title>
+<rect x="770.000" y="410" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8004EF30: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="410" width="8.000" height="8" fill="#238636"/>
@@ -6275,8 +6275,8 @@
 <g><title>func_8004F898: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="420" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8004F9DC: {&#x27;attempt&#x27;: 1}</title>
-<rect x="80.000" y="420" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_8004F9DC: {&#x27;matched&#x27;: 1}</title>
+<rect x="80.000" y="420" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8004FB70: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="420" width="8.000" height="8" fill="#238636"/>
@@ -6305,11 +6305,11 @@
 <g><title>func_8004FEB8: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="420" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005006C: {&#x27;attempt&#x27;: 1}</title>
-<rect x="180.000" y="420" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_8005006C: {&#x27;matched&#x27;: 1}</title>
+<rect x="180.000" y="420" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800501D0: {&#x27;attempt&#x27;: 1}</title>
-<rect x="190.000" y="420" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_800501D0: {&#x27;matched&#x27;: 1}</title>
+<rect x="190.000" y="420" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80050308: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="420" width="8.000" height="8" fill="#238636"/>
@@ -6359,11 +6359,11 @@
 <g><title>func_80051690: {&#x27;attempt&#x27;: 1}</title>
 <rect x="350.000" y="420" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_80051870: {&#x27;attempt&#x27;: 1}</title>
-<rect x="360.000" y="420" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80051870: {&#x27;matched&#x27;: 1}</title>
+<rect x="360.000" y="420" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80051B40: {&#x27;attempt&#x27;: 1}</title>
-<rect x="370.000" y="420" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80051B40: {&#x27;matched&#x27;: 1}</title>
+<rect x="370.000" y="420" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80051DDC: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="420" width="8.000" height="8" fill="#238636"/>
@@ -6587,8 +6587,8 @@
 <g><title>func_80056B30: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="430" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80056BAC: {&#x27;attempt&#x27;: 1}</title>
-<rect x="320.000" y="430" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80056BAC: {&#x27;matched&#x27;: 1}</title>
+<rect x="320.000" y="430" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80056D40: {&#x27;attempt&#x27;: 1}</title>
 <rect x="330.000" y="430" width="8.000" height="8" fill="#bf8700"/>
@@ -6602,8 +6602,8 @@
 <g><title>func_800580A0: {&#x27;attempt&#x27;: 1}</title>
 <rect x="360.000" y="430" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_80058724: {&#x27;attempt&#x27;: 1}</title>
-<rect x="370.000" y="430" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80058724: {&#x27;matched&#x27;: 1}</title>
+<rect x="370.000" y="430" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_800588EC: {&#x27;attempt&#x27;: 1}</title>
 <rect x="380.000" y="430" width="8.000" height="8" fill="#bf8700"/>
@@ -6773,8 +6773,8 @@
 <g><title>func_8005D300: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="440" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005D328: {&#x27;attempt&#x27;: 1}</title>
-<rect x="140.000" y="440" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_8005D328: {&#x27;matched&#x27;: 1}</title>
+<rect x="140.000" y="440" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005D470: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="440" width="8.000" height="8" fill="#238636"/>
@@ -6788,8 +6788,8 @@
 <g><title>func_8005D558: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="440" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005D5A0: {&#x27;attempt&#x27;: 1}</title>
-<rect x="190.000" y="440" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_8005D5A0: {&#x27;matched&#x27;: 1}</title>
+<rect x="190.000" y="440" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005D71C: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="440" width="8.000" height="8" fill="#238636"/>
@@ -7031,8 +7031,8 @@
 <g><title>func_8005F874: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="450" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005F950: {&#x27;attempt&#x27;: 1}</title>
-<rect x="200.000" y="450" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_8005F950: {&#x27;matched&#x27;: 1}</title>
+<rect x="200.000" y="450" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8005FAA0: {&#x27;attempt&#x27;: 1}</title>
 <rect x="210.000" y="450" width="8.000" height="8" fill="#bf8700"/>

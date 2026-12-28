@@ -1,5 +1,4 @@
-/* its saved C fitted to the target by autopilot */
-void *func_80023E44(s32, u16, s32, void *);
+void *func_80023E44(void);
 void *func_800306EC(void);
 extern s32 D_800850C8[];
 extern s32 D_800850CC[];
@@ -17,7 +16,7 @@ s32 func_80012A20(u16 arg0, s16 arg1, void *arg2) {
     s32 a0;
     s32 v1;
     s32 a2;
-    
+    s32 y;
 
     gp = &D_801731C0;
     s1 = *gp;
@@ -33,13 +32,14 @@ s32 func_80012A20(u16 arg0, s16 arg1, void *arg2) {
         v1 = -a0;
         *(u16 *)((char *)t0 + 0x4) |= 0x10;
     }
-    *(s16 *)((char *)t0 + 0x10) = *(u16 *)((char *)a3 + 0x14) + v1;
-
+    *(s16 *)((char *)t0 + 0x10) = *(u16 *)((char *)D_801731C0 + 0x14) + v1;
+    y = *(u16 *)((char *)D_801731C0 + 0x18);
+    *(s32 *)((char *)t0 + 0x20) = 0x1005;
     *(void **)((char *)t0 + 0x28) = D_8009D5E0;
     *(s32 *)((char *)t0 + 0x0) = 0x4F0000AA;
     *(s32 *)((char *)t0 + 0xC) = 0x735;
-    *(u16 *)((char *)t0 + 0x14) = *(u16 *)((char *)D_801731C0 + 0x18) + a2;
-    v0 = func_80023E44(0x4F0000AA, a1, a2, a3);
+    *(s16 *)((char *)t0 + 0x14) = y + a2;
+    v0 = func_80023E44();
     *gp = v0;
     if (v0 == NULL) {
         *gp = s1;
@@ -52,8 +52,7 @@ s32 func_80012A20(u16 arg0, s16 arg1, void *arg2) {
     *(s32 *)((char *)D_801731C0 + 0x10) = *(s32 *)((char *)D_800850CC + ((arg0 & 0xFFFF) * 8));
     if (*(u16 *)((char *)s1 + 0x22) & 0x10) {
         *(s32 *)((char *)D_801731C0 + 0xC) = -*(s32 *)((char *)D_800850C8 + ((arg0 & 0xFFFF) * 8));
-    }
- else {
+    } else {
         *(s32 *)((char *)D_801731C0 + 0xC) = *(s32 *)((char *)D_800850C8 + ((arg0 & 0xFFFF) * 8));
     }
     D_801731C0 = s1;

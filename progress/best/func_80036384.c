@@ -25,9 +25,7 @@ extern s32 D_801731C0;
 extern s32 D_80173294;
 
 void func_80036384(void *arg0) {
-    u16 size;
     short temp_a1_2;
-    s16 temp_a1_4;
     s16 temp_t2;
     s16 temp_t3;
     s16 temp_v0;
@@ -47,7 +45,7 @@ void func_80036384(void *arg0) {
     s32 temp_v0_3;
     s32 temp_v0_5;
     s32 temp_v0_8;
-    s32 var_t4;
+    u16 var_t4;
     u16 temp_a0;
     u16 temp_a0_2;
     u16 temp_v1;
@@ -60,13 +58,8 @@ void func_80036384(void *arg0) {
     if (D_800DDFB4 != 0)
     {
         s32 k;
-        {
- size = 4;
- }
-        var_t4 = size;
-        do {
- temp_t3 = M2C_FIELD(arg0, s16 *, 0x120);
- } while (0);
+        var_t4 = 4;
+        temp_t3 = M2C_FIELD(arg0, s16 *, 0x120);
         temp_t2 = M2C_FIELD(arg0, s16 *, 0x122);
         k = 4;
         var_s0 = &D_8016A538 + 0x7;
@@ -105,7 +98,7 @@ block_7:
                     {
                       var_v0 = var_a0 - temp_t3;
                     }
-                    if ((s16) temp_a1 < var_v0)
+                    if (var_v0 > (s16) temp_a1)
                     {
                         if ((var_v0 - 4) >= 0)
                         {
@@ -135,7 +128,7 @@ block_16:
                     {
                       var_v0_2 = temp_v1_2 - temp_t2;
                     }
-                    if (temp_a1_2 < var_v0_2)
+                    if (var_v0_2 > temp_a1_2)
                     {
                         if ((var_v0_2 - 4) >= 0)
                         {
@@ -177,7 +170,7 @@ block_29:
                         }
                         func_8003BB8C(8, arg0);
                         M2C_FIELD(arg0, s16 *, 0x5A) = 8;
-                        M2C_FIELD(var_s0, u16 *, -0x16) = size;
+                        M2C_FIELD(var_s0, u16 *, -0x16) = k;
                     }
                 }
                 else
@@ -206,7 +199,7 @@ block_29:
                     {
                       var_v0_3 = var_a0_2 - temp_t3;
                     }
-                    if ((s16) temp_a1_2 < var_v0_3)
+                    if (var_v0_3 > (s16) temp_a1_2)
                     {
                         if ((var_v0_3 - 4) >= 0)
                         {
@@ -226,7 +219,7 @@ block_29:
                     }
 block_43:
                     temp_v0_8 = (s32) (M2C_FIELD(temp_a2, u16 *, 0x30) << 0x10) >> 0x11;
-                    temp_a1_4 = (unsigned short)temp_v0_8 + (unsigned short)-4;
+                    temp_a1_2 = (unsigned short)temp_v0_8 + (unsigned short)-4;
                     temp_v1_3 = M2C_FIELD(temp_a2, u16 *, 0x18) - temp_v0_8;
                     if ((temp_v1_3 - temp_t2) < 0)
                     {
@@ -236,18 +229,18 @@ block_43:
                     {
                       var_v0_4 = temp_v1_3 - temp_t2;
                     }
-                    if (temp_a1_4 < var_v0_4)
+                    if (var_v0_4 > temp_a1_2)
                     {
                         if ((var_v0_4 - 4) >= 0)
                         {
-                            if (temp_a1_4 < (var_v0_4 - 4))
+                            if (temp_a1_2 < (var_v0_4 - 4))
                             {
                                 var_s0 += 9;
                                 goto block_53;
                             }
                             goto block_51;
                         }
-                        if (temp_a1_4 >= (k - var_v0_4))
+                        if (temp_a1_2 >= (k - var_v0_4))
                         {
                             goto block_50;
                         }
@@ -264,6 +257,9 @@ block_51:
                     goto block_7;
                 }
                 break;
+            default:
+                var_s0 += 9;
+                goto block_53;
             }
         }
         else
@@ -271,10 +267,8 @@ block_51:
 block_52:
             var_s0 += 9;
 block_53:
-            temp_v0_10 = var_t4 - 1;
-            var_t4 = temp_v0_10;
             var_t1 += 9;
-            if (temp_v0_10 & 0xFFFF)
+            if (--var_t4 != 0)
             {
                 continue;
             }

@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -109,11 +110,11 @@ void func_80007A4C(void) {
     D_80081904 = 3;
     D_80081908 = 5;
     do {
-        if (D_8018EFD0[*var_a0] != 0) {
+        if (D_8018EFD0[*var_a0] == 0) {
             var_s0_2 = 0;
             var_v1 = D_8018EFD0;
 loop_10:
-            if (*var_v1 != 0) {
+            if (*var_v1 == 0) {
                 var_s0_2 += 1;
                 var_v1 += 1;
                 if (var_s0_2 < 3) {
@@ -146,7 +147,7 @@ loop_10:
     temp_a0 = var_s4 * 2;
     M2C_FIELD(temp_v0, s32 *, 0) = (s32) *(M2C_UNK *)((s8 *)&D_800827DC + (*temp_s0 * 4));
     M2C_FIELD(temp_v0, s32 *, 0x10) = (s32) (*(M2C_UNK *)((s8 *)&D_8008259C + temp_a0) << 0x10);
-    M2C_FIELD(temp_v0, s32 *, 0x20) = 0x14;
+
     temp_a0_2 = *(M2C_UNK *)((s8 *)&D_800825A4 + temp_a0) << 0x10;
 *(s32 *) ((u8 *) temp_v0 + 0x20) = 20;
     M2C_FIELD(temp_v0, u16 *, 6) = (u16) (M2C_FIELD(temp_v0, u16 *, 6) | 0x20);

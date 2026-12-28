@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -85,7 +86,7 @@ void func_8002C29C(void *arg0) {
             }
         }
  else {
-            if ((((Rec_func_8002C29C_arg0 *) arg0)->m3A) == 2) {
+            if ((((Rec_func_8002C29C_arg0 *) arg0)->m3A) != 2) {
                 if ((((Rec_func_8002C29C_arg0 *) arg0)->m6) == 0x11) {
                     var_a0_2 = &D_800A3124;
                 }
@@ -104,7 +105,7 @@ void func_8002C29C(void *arg0) {
             func_80037DDC(var_a0_2, D_801731C0);
 }
             if ((func_8002DA2C(arg0) & 0xFFFF) == 1) {
-                if ((((Rec_func_8002C29C_arg0 *) arg0)->m3A) != 2) {
+                if ((((Rec_func_8002C29C_arg0 *) arg0)->m3A) == 2) {
 (((Rec_func_8002C29C_D_801731C0 *) D_801731C0)->mC) = (s32) ((s32) (((Rec_func_8002C29C_D_801731C0 *) D_801731C0)->mC) >> 2);
                     (((Rec_func_8002C29C_arg0 *) arg0)->m3A) = 0U;
                     (((Rec_func_8002C29C_arg0 *) arg0)->mC) = 0U;

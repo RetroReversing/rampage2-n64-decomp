@@ -1,3 +1,4 @@
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -123,25 +124,29 @@ __repair_literal = 0;
                         temp_v1_2 = *(s32 *)((char *) (&D_80120540) + var_s1 * 4);
                         if (temp_v1_2 != 2) {
                             if (temp_v1_2 < 3) {
-                                if (temp_v1_2 != 1) {
+                                if (temp_v1_2 == 1) {
 
-                                } else {
+                                }
+ else {
                                     var_v1 = 0x01000000;
                                     if (D_800857E0[0] & var_v1) {
                                         M2C_FIELD(temp_a0, u16 *, 0x5A) = 0x62U;
                                     }
                                 }
-                            } else {
-                                if (temp_v1_2 != 3) {
+                            }
+ else {
+                                if (temp_v1_2 == 3) {
 temp_v1_2 = 0x04000000;
 
-                                } else {
+                                }
+ else {
                                     if (D_800857E0[0] & temp_v1_2) {
                                         M2C_FIELD(temp_a0, u16 *, 0x5A) = 0x62U;
                                     }
                                 }
                             }
-                        } else {
+                        }
+ else {
                             var_v1 = 0x02000000;
                             if (D_800857E0[0] & var_v1) {
                                 M2C_FIELD(temp_a0, u16 *, 0x5A) = 0x62U;

@@ -1,3 +1,4 @@
+/* its saved C fitted to the target by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -39,22 +40,27 @@ void func_80058E6C(void) {
     switch (D_800D4E22) {
     case 0:
         temp_s0 = func_8005D558();
-        do { func_80024E5C(0x400, -0x100); } while (0);
+        do {
+ func_80024E5C(0x400, -0x100);
+ } while (0);
         if (temp_s0 == 3) {
             D_800D570A = 1;
             D_800D4E22 = 0;
             var_v0 = 6;
-        } else if (temp_s0 == 1) {
+        }
+ else if (temp_s0 == 1) {
             D_80169720 = 0x96;
             D_800D4E22 = 1;
             func_80024E5C(0x400, -0x100);
             func_80058DD8();
             return;
-        } else if (temp_s0 == 0) {
+        }
+ else if (temp_s0 == 0) {
             D_80169720 = 0x1D;
             D_800D4E22 = 2;
             return;
-        } else {
+        }
+ else {
             if (D_80169720 <= 0) {
                 shared_tail_1: func_80024E5C(0x400, -0x100);
                 D_800D4E66 -= 2;
@@ -107,8 +113,8 @@ case 0: break;
                     D_80169720 = 0x96;
                     func_800010CC("THE DATA RETRIEVED", 0xC8, 0x5A, 1, (s32) D_80155524, &D_80080F20, 0, 0x400);
                     func_800010CC("HAS BEEN CORRUPTED", 0xC8, 0x78, 1, (s32) D_80155524, &D_80080F20, 0, 0x400);
-                    D_800D570A = 1;
-                    D_800D4E22 = 0;
+
+
                     D_800D5A28 = 6;
                     return;
                 case 3:
@@ -123,15 +129,14 @@ case 0: break;
                     return;
                 }
             }
-        } else {
+        }
+ else {
             D_80169720 -= 1;
             return;
         }
         break;
     case 1:
-        if (D_80169720 <= 0) {
-            goto shared_tail_1;
-        }
+
         D_80169720 -= 1;
         return;
     case 5:
@@ -146,7 +151,8 @@ case 0: break;
     case 10:
         if (D_80169720 > 0) {
             D_80169720 -= 1;
-        } else {
+        }
+ else {
             D_800D5A28 = 1;
             D_800D4758 = 0;
         }

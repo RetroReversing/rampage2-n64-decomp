@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -42,9 +43,7 @@ void func_8001501C(void *arg0) {
         if (!(M2C_FIELD(D_801731C0.value, u16 *, 0x6C) & 0x80)) {
             M2C_FIELD(D_801731C0.value, s32 *, 0x14) = (s32) ((M2C_FIELD(D_801731C0.value, s32 *, 0x14) + M2C_FIELD(D_801731C0.value, s32 *, 0xC)) & D_80173294);
             var_a0 = M2C_FIELD(D_801731C0.value, s32 *, 0x10) + 0xFFFE8000;
-            if (var_a0 < 0xFFFE8001) {
-                var_a0 = -0x30000;
-            }
+
             M2C_FIELD(D_801731C0.value, s32 *, 0x10) = var_a0;
             M2C_FIELD(D_801731C0.value, s32 *, 0x18) = (s32) (M2C_FIELD(D_801731C0.value, s32 *, 0x18) - var_a0);
             var_s1 = 7;
@@ -52,6 +51,7 @@ void func_8001501C(void *arg0) {
                 M2C_FIELD(arg0, u16 *, 0xA) = 0x10U;
                 M2C_FIELD(D_801731C0.value, M2C_UNK **, 0x44) = &D_8009D1F4;
                 M2C_FIELD(D_801731C0.value, u16 *, 0x22) = (u16) (M2C_FIELD(D_801731C0.value, u16 *, 0x22) | 0x800);
+*(short *) ((char *) temp_s3 + 0x22) = (*(unsigned short *) ((char *) temp_s3 + 0x22)) | 0x800;
                 goto block_17;
             }
 
