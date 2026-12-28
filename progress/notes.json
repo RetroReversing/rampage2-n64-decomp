@@ -29213,15 +29213,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5ffda79085e3f7218e61f6031ffe828bf546939ebacb7a6f55abe5cb5a65e4de"
  },
  {
-  "function": "func_8002D484",
-  "text": "Best C is revision e0dc55287b2f7ea5b641 (score 4908): s16 sp10/sp12/d and u16 flags, abs-delta check vs 11, flag bits 8/4 by sign, func_8002E56C(&sp10,&sp12,arg0), two branches on arg0->0x3C&0x10 setting flag bits 1/2 from range checks, then table lookup at flags*8 in D_80086A50/D_80086A54 stored to D+0xC/D+0x10, else zeros and return 1. Logic matches the asm. Unresolved: target frame is 0x50 with sp10/sp12 at 0x10/0x12 and saved regs at 0x40/0x44/0x48; our frames are 0x48 (no pad), 0x68 (pad[0x20] up front or at the end) or 0x50 with pad[8] but then sp10/sp12 move to 0x18/0x1a. Tried: u8 pad[] of sizes 8/0x20 before/after the scalars, s32 temporaries (5933, worse). Register order after the frame fix still differs (move $v0,$v1 ordering and branch layout). Next step: find a local arrangement that keeps sp10/sp12 at 0x10/0x12 while adding 8 bytes of frame (e.g. a pad declared in a nested block, or a second s16 pair used by the callee), then re-check register allocation.",
-  "by": "claude-haiku-126",
-  "created_at": 1797936356.840338,
-  "score_before": 5121,
-  "score_after": 4908,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:377461fe99c4009869393e4eb4dd74f6725e15fa9c97047c390cd58c05610968"
- },
- {
   "function": "func_8003A478",
   "text": "Asm analysis (frame 0x20, saves ra/s0/s1/s2): t = *(u16*)arg0. t==1 -> idx=3, t==2 -> first F310(1) then F310(3) with the 0x1B0==3 checks, other -> idx=1. Shared tail: p = D_80153F94 + F310(idx)*0x21C (0x21C = 540 via sll/addu/sll/subu/sll), if p->0x1B0==3 goto 618 else p = D_80153F94 + F310(2)*0x21C, if ==3 goto 618 else 688. The table base lives in s2 (lui/addiu hoisted), s1 holds constant 3. Calls take only the index in a0 (a1 is not set). Tail: store ret to +0x100, 0x4000 to +0x104, zero +0x1B0/+0x1B2, call func_8001DEEC, then if +0x5A==0x2C branch on D_801731C0->0x10 > 0 to 6E4 else 396C8, otherwise 3AD80. Best on the function's own profile: m2c draft (saved 510, historical). My hand versions score 3045 (if/else chain), 2525 (switch on t, best of the hand versions, revision 0dfa703ce852fb48aa5a) and 4249 (frame 0x28, s3 used); they all lose the frame layout and the bne/beq sense. Next step: keep the frame at 0x20 with s0/s1/s2 by making the base a local pointer hoisted before the first call (e.g. `u8 *base = D_80153F94;` before the calls) and write the == 3 tests as `if (cond) goto` so beq is emitted against a register holding 3.",
   "by": "claude-haiku-126",
@@ -35768,15 +35759,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:e2515810f21e71935d4278f8c440c551aee564b2e1fb81a1008f914ba2b2d040"
  },
  {
-  "function": "func_8002D484",
-  "text": "Profile probe: the attempt kept under another profile scores 3873 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1538 functions of this project were built with it), the saved C scores 4908 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109155.2238011,
-  "score_before": 4908,
-  "score_after": 3873,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:377461fe99c4009869393e4eb4dd74f6725e15fa9c97047c390cd58c05610968"
- },
- {
   "function": "func_80069D2C",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 9844 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 11584 under its own settings (the saved C: 7515); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -37467,15 +37449,6 @@
   "score_before": 4175,
   "score_after": 2755,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:8f9d4da28fe400fc7c2703091fc5b890e393d2954196f7a9985349cdaba982db"
- },
- {
-  "function": "func_8002D484",
-  "text": "Profile probe: the attempt kept under another profile scores 3873 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1539 functions of this project were built with it), the saved C scores 4908 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798192819.7688608,
-  "score_before": 4908,
-  "score_after": 3873,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:377461fe99c4009869393e4eb4dd74f6725e15fa9c97047c390cd58c05610968"
  },
  {
   "function": "func_80012A20",
@@ -39367,5 +39340,32 @@
   "score_before": 4388,
   "score_after": 3583,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fb3c134d94e8bba7c5474c44e2e1ed457ea90380d33af964829958e8e38f5606"
+ },
+ {
+  "function": "func_8002D484",
+  "text": "Best C is revision e0dc55287b2f7ea5b641 (score 4908): s16 sp10/sp12/d and u16 flags, abs-delta check vs 11, flag bits 8/4 by sign, func_8002E56C(&sp10,&sp12,arg0), two branches on arg0->0x3C&0x10 setting flag bits 1/2 from range checks, then table lookup at flags*8 in D_80086A50/D_80086A54 stored to D+0xC/D+0x10, else zeros and return 1. Logic matches the asm. Unresolved: target frame is 0x50 with sp10/sp12 at 0x10/0x12 and saved regs at 0x40/0x44/0x48; our frames are 0x48 (no pad), 0x68 (pad[0x20] up front or at the end) or 0x50 with pad[8] but then sp10/sp12 move to 0x18/0x1a. Tried: u8 pad[] of sizes 8/0x20 before/after the scalars, s32 temporaries (5933, worse). Register order after the frame fix still differs (move $v0,$v1 ordering and branch layout). Next step: find a local arrangement that keeps sp10/sp12 at 0x10/0x12 while adding 8 bytes of frame (e.g. a pad declared in a nested block, or a second s16 pair used by the callee), then re-check register allocation.",
+  "by": "claude-haiku-126",
+  "created_at": 1797936356.840338,
+  "score_before": 5121,
+  "score_after": 4908,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:377461fe99c4009869393e4eb4dd74f6725e15fa9c97047c390cd58c05610968"
+ },
+ {
+  "function": "func_8002D484",
+  "text": "Profile probe: the attempt kept under another profile scores 3873 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1538 functions of this project were built with it), the saved C scores 4908 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109155.2238011,
+  "score_before": 4908,
+  "score_after": 3873,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:377461fe99c4009869393e4eb4dd74f6725e15fa9c97047c390cd58c05610968"
+ },
+ {
+  "function": "func_8002D484",
+  "text": "Profile probe: the attempt kept under another profile scores 3873 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1539 functions of this project were built with it), the saved C scores 4908 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798192819.7688608,
+  "score_before": 4908,
+  "score_after": 3873,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:377461fe99c4009869393e4eb4dd74f6725e15fa9c97047c390cd58c05610968"
  }
 ]
