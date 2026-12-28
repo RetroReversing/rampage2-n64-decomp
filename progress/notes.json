@@ -20338,14 +20338,6 @@
   "score_after": 1750
  },
  {
-  "function": "func_80033794",
-  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 1677 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 1837 under its own settings, so func_80033794 now builds with it (this function only; score 1677). The project page's compiler panel lists it; apply its old profile there to undo.",
-  "by": "restored",
-  "created_at": 1797845531.241156,
-  "score_before": 1837,
-  "score_after": 1677
- },
- {
   "function": "func_8002BCFC",
   "text": "Profile probe: 8 of its 12 nearest matched neighbours were built with it, and this saved C scores 1045 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 1205 under its own settings, so func_8002BCFC now builds with it (this function only; score 1045). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -26850,15 +26842,6 @@
   "score_before": 20,
   "score_after": 15,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:49c7886f08fea2a534a852c56c977fade63d667d19af2f6f61ceca53dbfc9f91"
- },
- {
-  "function": "func_80033794",
-  "text": "Best score 160 (96.5%). Only remaining difference: the call's second argument. In the target, `move $a1, $zero` sits in the jal delay slot after the D_801731C0 load into $s1; the candidate hoists the $a1 move earlier and leaves a nop in the delay slot. Tried without improvement: try_local_repairs (6 variants, best 160), dropping temp_s1 (749), call result in a temp (160, same diff). Next step: stop the zero argument being hoisted, e.g. a volatile or opaque zero local, or reorder the two sh stores relative to the call.\n(The best attempt is now C that does what the game does, score 160: the lower-scoring C before it doesn't.)",
-  "by": "claude-haiku-126",
-  "created_at": 1797893030.3823192,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:763d81b5fdb0c97a710b415b566b373ac62ef567b074afff1f45d5e6cac500c8"
  },
  {
   "function": "func_8002D0B0",
@@ -38323,28 +38306,12 @@
   "score_after": 10
  },
  {
-  "function": "func_80033794",
-  "text": "Not matched (genuine KMC GCC 2.7.2 sched/dbr delay-slot gap). Confirmed saved best (score 10) is semantically wrong: it calls func_80001414(arg0, 0x3E8, 0) (3 args), whereas matched func_80001414(s32, s32) takes 2 args (`return arg1 + func_80001334(arg0 - arg1);`). Also note prove_chain.py --families all reverted the valid 2-arg call back to the bogus 3-arg call via `field_fill_sum_stage` (160 -> 30 -> 10). The semantically valid 2-arg C (`func_80001414(0x3E8, 0)`) scores 160 under `gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g`: every instruction matches except `move $a1, $zero` is hoisted right after `addiu $a0, $zero, 0x3e8` (with `nop` in the `jal` delay slot) instead of sitting in the `jal func_80001414` delay slot. Compiler/flag tests on valid 2-arg C: `-fno-schedule-insns` -> 60 (fills `jal` delay slot with `move $a1, $zero`, but moves `addiu $a0, $zero, 0x3e8` down before `jal`); `-O2` (no `-g`) -> 580; `-g1` -> 580; `-g2` -> 160; `-g3` -> 180; `-fno-delayed-branch` -> 320; `-fno-schedule-insns2` -> 340; `-G8` -> 160; `-mips2` -> 160; `-mcpu=r4000`/`r4600` -> 160; `-O1 -g` -> 450; `sn-n64-272-0001` -> 160; `sn-n64-272-0004`/`0006` -> 982. Tested ~35 C variants (no/empty/s16 prototypes, multiline/same-line calls, comma expr, macro, static inline wrapper, temp/sh/decl reordering, shared zero var, u32 zero, ternary, default-assign, if-not, % 2, u32/s16 return types, non-volatile D_801731C0 -> 1045, structs -> 510/2204, volatile arg0/arr/sh, register locals) \u2014 all valid variants >= 160. Next step: investigate why KMC GCC 2.7.2 puts `addu $a1, $zero, $zero` in the `jal` delay slot while hoisting `addiu $a0, $zero, 0x3e8` (e.g. a real in-tree compiler/flag difference or a C idiom not yet tried, such as checking gcc-2.7.2-kmc's reorg.c/sched.c).",
-  "by": "manual-835340c437584558",
-  "created_at": 1798388309.649374,
-  "score_before": 10,
-  "score_after": 10
- },
- {
   "function": "func_8006B8F8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
   "by": "manual-bbf2bd5a07694cce",
   "created_at": 1798388574.528017,
   "score_before": 15,
   "score_after": 15
- },
- {
-  "function": "func_80033794",
-  "text": "Confirmed genuinely stuck on gcc-2.7.2-kmc sched/dbr delay-slot placement for valid 2-arg call func_80001414(0x3E8, 0) (score 160). Diagnostic finding: comparing -fno-delayed-branch diffs shows the bogus 3-arg saved best (score 10) has sched place `move $a2, $zero` immediately before `jal` (enabling reorg to fill the delay slot), whereas valid 2-arg C has sched hoist `move $a1, $zero` right after `addiu $a0, $zero, 0x3e8`. Additionally tested 19 GCC flags (-O3, -fcaller-saves, -fno-expensive-optimizations, -fno-cse-follow-jumps, -fno-rerun-cse-after-loop, -fno-strength-reduce, -fforce-mem, -fforce-addr -> 1742, -fno-defer-pop, -mcpu=r4400/r8000, -mips1 -> 960, -fno-peephole, etc.; invalid flags rejected), 20 func_80001414 prototype/literal variants (s32/u32/s16/u16/s8/u8/void*/varargs/empty/f32, 0L/0U/(s16)0/(u16)0/(s32)0), and 10 more C variants (struct+volatile D_801731C0 -> 510/525, s32* volatile -> 510, assign_in_if -> 380, switch_ret -> 802, temp_in_call_order -> 175, zero_neg_sub/cond_zero_arg/inline_temp_arg_zero -> 160, sh_zero_reuse_var -> 1699). All valid 2-arg variants >= 160.",
-  "by": "manual-7e58e4cd6ff346bb",
-  "created_at": 1798388651.462915,
-  "score_before": 10,
-  "score_after": 10
  },
  {
   "function": "func_80001488",
@@ -40025,5 +39992,38 @@
   "created_at": 1798438840.930184,
   "score_before": 7415,
   "score_after": 7415
+ },
+ {
+  "function": "func_80033794",
+  "text": "Profile probe: 11 of its 12 nearest matched neighbours were built with it, and this saved C scores 1677 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 1837 under its own settings, so func_80033794 now builds with it (this function only; score 1677). The project page's compiler panel lists it; apply its old profile there to undo.",
+  "by": "restored",
+  "created_at": 1797845531.241156,
+  "score_before": 1837,
+  "score_after": 1677
+ },
+ {
+  "function": "func_80033794",
+  "text": "Best score 160 (96.5%). Only remaining difference: the call's second argument. In the target, `move $a1, $zero` sits in the jal delay slot after the D_801731C0 load into $s1; the candidate hoists the $a1 move earlier and leaves a nop in the delay slot. Tried without improvement: try_local_repairs (6 variants, best 160), dropping temp_s1 (749), call result in a temp (160, same diff). Next step: stop the zero argument being hoisted, e.g. a volatile or opaque zero local, or reorder the two sh stores relative to the call.\n(The best attempt is now C that does what the game does, score 160: the lower-scoring C before it doesn't.)",
+  "by": "claude-haiku-126",
+  "created_at": 1797893030.3823192,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:763d81b5fdb0c97a710b415b566b373ac62ef567b074afff1f45d5e6cac500c8"
+ },
+ {
+  "function": "func_80033794",
+  "text": "Not matched (genuine KMC GCC 2.7.2 sched/dbr delay-slot gap). Confirmed saved best (score 10) is semantically wrong: it calls func_80001414(arg0, 0x3E8, 0) (3 args), whereas matched func_80001414(s32, s32) takes 2 args (`return arg1 + func_80001334(arg0 - arg1);`). Also note prove_chain.py --families all reverted the valid 2-arg call back to the bogus 3-arg call via `field_fill_sum_stage` (160 -> 30 -> 10). The semantically valid 2-arg C (`func_80001414(0x3E8, 0)`) scores 160 under `gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g`: every instruction matches except `move $a1, $zero` is hoisted right after `addiu $a0, $zero, 0x3e8` (with `nop` in the `jal` delay slot) instead of sitting in the `jal func_80001414` delay slot. Compiler/flag tests on valid 2-arg C: `-fno-schedule-insns` -> 60 (fills `jal` delay slot with `move $a1, $zero`, but moves `addiu $a0, $zero, 0x3e8` down before `jal`); `-O2` (no `-g`) -> 580; `-g1` -> 580; `-g2` -> 160; `-g3` -> 180; `-fno-delayed-branch` -> 320; `-fno-schedule-insns2` -> 340; `-G8` -> 160; `-mips2` -> 160; `-mcpu=r4000`/`r4600` -> 160; `-O1 -g` -> 450; `sn-n64-272-0001` -> 160; `sn-n64-272-0004`/`0006` -> 982. Tested ~35 C variants (no/empty/s16 prototypes, multiline/same-line calls, comma expr, macro, static inline wrapper, temp/sh/decl reordering, shared zero var, u32 zero, ternary, default-assign, if-not, % 2, u32/s16 return types, non-volatile D_801731C0 -> 1045, structs -> 510/2204, volatile arg0/arr/sh, register locals) \u2014 all valid variants >= 160. Next step: investigate why KMC GCC 2.7.2 puts `addu $a1, $zero, $zero` in the `jal` delay slot while hoisting `addiu $a0, $zero, 0x3e8` (e.g. a real in-tree compiler/flag difference or a C idiom not yet tried, such as checking gcc-2.7.2-kmc's reorg.c/sched.c).",
+  "by": "manual-835340c437584558",
+  "created_at": 1798388309.649374,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "func_80033794",
+  "text": "Confirmed genuinely stuck on gcc-2.7.2-kmc sched/dbr delay-slot placement for valid 2-arg call func_80001414(0x3E8, 0) (score 160). Diagnostic finding: comparing -fno-delayed-branch diffs shows the bogus 3-arg saved best (score 10) has sched place `move $a2, $zero` immediately before `jal` (enabling reorg to fill the delay slot), whereas valid 2-arg C has sched hoist `move $a1, $zero` right after `addiu $a0, $zero, 0x3e8`. Additionally tested 19 GCC flags (-O3, -fcaller-saves, -fno-expensive-optimizations, -fno-cse-follow-jumps, -fno-rerun-cse-after-loop, -fno-strength-reduce, -fforce-mem, -fforce-addr -> 1742, -fno-defer-pop, -mcpu=r4400/r8000, -mips1 -> 960, -fno-peephole, etc.; invalid flags rejected), 20 func_80001414 prototype/literal variants (s32/u32/s16/u16/s8/u8/void*/varargs/empty/f32, 0L/0U/(s16)0/(u16)0/(s32)0), and 10 more C variants (struct+volatile D_801731C0 -> 510/525, s32* volatile -> 510, assign_in_if -> 380, switch_ret -> 802, temp_in_call_order -> 175, zero_neg_sub/cond_zero_arg/inline_temp_arg_zero -> 160, sh_zero_reuse_var -> 1699). All valid 2-arg variants >= 160.",
+  "by": "manual-7e58e4cd6ff346bb",
+  "created_at": 1798388651.462915,
+  "score_before": 10,
+  "score_after": 10
  }
 ]

@@ -1,4 +1,4 @@
-s32 func_80001414(void *, s32, s32);
+s32 func_80001414(s32, s32);
 void func_800249B4(void *, void *);
 extern u8 D_8009EEA4[];
 extern u8 D_800A0C40[];
@@ -12,12 +12,14 @@ void func_80033794(void *arg0) {
     *(s16 *)((u8 *)arg0 + 0xA) = 0;
     *(s16 *)((u8 *)arg0 + 6) = 0x15;
     temp_s1 = D_801731C0;
-    r = func_80001414(arg0, 0x3E8, 0);
-    if (r & 1) {
-        var_v1 = -0x7000;
-    } else {
-        var_v1 = 0x7000;
-    }
+    r = func_80001414(0x3E8, 0);
+    do {
+        if (r & 1) {
+            var_v1 = -0x7000;
+        } else {
+            var_v1 = 0x7000;
+        }
+    } while (0);
     *(s32 *)((u8 *)temp_s1 + 0xC) = var_v1;
     *(s32 *)((u8 *)D_801731C0 + 0x10) = 0xFFFE0000;
     *(s32 *)((u8 *)arg0 + 0x10) = 0x4000;
