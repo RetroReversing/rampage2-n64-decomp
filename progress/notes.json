@@ -7243,15 +7243,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1b153e0750c55bb6a77f8f73048a3f55a2d259c0aeb86da56dd8ffec7c95e4a7"
  },
  {
-  "function": "func_80046148",
-  "text": "Profile probe: this saved C scores 1135 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 1455 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797712634.2607832,
-  "score_before": 1455,
-  "score_after": 1135,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f4eabd42666776863c27de059c59ae31e7e24b09d9ab9b5ad7da6e34ed555a61"
- },
- {
   "function": "func_80065114",
   "text": "Profile probe: this saved C scores 1635 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (61 functions of this project were built with it), 2787 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -13921,15 +13912,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5d7e2dde8c77dc7494a7040021b4dcd04314404a03fa51457d1b9f7e96281673"
  },
  {
-  "function": "func_80046148",
-  "text": "Profile probe: this saved C scores 1135 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (900 functions of this project were built with it), 1455 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797781780.4764512,
-  "score_before": 1455,
-  "score_after": 1135,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f4eabd42666776863c27de059c59ae31e7e24b09d9ab9b5ad7da6e34ed555a61"
- },
- {
   "function": "func_80033C74",
   "text": "Profile probe: this saved C scores 1050 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (900 functions of this project were built with it), 1210 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -19697,14 +19679,6 @@
   "score_after": 1050
  },
  {
-  "function": "func_80046148",
-  "text": "Profile probe: this saved C scores 1135 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1137 functions of this project were built with it), 1455 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1797845264.693664,
-  "score_before": 1455,
-  "score_after": 1135
- },
- {
   "function": "func_8000A90C",
   "text": "Profile probe: 8 of its 12 nearest matched neighbours were built with it, and this saved C scores 807 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g against 1002 under its own settings, so func_8000A90C now builds with it (this function only; score 807). The project page's compiler panel lists it; apply its old profile there to undo.",
   "by": "restored",
@@ -23814,15 +23788,6 @@
   "score_before": 220,
   "score_after": 60,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:47666cef6ee207028aafbb179846f913f04b8a7f722a5baa5dfecdb5e3bba2f4"
- },
- {
-  "function": "func_80046148",
-  "text": "Profile probe: this saved C scores 5 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1465 functions of this project were built with it), 325 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797868752.006162,
-  "score_before": 325,
-  "score_after": 5,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f4eabd42666776863c27de059c59ae31e7e24b09d9ab9b5ad7da6e34ed555a61"
  },
  {
   "function": "func_8001284C",
@@ -27991,14 +27956,6 @@
   "score_before": 30,
   "score_after": 30,
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f99c35a5707c1c0845fdd3898010aadb2c7f7e9f06ea76cce99326914614d2d8"
- },
- {
-  "function": "func_80046148",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best is score 5 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (the project's common profile for this function, not the own-profile 325). This is the saved closer C with M2C macros expanded to plain casts (source of the try_compiler call: `temp_s1 = *(void **)(D_801731C0+0x90)`, `var_s0 = *(u16*)(D_801731C0+0x18)`, `temp_v1 = var_s0 - 8`, then `if (a0 != 0x300) { var_s0 = temp_v1; if (a0 != 0x200) var_s0 = temp_v1 - 8; }`).\n\nOnly one row differs: the target computes `addiu $s0, $v1, -8` straight from $v1 in the default branch, while ours does `move $s0,$v1` and then `addiu $s0,$s0,-8`.\n\nTried, no gain: restructuring the else branch (score 5, same diff); checking 0x200 first (880, worse).\n\nNext step: make the default-branch `temp_v1 - 8` the only expression on that path, for example by moving the `temp_v1 = var_s0 - 8` into each branch, or try compile_variants over those two spellings under the -g profile.\nelse-branch restructure; 0x200 checked first\nscore 5 unchanged; 0x200-first 880",
-  "by": "claude-haiku-126",
-  "created_at": 1797908200.517046,
-  "score_before": 325,
-  "score_after": 325
  },
  {
   "function": "func_80064EC4",
@@ -32325,15 +32282,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:b8749d8620244f9644d8ef9df02d1a1512bf41065b1356b994db2e81aa9d8cd1"
  },
  {
-  "function": "func_80046148",
-  "text": "Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g the best is score 5 (99.9%), one register row (verified). Source: draft with s32 locals; temp_s1 = *(void **)(D_801731C0+0x90); temp_a0 = *(u16*)(temp_s1+0x1B0); the 2/1 branches on (u16*)(D_801731C0+0x22) | 0x10 and & 0xFFEF; var_s0 = *(u16*)(D_801731C0+0x18); temp_v0 = func_8001B7D0(*(u16*)(temp_s1+0x1B2)); if (temp_v0 != NULL) { temp_a0_2 = *(u16*)(temp_v0+8); temp_v1 = var_s0 - 8; if (temp_a0_2 != 0x300) { var_s0 = temp_v1; if (temp_a0_2 != 0x200) var_s0 = temp_v1 - 8; } }; store var_s0 to D_801731C0+0x18; *(s16*)(temp_s1+0x5A) = 6. Remaining row: target does addiu $s0,$v1,-8 (computes v1-8 directly into s0); ours does move $s0,$v1 then addiu $s0,$s0,-8 because GCC CSEs the subtraction onto $s0 once it equals $v1. Tried under -g: nesting the else form (var_s0 = temp_v1 - 8 vs var_s0 = temp_v1) gives the same 5. Own-profile compile of the same source: 325 (not better than saved). Next step: find a source spelling where the second write reads temp_v1 and is not CSE'd onto var_s0, e.g. a separate s32 temp for the copy, or compute var_s0 = temp_v1 - 8 with temp_v1 declared inside the inner block.",
-  "by": "claude-haiku-126",
-  "created_at": 1797975748.149989,
-  "score_before": 325,
-  "score_after": 325,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f4eabd42666776863c27de059c59ae31e7e24b09d9ab9b5ad7da6e34ed555a61"
- },
- {
   "function": "func_80066030",
   "text": "Under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 the saved closer C (the handoff's) scores 1247 (72.9%), verified. Remaining: the target keeps sp18 on the stack (sw $zero,0x18($sp) before the first call, lw $a2,0x18($sp) after), and its frame is 0x28 where ours is 0x20 (the target saves $a3 at 0x28, arg0 is also stored there). The target reads D_80090C94 once into $v1 and runs the loop counter off it. Tried: sp18 declared volatile under ido gives 1589 (frame size changes, worse). Own-profile compile of a plain gcc-style rewrite gave 5476 (worse than saved 3462). Next step: under ido-7.1, keep the handoff C, but make the arg0 and count live across the first call explicitly (store arg0 to a local before func_800629CC, pass it to the final call) so the frame becomes 0x28, then fix the sp18 stack slot.",
   "by": "claude-haiku-126",
@@ -34631,15 +34579,6 @@
   "score_before": 2362,
   "score_after": 760,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:704be682cb3d4790aa1499ea161174f2db2729c74465eb342abb69fbde0c2850"
- },
- {
-  "function": "func_80046148",
-  "text": "Profile probe: this saved C scores 5 under sn-n64-272-0001 -G0 -mips3 -mgp32 -mfp32 -O2 (it releases its frame before `jr ra; nop`, a slot KMC GCC 2.7.2 fills and SN GCC 2.7.2 leaves empty), 325 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109045.801613,
-  "score_before": 325,
-  "score_after": 5,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f4eabd42666776863c27de059c59ae31e7e24b09d9ab9b5ad7da6e34ed555a61"
  },
  {
   "function": "func_8001284C",
@@ -38559,22 +38498,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1372ba1376e84cebb02efe66c4a3080d02e7d5a40f367d9a7b463dfcd0d4805a"
  },
  {
-  "function": "func_80046148",
-  "text": "Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (-g2; -g1 is 325, -g3 is 165), the saved best (325 under -O2) scores 5 with 45/46 insns exact. Only diff: target has `addiu $s0, $v1, -8`, ours has `addiu $s0, $s0, -8` after `beq $a0, 0x200; move $s0, $v1`. Root cause from gcc-2.7.2-kmc-source/cse.c: make_regs_eqv(new=75/var_s0, old=74/temp_v1) promotes reg 75 to qty_first_reg because uid_cuid[regno_last_uid[75]] > uid_cuid[regno_last_uid[74]] (reg 75 is stored at sh $s0, 0x18($v0) later), so canon_reg replaces reg 74 with reg 75 in insn 101. Also tested: switch (645..880, emits 0x200 first), if/else -=8/-=16 (335..620), if !=0x200/else (jump.c hoists var_s0=temp_v1 above beq, still 5), all 256 s32/u32/s16/u16 combos (5), decl order swap (5), 25+ -g flag variants (best 5), sn-n64-272-0001 (-O2 -g: 5), sn-n64-272-0004/0006 (625), prove_chain.py under -O2 -g (400 judged, stayed 5). Need a way to keep temp_v1 as qty_first_reg or avoid make_regs_eqv promotion in cse.c.",
-  "by": "manual-b885d351aeb44bdb",
-  "created_at": 1798398438.665071,
-  "score_before": 325,
-  "score_after": 325
- },
- {
-  "function": "func_80046148",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Stuck at 5/46 insns under gcc-2.7.2-kmc -O2 -g: cse.c make_regs_eqv promotes var_s0 over temp_v1 so insn 101 emits addiu $s0, $s0, -8 instead of addiu $s0, $v1, -8.",
-  "by": "manual-b885d351aeb44bdb",
-  "created_at": 1798398438.895321,
-  "score_before": 325,
-  "score_after": 325
- },
- {
   "function": "func_8001EFF8",
   "text": "MATCHED (0 byte-identical, 24 insns, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2). Dropped saved-best uninitialized __p_tail/arg1_in scaffolding, typed arg1 as char *, and wrote the final branch as if (arg1 == D_80159E98 && (arg2 & 2)) { return 1; } return 0; (avoiding the srl/andi 1 emitted by return (arg2 & 2) != 0).",
   "by": "manual-deeb4ad65b0a4af5",
@@ -40025,5 +39948,82 @@
   "score_before": 1055,
   "score_after": 235,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5f430fc8e05628dada65fb3c56deea8ae4c3b9b6e05ef37574025d2c4cd1aed3"
+ },
+ {
+  "function": "func_80046148",
+  "text": "Profile probe: this saved C scores 1135 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 1455 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797712634.2607832,
+  "score_before": 1455,
+  "score_after": 1135,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f4eabd42666776863c27de059c59ae31e7e24b09d9ab9b5ad7da6e34ed555a61"
+ },
+ {
+  "function": "func_80046148",
+  "text": "Profile probe: this saved C scores 1135 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (900 functions of this project were built with it), 1455 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797781780.4764512,
+  "score_before": 1455,
+  "score_after": 1135,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f4eabd42666776863c27de059c59ae31e7e24b09d9ab9b5ad7da6e34ed555a61"
+ },
+ {
+  "function": "func_80046148",
+  "text": "Profile probe: this saved C scores 1135 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1137 functions of this project were built with it), 1455 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1797845264.693664,
+  "score_before": 1455,
+  "score_after": 1135
+ },
+ {
+  "function": "func_80046148",
+  "text": "Profile probe: this saved C scores 5 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1465 functions of this project were built with it), 325 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797868752.006162,
+  "score_before": 325,
+  "score_after": 5,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f4eabd42666776863c27de059c59ae31e7e24b09d9ab9b5ad7da6e34ed555a61"
+ },
+ {
+  "function": "func_80046148",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best is score 5 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (the project's common profile for this function, not the own-profile 325). This is the saved closer C with M2C macros expanded to plain casts (source of the try_compiler call: `temp_s1 = *(void **)(D_801731C0+0x90)`, `var_s0 = *(u16*)(D_801731C0+0x18)`, `temp_v1 = var_s0 - 8`, then `if (a0 != 0x300) { var_s0 = temp_v1; if (a0 != 0x200) var_s0 = temp_v1 - 8; }`).\n\nOnly one row differs: the target computes `addiu $s0, $v1, -8` straight from $v1 in the default branch, while ours does `move $s0,$v1` and then `addiu $s0,$s0,-8`.\n\nTried, no gain: restructuring the else branch (score 5, same diff); checking 0x200 first (880, worse).\n\nNext step: make the default-branch `temp_v1 - 8` the only expression on that path, for example by moving the `temp_v1 = var_s0 - 8` into each branch, or try compile_variants over those two spellings under the -g profile.\nelse-branch restructure; 0x200 checked first\nscore 5 unchanged; 0x200-first 880",
+  "by": "claude-haiku-126",
+  "created_at": 1797908200.517046,
+  "score_before": 325,
+  "score_after": 325
+ },
+ {
+  "function": "func_80046148",
+  "text": "Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g the best is score 5 (99.9%), one register row (verified). Source: draft with s32 locals; temp_s1 = *(void **)(D_801731C0+0x90); temp_a0 = *(u16*)(temp_s1+0x1B0); the 2/1 branches on (u16*)(D_801731C0+0x22) | 0x10 and & 0xFFEF; var_s0 = *(u16*)(D_801731C0+0x18); temp_v0 = func_8001B7D0(*(u16*)(temp_s1+0x1B2)); if (temp_v0 != NULL) { temp_a0_2 = *(u16*)(temp_v0+8); temp_v1 = var_s0 - 8; if (temp_a0_2 != 0x300) { var_s0 = temp_v1; if (temp_a0_2 != 0x200) var_s0 = temp_v1 - 8; } }; store var_s0 to D_801731C0+0x18; *(s16*)(temp_s1+0x5A) = 6. Remaining row: target does addiu $s0,$v1,-8 (computes v1-8 directly into s0); ours does move $s0,$v1 then addiu $s0,$s0,-8 because GCC CSEs the subtraction onto $s0 once it equals $v1. Tried under -g: nesting the else form (var_s0 = temp_v1 - 8 vs var_s0 = temp_v1) gives the same 5. Own-profile compile of the same source: 325 (not better than saved). Next step: find a source spelling where the second write reads temp_v1 and is not CSE'd onto var_s0, e.g. a separate s32 temp for the copy, or compute var_s0 = temp_v1 - 8 with temp_v1 declared inside the inner block.",
+  "by": "claude-haiku-126",
+  "created_at": 1797975748.149989,
+  "score_before": 325,
+  "score_after": 325,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f4eabd42666776863c27de059c59ae31e7e24b09d9ab9b5ad7da6e34ed555a61"
+ },
+ {
+  "function": "func_80046148",
+  "text": "Profile probe: this saved C scores 5 under sn-n64-272-0001 -G0 -mips3 -mgp32 -mfp32 -O2 (it releases its frame before `jr ra; nop`, a slot KMC GCC 2.7.2 fills and SN GCC 2.7.2 leaves empty), 325 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109045.801613,
+  "score_before": 325,
+  "score_after": 5,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f4eabd42666776863c27de059c59ae31e7e24b09d9ab9b5ad7da6e34ed555a61"
+ },
+ {
+  "function": "func_80046148",
+  "text": "Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (-g2; -g1 is 325, -g3 is 165), the saved best (325 under -O2) scores 5 with 45/46 insns exact. Only diff: target has `addiu $s0, $v1, -8`, ours has `addiu $s0, $s0, -8` after `beq $a0, 0x200; move $s0, $v1`. Root cause from gcc-2.7.2-kmc-source/cse.c: make_regs_eqv(new=75/var_s0, old=74/temp_v1) promotes reg 75 to qty_first_reg because uid_cuid[regno_last_uid[75]] > uid_cuid[regno_last_uid[74]] (reg 75 is stored at sh $s0, 0x18($v0) later), so canon_reg replaces reg 74 with reg 75 in insn 101. Also tested: switch (645..880, emits 0x200 first), if/else -=8/-=16 (335..620), if !=0x200/else (jump.c hoists var_s0=temp_v1 above beq, still 5), all 256 s32/u32/s16/u16 combos (5), decl order swap (5), 25+ -g flag variants (best 5), sn-n64-272-0001 (-O2 -g: 5), sn-n64-272-0004/0006 (625), prove_chain.py under -O2 -g (400 judged, stayed 5). Need a way to keep temp_v1 as qty_first_reg or avoid make_regs_eqv promotion in cse.c.",
+  "by": "manual-b885d351aeb44bdb",
+  "created_at": 1798398438.665071,
+  "score_before": 325,
+  "score_after": 325
+ },
+ {
+  "function": "func_80046148",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Stuck at 5/46 insns under gcc-2.7.2-kmc -O2 -g: cse.c make_regs_eqv promotes var_s0 over temp_v1 so insn 101 emits addiu $s0, $s0, -8 instead of addiu $s0, $v1, -8.",
+  "by": "manual-b885d351aeb44bdb",
+  "created_at": 1798398438.895321,
+  "score_before": 325,
+  "score_after": 325
  }
 ]
