@@ -13,9 +13,7 @@ void func_8004BA40(u8 *arg0, u8 *arg1) {
     s16 n;
     u16 s3;
     u8 *a1;
-    do { n = 0; } while (0);
-    s3 = *(u16 *)(arg0 + 0x14);
-    a1 = arg1;
+    do { n = 0; } while (0); a1 = arg1; do { s3 = *(u16 *)(arg0 + 0x14); } while (0); n = 0;
     for (; n < (s32)D_80159210; n++) {
         e = D_80153F94 + func_8001F310(D_80120540[n]) * 0x21C;
         if (e != NULL) {
