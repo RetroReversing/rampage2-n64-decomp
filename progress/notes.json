@@ -28360,15 +28360,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:3a8f43511ac6d45014afdfd4bd36875231e3951590ac5d71295c0407a9339970"
  },
  {
-  "function": "func_80069C20",
-  "text": "Best 2465 (cleaned draft; same plateau as sibling func_80069B54). Tried: x*24 as (x*3)<<3 (no effect), local-repair families (do/while goto, base-pointer local, += 2 split): no improvement. Target computes the 0x18 stride as (x<<2)-x then <<3 and loads D_80090E0C before the fill; gcc here emits sll/addu instead, and the 0xFF branch order differs. Next step: find a source spelling that makes gcc emit the subu stride (try an explicit int index variable, or struct-array indexing with sizeof), before touching the fill loop.",
-  "by": "claude-haiku-126",
-  "created_at": 1797913464.08943,
-  "score_before": 3750,
-  "score_after": 2465,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:38ebba490d7670556010e5e8d0a3295f34d847bde55a995d7c805633b3dc29bc"
- },
- {
   "function": "func_8004CF94",
   "text": "Best 20 (saved C, the draft cleaned up; 52/52 insns, only two branch rows differ). Target: beq(v==2)->0x74 and bne(v!=3)->0x94, with the 18A8 call as the fall-through. Tried: swapping the ==2 / !=2 nesting (380, 500), if==2 first (380), !=3 inner-else variants (250, 500), and branch_orientation/target_constant local repairs (none applicable). Every swap moved the address rows (18A8/18EC/1930) rather than the branch orientation alone. Next step: check whether the 1930 call block should come first in the layout (a separate early return before the 18A8/18EC block) rather than the nested if/else.",
   "by": "claude-haiku-126",
@@ -39367,5 +39358,14 @@
   "score_before": 3990,
   "score_after": 3990,
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:e300ae28f391326a0c51cf482820fcc19b428c3a706aeaaacc1a3d46b0db4f7d"
+ },
+ {
+  "function": "func_80069C20",
+  "text": "Best 2465 (cleaned draft; same plateau as sibling func_80069B54). Tried: x*24 as (x*3)<<3 (no effect), local-repair families (do/while goto, base-pointer local, += 2 split): no improvement. Target computes the 0x18 stride as (x<<2)-x then <<3 and loads D_80090E0C before the fill; gcc here emits sll/addu instead, and the 0xFF branch order differs. Next step: find a source spelling that makes gcc emit the subu stride (try an explicit int index variable, or struct-array indexing with sizeof), before touching the fill loop.",
+  "by": "claude-haiku-126",
+  "created_at": 1797913464.08943,
+  "score_before": 3750,
+  "score_after": 2465,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:38ebba490d7670556010e5e8d0a3295f34d847bde55a995d7c805633b3dc29bc"
  }
 ]
