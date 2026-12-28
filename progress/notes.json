@@ -26887,15 +26887,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:69a8402c2206e382ee75416833226fb4503313611e0d257d207cb3c4b1232f46"
  },
  {
-  "function": "func_8001E62C",
-  "text": "Best 1680 (69.4%, 53 vs 55 insns) from the m2c draft compiled as-is (revision d3176fa4a3176b106139). Target shape: loop counter t1 starts at 7 and is updated each iteration from the result (t1-1 in most exits, 1 in the two branches that set var_v0=1), the element index is kept in v1 (7 & 0xFFFF), and the loop ends with `andi v0,v0,0xFFFF; bnez` before exiting. The draft has `addiu v1,$zero,7` extra and the D_80153F94 base computed before the loop (target computes it inside the loop, `lui t3` after the branch). The `&&` chain of three field tests is compiled as branch-to-block_10 sequences in the target, not the boolean `&` form the draft uses. Next step (untested): rewrite the three tests as separate `if` guards that each `goto block_10` on failure, and compute `temp_t0` inside the loop body after the index compare.",
-  "by": "claude-haiku-126",
-  "created_at": 1797895482.033365,
-  "score_before": 2260,
-  "score_after": 1680,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d20eebb739a00bc2350f91b32ebf252697afadb203d8bd187e79ee113a7d3371"
- },
- {
   "function": "func_8001029C",
   "text": "Plain-C rewrite reaches 885 (saved best stays 840 from the m2c-based draft). Frame size matches only with a volatile u64 local (0x30). Remaining diffs: callee-saved slot assignment (target saves s2 at 0x20, ra at 0x28, s3 at 0x24; ours puts ra at 0x28 and s2 at 0x20 but the rest shifts), target has arg0 moved into s2 twice (move $s2,$a0 x2), and the arg1 handling: target does move a0,a1 then sll a1,a1,16 (arg1 halfword taken before shifting), and the sra/slti/sltiu register choices are swapped (v0/v1). Tried: m2c draft (840 best), plain-C rewrite with idx = arg1>>16, volatile u64 scratch for frame size. Next step: rewrite the arg1 unpacking to match the move/sll order and check the second move s2,a0 (maybe arg0 is re-read through a second pointer variable).",
   "by": "claude-haiku-127",
@@ -39287,5 +39278,14 @@
   "score_before": 1555,
   "score_after": 1235,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c00b0f50e0d9bc8879a3d9ed2ca1d681de9278b84de3c34347aa49fc5e4c4b11"
+ },
+ {
+  "function": "func_8001E62C",
+  "text": "Best 1680 (69.4%, 53 vs 55 insns) from the m2c draft compiled as-is (revision d3176fa4a3176b106139). Target shape: loop counter t1 starts at 7 and is updated each iteration from the result (t1-1 in most exits, 1 in the two branches that set var_v0=1), the element index is kept in v1 (7 & 0xFFFF), and the loop ends with `andi v0,v0,0xFFFF; bnez` before exiting. The draft has `addiu v1,$zero,7` extra and the D_80153F94 base computed before the loop (target computes it inside the loop, `lui t3` after the branch). The `&&` chain of three field tests is compiled as branch-to-block_10 sequences in the target, not the boolean `&` form the draft uses. Next step (untested): rewrite the three tests as separate `if` guards that each `goto block_10` on failure, and compute `temp_t0` inside the loop body after the index compare.",
+  "by": "claude-haiku-126",
+  "created_at": 1797895482.033365,
+  "score_before": 2260,
+  "score_after": 1680,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d20eebb739a00bc2350f91b32ebf252697afadb203d8bd187e79ee113a7d3371"
  }
 ]
