@@ -13,8 +13,8 @@ s32 func_8004D8A8(s32 arg0, u16 arg1, s16 arg2, void *arg3) {
     u8 *saved;
     u8 *p;
     u8 *o;
-    s32 dx;
-    s32 dy;
+    s16 dx;
+    s16 dy;
     u8 *t;
     s32 *tbl;
     s32 tmp;
@@ -23,8 +23,8 @@ s32 func_8004D8A8(s32 arg0, u16 arg1, s16 arg2, void *arg3) {
     p = func_800306EC();
     D_801731DC = p;
     o = *(u8 **)(D_801731C0[0] + 0x34);
-    dx = *(u16 *)(o + 0x20) - *(u16 *)(o + 0xA);
     dy = *(u16 *)(o + 0x22) - *(u16 *)(o + 0x8);
+    dx = *(u16 *)(o + 0x20) - *(u16 *)(o + 0xA);
     if (*(u16 *)(D_801731C0[0] + 0x22) & 0x10) {
         dx = -dx;
         *(u16 *)(p + 4) |= 0x10;

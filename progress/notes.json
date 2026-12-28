@@ -31577,14 +31577,6 @@
   "score_after": 825
  },
  {
-  "function": "func_8004D8A8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of the session, not worked. Released with no compile attempted. The recorded -g closer attempt scores 4615; the own-profile best is 6600.",
-  "by": "claude-haiku-126",
-  "created_at": 1797967613.4726331,
-  "score_before": 6600,
-  "score_after": 6600
- },
- {
   "function": "func_8004AB24",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of the session, not worked. Released with no compile attempted. The recorded -g closer attempt scores 4670; the own-profile best is 5265.",
   "by": "claude-haiku-126",
@@ -36926,15 +36918,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:db4764ed7c19daa7359031efece68ca355adce9fa49ac7c3f8ec7ea48f393d4d"
  },
  {
-  "function": "func_8004D8A8",
-  "text": "Profile probe: the attempt kept under another profile scores 4275 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), the saved C scores 4785 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109195.951522,
-  "score_before": 4785,
-  "score_after": 4275,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:54dc1bee1fc948780a8a011f19e4f6e191863725702850aa434213ad70ad7482"
- },
- {
   "function": "func_8004AB24",
   "text": "Profile probe: the attempt kept under another profile scores 4670 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), the saved C scores 5265 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39417,15 +39400,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f91ccc4ee8f79be78a54122fe699f9efbc941380eed731a41ee230d8d92f011d"
  },
  {
-  "function": "func_8004D8A8",
-  "text": "Improved saved best 2655 -> 305 (145 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g, trial a205284bfa9419d80dcd). Fixed 2 bugs from autopilot draft: (1) dx=*(u16*)(o+0x20)-*(u16*)(o+0xA), dy=*(u16*)(o+0x22)-*(u16*)(o+0x8) (draft had 0xA-0x22 and 0x20-0x8); (2) switch(arg1) case 3/2/1 -> D_800A1A4C/D_800A1A28/D_800A1A04 (draft had 1 and 2 swapped). Also matched tbl[0] negate via tmp=tbl[0]; if(flag) tmp=-tmp; *(s32*)(...)=tmp; (emits exact bnel), and branch-local D_801731C0[0]=saved; return 0/1; (CSEs &D_801731C0 in $a1). Under -O2 -g only 1 missing insn remains: move $v1,$a0 before andi $v0,$v0,0x10 and reg rotation in rows 20-31/37/50 ($a0/$v1/$a2/$a1 vs $a2/$a0/$a1/$v1). Using s16/u16 for x brings back move $a1,$a3 (score 475 / 315 with -g) but rotates $a3/$t0 -> $a1/$a2 and hoists subu above lhu 0x22($v0). Next: try typed struct fields or alternate dx/dy expressions/casts under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g starting from saved best 37e28032e710d99a9278.",
-  "by": "manual-5bad2654fdbd418d",
-  "created_at": 1798429039.846195,
-  "score_before": 2655,
-  "score_after": 305,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:54dc1bee1fc948780a8a011f19e4f6e191863725702850aa434213ad70ad7482"
- },
- {
   "function": "func_80055C28",
   "text": "Hand-off of func_80055C28: best 615 (13 differing rows) in /tmp/dd-r2h544/pc_best.c.\n\nRemaining rows (marker | target | candidate):\n  i | lui $at, %hi(D_801697DC) | lui $a0, %hi(D_8008F5DC)\n  r | addu $at, $at, $s3 | addu $a0, $a0, $s0\n  o | sw $v0, %lo(D_801697DC)($at) | lh $a0, %lo(D_8008F5DC)($a0)\n  i | lui $v0, %hi(D_8008F5DC) | lui $at, %hi(D_801697DC)\n  r | addu $v0, $v0, $s0 | addu $at, $at, $s3\n  o | lh $v0, %lo(D_8008F5DC)($v0) | sw $v0, %lo(D_801697DC)($at)\n  r | sll $v0, $v0, 2 | sll $v0, $a0, 2\n  o |  | jal func_80016BA0\n  o | jal func_80016BA0 | \n  < | nop | \n  o |  | jr $ra\n  o | jr $ra | \n  < | nop | \n\nRegister pairs (explain_regs.py):\n  $a0 where the target has $at (1 row):\n  why not $at: block-local: local-alloc gives quantities registers in priority order and $at was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $at: block-local: local-alloc gives quantities registers in priority order and $at was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $at: block-local: local-alloc gives quantities registers in priority order and $at was taken or tied up in that block. Move it: change its refs/length against those, or make it global (a use in another block).\n  $s0 where the target has $s3 (1 row):\n  why not $s3: block-local: local-alloc gives quantities registers in priority order and $s3 was taken or tied up in that block (also in $s3: pseudo 81 (0.21), pseudo 189 (0.18)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $s3: block-local: local-alloc gives quantities registers in priority order and $s3 was taken or tied up in that block (also in $s3: pseudo 81 (0.21), pseudo 189 (0.18)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $s3: block-local: local-alloc gives quantities registers in priority order and $s3 was taken or tied up in that block (also in $s3: pseudo 81 (0.21), pseudo 189 (0.18)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $s3 where the target has $s0 (1 row):\n  why not $s0: $s0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $s0.\n  why not $s0: $s0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $s0.\n  $at where the target has $v0 (1 row):\n  $a0 where the target has $v0 (1 row):\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 94 (0.50), pseudo 110 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 94 (0.50), pseudo 110 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 94 (0.50), pseudo 110 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n\nTried (approach: score):\n  - PtrBox non-volatile { Obj *c0; u8 pad[0x18]; SpawnCfg *dc; } + f0 before f4 + f14 = ((0xC8 - f34->f6/2) + (arg0-1)*0x78)<<16 + id = D_8008F5DC[arg0].f0: 3337 -> 615 (-O2, rev 5bda7094b8b33b4968ba) / 295 (-O2 -g, trial 5d99fcde7f45610c9963)\n  - prove_chain.py (1217/1253 children on 295): no single rule improves; volatile on f0 read forces sw first (555) but emits lhu+sll16+sra14; sn-n64-272-0001/0004/0006 worse (415/13005/13730); GCC flags -g1/-g3/-fno-schedule-insns/etc. all wor",
   "by": "manual-2df8a858b3cb4c0c",
@@ -39751,5 +39725,31 @@
   "score_before": 7083,
   "score_after": 720,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:6ad97b8b9085884d981f8e59d67586d803e967cbfed68ec67f9bc96c0dc1e7df"
+ },
+ {
+  "function": "func_8004D8A8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of the session, not worked. Released with no compile attempted. The recorded -g closer attempt scores 4615; the own-profile best is 6600.",
+  "by": "claude-haiku-126",
+  "created_at": 1797967613.4726331,
+  "score_before": 6600,
+  "score_after": 6600
+ },
+ {
+  "function": "func_8004D8A8",
+  "text": "Profile probe: the attempt kept under another profile scores 4275 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), the saved C scores 4785 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109195.951522,
+  "score_before": 4785,
+  "score_after": 4275,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:54dc1bee1fc948780a8a011f19e4f6e191863725702850aa434213ad70ad7482"
+ },
+ {
+  "function": "func_8004D8A8",
+  "text": "Improved saved best 2655 -> 305 (145 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g, trial a205284bfa9419d80dcd). Fixed 2 bugs from autopilot draft: (1) dx=*(u16*)(o+0x20)-*(u16*)(o+0xA), dy=*(u16*)(o+0x22)-*(u16*)(o+0x8) (draft had 0xA-0x22 and 0x20-0x8); (2) switch(arg1) case 3/2/1 -> D_800A1A4C/D_800A1A28/D_800A1A04 (draft had 1 and 2 swapped). Also matched tbl[0] negate via tmp=tbl[0]; if(flag) tmp=-tmp; *(s32*)(...)=tmp; (emits exact bnel), and branch-local D_801731C0[0]=saved; return 0/1; (CSEs &D_801731C0 in $a1). Under -O2 -g only 1 missing insn remains: move $v1,$a0 before andi $v0,$v0,0x10 and reg rotation in rows 20-31/37/50 ($a0/$v1/$a2/$a1 vs $a2/$a0/$a1/$v1). Using s16/u16 for x brings back move $a1,$a3 (score 475 / 315 with -g) but rotates $a3/$t0 -> $a1/$a2 and hoists subu above lhu 0x22($v0). Next: try typed struct fields or alternate dx/dy expressions/casts under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g starting from saved best 37e28032e710d99a9278.",
+  "by": "manual-5bad2654fdbd418d",
+  "created_at": 1798429039.846195,
+  "score_before": 2655,
+  "score_after": 305,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:54dc1bee1fc948780a8a011f19e4f6e191863725702850aa434213ad70ad7482"
  }
 ]
