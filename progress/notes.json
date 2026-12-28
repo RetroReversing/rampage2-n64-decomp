@@ -29573,15 +29573,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d614940ac727613b8212e5afc330d879011fc7d38dee17007c2388814ce4d810"
  },
  {
-  "function": "func_80009C20",
-  "text": "The machine-draft/9582 C (loop over 0x78-stride table at D_800DDFB8, calls 9ED8/A0FC/A168/A234) is far from the target: target frame is 0x50 with saved s0-s7/fp, ours is 0x40, and the target computes arg0<<16 and arg1<<16 separately (sra into s5/s6) and keeps arg0/arg1 in s-registers across the loop. Under -O2 -g it scores 9422. Not tried: a rewrite with explicit locals for the shifted arg0/arg1 (sp24 and a second shifted arg1), and a 0x18-offset pointer for the first table entry. Next step: write the loop from scratch with the target's register roles (fp = arg0, s1 = arg1, s3 = arg2) rather than editing the draft.",
-  "by": "claude-haiku-126",
-  "created_at": 1797939675.350331,
-  "score_before": 9582,
-  "score_after": 9582,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2b561524c715664984eb4aeed38e7ebec22bba5f84fa36e4aca139341a1cb53a"
- },
- {
   "function": "func_800140A8",
   "text": "Best 5360 (revision a010dd3760534068985a): cleaned draft with FLD macros and `extern void *volatile D_801731C0`. Non-volatile gives 6575 (the target reloads D_801731C0 before each statement, not each field). With volatile, our code reloads D once per field access (about 12 extra lui/lw pairs), so the body is too long (147 vs 122). Remaining: the if-chain order around the do/while loop and D_801203A0 compare. Next step: hand-write the statements using a local pointer that is reloaded from D_801731C0 at the start of each statement group (the 0x14 update, the 0x88/0x10 update, the do-while), so reloads match the target without volatile.",
   "by": "claude-haiku-126",
@@ -36039,15 +36030,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fac6791d8da94dcbc969b5aa219abacae0c91f3eafb75cc1f77af8b3fd85d00f"
  },
  {
-  "function": "func_80009C20",
-  "text": "Profile probe: the attempt kept under another profile scores 8133 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), the saved C scores 9582 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109184.255119,
-  "score_before": 9582,
-  "score_after": 8133,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2b561524c715664984eb4aeed38e7ebec22bba5f84fa36e4aca139341a1cb53a"
- },
- {
   "function": "func_800180A8",
   "text": "Profile probe: the attempt kept under another profile scores 1560 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), the saved C scores 2350 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39514,5 +39496,23 @@
   "score_before": 8850,
   "score_after": 5180,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f4629b4825eb5f3002f458a36dc811697a1c8e4834a3c331acfbbfa1f53f4d8d"
+ },
+ {
+  "function": "func_80009C20",
+  "text": "The machine-draft/9582 C (loop over 0x78-stride table at D_800DDFB8, calls 9ED8/A0FC/A168/A234) is far from the target: target frame is 0x50 with saved s0-s7/fp, ours is 0x40, and the target computes arg0<<16 and arg1<<16 separately (sra into s5/s6) and keeps arg0/arg1 in s-registers across the loop. Under -O2 -g it scores 9422. Not tried: a rewrite with explicit locals for the shifted arg0/arg1 (sp24 and a second shifted arg1), and a 0x18-offset pointer for the first table entry. Next step: write the loop from scratch with the target's register roles (fp = arg0, s1 = arg1, s3 = arg2) rather than editing the draft.",
+  "by": "claude-haiku-126",
+  "created_at": 1797939675.350331,
+  "score_before": 9582,
+  "score_after": 9582,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2b561524c715664984eb4aeed38e7ebec22bba5f84fa36e4aca139341a1cb53a"
+ },
+ {
+  "function": "func_80009C20",
+  "text": "Profile probe: the attempt kept under another profile scores 8133 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), the saved C scores 9582 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109184.255119,
+  "score_before": 9582,
+  "score_after": 8133,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2b561524c715664984eb4aeed38e7ebec22bba5f84fa36e4aca139341a1cb53a"
  }
 ]
