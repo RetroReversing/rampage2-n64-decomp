@@ -9070,15 +9070,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1e66d4311fe1e038669b99555df3db5c0be9c6e10b6bbf881f7702bef164b09d"
  },
  {
-  "function": "func_80016BA0",
-  "text": "Profile probe: this saved C scores 3445 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 5220 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797712794.839696,
-  "score_before": 5220,
-  "score_after": 3445,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5f430fc8e05628dada65fb3c56deea8ae4c3b9b6e05ef37574025d2c4cd1aed3"
- },
- {
   "function": "func_800256D4",
   "text": "Profile probe: this saved C scores 1571 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (150 functions of this project were built with it), 2262 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -28862,15 +28853,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:fee49f65efc5fc2243a227ff9eae735905c2f26d2b7b0046b93b6dbe8a06b7f0"
  },
  {
-  "function": "func_80016BA0",
-  "text": "Not matched; no candidate beats the saved best (5220). Facts: func_8005F320(a0 pass-through, a1 = arg2) returns a pointer p; arg1 (a1) is kept in $s2 and arg2 (a2) in $s1 across the call; p+8 goes to $a3, p+4 to arg2+0x2C and arg2+0x30; arg2+0x34 = p. The body is a packed-halfword add/sub of the position at arg2+0x28/0x2A (with the 0x10/0x20 flag negations) and then stores to arg2+0x14/0x18/0x28, followed by arg2+0x22 = arg1 & 0x8F7F and arg2+0x1C/0x7C = a3. Scores: own profile with p from the call 5792; -O2 -g 5632; -O1 -fschedule-insns 2702; shared-mask rewrite 5837. Mismatch is structural: the target's first instructions are the callee call and saves, while ours spill arg2 to $s0 and the sign-flag branch layout differs. Next step: write the body as a separate helper (the 0x10/0x20 flag block as a static inline) and compare the frame size first (target frame 0x20, saves s0-s2 and ra).\nown profile 5792 (p via func_8005F320), -O2 -g 5632, -O1 schedule 2702, shared 0xFFFF0000 mask rewrite 5837\nno candidate better than saved 5220",
-  "by": "claude-haiku-126",
-  "created_at": 1797927892.176949,
-  "score_before": 5220,
-  "score_after": 5220,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5f430fc8e05628dada65fb3c56deea8ae4c3b9b6e05ef37574025d2c4cd1aed3"
- },
- {
   "function": "func_800212C4",
   "text": "Not matched. Best 823 (89.8%) under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g: the m2c draft with explicit s8-cast field access, temp_v0_2 for the func_8001B7D0 result, and (void)&temp_a0 kept. The (void) line creates a spill that makes the frame 0x28 (target 0x20), so it is still off. Removing it: 890. Repeated 0x5A reads with no local: own profile 1050, -O2 -g untested for that form. Own profile of the 823 source: 983. Target stores sh $v0,0x80($s1) inline in each branch with a j to the epilogue in the delay slot; a shared store (goto) gives 1185. Next step: keep the 823 source, and try reading 0x5A once into a u16 local only inside the outer if, to recover the 0x20 frame without a spill.\n-O2 -g: (void)&temp_a0 draft (823); without (void) (890); goto-store (1185); repeated 0x5A reads own profile (1050)\n823 best under -O2 -g; frame 0x28 vs 0x20 remains",
   "by": "claude-haiku-126",
@@ -38811,15 +38793,6 @@
   "score_after": 1040
  },
  {
-  "function": "func_80016BA0",
-  "text": "Improved 1055 -> 235 (-O2) and 75 (-O2 -g, trial 7b7eda0c144dd046e9b9; sn-n64-272-0001 -O2 also 75, trial 3c6b2fb01c3c0f323f8f). Key fixes: (1) func_8005F320 returns Ret * (eliminated unset_v0); (2) restored missing arg2->f22 = flags (arg1 & 0x8F7F) computed before the if; (3) typed packed halfword pair as bitfield struct { s32 y : 16; s32 x : 16; } PackedXY with cur.x = arg2->f28.x + tmp.x; cur.y = arg2->f28.y + tmp.y; (no cur = arg2->f28 load first). Under -O2 -g all 81 instructions, order, and stack frame match exactly; only 15 regalloc diffs remain (f4 in $v1 vs $a1, arg2->f22 in $a1 vs $a2, f8 in $a2 vs $a3, flags in $a3 vs $t0). .greg shows pseudo 78 (f4, lw 4($v0) -> sw 0x2C -> sw 0x30) has no conflict with $v1 (3) so global.c picks $v1; shifting f4 to $a1 shifts all four (+1) to match target. Tried: off.x/y = -f8.x/y, no flags local, sink f2C, u32/s32/s16 types, union PackedXY, do-while on tmp/off/cur/f2C/f30/f4, static inline flip, statement permutations, early return/goto/if-else, prove_chain (400/962 under -O2 -g), try_local_repairs, compiler flags (-O3/-fno-*/-fcaller-saves/-fomit-frame-pointer/-G8/-mips2), SN/2.8.1 toolchains. Next lead: find why f4 (pseudo 78) avoids $v1 and takes $a1 in GCC 2.7.2 global.c.",
-  "by": "manual-cd3dee1f87024eaf",
-  "created_at": 1798412280.089066,
-  "score_before": 1055,
-  "score_after": 235,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5f430fc8e05628dada65fb3c56deea8ae4c3b9b6e05ef37574025d2c4cd1aed3"
- },
- {
   "function": "func_8004BA40",
   "text": "Hand-off of func_8004BA40: best 1080 (21 differing rows) in /tmp/dd-r2h358/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  i | sw $s2, 0x20($sp) | sw $s4, 0x28($sp)\n  r | move $s2, $a0 | move $s4, $a1\n  i | sw $s4, 0x28($sp) | sw $s3, 0x24($sp)\n  i | sw $s3, 0x24($sp) | sw $s2, 0x20($sp)\n  r | move $s4, $a1 | move $s2, $a0\n  o |  | jal func_8001F310\n  o | jal func_8001F310 | \n  < | nop | \n  > |  | sltu $v1, $zero, $s0\n  > |  | xor $v0, $s0, $s4\n  > |  | sltu $v0, $zero, $v0\n  > |  | and $v1, $v1, $v0\n  r | beqz $s0, 0x100 | beqz $v1, 0x100\n  < | beql $s4, $s0, 0x104 | \n  < | move $s1, $v0 | \n  i | beqz $v0, 0x100 | beqz $v0, 0xfc\n  < | addiu $v0, $s1, 1 | \n  r | sll $v0, $v0, 0x10 | sll $v0, $s1, 0x10\n  o |  | jr $ra\n  o | jr $ra | \n  < | nop | \n\nRegister pairs (explain_regs.py):\n  $a1 where the target has $a0 (1 row):\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 105 (2.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-argument copy: insn 127 puts a copy of pseudo 107 into $a1 for the call to func_8004AE5C (insn 133), argument 2, C line 37. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  cause: conflict: insn 125 sets $a0 as argument 1 of the call to func_8004AE5C (insn 133), C line 37 while pseudo 107 is live: move that argument's computation or the value's last use.\n  cause: call-argument copy: insn 125 puts a value computed from pseudo 105 into $a0 for the call to func_8004AE5C (insn 133), argument 1, C line 37. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  $s4 where the target has $s2 (1 row):\n  why not $s2: pseudo 75 conflicts with it and was allocated first (priority 0.17 > 0.05) into $s2: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $s2 where the target has $s4 (1 row):\n  why not $s4: $s4 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $a0 where the target has $a1 (1 row):\n  why not $a1: block-local: local-alloc gives quantities registers in priority order and $a1 was taken or tied up in that block (also in $a1: pseudo 107 (1.33)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: call-argument copy: insn 125 puts a value computed from pseudo 105 into $a0 for the call to func_8004AE5C (insn 133), argument 1, C line 37. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  cause: call-argument copy: insn 127 puts a copy of pseudo 107 into $a1 for the call to func_8004AE5C (insn 133), argument 2, C line 37. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  $v1 where the target has $s0 (1 row):\n  why not $s0: block-local: local-alloc gives quantities registers in priority order and $s0 was taken or tied up in that block (also in $s0: pseudo 76 (1.35)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $s0: block-local: local-alloc gives quantities registers in priority order and $s0 was taken or tied up in that block (also in $s0: pseudo 76 (1.35)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $s0: block-local: local-alloc gives quantities registers in priority order and $s0 was taken or tied up in that block (also in $s0: pseudo 76 (1.35)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $s1 where the target has $v0 (1 row):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered ",
   "by": "manual-594a7bee19bc426f",
@@ -40025,5 +39998,32 @@
   "score_before": 1330,
   "score_after": 305,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5ffda79085e3f7218e61f6031ffe828bf546939ebacb7a6f55abe5cb5a65e4de"
+ },
+ {
+  "function": "func_80016BA0",
+  "text": "Profile probe: this saved C scores 3445 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 5220 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797712794.839696,
+  "score_before": 5220,
+  "score_after": 3445,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5f430fc8e05628dada65fb3c56deea8ae4c3b9b6e05ef37574025d2c4cd1aed3"
+ },
+ {
+  "function": "func_80016BA0",
+  "text": "Not matched; no candidate beats the saved best (5220). Facts: func_8005F320(a0 pass-through, a1 = arg2) returns a pointer p; arg1 (a1) is kept in $s2 and arg2 (a2) in $s1 across the call; p+8 goes to $a3, p+4 to arg2+0x2C and arg2+0x30; arg2+0x34 = p. The body is a packed-halfword add/sub of the position at arg2+0x28/0x2A (with the 0x10/0x20 flag negations) and then stores to arg2+0x14/0x18/0x28, followed by arg2+0x22 = arg1 & 0x8F7F and arg2+0x1C/0x7C = a3. Scores: own profile with p from the call 5792; -O2 -g 5632; -O1 -fschedule-insns 2702; shared-mask rewrite 5837. Mismatch is structural: the target's first instructions are the callee call and saves, while ours spill arg2 to $s0 and the sign-flag branch layout differs. Next step: write the body as a separate helper (the 0x10/0x20 flag block as a static inline) and compare the frame size first (target frame 0x20, saves s0-s2 and ra).\nown profile 5792 (p via func_8005F320), -O2 -g 5632, -O1 schedule 2702, shared 0xFFFF0000 mask rewrite 5837\nno candidate better than saved 5220",
+  "by": "claude-haiku-126",
+  "created_at": 1797927892.176949,
+  "score_before": 5220,
+  "score_after": 5220,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5f430fc8e05628dada65fb3c56deea8ae4c3b9b6e05ef37574025d2c4cd1aed3"
+ },
+ {
+  "function": "func_80016BA0",
+  "text": "Improved 1055 -> 235 (-O2) and 75 (-O2 -g, trial 7b7eda0c144dd046e9b9; sn-n64-272-0001 -O2 also 75, trial 3c6b2fb01c3c0f323f8f). Key fixes: (1) func_8005F320 returns Ret * (eliminated unset_v0); (2) restored missing arg2->f22 = flags (arg1 & 0x8F7F) computed before the if; (3) typed packed halfword pair as bitfield struct { s32 y : 16; s32 x : 16; } PackedXY with cur.x = arg2->f28.x + tmp.x; cur.y = arg2->f28.y + tmp.y; (no cur = arg2->f28 load first). Under -O2 -g all 81 instructions, order, and stack frame match exactly; only 15 regalloc diffs remain (f4 in $v1 vs $a1, arg2->f22 in $a1 vs $a2, f8 in $a2 vs $a3, flags in $a3 vs $t0). .greg shows pseudo 78 (f4, lw 4($v0) -> sw 0x2C -> sw 0x30) has no conflict with $v1 (3) so global.c picks $v1; shifting f4 to $a1 shifts all four (+1) to match target. Tried: off.x/y = -f8.x/y, no flags local, sink f2C, u32/s32/s16 types, union PackedXY, do-while on tmp/off/cur/f2C/f30/f4, static inline flip, statement permutations, early return/goto/if-else, prove_chain (400/962 under -O2 -g), try_local_repairs, compiler flags (-O3/-fno-*/-fcaller-saves/-fomit-frame-pointer/-G8/-mips2), SN/2.8.1 toolchains. Next lead: find why f4 (pseudo 78) avoids $v1 and takes $a1 in GCC 2.7.2 global.c.",
+  "by": "manual-cd3dee1f87024eaf",
+  "created_at": 1798412280.089066,
+  "score_before": 1055,
+  "score_after": 235,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:5f430fc8e05628dada65fb3c56deea8ae4c3b9b6e05ef37574025d2c4cd1aed3"
  }
 ]
