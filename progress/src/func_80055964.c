@@ -1,6 +1,6 @@
 s32 func_800306EC(void); /* matched callee */
 void *func_80001564(s32, s32, s16, s32, s32);   /* extern */
-void *func_80023E44(u16);                           /* extern */
+void *func_80023E44(void);                           /* extern */
 extern s16 D_8008D950[];
 extern s32 D_8008DA48;
 extern s32 D_8008DA58;
@@ -105,7 +105,7 @@ void func_80055964(s16 arg0, s16 arg1) {
     *(s32 *)((char *)temp_v0_6 + 0x14) = sp24;
     *(s32 *)((char *)temp_v0_6 + 0x20) = 0x1F2;
     *(u16 *)((char *)temp_v0_6 + 6) |= 0x20;
-    temp_v0_7 = func_80023E44(*(u16 *)((char *)temp_v0_6 + 6));
+    temp_v0_7 = func_80023E44();
     D_801731C0[0] = temp_v0_7;
     D_8016980C[sp2C - 0xF] = temp_v0_7;
     ((Rec_C0 *)D_801731C0[0])->m48 = &D_8008DA48;

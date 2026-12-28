@@ -31547,15 +31547,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c5fdc0abbc54d6d18f8ee4bef57af43cc231242162e5db9ed3c25a9fbc155b3c"
  },
  {
-  "function": "func_80055964",
-  "text": "One clean rewrite tried (plain u8* offset arithmetic, sp24/sp1C/off/off2 as locals), scored 15220 under the function's own profile: worse than the saved best 4236. Target frame is 0x78 with fp/s0-s7 saved; the rewrite's frame is 0x48, so the sp-locals are being kept in registers where the target keeps them live across the calls. Saved best under -g was 3415. Next step worth trying: start from the saved best, not the rewrite, and address the frame size first.\nclean plain-offset rewrite of the saved m2c draft\n15220, worse than saved best 4236",
-  "by": "claude-haiku-126",
-  "created_at": 1797968964.196296,
-  "score_before": 4236,
-  "score_after": 4236,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7e509579aac0c2fe1e81cbc763bd038f42ccebb00a3911a7315f24320026b708"
- },
- {
   "function": "func_8006B2A8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 the best C scored 5120 (71.1%); the saved own-profile best (19185) is much worse. That C: D_800D0E30 = arg0 then read back through `p = (u8 *)D_800D0E30` (target reloads it); sets the table globals D_800D0E48/34/38/3C/44/40 and D_800D0E4C; aligns D_800D0E50/54/58/5C with (t+7)&~7 (single stores, no intermediate store); D_800D0E60 = D_800D0E5C + 8; D_800D0E64/68 from p->2 and p->4; then a do/while over i < p->0xC with entry stride 0x18 (e[9]=1; e+0x14 = e+0xC; a2 = e+0x10 selects &D_800D0E70/80 or table pointers; else-branch stores i*0x108 + D_800D0E68 to e+0x10). Still differs in register allocation (target keeps the struct pointer in $a1 and reloads D_800D0E44 each use). Adding intermediate unaligned stores to D_800D0E50/54/58/5C made it worse (6850).",
   "by": "claude-haiku-126",
@@ -37018,15 +37009,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:c78da6e29f86e525e91db27fb4dbe1c8aec79164b092e45027aca982dae46699"
  },
  {
-  "function": "func_80055964",
-  "text": "Profile probe: the attempt kept under another profile scores 3215 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1538 functions of this project were built with it), the saved C scores 4236 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109221.31706,
-  "score_before": 4236,
-  "score_after": 3215,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7e509579aac0c2fe1e81cbc763bd038f42ccebb00a3911a7315f24320026b708"
- },
- {
   "function": "func_8006386C",
   "text": "Profile probe: the attempt kept under another profile scores 3711 under ido-7.1 -O2 -mips1 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul -woff 649,838,712 (143 functions of this project were built with it), the saved C scores 13589 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -38042,15 +38024,6 @@
   "score_before": 11632,
   "score_after": 13658,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:f0bb462485f3a3d08d34de935e99bb556d6675c24a3a2a66faaa0dd18232d571"
- },
- {
-  "function": "func_80055964",
-  "text": "Profile probe: the attempt kept under another profile scores 3215 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1539 functions of this project were built with it), the saved C scores 4236 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798192863.5267,
-  "score_before": 4236,
-  "score_after": 3215,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7e509579aac0c2fe1e81cbc763bd038f42ccebb00a3911a7315f24320026b708"
  },
  {
   "function": "func_80055C28",
@@ -40025,5 +39998,32 @@
   "score_before": 350,
   "score_after": 145,
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:46bc430b1834361446a9141c73b3c9d246dc608a77bf3d5274cea8c7ae5bd354"
+ },
+ {
+  "function": "func_80055964",
+  "text": "One clean rewrite tried (plain u8* offset arithmetic, sp24/sp1C/off/off2 as locals), scored 15220 under the function's own profile: worse than the saved best 4236. Target frame is 0x78 with fp/s0-s7 saved; the rewrite's frame is 0x48, so the sp-locals are being kept in registers where the target keeps them live across the calls. Saved best under -g was 3415. Next step worth trying: start from the saved best, not the rewrite, and address the frame size first.\nclean plain-offset rewrite of the saved m2c draft\n15220, worse than saved best 4236",
+  "by": "claude-haiku-126",
+  "created_at": 1797968964.196296,
+  "score_before": 4236,
+  "score_after": 4236,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7e509579aac0c2fe1e81cbc763bd038f42ccebb00a3911a7315f24320026b708"
+ },
+ {
+  "function": "func_80055964",
+  "text": "Profile probe: the attempt kept under another profile scores 3215 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1538 functions of this project were built with it), the saved C scores 4236 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109221.31706,
+  "score_before": 4236,
+  "score_after": 3215,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7e509579aac0c2fe1e81cbc763bd038f42ccebb00a3911a7315f24320026b708"
+ },
+ {
+  "function": "func_80055964",
+  "text": "Profile probe: the attempt kept under another profile scores 3215 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1539 functions of this project were built with it), the saved C scores 4236 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798192863.5267,
+  "score_before": 4236,
+  "score_after": 3215,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:7e509579aac0c2fe1e81cbc763bd038f42ccebb00a3911a7315f24320026b708"
  }
 ]
