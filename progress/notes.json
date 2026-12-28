@@ -30747,15 +30747,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:56a527c3f4e1109bb60005005cefeb386e47fab7c606259177c4c6b6c5e5be96"
  },
  {
-  "function": "func_80046BC4",
-  "text": "Saved best is 2130 (the m2c draft, goto-based block_16/block_17 structure, own profile). Tried a plain-C rewrite: a `for (i = 7; (i & 0xFFFF) != 0; i--)` loop with `continue` on each failed test and an early return: 4992. Keeping a local `g = D_801731C0` gave 4992 and reading the global directly gave 4626, still worse. The target has no `beql` in the loop head and re-reads D_801731C0 per field, so the m2c goto layout is closer. The -g profile closer attempt (2110) is not an exact match either. Next step: start from the saved 2130 m2c draft and change only the loop tail (the block_16/block_17 `var_v0 = var_s3 - 1` assignments) to see whether the target's `addiu $s3,$s3,-1` in the delay slot of each failed test is reproduced.\nplain-C for-loop rewrite with continue on each failed test, with and without a local g\n4992 with local g; 4626 with the global read directly; saved best stays 2130 on the m2c draft",
-  "by": "claude-haiku-126",
-  "created_at": 1797959933.088722,
-  "score_before": 3305,
-  "score_after": 3305,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:411743cc9bbbc8f2fee1be063709b472cf1bb91a3fcea27f1faa674e3b5088b4"
- },
- {
   "function": "func_8004FEB8",
   "text": "Best so far 2425 (saved; revision 456e2a349f67fc000f11) under the function's own flags. Source: explicit struct Obj/Entry (stride 28)/Src (stride 20) pointer walk; per-branch obj->f28 store then *cur load; do-while on (i & 0xFFFF); success path stores D_801731C0 and f0C=0xC0000. Remaining diffs: register allocation of the saved D_801731C0 value (target keeps it in s7 and &D_801731C0 in s6; mine swaps them) and the obj->f10 store/sign-test layout (mine has an extra j). Tried and worse: single ternary for f28 (4410), goto-fail layout (3420). try_local_repairs families store_run_move, stored_field_branch_readback, first_member_plain_store: no change. Next step: try a version with the saved global kept in a separate local declared after the call, or write the f10 update as if/else with the store first, then compare.",
   "by": "claude-haiku-126",
@@ -39367,5 +39358,14 @@
   "score_before": 3493,
   "score_after": 3493,
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:71f9d2b2a81432404ff3e7c1f2cbbd854eea0e09eb3be770467e6a2979e47e23"
+ },
+ {
+  "function": "func_80046BC4",
+  "text": "Saved best is 2130 (the m2c draft, goto-based block_16/block_17 structure, own profile). Tried a plain-C rewrite: a `for (i = 7; (i & 0xFFFF) != 0; i--)` loop with `continue` on each failed test and an early return: 4992. Keeping a local `g = D_801731C0` gave 4992 and reading the global directly gave 4626, still worse. The target has no `beql` in the loop head and re-reads D_801731C0 per field, so the m2c goto layout is closer. The -g profile closer attempt (2110) is not an exact match either. Next step: start from the saved 2130 m2c draft and change only the loop tail (the block_16/block_17 `var_v0 = var_s3 - 1` assignments) to see whether the target's `addiu $s3,$s3,-1` in the delay slot of each failed test is reproduced.\nplain-C for-loop rewrite with continue on each failed test, with and without a local g\n4992 with local g; 4626 with the global read directly; saved best stays 2130 on the m2c draft",
+  "by": "claude-haiku-126",
+  "created_at": 1797959933.088722,
+  "score_before": 3305,
+  "score_after": 3305,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:411743cc9bbbc8f2fee1be063709b472cf1bb91a3fcea27f1faa674e3b5088b4"
  }
 ]
