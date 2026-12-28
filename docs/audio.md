@@ -57,7 +57,7 @@ The game's own code for sound and music, and why each function is listed. A reas
 | `0x8006C2E4` | [func\_8006C2E4](../src/main_047BE8/func_8006C2E4.c "[[func_8006C2E4]]") |  | Calls alSynFreeVoice, alSynStopVoice | Not matched yet |
 | `0x8006C3F8` | [func\_8006C3F8](../src/main_047BE8/func_8006C3F8.c "[[func_8006C3F8]]") |  | Calls alSynSetVol | Not matched yet |
 | `0x8006C4BC` | [func\_8006C4BC](../src/main_047BE8/func_8006C4BC.c "[[func_8006C4BC]]") |  | Calls alSynSetVol | Not matched yet |
-| `0x8006C584` | `func_8006C584` |  | Calls alSynSetVol | Not matched yet |
+| `0x8006C584` | [func\_8006C584](../progress/src/func_8006C584.c "[[func_8006C584]]") |  | Calls alSynSetVol | Not matched yet |
 | `0x80078080` | [\_pullSubFrame](../src/main_047BE8/_pullSubFrame.c "[[_pullSubFrame]]") |  | Calls _getRate | Matched C |
 
 ## Library functions
