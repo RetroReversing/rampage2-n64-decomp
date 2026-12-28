@@ -29443,15 +29443,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:53dd6fa74198e5041e88264a984be5ab65a54bd1e81e6843bb612445202afd12"
  },
  {
-  "function": "func_8006C0D8",
-  "text": "Best measured 5519 (35%) with the clean source (revision 606d8beb60ce680ad08e); the saved 5194 is from an older draft. Facts from the target: the function saves s0..s3 and has a 0x28 frame, so there are more live values across the alSynSetPan call than the C has. The loop reloads D_800D1150 and D_800D114C from memory each pass, and the pan base is loaded as a 32-bit word from D_800CE820 (lw from its address, then addu with (pan_index*0x1C)). Our compile has a 0x18 frame and 68 instructions vs 85, so the control flow is wrong, not just the registers. Next step: check whether the target's loop is a while (test before body) rather than the do-while written here, and whether D_800D1154 is re-read after the call.\nclean loop with extern void* D_800CE820 and a separate do-while\n5519 unchanged; frame 0x18 vs 0x28, 68 vs 85 instructions",
-  "by": "claude-haiku-126",
-  "created_at": 1797946192.1416261,
-  "score_before": 5194,
-  "score_after": 5194,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:0c9a5f9db08bcc8ffa7c09f2fbeb940fc72e986989bca035e82485780578b139"
- },
- {
   "function": "func_800429B0",
   "text": "Best 3600 at revision a9d306e783f99f3ae1ed (same source as 8e5129701781069be945; not exact). Tried, scores: two stores per arm 3915; merged ternary store 4650; single store with goto skip 3720; nested else 3720; swapped arm order 3760 (worse); try_local_repairs shared_base cast form 3600. Remaining diff is in the first block's branch orientation (target: bnez to the shared store for a>0x20000, fall-through test a<-0x20000) plus an extra j to the skip label and a bnez tail on the 0x90 branch. Untested: a shared exit label instead of the early return in the 0x90==0 arm, which may remove the extra j.\ngoto-skip single store, nested else, arm swap, shared_base cast variant\nbest 3600, not exact; branch orientation and extra j remain",
   "by": "claude-haiku-126",
@@ -39367,5 +39358,14 @@
   "score_before": 3870,
   "score_after": 3100,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:3824a729dba5b1542a1cabb770a13259f7c323d733cedb9e20804b6ae9f0eebf"
+ },
+ {
+  "function": "func_8006C0D8",
+  "text": "Best measured 5519 (35%) with the clean source (revision 606d8beb60ce680ad08e); the saved 5194 is from an older draft. Facts from the target: the function saves s0..s3 and has a 0x28 frame, so there are more live values across the alSynSetPan call than the C has. The loop reloads D_800D1150 and D_800D114C from memory each pass, and the pan base is loaded as a 32-bit word from D_800CE820 (lw from its address, then addu with (pan_index*0x1C)). Our compile has a 0x18 frame and 68 instructions vs 85, so the control flow is wrong, not just the registers. Next step: check whether the target's loop is a while (test before body) rather than the do-while written here, and whether D_800D1154 is re-read after the call.\nclean loop with extern void* D_800CE820 and a separate do-while\n5519 unchanged; frame 0x18 vs 0x28, 68 vs 85 instructions",
+  "by": "claude-haiku-126",
+  "created_at": 1797946192.1416261,
+  "score_before": 5194,
+  "score_after": 5194,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:0c9a5f9db08bcc8ffa7c09f2fbeb940fc72e986989bca035e82485780578b139"
  }
 ]
