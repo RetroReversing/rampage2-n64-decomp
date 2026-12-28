@@ -162,7 +162,9 @@ check_f6:
             if (s1 != NULL) {
                 s1 = (Item *)((u8 *)s1 - 0x54);
             }
-            goto do_d55c;
+            func_8000D55C(s2, s3, arg0, s1, arg1);
+            D_801731C0 = saved;
+            return;
 do_f218:
             func_8000F218(s0, arg0, arg1);
         }

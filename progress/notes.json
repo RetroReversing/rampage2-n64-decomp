@@ -31264,15 +31264,6 @@
   "score_after": 1923
  },
  {
-  "function": "func_8000D304",
-  "text": "Control flow of the target is now reproduced: I wrote it with gotos (blk13/blk23/blk27/blk28/blk37) mirroring the asm, scoring 8270 (147 insns vs 150). Its remaining differences are register allocation only: the target keeps arg0 in $s5 and temp global in $s6, while mine puts arg0 in $s2 and the global in $s7. Tried: declaration reorder (no change), moving t=arg1 after the arg0 check (no change), try_local_repairs families (none better than 7875). Saved best stays 7875 (the m2c draft). Next step: keep the goto structure, then force arg0 into a register that is live across all the calls (e.g. a second named local copy of arg0 used only at the call sites) and check whether the temp global moves to $s6.",
-  "by": "claude-haiku-126",
-  "created_at": 1797964896.152611,
-  "score_before": 7875,
-  "score_after": 7875,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ee0dc2e24537a0358edb155e5e521661753ad80b10b9f0b955bdd93f5decccf0"
- },
- {
   "function": "func_80039B00",
   "text": "Best: 1810 (revision a507e451838b89d23032), my goto-free rewrite of the m2c draft with the loop as do/while over u16 i, next=i-1, done label for the action paths. Remaining diff is register allocation of the loop counter: target keeps i in $s2 and arg0 in $s1 across calls; mine puts i in $v1 at the start. Tried: moving the decrement to the bottom as i=i-1 (2240, worse), typed i as s32 (2145), inlining s0 into the if (2040), try_local_repairs families (none better). Next step: keep the 1810 source and try making i a dedicated 'loop counter' by using it as the index of an explicit pointer walk (p = &D_80153F94[7*0x21C]; p -= 0x21C per step) so it is no longer multiplied each pass.",
   "by": "claude-haiku-126",
@@ -39330,24 +39321,6 @@
   "score_after": 0
  },
  {
-  "function": "func_8000D304",
-  "text": "Dropped 4930 -> 635 (95.7% match, -O2) and 475 under -G0 -mips3 -mgp32 -mfp32 -O2 -g (trial_id=b0fea424ac8d7b4e6616, rev bf3c413ae199363c1471). Exact Rec layout (sizeof 0x54, Item fC[3] stride 0x18) and exact control flow recovered (fixed m2c swapped func_8000F648/func_8000F218, f2E polarity, f6==2 vs 60, and arg1->f6 vs arg1->f2). Instructions match 100% (150/150 under -O2 -g); $s0, $s1, $s6, $s7, $a0, $a1, $a2 all match. Remaining diff is pure regalloc: s2($s5->s2), s3($s4->s3), prev($s2->s4), arg0($s3->s5), arg1($a3->t0). Tested ~70 variants (volatile/non-vol D_801731C0 ptr, param casts/copies, struct vs u8*/s32/u16* ptrs, compound +=/-=, decl reorders, register kw, inline returns, flag tweaks). Inline D_801731C0=saved; return; on func_8000D55C dropped 745->505, f6_next&f6_prev 505->495, early returns on f70/f14 locked $s6/$s7 (495->475).",
-  "by": "manual-d656656150464399",
-  "created_at": 1798431313.930967,
-  "score_before": 4930,
-  "score_after": 635,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ee0dc2e24537a0358edb155e5e521661753ad80b10b9f0b955bdd93f5decccf0"
- },
- {
-  "function": "func_8000D304",
-  "text": "Recovered exact structs/control flow (4930 -> 635 at -O2, 475 at -O2 -g trial b0fea424ac8d7b4e6616). Only regalloc remains (s2/s3/prev/arg0 + arg1 $a3->$t0).",
-  "by": "manual-d656656150464399",
-  "created_at": 1798431314.796109,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ee0dc2e24537a0358edb155e5e521661753ad80b10b9f0b955bdd93f5decccf0"
- },
- {
   "function": "func_80023B30",
   "text": "Hand-off of func_80023B30: best 2234 (109 differing rows) in /tmp/dd-r2h564/m8.c.\n\nRemaining rows (marker | target | candidate):\n  s | addiu $sp, $sp, -0x48 | addiu $sp, $sp, -0x38\n  s | sw $s0, 0x28($sp) | sw $s0, 0x10($sp)\n  i | sw $s5, 0x3c($sp) | sw $s7, 0x2c($sp)\n  r | move $s5, $s0 | move $s7, $s0\n  i | sw $s2, 0x30($sp) | sw $s4, 0x20($sp)\n  r | move $s2, $zero | move $s4, $zero\n  i | sw $s1, 0x2c($sp) | sw $s2, 0x18($sp)\n  r | lui $s1, 0xffff | lui $s2, 0xffff\n  i | sw $s4, 0x38($sp) | sw $s6, 0x28($sp)\n  r | lui $s4, %hi(D_800D4E0A) | lui $s6, %hi(D_800D4E0A)\n  r | addiu $s4, $s4, %lo(D_800D4E0A) | addiu $s6, $s6, %lo(D_800D4E0A)\n  i | sw $s3, 0x34($sp) | sw $s5, 0x24($sp)\n  r | lui $s3, %hi(D_80152580) | lui $s5, %hi(D_80152580)\n  r | addiu $s3, $s3, %lo(D_80152580) | addiu $s5, $s5, %lo(D_80152580)\n  > |  | sw $ra, 0x30($sp)\n  > |  | sw $s3, 0x1c($sp)\n  i | sw $ra, 0x40($sp) | sw $s1, 0x14($sp)\n  | | bnez $v1, 0x2ec [bytes 146000a4] | bnez $v1, 0x2ec [bytes 146000a2]\n  r | andi $v0, $s2, 0xffff | andi $v0, $s4, 0xffff\n  r | beq $s0, $s5, 0x2ec | beq $s0, $s7, 0x2ec\n  r | lhu $a2, 0x6c($s0) | lhu $a0, 0x6c($s0)\n  r | move $a0, $v1 | move $t1, $v1\n  r | and $a0, $a0, $s1 | and $t1, $t1, $s2\n  r | or $a0, $a0, $v0 | or $t1, $t1, $v0\n  r | andi $v0, $a2, 0x8000 | andi $v0, $a0, 0x8000\n  r | lw $a3, 0x14($s0) | lw $v1, 0x14($s0)\n  r | lw $t1, 0x7c($s0) | lw $t0, 0x7c($s0)\n  r | andi $v0, $a2, 0x20 | andi $v0, $a0, 0x20\n  r | move $t4, $a0 | move $s3, $zero\n  r | andi $v0, $a2, 0x10 | andi $v0, $a0, 0x10\n  r | subu $a3, $a3, $v0 | subu $v1, $v1, $v0\n  r | srl $v1, $a3, 0x10 | srl $s1, $v1, 0x10\n  r | or $a3, $v1, $v0 | or $s1, $s1, $v0\n  < | move $a2, $a0 | \n  r | and $a0, $a2, $s1 | and $a0, $t1, $s2\n  r | subu $v0, $a2, $t1 | subu $v0, $t1, $t0\n  r | sra $v0, $t1, 0x10 | sra $v0, $t0, 0x10\n  r | move $a1, $zero | move $a3, $s3\n  r | and $t1, $t1, $s1 | and $t0, $t0, $s2\n  r | or $t1, $t1, $v0 | or $t0, $t0, $v0\n  ... 69 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $t0 where the target has $t1 (8 rows):\n  why not $t1: $t1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s2 where the target has $s1 (7 rows):\n  why not $s1: pseudo 97 conflicts with it and was allocated first (priority 1.13 > 0.30) into $s1: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $s1 where the target has $a0 (6 rows):\n  why not $a0: $a0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $a0.\n  cause: loop copy: insn 407 copies pseudo 98 (in $a0) into it inside a loop (a tie: the two share or swap registers), C 66: pos.x = wx >> 16;.\n  $s6 where the target has $s4 (5 rows):\n  why not $s4: pseudo 75 conflicts with it and was allocated first (priority 0.08 > 0.04) into $s4: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $s5 where the target has $s3 (5 rows):\n  why not $s3: pseudo 101 conflicts with it and was allocated first (priority 0.18 > 0.04) into $s3: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $t1 where the target has $a2 (5 rows):\n  why not $a2: pseudo 173 conflicts with it and was allocated first (priority 1.09 > 0.70) into $a2: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n\nTried (approach: score):\n  - Pt as {s16 y; s16 x;}: 18200 (lwl/lwr, wrong alignment)\n  - Pt as {u32 y:16; u32 x:16;}: 10958\n  - Pt as {s32 y:16; s32 x:16;} with static inline pt_add/pt_sub: 3944 (-O2 -g)\n  - Clean m8.c (raw Pt bitfield ops, D_800D4E0A[0/-1], size1 copy, Pt zero; zero.x=0; zero.y=0;, s32 w=(u16)(D_80173294+1)): 2234 saved (-O2), 2074 trial a57b4f86c70bfffde5cf (-O2 -g)\n  - prove_chain.py on m8.c (-O2): 1707 (goto_forwar",
   "by": "manual-c5f7f32c9dd84a27",
@@ -39759,5 +39732,32 @@
   "created_at": 1798433420.706824,
   "score_before": 6518,
   "score_after": 6518
+ },
+ {
+  "function": "func_8000D304",
+  "text": "Control flow of the target is now reproduced: I wrote it with gotos (blk13/blk23/blk27/blk28/blk37) mirroring the asm, scoring 8270 (147 insns vs 150). Its remaining differences are register allocation only: the target keeps arg0 in $s5 and temp global in $s6, while mine puts arg0 in $s2 and the global in $s7. Tried: declaration reorder (no change), moving t=arg1 after the arg0 check (no change), try_local_repairs families (none better than 7875). Saved best stays 7875 (the m2c draft). Next step: keep the goto structure, then force arg0 into a register that is live across all the calls (e.g. a second named local copy of arg0 used only at the call sites) and check whether the temp global moves to $s6.",
+  "by": "claude-haiku-126",
+  "created_at": 1797964896.152611,
+  "score_before": 7875,
+  "score_after": 7875,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ee0dc2e24537a0358edb155e5e521661753ad80b10b9f0b955bdd93f5decccf0"
+ },
+ {
+  "function": "func_8000D304",
+  "text": "Dropped 4930 -> 635 (95.7% match, -O2) and 475 under -G0 -mips3 -mgp32 -mfp32 -O2 -g (trial_id=b0fea424ac8d7b4e6616, rev bf3c413ae199363c1471). Exact Rec layout (sizeof 0x54, Item fC[3] stride 0x18) and exact control flow recovered (fixed m2c swapped func_8000F648/func_8000F218, f2E polarity, f6==2 vs 60, and arg1->f6 vs arg1->f2). Instructions match 100% (150/150 under -O2 -g); $s0, $s1, $s6, $s7, $a0, $a1, $a2 all match. Remaining diff is pure regalloc: s2($s5->s2), s3($s4->s3), prev($s2->s4), arg0($s3->s5), arg1($a3->t0). Tested ~70 variants (volatile/non-vol D_801731C0 ptr, param casts/copies, struct vs u8*/s32/u16* ptrs, compound +=/-=, decl reorders, register kw, inline returns, flag tweaks). Inline D_801731C0=saved; return; on func_8000D55C dropped 745->505, f6_next&f6_prev 505->495, early returns on f70/f14 locked $s6/$s7 (495->475).",
+  "by": "manual-d656656150464399",
+  "created_at": 1798431313.930967,
+  "score_before": 4930,
+  "score_after": 635,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ee0dc2e24537a0358edb155e5e521661753ad80b10b9f0b955bdd93f5decccf0"
+ },
+ {
+  "function": "func_8000D304",
+  "text": "Recovered exact structs/control flow (4930 -> 635 at -O2, 475 at -O2 -g trial b0fea424ac8d7b4e6616). Only regalloc remains (s2/s3/prev/arg0 + arg1 $a3->$t0).",
+  "by": "manual-d656656150464399",
+  "created_at": 1798431314.796109,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:ee0dc2e24537a0358edb155e5e521661753ad80b10b9f0b955bdd93f5decccf0"
  }
 ]
