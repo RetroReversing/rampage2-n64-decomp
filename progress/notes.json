@@ -28698,15 +28698,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1133bd26097c14541a97f7edb3e9854f67ffb7e56f8d6be40ea5360517807904"
  },
  {
-  "function": "func_8001E850",
-  "text": "Twin of func_8001E72C (same loop over index 7..0, records at D_80153F94 stride 0x21C, callee func_8001E430, compares rec+0x1B2 with arg0+0x1B2 instead of an argument). m2c draft scores 3735; hoisting key (arg0->u16@0), D_80153F94 base, and D_801731C0 pointer into locals gives 3540 (best, revision 0f1b6a517b79262e3ff2). Target loads key and both globals before the loop, and recomputes t-1 at each exit. Clean do-while rewrites were worse on the sister function. Unresolved: the loop's exit/return shape and register roles (counter in $a3, key in $t1).",
-  "by": "claude-haiku-126",
-  "created_at": 1797925125.174168,
-  "score_before": 3735,
-  "score_after": 3540,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:af39998be06bfec3e10b61edcbc86a9b8a1a849a3c02d1f637334aa676042dad"
- },
- {
   "function": "func_8001EBC8",
   "text": "Same loop family again (func_8001E72C, func_8001E850, func_8001EAA4). Hoisted key/base/scale do-while draft scores 3540 here (rev 4a2dd68a5dc77eeb1c61), the same plateau as func_8001E850. Target: loop-invariant loads (arg0->u16@0, D_801731C0, D_80153F94) hoisted before the loop; t-1 recomputed per exit; 0x1B0 test as (v!=0)&(v==1). Callee func_8001E48C. Unresolved: exit/return shape and register roles.",
   "by": "claude-haiku-126",
@@ -35147,15 +35138,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:cdedd02e5080612ae6ef8bdc391248a3c9c755bd4943ae7a7751de60e1636628"
  },
  {
-  "function": "func_8001E850",
-  "text": "Profile probe: the attempt kept under another profile scores 2860 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), the saved C scores 3540 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109094.4734988,
-  "score_before": 3540,
-  "score_after": 2860,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:af39998be06bfec3e10b61edcbc86a9b8a1a849a3c02d1f637334aa676042dad"
- },
- {
   "function": "func_8002AFF8",
   "text": "Profile probe: the attempt kept under another profile scores 589 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (11 of its 12 nearest matched neighbours were built with it), the saved C scores 800 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39367,5 +39349,23 @@
   "score_before": 3300,
   "score_after": 2410,
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:1ca1a6fbb88afeb62b9e96d416e82c9423954587180fff8bee30ba5716702acb"
+ },
+ {
+  "function": "func_8001E850",
+  "text": "Twin of func_8001E72C (same loop over index 7..0, records at D_80153F94 stride 0x21C, callee func_8001E430, compares rec+0x1B2 with arg0+0x1B2 instead of an argument). m2c draft scores 3735; hoisting key (arg0->u16@0), D_80153F94 base, and D_801731C0 pointer into locals gives 3540 (best, revision 0f1b6a517b79262e3ff2). Target loads key and both globals before the loop, and recomputes t-1 at each exit. Clean do-while rewrites were worse on the sister function. Unresolved: the loop's exit/return shape and register roles (counter in $a3, key in $t1).",
+  "by": "claude-haiku-126",
+  "created_at": 1797925125.174168,
+  "score_before": 3735,
+  "score_after": 3540,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:af39998be06bfec3e10b61edcbc86a9b8a1a849a3c02d1f637334aa676042dad"
+ },
+ {
+  "function": "func_8001E850",
+  "text": "Profile probe: the attempt kept under another profile scores 2860 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (8 of its 12 nearest matched neighbours were built with it), the saved C scores 3540 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109094.4734988,
+  "score_before": 3540,
+  "score_after": 2860,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:af39998be06bfec3e10b61edcbc86a9b8a1a849a3c02d1f637334aa676042dad"
  }
 ]
