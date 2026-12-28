@@ -31537,15 +31537,6 @@
   "handoff_inputs": "33652adaca028c5b81bf418fce3900293a5f2719c07b35fe0cafa7c8c623b5af:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:647167e50f883e070f2aa7b0ac8de025908ab4746d6190656a01c0218eb3e60c"
  },
  {
-  "function": "func_80025220",
-  "text": "Best under own profile: 9485 (revision ec07a4b208fac5e9d998) = saved draft 15f390e902876a9e8ba6 with `s16 var_s7` changed to `int var_s7` (local_widening). Next experiment result: the same change under the -g profile scores 9130 (worse than the 7130 recorded earlier, not a match). Remaining diffs: target frame 0x48 matches; target keeps sp14 (D_801731C0 reload) in $a1 and stores it at 0x14($sp), candidate uses $a2; target's var_s1 lives in $s1 (candidate $s0), and the target has a separate move $s3,$v0 for temp_v0 that the candidate lacks (candidate reuses $s1 for temp_v0). Also the candidate computes temp_a0 via sll/sra 0x10 casts that the target does not. Tried: hand-rewrite with pointer arithmetic (11425, worse); cfg_integer_lifetimes (9730, not kept); explicit loop backedge (10523, worse). Next step: declare temp_v0 and sp14 as separate locals in the order the target uses (temp_v0 in $s3, held across the first call) and drop the s16 cast on temp_a0.",
-  "by": "claude-haiku-126",
-  "created_at": 1797967416.0378811,
-  "score_before": 9830,
-  "score_after": 9485,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d8db3e9766bf2f10420f4291031c7594b7ea3cbd618370a42dbe1ee22138ebeb"
- },
- {
   "function": "func_80026F44",
   "text": "Best kept: saved 13537 (m2c draft, revision 4a498d3c2951db30f811). Tried a goto-free rewrite of the same dispatch on D_8018CF84 (14527, worse; frame and store order differ). Target's first mismatch: prologue saves $ra at 0x1c and s2/s1/s0 at 0x18/0x14/0x10, so the target has a larger frame than the candidate; the target also stores D_801731A8=7 after the prologue and before the first jal func_80026278. Next step: keep the m2c goto structure (it mirrors the target's branch layout), and fix the frame and store order first (declare the saved temporaries so the target uses s2 for the first pointer), then compare register choices. Note also the 0x1000/0x2000/0x4000 loop block uses temp_v0 as a second pointer temp that the candidate lacks.",
   "by": "claude-haiku-126",
@@ -37342,15 +37333,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2fe8cf538144b219cc246bf2c80d6445720427e9b6954521a6ab217a71ce2105"
  },
  {
-  "function": "func_80025220",
-  "text": "Profile probe: the attempt kept under another profile scores 5950 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), the saved C scores 9485 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798109228.9829628,
-  "score_before": 9485,
-  "score_after": 5950,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d8db3e9766bf2f10420f4291031c7594b7ea3cbd618370a42dbe1ee22138ebeb"
- },
- {
   "function": "func_80055C28",
   "text": "Profile probe: the attempt kept under another profile scores 7348 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (1538 functions of this project were built with it), the saved C scores 8823 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -39514,5 +39496,23 @@
   "score_before": 3210,
   "score_after": 2500,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:2b40bc570fd747786adc0b30010e88bf217b26081a5ebd0fbf578fdd2c008647"
+ },
+ {
+  "function": "func_80025220",
+  "text": "Best under own profile: 9485 (revision ec07a4b208fac5e9d998) = saved draft 15f390e902876a9e8ba6 with `s16 var_s7` changed to `int var_s7` (local_widening). Next experiment result: the same change under the -g profile scores 9130 (worse than the 7130 recorded earlier, not a match). Remaining diffs: target frame 0x48 matches; target keeps sp14 (D_801731C0 reload) in $a1 and stores it at 0x14($sp), candidate uses $a2; target's var_s1 lives in $s1 (candidate $s0), and the target has a separate move $s3,$v0 for temp_v0 that the candidate lacks (candidate reuses $s1 for temp_v0). Also the candidate computes temp_a0 via sll/sra 0x10 casts that the target does not. Tried: hand-rewrite with pointer arithmetic (11425, worse); cfg_integer_lifetimes (9730, not kept); explicit loop backedge (10523, worse). Next step: declare temp_v0 and sp14 as separate locals in the order the target uses (temp_v0 in $s3, held across the first call) and drop the s16 cast on temp_a0.",
+  "by": "claude-haiku-126",
+  "created_at": 1797967416.0378811,
+  "score_before": 9830,
+  "score_after": 9485,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d8db3e9766bf2f10420f4291031c7594b7ea3cbd618370a42dbe1ee22138ebeb"
+ },
+ {
+  "function": "func_80025220",
+  "text": "Profile probe: the attempt kept under another profile scores 5950 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (9 of its 12 nearest matched neighbours were built with it), the saved C scores 9485 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798109228.9829628,
+  "score_before": 9485,
+  "score_after": 5950,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:1c441133829fe8b4bf8ff786523677a9800f26ba1ed4f22611ba09fa18a873f2:d8db3e9766bf2f10420f4291031c7594b7ea3cbd618370a42dbe1ee22138ebeb"
  }
 ]
