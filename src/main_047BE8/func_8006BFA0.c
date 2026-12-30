@@ -35,8 +35,9 @@ extern s32 D_800D0E40;
 void func_8006C4BC(Ent *);
 
 void func_8006BFA0(Arg *arg0) {
-    static u8 D_800D1140;
+    static u8 pad_bss[7];
     static u8 D_800D113F;
+    static u8 D_800D1140;
     static Ent *D_800D1144;
 
     if (arg0->p34->b1 == 0) {
@@ -61,4 +62,5 @@ void func_8006BFA0(Arg *arg0) {
         arg0->b0 &= ~1;
     }
 }
+
 

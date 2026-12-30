@@ -18,6 +18,7 @@ extern u8 D_80090CA7;
 extern Obj *D_80090E10;
 
 void func_80069864(u8 *arg0) {
+    static u8 pad_bss[2];
     static u8 D_800D0D8A;
     static u8 D_800D0D8B;
     static Ent *D_800D0D8C;
@@ -43,4 +44,5 @@ void func_80069864(u8 *arg0) {
         }
     }
 }
+
 
