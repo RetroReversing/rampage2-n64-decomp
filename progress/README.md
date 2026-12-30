@@ -9,13 +9,14 @@ Want to start your own decompilation? Follow [RetroReversing's AI-assisted N64 d
 ## Project details
 
 <!-- decompdecomp:details:start -->
-- **Game:** RAMPAGE2
+- **Game:** Rampage 2: Universal Tour
 - **Platform:** n64
 - **Compiler:** gcc-2.7.2-kmc
 <!-- decompdecomp:details:end -->
 <!-- decompdecomp:progress:start -->
-- **Progress:** 2801 matching function(s), 52 best attempt(s)
-- **Completion:** 2,801 / 2,828 functions (99.0%). 84 set aside, excluded from completion.
+- **Completion:** 2,801 / 2,828 functions (99.0%) match byte for byte.
+- **Left:** 27 functions, 27 with an attempt saved.
+- **Set aside:** 84 that aren't counted, such as hand-written assembly and SDK code.
 <!-- decompdecomp:progress:end -->
 
 ## What's in this folder
@@ -55,6 +56,8 @@ files; unresolved conflicts pause synchronization.
 ![Decompilation completion treemap](decompdecomp-progress.svg)
 
 ![Decompilation completion and function map](decompdecomp-function-map.svg)
+
+![Map of the game's ROM by type of data](decompdecomp-rom-map.svg)
 
 Green: matched. Gold: attempted. Grey: open. Red: set aside. Functions follow address, then source unit and name order.
 The images and tagged counts update on save. Keep project notes outside the hidden `decompdecomp` comment pairs to preserve them.

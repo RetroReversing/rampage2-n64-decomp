@@ -58,10 +58,10 @@ extern u16 D_800813E4;
 extern u16 D_800813E6;
 extern u16 D_800813E8;
 extern u16 D_800813EA;
-extern u16 D_800D4716;
-extern u16 D_800D4718;
-extern u16 D_800D471A;
-extern u16 D_800D471C;
+extern s16 D_800D4716[];
+extern s16 D_800D4718[];
+extern s16 D_800D471A[];
+extern s16 D_800D471C[];
 extern s32 D_800D4DF8[];
 extern s32 D_800D4E0C;
 extern u16 D_800D5708;
@@ -88,29 +88,45 @@ void func_800588EC(s32 arg0) {
     Actor *a_1;
     Actor *a_2;
     u16 *p1;
+    u16 *p1b;
     u8 *p7;
+    u8 *p7m;
     u16 *p6;
     s32 *ps0;
 
-    D_800D4716 = D_800D5758[arg0].f4E;
-    D_800D5708 = D_800D5758[arg0].f00;
-    D_800DE29A = D_800D5758[arg0].f02;
-    D_8016A78C = D_800D5758[arg0].f04;
-    D_80152560 = D_800D5758[arg0].f06;
-    D_80120538 = D_800D5758[arg0].f08;
-    D_800D4E0C = D_800D5758[arg0].f0A;
-    D_80120090 = D_800D5758[arg0].f3C;
-    D_801550EC = D_800D5758[arg0].f64;
-    D_800D4718 = D_800D5758[arg0].f50;
-    D_800D471A = D_800D5758[arg0].f52;
-    D_800D471C = D_800D5758[arg0].f54;
+    {
+        u16 t0 = D_800D5758[arg0].f4E;
+        u16 t1 = D_800D5758[arg0].f00;
+        u16 t2 = D_800D5758[arg0].f02;
+        u16 t3 = D_800D5758[arg0].f04;
+        u16 t4 = D_800D5758[arg0].f06;
+        u16 t5 = D_800D5758[arg0].f08;
+        s32 t6 = D_800D5758[arg0].f0A;
+        u16 t7 = D_800D5758[arg0].f3C;
+        u16 t8 = D_800D5758[arg0].f64;
+        i = 0;
+        D_800D4716[0] = t0;
+        ps0 = D_8018EFD0;
+        p1b = D_800D5758[0].p1;
+    p7m = (u8 *)p1b - 0xf;
+    p7 = p7m + arg0 * 0x70;
+        p6 = D_8018CF8C;
+        D_800D5708 = t1;
+        D_800DE29A = t2;
+        D_8016A78C = t3;
+        D_80152560 = t4;
+        D_80120538 = t5;
+        D_800D4E0C = t6;
+        D_80120090 = t7;
+        D_801550EC = t8;
+    }
+    D_800D4718[0] = D_800D5758[arg0].f50;
+    D_800D471A[0] = D_800D5758[arg0].f52;
+    p1 = (u16 *)((u8 *)p1b + arg0 * 0x70);
+    a_1 = D_801541B0;
+    D_800D471C[0] = D_800D5758[arg0].f54;
 
-    ps0 = D_8018EFD0; do { } while (0);
-    p1 = D_800D5758[arg0].p1;
-    p7 = D_800D5758[arg0].p7;
-    p6 = D_8018CF8C;
-    a_1 = D_801541B0; do { } while (0);
-    for (i = 0; i < 7; i++) {
+    for (; i < 7; i++) {
         a_1->f5A = 0;
         a_1->f1C = 0;
         a_1->f1CC = 0;
